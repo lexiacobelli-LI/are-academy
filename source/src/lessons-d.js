@@ -135,7 +135,7 @@ ARE.LESSONS.push({
     { name: "Concrete flat plate", f: "Thickness ≈ Span ÷ 30" },
     { name: "Floor-to-floor height", f: "= Ceiling height + plenum (structure + MEP) + floor assembly" }
   ],
-  example: { title: "Worked example: a three-story office", html: `<p>Bays are 30 × 30 ft. Steel beams ≈ 30 ÷ 2 = 15 in, so W16. A VAV supply duct needs about 16–20 in, lights 8 in. If the duct runs under the beams: 16 + 18 + 8 ≈ 42 in of plenum, plus a 6 in slab and a 9 ft ceiling, gives about 13.5 ft floor-to-floor. Running ducts between beams or switching to VRF with a dedicated outdoor air system could save a foot per floor.</p>` },
+  example: { title: "Worked example: a three-story office", html: `<p>Bays are 30 × 30 ft. Steel beams ≈ 30 ÷ 2 = 15 in, so W16. A VAV supply duct needs about 16–20 in, lights 8 in. If the duct runs under the beams: 16 + 18 + 8 ≈ 42 in of plenum, plus a 6 in slab and a 9 ft (108 in) ceiling, gives 42 + 6 + 108 = 156 in, or 13 ft floor-to-floor. Running ducts between beams or switching to VRF with a dedicated outdoor air system could save a foot per floor.</p>` },
   mistakes: [
     "Choosing a dry-pipe sprinkler system for a heated office. Wet pipe is simpler and responds faster.",
     "Forgetting roof structure for rooftop units.",

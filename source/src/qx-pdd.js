@@ -20,7 +20,7 @@ ARE.QX("pdd", [
  ["This uses 1 ft width.", "Check the width.", "Correct. 16 ft × 2 ft = 32 sf.", "Too high."],
  "Tributary area = span × half the distance to each neighboring member (the spacing).", "Structural practice"],
 ["pdd-1.3", 2, "Multiple choice", "A steel beam's depth is often estimated early with a span-to-depth rule. For a floor beam spanning 30 ft, which depth is a reasonable first guess (span ÷ 20 to ÷ 24)?",
- ["6 in", "10 in", "16 to 18 in", "36 in"], 2,
+ ["6 in", "10 in", "15 to 18 in", "36 in"], 2,
  ["Far too shallow.", "Too shallow.", "Correct. 360 in ÷ 20 to 24 ≈ 15–18 in.", "Too deep."],
  "Rules of thumb set early depths before the engineer sizes members.", "Structural rules of thumb"],
 ["pdd-1.4", 2, "Multiple choice", "A conference room needs better speech clarity. Which change works best?",

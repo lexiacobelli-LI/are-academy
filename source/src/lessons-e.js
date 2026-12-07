@@ -5,7 +5,7 @@ const L = (id) => ARE.LESSONS.find(l => l.id === id);
 const add = (id, o) => { const l = L(id); if (l) Object.assign(l, o); };
 
 add("pcm-finance", { tryit: ["firm", "util"], quick: [
-  { q: "Consultant fees are $400k of $2M gross revenue, with $50k of reimbursables. What is NOR?", opts: ["$2,000,000", "$1,600,000", "$1,550,000", "$1,950,000"], a: 2, why: "2,000k − 400k − 50k = 1,550k." },
+  { q: "A firm's gross revenue is $2,000,000. That total includes $400,000 passed through to consultants and $50,000 of reimbursable expenses. What is its net operating revenue (NOR)?", opts: ["$2,000,000", "$1,600,000", "$1,550,000", "$1,950,000"], a: 2, why: "NOR = gross revenue − consultant costs − reimbursable expenses = $2,000,000 − $400,000 − $50,000 = $1,550,000. Consultant fees and reimbursables pass through the firm, so neither counts as money the firm earns with its own staff. $1,600,000 subtracts only the consultants; $1,950,000 subtracts only the reimbursables." },
   { q: "Overhead rate 1.5. What is the break-even rate?", opts: ["1.5", "2.0", "2.5", "3.0"], a: 2, why: "1 + 1.5 = 2.5." }] });
 add("pcm-risk", { quick: [
   { q: "A visitor slips in your office lobby. Which policy responds?", opts: ["Professional liability", "Commercial general liability", "Workers' compensation", "Valuable papers"], a: 1, why: "Bodily injury from business premises falls under CGL." },

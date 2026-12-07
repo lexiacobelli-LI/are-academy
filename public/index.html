@@ -3638,7 +3638,7 @@ ARE.LESSONS.push({
     { name: "Concrete flat plate", f: "Thickness ≈ Span ÷ 30" },
     { name: "Floor-to-floor height", f: "= Ceiling height + plenum (structure + MEP) + floor assembly" }
   ],
-  example: { title: "Worked example: a three-story office", html: `<p>Bays are 30 × 30 ft. Steel beams ≈ 30 ÷ 2 = 15 in, so W16. A VAV supply duct needs about 16–20 in, lights 8 in. If the duct runs under the beams: 16 + 18 + 8 ≈ 42 in of plenum, plus a 6 in slab and a 9 ft ceiling, gives about 13.5 ft floor-to-floor. Running ducts between beams or switching to VRF with a dedicated outdoor air system could save a foot per floor.</p>` },
+  example: { title: "Worked example: a three-story office", html: `<p>Bays are 30 × 30 ft. Steel beams ≈ 30 ÷ 2 = 15 in, so W16. A VAV supply duct needs about 16–20 in, lights 8 in. If the duct runs under the beams: 16 + 18 + 8 ≈ 42 in of plenum, plus a 6 in slab and a 9 ft (108 in) ceiling, gives 42 + 6 + 108 = 156 in, or 13 ft floor-to-floor. Running ducts between beams or switching to VRF with a dedicated outdoor air system could save a foot per floor.</p>` },
   mistakes: [
     "Choosing a dry-pipe sprinkler system for a heated office. Wet pipe is simpler and responds faster.",
     "Forgetting roof structure for rooftop units.",
@@ -4914,7 +4914,7 @@ const L = (id) => ARE.LESSONS.find(l => l.id === id);
 const add = (id, o) => { const l = L(id); if (l) Object.assign(l, o); };
 
 add("pcm-finance", { tryit: ["firm", "util"], quick: [
-  { q: "Consultant fees are $400k of $2M gross revenue, with $50k of reimbursables. What is NOR?", opts: ["$2,000,000", "$1,600,000", "$1,550,000", "$1,950,000"], a: 2, why: "2,000k − 400k − 50k = 1,550k." },
+  { q: "A firm's gross revenue is $2,000,000. That total includes $400,000 passed through to consultants and $50,000 of reimbursable expenses. What is its net operating revenue (NOR)?", opts: ["$2,000,000", "$1,600,000", "$1,550,000", "$1,950,000"], a: 2, why: "NOR = gross revenue − consultant costs − reimbursable expenses = $2,000,000 − $400,000 − $50,000 = $1,550,000. Consultant fees and reimbursables pass through the firm, so neither counts as money the firm earns with its own staff. $1,600,000 subtracts only the consultants; $1,950,000 subtracts only the reimbursables." },
   { q: "Overhead rate 1.5. What is the break-even rate?", opts: ["1.5", "2.0", "2.5", "3.0"], a: 2, why: "1 + 1.5 = 2.5." }] });
 add("pcm-risk", { quick: [
   { q: "A visitor slips in your office lobby. Which policy responds?", opts: ["Professional liability", "Commercial general liability", "Workers' compensation", "Valuable papers"], a: 1, why: "Bodily injury from business premises falls under CGL." },
@@ -5645,7 +5645,7 @@ ARE.QX("pdd", [
  ["This uses 1 ft width.", "Check the width.", "Correct. 16 ft × 2 ft = 32 sf.", "Too high."],
  "Tributary area = span × half the distance to each neighboring member (the spacing).", "Structural practice"],
 ["pdd-1.3", 2, "Multiple choice", "A steel beam's depth is often estimated early with a span-to-depth rule. For a floor beam spanning 30 ft, which depth is a reasonable first guess (span ÷ 20 to ÷ 24)?",
- ["6 in", "10 in", "16 to 18 in", "36 in"], 2,
+ ["6 in", "10 in", "15 to 18 in", "36 in"], 2,
  ["Far too shallow.", "Too shallow.", "Correct. 360 in ÷ 20 to 24 ≈ 15–18 in.", "Too deep."],
  "Rules of thumb set early depths before the engineer sizes members.", "Structural rules of thumb"],
 ["pdd-1.4", 2, "Multiple choice", "A conference room needs better speech clarity. Which change works best?",
