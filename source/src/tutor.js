@@ -5,7 +5,7 @@
 const E = ARE.E, AI = ARE.AI, L = ARE.L;
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const T = ARE.TUTOR = { open: false, docked: false, busy: null };
-let panel, fab, logEl, ctx = null, key = "general";
+let panel, fab, logEl, ctx = null, key = "general", draft = null;
 
 function el(h) { const d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstChild; }
 T.mount = () => {
@@ -17,7 +17,7 @@ T.mount = () => {
 <div class="tu-prov" id="tuProv"></div>
 <div class="tu-modes" id="tuModes" role="toolbar" aria-label="Explanation modes"></div>
 <div class="tu-log" id="tuLog" aria-live="polite"></div>
-<div class="tu-tools" id="tuTools"></div>
+<div class="tu-tools" id="tuTools"></div><div id="tuDraft" hidden></div>
 <form class="tu-form" id="tuForm"><textarea id="tuIn" rows="2" placeholder="Ask about this page…" aria-label="Ask the tutor"></textarea><div class="tu-send"><button class="btn primary small" type="submit" id="tuSend">Send</button><button class="btn small" type="button" data-tu="stop" id="tuStop" hidden>Stop</button></div></form>
 </aside>`);
   document.body.appendChild(panel); document.body.appendChild(fab);
@@ -49,13 +49,14 @@ T.refresh = () => {
   if (T.blocked() && T.open) T.toggle(false);
   if (!T.open) return;
   ctx = AI.context(); key = AI.ctxKey(ctx);
+  if (draft && draft.key !== key) { draft = null; panel.querySelector("#tuDraft").hidden = true; }
   panel.querySelector("#tuCtx").textContent = ctx.label;
   const p = AI.active();
   panel.querySelector("#tuProv").innerHTML = p ? `<span class="dot ok"></span>${esc(AI.label(p))}` : `<span class="dot"></span>No AI connected · <a href="#settings" data-tu="settings">Connect a free provider</a>`;
   const isQ = !!ctx.q;
   const modes = isQ ? ["hint", "guide", "full", "why", "simple", "steps", "compare", "more", "canada", "visual"] : ["simple", "practice", "exam", "steps", "compare", "more", "canada", "whyrec", "visual", "test", "challenge"];
   panel.querySelector("#tuModes").innerHTML = modes.map(m => `<button class="chip" data-tu="mode" data-m="${m}">${esc(AI.MODES[m].t)}</button>`).join("");
-  panel.querySelector("#tuTools").innerHTML = (ctx.obj || ctx.lesson) ? `<button class="chip" data-tu="genq">Make practice questions</button><button class="chip" data-tu="confused">I don't get this</button>` : "";
+  panel.querySelector("#tuTools").innerHTML = (ctx.obj || ctx.lesson) ? `<button class="chip" data-tu="genq">Make practice questions</button><button class="chip" data-tu="draftcards">Draft flashcards</button><button class="chip" data-tu="confused">I don't get this</button>` : "";
   renderLog();
 };
 function renderLog() {
@@ -119,6 +120,27 @@ async function onClick(e) {
   else if (a === "confused") {
     if (!ctx.obj) return; L.addTrigger(ctx.obj, "confused", { via: "tutor" }); E.save();
     ARE.H.toast("Added to My Learning Notes"); ask(null, "simple");
+  }
+  else if (a === "draftcards") {
+    if (!AI.active() || T.busy || !ctx.obj) return;
+    const origin=ctx, originKey=key, ctl=new AbortController(); T.busy=ctl;
+    b.disabled=true; b.textContent="Drafting…";
+    try {
+      const cards=await AI.flashcardDrafts(origin,ctl.signal);
+      if(ctl.signal.aborted || T.blocked() || key!==originKey) return;
+      draft={key:originKey,obj:origin.obj,cards};
+      const d=panel.querySelector("#tuDraft"); d.hidden=false;
+      d.innerHTML='<p class="muted">AI drafts — review and verify before saving.</p>'+cards.map((c,i)=>'<label style="display:block"><input type="checkbox" data-card="'+i+'" checked> <b>'+esc(c.front)+'</b></label><p>'+esc(c.back)+'</p>').join("")+(cards.length?'<button class="btn small" data-tu="savecards">Save selected</button> ':'No usable drafts. ')+'<button class="btn small" data-tu="discardcards">Discard</button>';
+    } catch(e){ if(!ctl.signal.aborted) ARE.H.toast(AI.errText(e)); }
+    finally {T.busy=null;b.disabled=false;b.textContent="Draft flashcards";}
+  }
+  else if (a === "savecards" || a === "discardcards") {
+    const d=panel.querySelector("#tuDraft");
+    if(a==="savecards" && draft && draft.key===key){
+      const selected=Array.from(d.querySelectorAll("[data-card]:checked")).map(x=>draft.cards[+x.dataset.card]);
+      ARE.H.toast(AI.saveDraftCards(draft.obj,selected)+" flashcards added");
+    }
+    draft=null;d.hidden=true;d.textContent="";
   }
   else if (a === "genq") {
     if (!AI.active()) return renderLog();
