@@ -234,7 +234,7 @@ const keys = Object.keys(M).sort((x, y) => y.length - x.length);
 const RX = new RegExp("(?<![A-Za-z0-9&])(" + keys.map(reEsc).join("|") + ")(s)?(?![A-Za-z0-9&])", "g");
 
 const SKIP = "script,style,textarea,input,select,option,code,pre,svg,abbr,mark,kbd,.qstem,[data-noabbr],[contenteditable],.abbr-pop";
-const MARK_ONLY = "h1,h2,h3,h4,h5,summary,button,a,label,th,.chip,.eyebrow,nav,.opt,.opts,.mono,.qmeta,.lnav,.ptabs,.rtabs,.tabs,.bnav,.toc,.lesson-toc";
+const MARK_ONLY = "h1,h2,h3,h4,h5,summary,button,a,label,th,.chip,.eyebrow,nav,.opt,.opts,.mono,.qmeta,.lnav,.ptabs,.rtabs,.tabs,.bnav,.toc,.lesson-toc,.p5-kpis,.xv-tabs,.xv-foot,.ex-uses";
 const BLOCK = "p,li,td,th,dd,dt,div,section,blockquote,figcaption,summary,h1,h2,h3,h4,h5,label,button";
 
 let defined = new Set();
