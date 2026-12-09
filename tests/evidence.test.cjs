@@ -19,7 +19,7 @@ test('sync round trip retains evidence and accepts legacy records',()=>{
 test('retrieval prioritizes matching lesson and bounds context',()=>{
  const s=src('ai.js');
  const c=vm.createContext({AI:{},E:{QMAP:{},lessons:[{id:'a',title:'Fee proposals',summary:'Billing',body:'x'.repeat(5000),obj:['pcm-1'],refs:[{t:'Handbook'}]},{id:'b',title:'Roof',summary:'Roof',body:'Roof'}]},strip:s=>String(s)});
- c.ARE={LESSONS:c.E.lessons};
+ c.ARE={LESSONS:c.E.lessons.slice()};
  vm.runInContext(s.slice(s.indexOf('AI.retrieve ='),s.indexOf('AI.RULES =')),c);
  const r=c.AI.retrieve('fee proposals',{});
  assert.equal(r[0].id,'a');assert.ok(r[0].excerpt.length<=3500);
