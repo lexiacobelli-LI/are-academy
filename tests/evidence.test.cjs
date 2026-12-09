@@ -29,3 +29,18 @@ test('retrieval prioritizes matching lesson and bounds context',()=>{
  c.E.lessons.push({id:'private',title:'secretxyz',body:'secretxyz'});
  assert.equal(c.AI.retrieve('secretxyz',{}).length,0);
 });
+
+test('flashcard drafts are bounded and only explicit saves persist unique cards',()=>{
+ const s=src('ai.js');
+ let saves=0;
+ const c=vm.createContext({AI:{},ARE:{OBJ:{o:{}}},E:{S:{cards:[]},save:()=>saves++}});
+ vm.runInContext(s.slice(s.indexOf('AI.cleanCards ='),s.indexOf('AI.enrichNote =')),c);
+ const drafts=c.AI.cleanCards([{front:' Fee? ',back:' Answer '},{front:'',back:'x'},{front:42,back:'x'}]);
+ assert.equal(drafts.length,1);
+ assert.equal(c.E.S.cards.length,0);
+ assert.equal(c.AI.saveDraftCards('o',drafts),1);
+ assert.equal(c.AI.saveDraftCards('o',drafts),0);
+ assert.equal(c.AI.saveDraftCards('unknown',drafts),0);
+ assert.equal(saves,1);
+ assert.equal(c.E.S.cards[0].ai,true);
+});
