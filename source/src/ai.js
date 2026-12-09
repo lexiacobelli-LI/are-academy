@@ -174,12 +174,14 @@ AI.context = () => {
 AI.retrieve = (query, ctx) => {
   const tokens = [...new Set(String(query || "").toLowerCase().match(/[a-z0-9]{3,}/g) || [])].filter(t => !["the","and","for","with","what","how","this","that","explain","about"].includes(t));
   const related = ctx.q && E.QMAP[ctx.q] ? E.QMAP[ctx.q].lesson : ctx.lesson;
-  return E.lessons.map(l => {
+  return E.lessons.filter(l => ARE.LESSONS.some(b => b.id === l.id)).map(l => {
     const title = String(l.title || "").toLowerCase(), summary = strip(l.summary || ""), body = strip(l.body || ""), hay = (summary + " " + body).toLowerCase();
     const score = tokens.reduce((n,t) => n + (title.includes(t) ? 5 : hay.includes(t) ? 1 : 0), 0) + (l.id === related ? 8 : 0) + (ctx.obj && (l.obj || []).includes(ctx.obj) ? 3 : 0);
     return { l, score, summary, body };
   }).filter(x => x.score > 0).sort((a,b) => b.score-a.score).slice(0,3).map(({l,summary,body}) => ({ id:l.id, title:l.title, excerpt:(summary+"\n"+body).slice(0,3500), refs:(l.refs || []).map(r=>r.t).filter(Boolean) }));
 };
+AI.sourceContext = sources => sources.map((s,i) => "[L"+(i+1)+"] "+s.title+"\n"+s.excerpt+"\nReference pointers (not inspected): "+s.refs.join("; ")).join("\n\n");
+AI.checkSources = (answer,sources) => String(answer || "").replace(/\[L(\d+)\]/g,(m,n)=> Number(n)>=1 && Number(n)<=sources.length ? m : "[unverified lesson reference]");
 AI.RULES = `You are the ARE Academy tutor: a patient, rigorous architecture tutor helping one candidate prepare for NCARB's ARE 5.0.
 Rules:
 - Teach actively. Prefer questions, hints and steps over long lectures. Keep answers focused (usually under 250 words unless asked for depth).
@@ -194,7 +196,7 @@ Rules:
 \`\`\`flow
 Step one -> Step two -> Step three
 \`\`\`
-- End every answer with one line starting "Sources:" listing only the course lesson, objective or reference named in the material that you relied on, or "General explanation — verify in the primary source" if none.`;
+- For retrieved excerpts, use their exact [L1], [L2], or [L3] labels only when the excerpt supports the claim. Do not invent labels.\n- End every answer with one line starting "Sources:" listing only the course lesson, objective or reference named in the material that you relied on, or "General explanation — verify in the primary source" if none.`;
 AI.MODES = {
   simple: { t: "Explain simply", p: "Explain this as if I'm learning it for the first time. Use an everyday analogy, then the precise definition. Finish with one quick check question for me." },
   practice: { t: "Architect's perspective", p: "Explain how this concept is applied in real architectural practice on a project: who does what, when, and what goes wrong. Use a concrete project example." },
