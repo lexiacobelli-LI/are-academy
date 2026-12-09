@@ -67,7 +67,7 @@ function renderLog() {
     return;
   }
   if (!log.length) { logEl.innerHTML = `<div class="tu-empty"><p>I can see <b>${esc(ctx.label)}</b>${ctx.obj ? " and your history on " + esc(ARE.DIV[ARE.OBJ[ctx.obj].div].code + " " + ARE.OBJ[ctx.obj].code) : ""}. Pick a mode above or ask anything.</p>${ctx.q ? `<p class="muted">On a question I start with hints. Ask for the full explanation when you're ready.</p>` : ""}</div>`; return; }
-  logEl.innerHTML = log.map((m, i) => m.role === "user" ? `<div class="tu-msg me">${esc(m.show || m.content)}</div>` : `<div class="tu-msg ai"><div class="tu-md">${AI.md(m.content)}</div>${m.err ? "" : `<div class="tu-acts"><button data-tu="savenote" data-i="${i}">Save to my learning notes</button><button data-tu="copy" data-i="${i}">Copy</button></div>`}</div>`).join("");
+  logEl.innerHTML = log.map((m, i) => m.role === "user" ? `<div class="tu-msg me">${esc(m.show || m.content)}</div>` : `<div class="tu-msg ai"><div class="tu-md">${AI.md(m.content)}</div>${Array.isArray(m.sources) && m.sources.length ? `<div class="muted">Course material supplied (not verified citations): ${m.sources.filter(s => E.LMAP[s.id]).map(s => `<a href="#lesson-${encodeURIComponent(s.id)}">${esc(s.title)}</a>`).join(" · ")}</div>` : ""}${m.err ? "" : `<div class="tu-acts"><button data-tu="savenote" data-i="${i}">Save to my learning notes</button><button data-tu="copy" data-i="${i}">Copy</button></div>`}</div>`).join("");
   logEl.scrollTop = logEl.scrollHeight;
 }
 async function ask(text, mode) {
@@ -86,10 +86,11 @@ async function ask(text, mode) {
   panel.querySelector("#tuStop").hidden = false; panel.querySelector("#tuSend").disabled = true;
   const turns = AI.log(key).slice(-10).map(m => ({ role: m.role, content: m.content }));
   while (turns.length && turns[0].role !== "user") turns.shift();
-  const rules = AI.RULES + "\n\n" + ctx.parts.join("\n\n");
+  const sources = AI.retrieve(content, ctx);
+  const rules = AI.RULES + "\n\n" + ctx.parts.join("\n\n") + "\n\nRETRIEVED COURSE EXCERPTS (not primary-source verification):\n" + sources.map(s => s.title + "\n" + s.excerpt + "\nReference pointers: " + s.refs.join("; ")).join("\n\n");
   try {
     const r = await AI.call(rules, turns, { signal: ctl.signal, onText: (t) => { bubble.firstChild.innerHTML = AI.md(t); logEl.scrollTop = logEl.scrollHeight; } });
-    AI.pushLog(key, { role: "assistant", content: r.text, t: Date.now(), p: r.provider });
+    AI.pushLog(key, { role: "assistant", content: r.text, t: Date.now(), p: r.provider, sources: sources.map(s => ({id:s.id,title:s.title})) });
   } catch (e) {
     const partial = e && e.text ? e.text + "\n\n" : "";
     AI.pushLog(key, { role: "assistant", content: partial + "_" + AI.errText(e) + "_", err: true, t: Date.now() });
@@ -101,6 +102,7 @@ T.ask = (text, mode) => { if (T.blocked()) return; T.toggle(true); ask(text, mod
 async function onClick(e) {
   const b = e.target.closest("[data-tu]"); if (!b) return;
   const a = b.dataset.tu;
+  if (T.blocked() && a !== "close" && a !== "stop") return;
   if (a === "close") T.toggle(false);
   else if (a === "dock") { T.docked = !T.docked; try { localStorage.setItem("are-tutor-dock", T.docked ? "1" : "0"); } catch (x) {} T.toggle(true); }
   else if (a === "stop") { T.busy && T.busy.abort(); }
@@ -119,7 +121,7 @@ async function onClick(e) {
   else if (a === "genq") {
     if (!AI.active()) return renderLog();
     b.disabled = true; b.textContent = "Writing questions…";
-    try { const ids = await AI.generateQuestions(ctx, 4); ARE.H.toast(ids.length + " new practice questions added"); if (window.innerWidth < 1000) T.toggle(false); ARE.H.startSession({ qids: ids, mode: "practice", title: "AI practice · " + ctx.label }); }
+    try { const ids = await AI.generateQuestions(ctx, 4); if (T.blocked()) return; ARE.H.toast(ids.length + " new practice questions added"); if (window.innerWidth < 1000) T.toggle(false); ARE.H.startSession({ qids: ids, mode: "practice", title: "AI practice · " + ctx.label }); }
     catch (x) { ARE.H.toast(AI.errText(x)); }
     finally { b.disabled = false; b.textContent = "Make practice questions"; }
   }
