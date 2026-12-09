@@ -19,6 +19,15 @@ jobs:
       - run: node --test tests/*.test.cjs
       - run: python3 source/build.py
       - run: node --check source/bundle.js
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Browser smoke tests
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory source/pwa &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/browser-smoke.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: qa-preview
