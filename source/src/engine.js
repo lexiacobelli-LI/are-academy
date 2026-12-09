@@ -99,8 +99,8 @@ function saveDurable(json, okLS) {
 E.flush = () => { clearTimeout(idbTimer); saveDurable(JSON.stringify(E.S), true); };
 window.addEventListener("pagehide", () => { if (E._dirty) E.flush(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden && E._dirty) E.flush(); });
-function compactAttempts(a) { return a.slice(-3000).map(x => [x.q, x.ok ? 1 : 0, x.d || 1, x.t, x.m || "q", x.c || 0, x.ch === undefined ? -1 : x.ch, x.s || 0, x.v || 0]); }
-function expandAttempts(a) { return (a || []).map(x => { const o = { q: x[0], ok: !!x[1], d: x[2], t: x[3], m: x[4] }; if (x[5]) o.c = x[5]; if (x[6] !== undefined && x[6] !== -1) o.ch = x[6]; if (x[7]) o.s = x[7]; if (x[8]) o.v = x[8]; return o; }); }
+function compactAttempts(a) { return a.slice(-3000).map(x => [x.q, x.ok ? 1 : 0, x.d || 1, x.t, x.m || "q", x.c || 0, x.ch === undefined ? -1 : x.ch, x.s || 0, x.v || 0, { as: x.as, dup: x.dup, n: x.n, seen: x.seen, lv: x.lv, cn: x.cn }]); }
+function expandAttempts(a) { return (a || []).map(x => { const o = { q: x[0], ok: !!x[1], d: x[2], t: x[3], m: x[4] }; if (x[5]) o.c = x[5]; if (x[6] !== undefined && x[6] !== -1) o.ch = x[6]; if (x[7]) o.s = x[7]; if (x[8]) o.v = x[8]; if (x[9] && typeof x[9] === "object") { for (const k of ["as", "dup", "n", "seen", "lv", "cn"]) if (Object.prototype.hasOwnProperty.call(x[9], k)) o[k] = x[9][k]; } return o; }); }
 const DOCS = ["core", "attempts", "notes", "packs", "learn", "media"];
 function splitDocs(S) {
   const core = Object.assign({}, S); ["attempts", "notes", "packs", "lnotes", "game", "cards", "videos", "ailog"].forEach(k => delete core[k]);
