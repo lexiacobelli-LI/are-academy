@@ -67,7 +67,7 @@ function renderLog() {
     return;
   }
   if (!log.length) { logEl.innerHTML = `<div class="tu-empty"><p>I can see <b>${esc(ctx.label)}</b>${ctx.obj ? " and your history on " + esc(ARE.DIV[ARE.OBJ[ctx.obj].div].code + " " + ARE.OBJ[ctx.obj].code) : ""}. Pick a mode above or ask anything.</p>${ctx.q ? `<p class="muted">On a question I start with hints. Ask for the full explanation when you're ready.</p>` : ""}</div>`; return; }
-  logEl.innerHTML = log.map((m, i) => m.role === "user" ? `<div class="tu-msg me">${esc(m.show || m.content)}</div>` : `<div class="tu-msg ai"><div class="tu-md">${AI.md(m.content)}</div>${Array.isArray(m.sources) && m.sources.length ? `<div class="muted">Course material supplied (not verified citations): ${m.sources.filter(s => E.LMAP[s.id]).map(s => `<a href="#lesson-${encodeURIComponent(s.id)}">${esc(s.title)}</a>`).join(" · ")}</div>` : ""}${m.err ? "" : `<div class="tu-acts"><button data-tu="savenote" data-i="${i}">Save to my learning notes</button><button data-tu="copy" data-i="${i}">Copy</button></div>`}</div>`).join("");
+  logEl.innerHTML = log.map((m, i) => m.role === "user" ? `<div class="tu-msg me">${esc(m.show || m.content)}</div>` : `<div class="tu-msg ai"><div class="tu-md">${AI.md(m.content)}</div>${Array.isArray(m.sources) && m.sources.length ? `<div class="muted">Course material supplied (not verified citations): ${m.sources.filter(s => E.LMAP[s.id]).map((s,i) => `<a href="#lesson-${encodeURIComponent(s.id)}">[L${i+1}] ${esc(s.title)}</a>`).join(" · ")}</div>` : ""}${m.err ? "" : `<div class="tu-acts"><button data-tu="savenote" data-i="${i}">Save to my learning notes</button><button data-tu="copy" data-i="${i}">Copy</button></div>`}</div>`).join("");
   logEl.scrollTop = logEl.scrollHeight;
 }
 async function ask(text, mode) {
@@ -88,11 +88,11 @@ async function ask(text, mode) {
   const turns = AI.log(key).slice(-10).map(m => ({ role: m.role, content: m.content }));
   while (turns.length && turns[0].role !== "user") turns.shift();
   const sources = AI.retrieve(content, requestCtx);
-  const rules = AI.RULES + "\n\n" + requestCtx.parts.join("\n\n") + "\n\nRETRIEVED COURSE EXCERPTS (not primary-source verification):\n" + sources.map(s => s.title + "\n" + s.excerpt + "\nReference pointers: " + s.refs.join("; ")).join("\n\n");
+  const rules = AI.RULES + "\n\n" + requestCtx.parts.join("\n\n") + "\n\nRETRIEVED COURSE EXCERPTS (not primary-source verification):\n" + AI.sourceContext(sources);
   try {
     const r = await AI.call(rules, turns, { signal: ctl.signal, onText: (t) => { bubble.firstChild.innerHTML = AI.md(t); logEl.scrollTop = logEl.scrollHeight; } });
     if (ctl.signal.aborted || T.blocked()) return;
-    AI.pushLog(requestKey, { role: "assistant", content: r.text, t: Date.now(), p: r.provider, sources: sources.map(s => ({id:s.id,title:s.title})) });
+    AI.pushLog(requestKey, { role: "assistant", content: AI.checkSources(r.text, sources), t: Date.now(), p: r.provider, sources: sources.map(s => ({id:s.id,title:s.title})) });
   } catch (e) {
     const partial = e && e.text ? e.text + "\n\n" : "";
     if (!ctl.signal.aborted && !T.blocked()) AI.pushLog(requestKey, { role: "assistant", content: partial + "_" + AI.errText(e) + "_", err: true, t: Date.now() });
