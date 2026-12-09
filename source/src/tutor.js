@@ -31,6 +31,7 @@ T.mount = () => {
 };
 T.toggle = (open) => {
   T.open = open === undefined ? !T.open : open;
+  if (T.open && T.blocked()) T.open = false;
   panel.hidden = !T.open; fab.setAttribute("aria-expanded", T.open);
   document.body.classList.toggle("tutor-open", T.open);
   const docked = T.open && T.docked && window.innerWidth >= 1000;
@@ -40,10 +41,11 @@ T.toggle = (open) => {
   if (shellEl) { if (docked && window.innerWidth < 1440) { if (T._prevMini === undefined) T._prevMini = shellEl.classList.contains("mini"); shellEl.classList.add("mini"); } else if (T._prevMini !== undefined) { shellEl.classList.toggle("mini", T._prevMini); T._prevMini = undefined; } }
   if (T.open) { T.refresh(); setTimeout(() => { const i = panel.querySelector("#tuIn"); if (i && window.innerWidth >= 700) i.focus(); }, 50); }
 };
-T.blocked = () => { const s = ARE.H && ARE.H.session && ARE.H.session(); return s && s.mode === "exam" && !s.done && location.hash === "#quiz"; };
+T.blocked = () => { const s = ARE.H && ARE.H.session && ARE.H.session(); return s && s.mode === "exam" && !s.done; };
 T.refresh = () => {
   if (!panel) return;
   fab.hidden = T.blocked();
+  if (T.blocked() && T.busy) T.busy.abort();
   if (T.blocked() && T.open) T.toggle(false);
   if (!T.open) return;
   ctx = AI.context(); key = AI.ctxKey(ctx);
@@ -69,7 +71,7 @@ function renderLog() {
   logEl.scrollTop = logEl.scrollHeight;
 }
 async function ask(text, mode) {
-  if (T.busy) return;
+  if (T.busy || T.blocked()) return;
   if (!AI.active()) { renderLog(); return; }
   ctx = AI.context(); key = AI.ctxKey(ctx);
   // help on a question that hasn't been answered yet makes the answer an assisted one
@@ -95,7 +97,7 @@ async function ask(text, mode) {
     T.busy = null; panel.querySelector("#tuStop").hidden = true; panel.querySelector("#tuSend").disabled = false; renderLog();
   }
 }
-T.ask = (text, mode) => { T.toggle(true); ask(text, mode); };
+T.ask = (text, mode) => { if (T.blocked()) return; T.toggle(true); ask(text, mode); };
 async function onClick(e) {
   const b = e.target.closest("[data-tu]"); if (!b) return;
   const a = b.dataset.tu;
