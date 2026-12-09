@@ -44,3 +44,15 @@ test('flashcard drafts are bounded and only explicit saves persist unique cards'
  assert.equal(saves,1);
  assert.equal(c.E.S.cards[0].ai,true);
 });
+
+test('private excerpts require authorization and source location',()=>{
+ const s=src('ai.js'), c=vm.createContext({AI:{}});
+ vm.runInContext(s.slice(s.indexOf('AI.privateRefs ='),s.indexOf('AI.retrieve =')),c);
+ const m={title:'Reference',location:'p. 12',authorized:true};
+ assert.equal(c.AI.addPrivateRef({...m,authorized:false},'text'),false);
+ assert.equal(c.AI.addPrivateRef({...m,location:''},'text'),false);
+ assert.equal(c.AI.addPrivateRef(m,'x'.repeat(12001)),false);
+ assert.equal(c.AI.addPrivateRef(m,'Authorized text'),true);
+ assert.equal(c.AI.privateRefs.length,1);
+ assert.equal(c.AI.privateRefs[0].location,'p. 12');
+});
