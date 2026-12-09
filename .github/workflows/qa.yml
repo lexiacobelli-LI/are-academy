@@ -1,0 +1,25 @@
+name: Development QA
+on:
+  push:
+    branches: [phases-1-6-qa]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/*.test.cjs
+      - run: python3 source/build.py
+      - run: node --check source/bundle.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa-preview
+          path: source/pwa/
