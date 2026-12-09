@@ -53,7 +53,7 @@ T.refresh = () => {
   const isQ = !!ctx.q;
   const modes = isQ ? ["hint", "guide", "full", "why", "simple", "steps", "compare", "more", "canada", "visual"] : ["simple", "practice", "exam", "steps", "compare", "more", "canada", "visual", "test", "challenge"];
   panel.querySelector("#tuModes").innerHTML = modes.map(m => `<button class="chip" data-tu="mode" data-m="${m}">${esc(AI.MODES[m].t)}</button>`).join("");
-  panel.querySelector("#tuTools").innerHTML = (ctx.obj || ctx.lesson) ? `<button class="chip" data-tu="genq">Make practice questions</button><button class="chip" data-tu="video">Make a video lesson</button><button class="chip" data-tu="confused">I don't get this</button>` : "";
+  panel.querySelector("#tuTools").innerHTML = (ctx.obj || ctx.lesson) ? `<button class="chip" data-tu="genq">Make practice questions</button><button class="chip" data-tu="confused">I don't get this</button>` : "";
   renderLog();
 };
 function renderLog() {
@@ -118,11 +118,6 @@ async function onClick(e) {
     try { const ids = await AI.generateQuestions(ctx, 4); ARE.H.toast(ids.length + " new practice questions added"); if (window.innerWidth < 1000) T.toggle(false); ARE.H.startSession({ qids: ids, mode: "practice", title: "AI practice · " + ctx.label }); }
     catch (x) { ARE.H.toast(AI.errText(x)); }
     finally { b.disabled = false; b.textContent = "Make practice questions"; }
-  }
-  else if (a === "video") {
-    if (window.innerWidth < 1000) T.toggle(false);
-    const src = ctx.lesson ? { kind: "lesson", id: ctx.lesson } : ctx.q ? { kind: "question", id: ctx.q } : { kind: "objective", id: ctx.obj };
-    ARE.STUDIO.create(src, ctx.q ? "exam" : "standard", { ai: !!AI.active() });
   }
 }
 window.addEventListener("hashchange", () => setTimeout(T.refresh, 0));

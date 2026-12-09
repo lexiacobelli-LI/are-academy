@@ -312,8 +312,8 @@ L.buildToday = (minutes) => {
   const nextLesson = (F && E.lessons.find(l => l.div === F.div && undone(l))) || (recLesson && E.LMAP[recLesson.act.id]) || E.lessons.find(l => planned.includes(l.div) && undone(l)) || E.lessons.find(undone) || E.lessons[0];
   const lItem = { t: nextLesson.title, sub: ARE.DIV[nextLesson.div].code + " · " + nextLesson.minutes + " min", href: "#lesson-" + nextLesson.id };
   if (minutes >= 30) plan.steps.push({ k: "learn", t: "New learning", d: "Study: " + nextLesson.title, lesson: nextLesson.id, min: Math.round(10 * scale), items: [lItem] });
-  // 4 deep understanding: lecture/video or try-it on that lesson
-  if (minutes >= 45) plan.steps.push({ k: "deep", t: "Deep understanding", d: "Watch the narrated lesson video for " + nextLesson.title + ", then explain it back.", lesson: nextLesson.id, min: Math.round(7 * scale), items: [lItem] });
+  // 4 deep understanding: active work on that lesson (worked example, try-it, explain it back)
+  if (minutes >= 45) plan.steps.push({ k: "deep", t: "Deep understanding", d: "Work the lesson's worked example yourself before reading the answer, then explain the key idea back in your own words (the tutor's \"Explain simply\" check works well).", lesson: nextLesson.id, min: Math.round(7 * scale), items: [lItem] });
   // 5 practice on the new material (or, for short sessions, the exam division's weakest objectives)
   let pObjs = minutes >= 30 ? (nextLesson.obj || []) : null;
   if (!pObjs && F) pObjs = ARE.DIV[F.div].objectives.map(o => o.key).filter(k => E.comp(k).level < 3).sort((x, y) => ARE.OBJ[y].w - ARE.OBJ[x].w).slice(0, 3);

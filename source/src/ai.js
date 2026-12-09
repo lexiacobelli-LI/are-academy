@@ -229,15 +229,6 @@ AI.enrichNote = async (obj, signal, onText) => {
   AI.noteMode(obj, "personal note"); E.save();
   return r.text;
 };
-/* AI-written video script grounded in course material (Video Studio) */
-AI.videoScript = async (src, fmt, signal) => {
-  const rules = AI.RULES + "\n\nCOURSE MATERIAL FOR THE VIDEO:\n" + src.material.slice(0, 14000);
-  const prompt = `Write the narration for a ${fmt.label} educational video titled "${src.title}" (target ${fmt.min}–${fmt.max} minutes at about 150 words per minute). Follow this structure: Introduction (why it matters for the ARE), Core concepts, Visual explanation (refer to the diagram if one is provided), Practical application on a real project, ARE exam relevance, Common mistakes, and a closing recap. Use only facts from the course material; no invented code sections.
-Return JSON: {"scenes":[{"kind":"title|bullets|diagram|compare|flow|recap","title": string,"bullets":[up to 5 short strings],"narration": string}]}`;
-  const j = await AI.json(rules, prompt, { signal, tier: "default" });
-  if (!j || !Array.isArray(j.scenes)) throw { code: "invalid_json", message: "No scenes returned." };
-  return j.scenes.filter(s => s && s.narration).slice(0, 24).map(s => ({ kind: ["title", "bullets", "diagram", "compare", "flow", "recap"].includes(s.kind) ? s.kind : "bullets", title: String(s.title || "").slice(0, 120), bullets: (Array.isArray(s.bullets) ? s.bullets : []).map(String).slice(0, 6), narration: String(s.narration).slice(0, 2000) }));
-};
 
 /* ---------- Markdown (escaped first, then a small safe subset) ---------- */
 AI.md = (src) => {

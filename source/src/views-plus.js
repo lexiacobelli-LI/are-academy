@@ -1,6 +1,6 @@
 /* ============================================================
    VIEWS+: Home strip, Today's Study Plan, My Learning Notes,
-   AI Video Studio, Learning Analytics, Settings, sync
+   Learning Analytics, Settings, sync
    ============================================================ */
 (function () {
 const E = ARE.E, L = ARE.L, AI = ARE.AI, ST = ARE.STUDIO, H = ARE.H;
@@ -71,7 +71,7 @@ ${planScience()}`;
   const cur = !s.done && p.steps.slice(0, i).every(x => x.done);
   return `<li class="pstep ${s.done ? "done" : cur ? "cur" : ""}"><span class="ps-i" aria-hidden="true">${s.done ? "✓" : icons[s.k]}</span><div style="min-width:0;flex:1"><div class="row between"><b>${i + 1}. ${esc(s.t)}</b><span class="chip code">~${s.min} min</span></div><p class="muted" style="margin:4px 0 0">${esc(s.d)}</p>${s.result && s.result.n ? `<p class="mono" style="font-size:.85rem;margin:4px 0 0">${s.result.ok}/${s.result.n} correct</p>` : ""}</div>
 ${(s.items || []).length ? `<ul class="ps-items">${s.items.map(x => `<li>${x.href ? `<a href="${x.href}">${esc(x.t)}</a>` : esc(x.t)}${x.sub ? ` <span class="muted">· ${esc(x.sub)}</span>` : ""}</li>`).join("")}</ul>` : ""}
-${s.done ? "" : `<div class="ps-a"><button class="btn ${cur ? "primary" : ""} small" data-act="planstep" data-i="${i}">${s.k === "learn" ? "Open lesson" : s.k === "deep" ? "Watch" : "Start"}</button>${s.k === "learn" || s.k === "deep" ? `<button class="btn ghost small" data-act="plandone" data-i="${i}">Mark done</button>` : ""}</div>`}</li>`;
+${s.done ? "" : `<div class="ps-a"><button class="btn ${cur ? "primary" : ""} small" data-act="planstep" data-i="${i}">${s.k === "learn" ? "Open lesson" : "Start"}</button>${s.k === "learn" || s.k === "deep" ? `<button class="btn ghost small" data-act="plandone" data-i="${i}">Mark done</button>` : ""}</div>`}</li>`;
 }).join("")}</ol>
 ${p.finished || done ? summaryCard(p) : ""}
 ${planScience()}`;
@@ -95,7 +95,7 @@ ACTS.planstep = (t) => {
   const p = L.todayPlan(), i = +t.dataset.i, s = p.steps[i];
   if (s.k === "recall") { UI.fcFilter = "due"; UI.fcLesson = null; UI.fcI = 0; UI.fcFlip = false; UI.fcPlanLeft = s.n; UI.fcPlanStep = i; location.hash = "#flashcards"; return; }
   if (s.k === "learn") { location.hash = "#lesson-" + s.lesson; return; }
-  if (s.k === "deep") { ST.create({ kind: "lesson", id: s.lesson }, p.min >= 60 ? "standard" : "quick", { planStep: i }); return; }
+  if (s.k === "deep") { location.hash = "#lesson-" + s.lesson; return; }
   let ids;
   if (s.k === "missed") ids = (s.qids || []).filter(id => E.QMAP[id]);
   else if (s.k === "practice") ids = s.objs ? E.pick({ objs: s.objs, n: s.n }) : L.interleave(s.n);
@@ -130,7 +130,7 @@ ${!L.notes().length ? `<div class="panel stack"><h2>No notes yet</h2><p>A note a
 <div class="row" style="align-items:flex-end"><label class="f">Division<select id="lnDiv"><option value="all">All divisions</option>${ARE.DIVISIONS.map(d => `<option value="${d.id}" ${dv === d.id ? "selected" : ""}>${d.code}</option>`).join("")}</select></label>
 ${secs.length ? `<label class="f">Subject<select id="lnSec"><option value="all">All sections</option>${secs.map(x => `<option value="${dv}|${x.n}" ${sec === dv + "|" + x.n ? "selected" : ""}>${x.n}. ${esc(x.name)}</option>`).join("")}</select></label>` : ""}
 <label class="f" style="flex:1;min-width:180px">Search<input type="search" id="lnQ" value="${esc(UI.lnQ || "")}" placeholder="Concept, question or my comment"></label></div>
-<div class="row"><button class="btn primary" data-act="lnquiz" ${list.length ? "" : "disabled"}>Quiz me on these notes</button><button class="btn" data-act="lncards" ${list.length ? "" : "disabled"}>Turn these into flashcards</button><button class="btn" data-act="lnvideo" ${list.filter(n => !n.archived).length ? "" : "disabled"}>Remedial video for the top note</button></div>
+<div class="row"><button class="btn primary" data-act="lnquiz" ${list.length ? "" : "disabled"}>Quiz me on these notes</button><button class="btn" data-act="lncards" ${list.length ? "" : "disabled"}>Turn these into flashcards</button></div>
 ${ARE.DIVISIONS.map(d => { const items = list.filter(n => ARE.OBJ[n.obj].div === d.id); return items.length ? `<section class="stack"><h2>${d.code} · ${esc(d.name)} <small class="muted">${items.length}</small></h2><div class="grid g3">${items.map(noteCard).join("")}</div></section>` : ""; }).join("") || `<div class="empty">No notes match.</div>`}`}`;
 }
 function vNote(obj) {
@@ -141,7 +141,7 @@ function vNote(obj) {
   return `<a href="#lnotes" class="muted" style="font-size:.9rem">← My Learning Notes</a>
 <div class="tblock"><div class="tb-main"><span class="eyebrow">${esc(b.concept.div)} · ${esc(b.concept.sec)}</span><h1>${esc(b.concept.title)}</h1>
 <div class="row"><span class="chip code">${esc(b.concept.code)}</span>${lvPill(c.level, c)}${n.archived ? `<span class="lv lv4"><i></i>Archived ${fmtDate(n.archived)}</span>` : ""}</div>
-<div class="row"><button class="btn small ${n.bm ? "primary" : ""}" data-act="nbm" data-obj="${obj}">${n.bm ? "★ Bookmarked" : "☆ Bookmark"}</button><button class="btn small" data-act="nquiz" data-obj="${obj}">Quiz me on this</button><button class="btn small" data-act="ncards" data-obj="${obj}">Make flashcards</button><button class="btn small" data-act="mkvideo" data-kind="note" data-id="${obj}" data-fmt="remedial">Video explanation</button><button class="btn small" data-act="nai" data-obj="${obj}" ${AI.active() ? "" : "disabled title='Connect an AI provider in Settings'"}>✦ Explain it differently</button></div></div>
+<div class="row"><button class="btn small ${n.bm ? "primary" : ""}" data-act="nbm" data-obj="${obj}">${n.bm ? "★ Bookmarked" : "☆ Bookmark"}</button><button class="btn small" data-act="nquiz" data-obj="${obj}">Quiz me on this</button><button class="btn small" data-act="ncards" data-obj="${obj}">Make flashcards</button><button class="btn small" data-act="nai" data-obj="${obj}" ${AI.active() ? "" : "disabled title='Connect an AI provider in Settings'"}>✦ Explain it differently</button></div></div>
 <div class="tb-side"><div><small>Progress to archive</small><b>${st.ready ? "Ready" : st.okSince + "/3"}</b><small>${st.ready ? "You've shown consistent understanding" : `${st.needed ? st.needed + " more correct" : "Correct answers ✓"}${st.dayNeed ? ` · on ${st.dayNeed} more day` : ""}`}</small></div></div></div>
 <div class="grid g2 nwrap"><div class="stack">
 ${sec(1, "Concept", `<p><b>${esc(b.concept.code)}</b> — ${esc(b.concept.title)}</p>`)}
@@ -173,7 +173,6 @@ ACTS.nquiz = (t) => { const obj = t.dataset.obj; const ids = E.pick({ objs: [obj
 ACTS.ncards = (t) => { const n = E.S.lnotes[t.dataset.obj]; const k = L.addCardsFromNote(n); E.save(); toast(k ? k + " flashcards added" : "Cards for this note already exist"); };
 ACTS.lncards = () => { let k = 0; L.activeNotes().forEach(n => k += L.addCardsFromNote(n)); E.save(); toast(k + " flashcards added from your notes"); };
 ACTS.lnquiz = () => { const objs = L.activeNotes().map(n => n.obj).slice(0, 12); const ids = E.pick({ objs, n: 12 }); H.startSession({ qids: L.interleaveIds ? ids : E.shuffle(ids), mode: "practice", title: "Quiz from my learning notes" }); };
-ACTS.lnvideo = () => { const n = L.activeNotes()[0]; if (n) ST.create({ kind: "note", id: n.obj }, "remedial", { ai: !!AI.active() }); };
 ACTS.nai = async (t) => { const obj = t.dataset.obj; t.disabled = true; t.textContent = "Writing…"; try { await AI.enrichNote(obj); rer(); } catch (e) { toast(AI.errText(e)); t.disabled = false; t.textContent = "✦ Explain it differently"; } };
 ACTS.nqq = (t) => {
   const wrap = t.closest(".qq"), l = E.LMAP[wrap.dataset.lesson]; if (!l) return; const qq = l.quick[+t.dataset.qi], oi = +t.dataset.oi;
@@ -182,51 +181,6 @@ ACTS.nqq = (t) => {
   if (!wrap.dataset.touched) { wrap.dataset.touched = "1"; E.touch(l.obj || []); }
 };
 
-/* ============================================================
-   AI VIDEO STUDIO
-   ============================================================ */
-function vStudio() {
-  const kind = UI.vsKind || "lesson", list = ST.sourceList(kind), fmt = UI.vsFmt || "standard";
-  const vids = Object.values(E.S.videos);
-  const f = UI.vsF || "all", dv = UI.vsDiv || "all", dur = UI.vsDur || "all";
-  let lib = vids.slice();
-  if (dv !== "all") lib = lib.filter(v => v.div === dv);
-  if (dur !== "all") lib = lib.filter(v => dur === "short" ? v.estMin < 4 : dur === "mid" ? v.estMin >= 4 && v.estMin < 10 : v.estMin >= 10);
-  if (f === "bm") lib = lib.filter(v => v.bm); else if (f === "recent") lib = lib.filter(v => v.watched).sort((a, b) => b.watched - a.watched); else if (f === "review") lib = lib.filter(v => !v.done || (v.kc && v.kc.ok / v.kc.n < 0.7)); else if (f === "done") lib = lib.filter(v => v.done);
-  if (f !== "recent") lib.sort((a, b) => b.created - a.created);
-  if (UI.vsObj) lib = lib.filter(v => (v.objs || []).includes(UI.vsObj));
-  const recs = ST.recommend();
-  const kcAll = vids.filter(v => v.kc); const kcOk = kcAll.reduce((a, v) => a + v.kc.ok, 0), kcN = kcAll.reduce((a, v) => a + v.kc.n, 0);
-  return `<div class="stack" style="gap:6px"><span class="eyebrow">Narrated, animated lessons generated from your course material</span><h1>AI Video Studio</h1></div>
-<section class="panel stack"><h2>Create a video lesson</h2>
-<div class="row" style="align-items:flex-end">
-<label class="f">From<select id="vsKind">${ST.KINDS.map(([k, t]) => `<option value="${k}" ${kind === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
-<label class="f" style="flex:1;min-width:220px">Topic<select id="vsSrc">${list.length ? list.map(x => `<option value="${esc(x.id)}" ${UI.vsSrc === x.id ? "selected" : ""}>${esc(x.t)}</option>`).join("") : `<option value="">Nothing here yet</option>`}</select></label>
-<label class="f">Format<select id="vsFmt">${Object.entries(ST.FORMATS).map(([k, F]) => `<option value="${k}" ${fmt === k ? "selected" : ""}>${F.label} · ${F.est}${AI.active() ? " (AI: " + F.min + "–" + F.max + ")" : ""}</option>`).join("")}</select></label></div>
-<label class="row" style="gap:8px;align-items:center"><input type="checkbox" id="vsAI" ${AI.active() ? (UI.vsAI !== false ? "checked" : "") : "disabled"}> Have the AI write the narration from the course material ${AI.active() ? `<span class="muted">(${esc(AI.label(AI.active()))})</span>` : `<span class="muted">— connect a provider in <a href="#settings">Settings</a>; without it the course script is used</span>`}</label>
-<div class="row"><button class="btn primary" data-act="vsmake" ${list.length ? "" : "disabled"}>Generate &amp; play</button></div>
-<p class="muted" style="font-size:.85rem">Each video follows: introduction → core concepts → visual explanation → practical application → exam relevance → common mistakes → knowledge check → sources. Visuals are the course's own diagrams with animated callouts; nothing is AI-drawn, so no invented details. Narration uses your device's built-in voices (free, works offline). Course-script lengths depend on how much material the topic has; AI-written scripts aim for the full target length (2–3, 5–10 or 10–15 minutes) using the same material.</p></section>
-${recs.length ? `<section class="stack"><h2>Recommended for you</h2><div class="grid g3">${recs.map(r => `<div class="panel stack"><span class="eyebrow">${esc(r.why)}</span><b>${esc(r.t)}</b><span class="muted" style="font-size:.85rem">${ST.FORMATS[r.fmt].label}</span><button class="btn small" data-act="mkvideo" data-kind="${r.src.kind}" data-id="${esc(r.src.id)}" data-fmt="${r.fmt}" data-ai="${AI.active() ? 1 : 0}">Create</button></div>`).join("")}</div></section>` : ""}
-<section class="stack"><div class="row between"><h2>My video library <small class="muted">${vids.length}</small></h2></div>
-<div class="grid g4"><div class="panel kpi"><b>${vids.filter(v => v.done).length}</b><span>Completed</span></div><div class="panel kpi"><b>${vids.filter(v => !v.done && v.watched).length}</b><span>In progress</span></div><div class="panel kpi"><b>${kcN ? pct(kcOk / kcN) : "—"}</b><span>Knowledge checks</span></div><div class="panel kpi"><b>${new Set(vids.filter(v => v.done).flatMap(v => v.objs || [])).size}</b><span>Objectives reviewed by video</span></div></div>
-<div class="row">${[["all", "All"], ["recent", "Recently watched"], ["bm", "Bookmarked"], ["review", "Needs review"], ["done", "Completed"]].map(([k, t]) => `<button class="chip ${f === k ? "on" : ""}" data-act="vsf" data-f="${k}">${t}</button>`).join("")}
-<select id="vsDiv" aria-label="Division"><option value="all">All divisions</option>${ARE.DIVISIONS.map(d => `<option value="${d.id}" ${dv === d.id ? "selected" : ""}>${d.code}</option>`).join("")}</select>
-<select id="vsDur" aria-label="Duration"><option value="all">Any length</option><option value="short" ${dur === "short" ? "selected" : ""}>Under 4 min</option><option value="mid" ${dur === "mid" ? "selected" : ""}>4–10 min</option><option value="long" ${dur === "long" ? "selected" : ""}>10+ min</option></select>
-${dv !== "all" ? `<select id="vsObj" aria-label="Objective"><option value="">Any objective</option>${ARE.DIV[dv].objectives.map(o => `<option value="${o.key}" ${UI.vsObj === o.key ? "selected" : ""}>${o.code}</option>`).join("")}</select>` : ""}</div>
-${lib.length ? `<div class="grid g3">${lib.map(v => `<div class="panel stack vcard"><div class="row between"><span class="chip">${esc(ST.FORMATS[v.fmt].label)}</span><span class="mono muted">${Math.max(1, Math.round(v.estMin))} min</span></div><b>${esc(v.title)}</b>
-<span class="muted" style="font-size:.82rem">${v.div ? divCode(v.div) + " · " : ""}${(v.objs || []).map(objLabel).join(", ")}${v.ai ? " · AI script" : ""}</span>
-${bar(v.done ? 1 : v.prog || 0, v.done ? "var(--ok)" : "var(--accent)")}
-<span style="font-size:.82rem">${v.done ? "Completed " + fmtDate(v.done) : v.watched ? "Resume at chapter " + ((v.pos || 0) + 1) : "Not started"}${v.kc ? " · check " + v.kc.ok + "/" + v.kc.n : ""}</span>
-<div class="row" style="gap:6px"><button class="btn small primary" data-act="vsplay" data-id="${v.id}">${v.watched && !v.done ? "Resume" : "Play"}</button><button class="btn small ghost" data-act="vsbm" data-id="${v.id}" aria-label="Bookmark">${v.bm ? "★" : "☆"}</button><button class="btn small ghost" data-act="vsexport" data-id="${v.id}">Export</button><button class="btn small ghost" data-act="vsdel" data-id="${v.id}">Remove</button></div></div>`).join("")}</div>` : `<div class="empty">No videos here yet. Create one above, or press “Watch video lesson” on any lesson.</div>`}</section>
-<details class="panel"><summary><b>Make real MP4 files (free, on your computer)</b></summary><div class="prose" style="margin-top:8px"><p>Videos here play live in the app. To get a shareable MP4, press <b>Export</b> on a video to save its storyboard, then run the free <code>render_video.py</code> script included with the installable app package. It renders each scene with Chromium (Playwright), narrates with Piper TTS (free, offline) or your computer's built-in voice, and joins everything with FFmpeg. No accounts or paid services.</p>
-<p>Free cloud AI video services (Runway, Pika, HeyGen, Synthesia and others) were checked and not used: their free tiers are small one-off or monthly credit allowances, often watermarked, without a free API, and they generate generic footage rather than accurate architectural diagrams.</p></div></details>`;
-}
-ACTS.vsmake = () => { const kind = $("#vsKind").value, id = $("#vsSrc").value, fmt = $("#vsFmt").value; UI.vsSrc = id; UI.vsAI = $("#vsAI").checked; if (!id) return; ST.create({ kind, id }, fmt, { ai: $("#vsAI").checked }); };
-ACTS.vsplay = (t) => ST.play(t.dataset.id);
-ACTS.vsbm = (t) => { const v = E.S.videos[t.dataset.id]; v.bm = !v.bm; E.save(); rer(); };
-ACTS.vsf = (t) => { UI.vsF = t.dataset.f; rer(); };
-ACTS.vsdel = (t) => { if (t.dataset.sure !== "1") { t.dataset.sure = "1"; t.textContent = "Remove?"; return; } delete E.S.videos[t.dataset.id]; E.save(); rer(); };
-ACTS.vsexport = async (t) => { const v = E.S.videos[t.dataset.id]; const data = ST.exportJSON(v.id); const name = "storyboard-" + v.title.replace(/[^a-z0-9]+/gi, "-").toLowerCase().slice(0, 50) + ".json"; await saveFile(name, data); };
 async function saveFile(name, data) {
   try { const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null; if (dl) { await dl.save({ filename: name, data }); toast("Saved " + name); return; } } catch (e) { if (e && e.code === "declined") return; }
   const url = URL.createObjectURL(new Blob([data], { type: name.endsWith(".ics") ? "text/calendar" : "application/json" })); const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); toast("Saved " + name);
@@ -279,7 +233,7 @@ function vSettings() {
 <div class="row"><span style="min-width:110px">Motion</span>${[["auto", "Follow device"], ["reduce", "Reduce animations"]].map(([k, t]) => `<button class="chip ${p.motion === k ? "on" : ""}" data-act="pref" data-k="motion" data-v="${k}">${t}</button>`).join("")}</div></section>
 
 ${voicePanel()}
-<section class="panel stack" id="ai"><h2>AI tutor &amp; video scripts</h2>
+<section class="panel stack" id="ai"><h2>AI tutor</h2>
 <p>Status: <b>${act ? esc(AI.label(act)) : "not connected"}</b>. Live AI needs an internet connection. Everything else works offline.</p>
 <div class="row">${[["auto", "Automatic"], ["claude", "Claude"], ["gemini", "Gemini (free key)"], ["openai", "Ollama / OpenAI-compatible"]].map(([k, t]) => `<button class="chip ${c.provider === k ? "on" : ""}" data-act="aiprov" data-v="${k}">${t}</button>`).join("")}</div>
 <div class="aiopt"><h3>Claude ${AI.sampleState === "ready" ? `<span class="lv lv4"><i></i>Available here</span>` : `<span class="lv lv0"><i></i>Not available here</span>`}</h3><p class="muted">Works when ARE Academy is opened inside claude.ai or the Claude app (iPhone/iPad included). It uses your own Claude plan's usage. No key needed, and you're asked once to allow it. It isn't available in the installed web app, because only Claude's own pages can reach it.</p></div>
@@ -303,7 +257,7 @@ ${isStandalone() ? `<p><span class="lv lv4"><i></i>Installed</span> You're using
 <div class="row" style="align-items:flex-end"><label class="f" style="flex:1;min-width:220px">GitHub token (gist scope)<input type="password" id="ghTok" value="${esc(ARE.SYNC.cfg.token)}" autocomplete="off"></label><label class="f">Gist ID (blank = create)<input type="text" id="ghId" value="${esc(ARE.SYNC.cfg.gist)}" style="width:220px"></label><button class="btn" data-act="ghsave">Save &amp; sync now</button>${ARE.SYNC.cfg.token ? `<button class="btn ghost" data-act="ghoff">Turn off</button>` : ""}</div>
 <p class="muted" id="ghStatus">${esc(ARE.SYNC.status || "")}</p></section>
 <section class="panel stack"><h2>What needs an internet connection</h2><div class="scroll"><table class="tbl"><thead><tr><th>Feature</th><th>Offline</th></tr></thead><tbody>
-<tr><td>Lessons, questions, exams, flashcards, notes, planner, analytics</td><td>Yes</td></tr><tr><td>Video lessons (device voices)</td><td>Yes, if your device has an offline voice (iPhone/iPad do)</td></tr><tr><td>AI tutor, AI-written notes, AI video scripts, AI questions</td><td>No: needs Claude, Gemini or Ollama</td></tr><tr><td>Sync (Claude account or Gist)</td><td>Queued until you're back online; local saving never stops</td></tr><tr><td>Links to Drive, ICC, NCARB</td><td>No</td></tr></tbody></table></div></section>`;
+<tr><td>Lessons, questions, exams, flashcards, notes, planner, analytics</td><td>Yes</td></tr><tr><td>Read-aloud (device voices)</td><td>Yes, if your device has an offline voice (iPhone/iPad do)</td></tr><tr><td>AI tutor, AI-written notes, AI questions</td><td>No: needs Claude, Gemini or Ollama</td></tr><tr><td>Sync (Claude account or Gist)</td><td>Queued until you're back online; local saving never stops</td></tr><tr><td>Links to Drive, ICC, NCARB</td><td>No</td></tr></tbody></table></div></section>`;
 }
 function voicePanel() {
   const V = ARE.VOICE;
@@ -315,7 +269,7 @@ function voicePanel() {
 <li><b>Windows:</b> open ARE Academy in Microsoft Edge, which offers free "Natural" voices.</li>
 <li><b>Android / Chrome:</b> the "Google" voices are the most natural option there.</li></ul></details>`;
   return `<section class="panel stack" id="voice"><h2>Read-aloud voice</h2>
-<p class="muted">Videos and narrated lessons use the voices built into your device. ARE Academy picks the most natural one it finds, reads abbreviations the way a person would (§ as "section", sf as "square feet", 29–35% as "29 to 35 percent") and pauses between sentences.</p>
+<p class="muted">Read-aloud uses the voices built into your device. ARE Academy picks the most natural one it finds, reads abbreviations the way a person would (§ as "section", sf as "square feet", 29–35% as "29 to 35 percent") and pauses between sentences.</p>
 ${list.length ? `<div class="row" style="align-items:flex-end"><label class="f" style="flex:1;min-width:220px">Voice<select id="vSel">${list.map(v => `<option value="${esc(v.voiceURI)}" ${cur && v.voiceURI === cur.voiceURI ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)}) · ${V.quality(v)}</option>`).join("")}</select></label><button class="btn primary" data-act="vtry">Use &amp; preview</button><button class="btn" data-act="vstop">Stop</button></div>` : `<p class="muted">Voices are still loading. Reopen this page in a moment.</p>`}
 <div class="row"><span style="min-width:110px">Speaking pace</span>${[[0.9, "Relaxed"], [1, "Normal"], [1.1, "Brisk"]].map(([r, t]) => `<button class="chip ${V.cfg.rate === r ? "on" : ""}" data-act="vrate" data-v="${r}">${t}</button>`).join("")}</div>
 ${list.length && !V.hasNatural() ? `<p class="cal bad">Only basic voices are installed on this device, so narration may sound robotic. The steps below add a natural voice for free.</p>` : ""}
@@ -434,7 +388,7 @@ ARE.ROUTE = (h) => {
   if (h === "today") return vToday();
   if (h === "lnotes") return vLnotes();
   if (h.startsWith("note-") && ARE.OBJ[h.slice(5)]) return vNote(h.slice(5));
-  if (h === "studio") return vStudio();
+  if (h === "studio") { location.replace("#divisions"); return ""; }
   if (h === "analytics") return vAnalytics();
   if (h === "settings") return vSettings();
   if (h === "podcast") return vPodcast();
@@ -443,11 +397,6 @@ ARE.ROUTE = (h) => {
 ARE.AFTER = (h) => {
   if (h === "data") {
     const box = $("#snapList"); if (box && ARE.Store) ARE.Store.snapshots().then(list => { box.innerHTML = list.length ? list.map(x => `<div class="row between"><span><b>${esc(x.label)}</b><br><small class="muted mono">${new Date(x.t).toLocaleString()} · ${Math.round(x.size / 1024)} KB</small></span><button class="btn small" data-act="snaprestore" data-t="${x.t}">Restore…</button></div>`).join("") : `<span class="muted">No snapshots yet. The first one is taken after you start studying.</span>`; }).catch(() => { box.innerHTML = `<span class="muted">Snapshots need IndexedDB, which this browser blocked.</span>`; });
-  }
-  if (h === "studio") {
-    const k = $("#vsKind"); if (k) k.addEventListener("change", () => { UI.vsKind = k.value; UI.vsSrc = null; rer(); });
-    const f = $("#vsFmt"); if (f) f.addEventListener("change", () => { UI.vsFmt = f.value; });
-    [["#vsDiv", "vsDiv"], ["#vsDur", "vsDur"], ["#vsObj", "vsObj"]].forEach(([s, kk]) => { const el = $(s); if (el) el.addEventListener("change", () => { UI[kk] = el.value; if (kk === "vsDiv") UI.vsObj = ""; rer(); }); });
   }
   if (h === "lnotes") {
     const d = $("#lnDiv"); if (d) d.addEventListener("change", () => { UI.lnDiv = d.value; UI.lnSec = "all"; rer(); });
@@ -466,7 +415,7 @@ ACTS.snaprestore = async (t) => {
   await ARE.Store.addSnapshot(JSON.stringify(E.S), "Before restore " + new Date().toLocaleString()).catch(() => {});
   E.S = E.sanitize(JSON.parse(snap.json)); E.S.updatedAt = Date.now(); E.rebuild(); E.save(true); E.flush(); toast("Snapshot restored"); rer();
 };
-/* daily-challenge completion + video plan-step completion */
+/* daily-challenge completion */
 E.hooks.finish.push((s) => { if (s.title === "Daily challenge") { const ch = L.dailyChallenge(); ch.done = Date.now(); ch.score = s.correct; L.addXP(25, "Daily challenge"); E.save(); } });
 /* boot moved to boot.js so later view modules register first */
 })();

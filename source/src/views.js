@@ -50,13 +50,13 @@ const IC = {
   more: '<path d="M5 12h.01M12 12h.01M19 12h.01"/>'
 };
 const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
-const NAV = [["dashboard", "Home"], ["today", "Today's Study Plan"], ["library", "Study Library"], ["flashcards", "Flashcards"], ["lnotes", "My Learning Notes"], ["studio", "AI Video Studio"], ["divisions", "ARE Divisions"], ["exams", "Practice Exams"], ["cases", "Case Studies"], ["tracker", "Competency Tracker"], ["analytics", "Learning Analytics"], ["reference", "Reference Library"], ["planner", "Study Planner"], ["notes", "My Notes"], ["settings", "Settings"]];
+const NAV = [["dashboard", "Home"], ["today", "Today's Study Plan"], ["library", "Study Library"], ["flashcards", "Flashcards"], ["lnotes", "My Learning Notes"], ["divisions", "ARE Divisions"], ["exams", "Practice Exams"], ["cases", "Case Studies"], ["tracker", "Competency Tracker"], ["analytics", "Learning Analytics"], ["reference", "Reference Library"], ["planner", "Study Planner"], ["notes", "My Notes"], ["settings", "Settings"]];
 
 /* ---------- shell ---------- */
 /* nav groups: [title, [[route, label], ...]] — order = priority */
 const NAVG = [
   [null, [["dashboard", "Home"], ["today", "Today's Plan"]]],
-  ["Learn", [["divisions", "Divisions & Lessons"], ["flashcards", "Flashcards"], ["studio", "Video Lessons"], ["podcast", "Podcast"], ["reference", "Reference Library"]]],
+  ["Learn", [["divisions", "Divisions & Lessons"], ["flashcards", "Flashcards"], ["podcast", "Podcast"], ["reference", "Reference Library"]]],
   ["Practice", [["exams", "Practice Exams"], ["sims", "Simulations"], ["cases", "Case Studies"]]],
   ["Review", [["lnotes", "Notes"], ["readiness", "Progress"], ["planner", "Study Planner"]]]
 ];
@@ -156,7 +156,7 @@ function route() {
   ARE.CTX = { page: h.split("-")[0], lesson: h.startsWith("lesson-") ? h.slice(7) : null, div: h.startsWith("div-") ? h.slice(4) : (h.startsWith("lesson-") && E.LMAP[h.slice(7)] ? E.LMAP[h.slice(7)].div : null), caseId: h.startsWith("case-") ? h : null, note: h.startsWith("note-") ? h.slice(5) : null };
   if (h === "quiz" && SESSION && !SESSION.done) { const q = E.QMAP[SESSION.qids[SESSION.i]]; ARE.CTX = { page: "quiz", qid: q.id, answered: !!SESSION.checked[q.id], chosen: typeof SESSION.resp[q.id] === "number" ? SESSION.resp[q.id] : null, div: q.div, caseId: q.case || null }; }
   document.body.classList.toggle("exam-mode", h === "quiz" && !!SESSION && SESSION.mode === "exam" && !SESSION.done);
-  { const bk = ["dashboard", "today", "exams"].includes(nk) ? nk : ["divisions", "studio", "podcast", "flashcards", "reference"].includes(nk) ? "library" : nk === "cases" ? "exams" : "more"; $$("#bottomNav a").forEach(a => { const on = a.dataset.bn === bk; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); }
+  { const bk = ["dashboard", "today", "exams"].includes(nk) ? nk : ["divisions", "podcast", "flashcards", "reference"].includes(nk) ? "library" : nk === "cases" ? "exams" : "more"; $$("#bottomNav a").forEach(a => { const on = a.dataset.bn === bk; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); }
   if (h !== "quiz" && ARE.UI) ARE.UI.hideTools();
   main.innerHTML = `<div class="wrap${h === "quiz" && SESSION && SESSION.mode === "exam" && !SESSION.done ? " wide" : ""}">${ptabs(h)}${html}</div>`;
   const due = E.dueIds().length; const b = $("#dueBadge"); if (b) b.textContent = due ? String(due) : ""; const bd = $("#bnDue"); if (bd) bd.hidden = !due;
@@ -511,7 +511,7 @@ function vLesson(id) {
   return `
 <div class="tblock lesson-head"><div class="tb-main"><span class="eyebrow">${d.code} · ${esc(d.name)} · ${l.minutes} min · ${esc(l.level || "Core")}</span><h1>${esc(l.title)}</h1><p class="muted lh-sum">${esc(l.summary)}</p>
 <div class="row lh-chips">${(l.obj || []).map(k => `<a class="chip code" href="#div-${l.div}" title="${esc(ARE.OBJ[k].title)}">${objLabel(k)}</a>`).join("")}${bmBtn("lesson", id, l.title)}</div>
-<div class="lesson-actions"><button class="btn primary" data-act="mkvideo" data-kind="lesson" data-id="${id}">▶ Watch video</button><button class="btn" data-act="check" data-id="${id}" ${check.length ? "" : "disabled"}>${lastCheck ? "Retake check" : "Knowledge check"}</button><button class="btn ghost" data-act="tutor" data-m="simple">✦ Ask tutor</button>
+<div class="lesson-actions"><button class="btn primary" data-act="check" data-id="${id}" ${check.length ? "" : "disabled"}>${lastCheck ? "Retake check" : "Knowledge check"}</button><button class="btn ghost" data-act="tutor" data-m="simple">✦ Ask tutor</button>
 <details class="more-acts"><summary class="btn ghost" aria-label="More study tools">More ▾</summary><div class="more-menu"><button class="btn ghost" data-act="fcdeck" data-lesson="${id}">Flashcards for this lesson</button><button class="btn ghost" data-act="quiz" data-obj="${(l.obj || [])[0] || ""}">Quiz on ${objLabel((l.obj || [])[0] || "")}</button><button class="btn ghost" data-act="confused" data-obj="${(l.obj || [])[0] || ""}">I'm confused: explain simply</button></div></details></div>
 <details class="reinf-wrap"><summary class="muted">Repetitions toward each objective</summary>${reinforceRow(l.obj || [])}</details></div>
 <div class="tb-side"><div><small>Status</small>${lessonStatus(id)}${lastCheck ? `<small style="margin-top:8px">Last check</small><b>${lastCheck.c}/${lastCheck.n}</b>` : ""}</div><div><small>Sheet</small><b>${d.sheet}</b></div></div></div>
@@ -790,7 +790,7 @@ function feedback(q, r, s) {
 ${choices}
 <div class="fb-meta"><span class="eyebrow">What this tests</span><p><span class="chip code">${objLabel(q.obj)}</span> ${esc(ARE.OBJ[q.obj].title)}${ARE.R ? ` <span class="muted">· ${ARE.R.LEVELS[ARE.R.level(q)]}</span>` : ""}</p>${lesson ? `<a class="btn small" href="#lesson-${lesson.id}">Review the lesson: ${esc(lesson.title)}</a>` : ""}${q.ref ? `<p class="muted" style="font-size:var(--t-sm);margin-top:6px">Reference: ${refLink(q.ref)}</p>` : ""}${ARE.QA && ARE.QA.isCode(q) ? `<p class="muted" style="font-size:var(--t-sm);margin-top:4px">Code-dependent: the ARE uses the model edition cited; real projects follow the edition and amendments the jurisdiction adopts.</p>` : ""}</div>
 <details class="elab"><summary>Think deeper: ${esc(elab)}</summary><textarea data-note="elab:${q.id}" placeholder="Write your explanation before moving on">${esc(E.S.notes["elab:" + q.id] || "")}</textarea></details>
-<div class="row fb-acts"><button class="btn small ghost" data-act="saveexpl" data-id="${q.id}">Save explanation to notes</button><button class="btn small ghost" data-act="tutor" data-m="${ok ? "why" : "simple"}">✦ Ask the tutor</button><button class="btn small ghost" data-act="mkvideo" data-kind="question" data-id="${q.id}">Video explanation</button>${bmBtn("question", q.id, q.q.replace(/<[^>]+>/g, "").slice(0, 80))}</div></div>`;
+<div class="row fb-acts"><button class="btn small ghost" data-act="saveexpl" data-id="${q.id}">Save explanation to notes</button><button class="btn small ghost" data-act="tutor" data-m="${ok ? "why" : "simple"}">✦ Ask the tutor</button>${bmBtn("question", q.id, q.q.replace(/<[^>]+>/g, "").slice(0, 80))}</div></div>`;
 }
 function tick() {
   if (SESSION && SESSION.onBreak) {
@@ -1315,7 +1315,6 @@ document.addEventListener("click", (e) => {
     case "conf": { const id = s.qids[s.i]; s.conf = s.conf || {}; s.conf[id] = +t.dataset.v; E.saveSession(s); rerender(); break; }
     case "tutor": ARE.TUTOR.ask(null, t.dataset.m || "simple"); break;
     case "confused": { const obj = t.dataset.obj || (ARE.CTX && ARE.CTX.lesson && (E.LMAP[ARE.CTX.lesson].obj || [])[0]); if (!obj) break; ARE.L.addTrigger(obj, "confused", { via: location.hash }); E.save(); toast("Added to My Learning Notes"); t.textContent = "Added to Learning Notes ✓"; t.disabled = true; break; }
-    case "mkvideo": ARE.STUDIO.create({ kind: t.dataset.kind, id: t.dataset.id }, t.dataset.fmt || "standard", { ai: t.dataset.ai === "1" }); break;
     case "next": if (s.i < s.qids.length - 1) { s.i++; E.saveSession(s); route(); } break;
     case "prev": if (s.i > (s.lockBefore || 0)) { s.i--; E.saveSession(s); route(); } break;
     case "goto": s.i = +t.dataset.i; s.view = "item"; E.saveSession(s); route(); break;
