@@ -72,6 +72,8 @@ async function ask(text, mode) {
   if (T.busy) return;
   if (!AI.active()) { renderLog(); return; }
   ctx = AI.context(); key = AI.ctxKey(ctx);
+  // help on a question that hasn't been answered yet makes the answer an assisted one
+  { const S = ARE.H && ARE.H.session && ARE.H.session(); if (ctx.q && S && !S.done && S.mode !== "exam" && S.qids && S.qids.includes(ctx.q) && !(S.checked || {})[ctx.q]) { S.assist = S.assist || {}; S.assist[ctx.q] = S.assist[ctx.q] || "tutor"; ARE.E.saveSession(S); } }
   const show = mode ? "▸ " + AI.MODES[mode].t : text;
   const content = mode ? AI.MODES[mode].p : text;
   AI.pushLog(key, { role: "user", content, show, t: Date.now() });

@@ -627,7 +627,8 @@ ${resume && !resume.done ? `<div class="panel row between"><span><b>Unfinished: 
 <nav class="row pjump" aria-label="Jump to">${[["px-quick", "Quick start"], ["px-build", "Build a quiz"], ["px-forms", "Full exams"], ["cases", "Case studies"], ["px-ncarb", "NCARB official"], ["px-hist", "History"]].map(([k, t]) => k === "cases" ? `<a class="chip" href="#cases">${t}</a>` : `<a class="chip" href="#exams" data-act="toc" data-target="${k}">${t}</a>`).join("")}</nav>
 <section class="panel stack" id="px-quick"><div class="sec-h"><h2>Quick start</h2><span class="muted" style="font-size:var(--t-xs)">Original ARE Academy questions</span></div>
 <div class="qstart">
-  <button class="qs ${due.length ? "on" : ""}" data-act="review-due" ${due.length ? "" : "disabled"}><b>${due.length}</b><span>Due for review</span><small>Spaced repetition (SM-2)</small></button>
+  ${(() => { const t = ARE.A ? ARE.A.targetedSummary() : { n: 0, c: {} }; return `<button class="qs on qs-t" data-act="targeted" ${t.n ? "" : "disabled"}><b>${t.n}</b><span>Targeted practice</span><small>${Object.entries(t.c).map(([k, v]) => v + " · " + esc(k.toLowerCase())).join("; ") || "Answer some questions first"}</small></button>`; })()}
+  <button class="qs ${due.length ? "" : ""}" data-act="review-due" ${due.length ? "" : "disabled"}><b>${due.length}</b><span>Due for review</span><small>Spaced repetition (SM-2)</small></button>
   <button class="qs" data-act="review-missed" ${missed.length ? "" : "disabled"}><b>${missed.length}</b><span>Previously missed</span><small>Latest answer was wrong</small></button>
   <button class="qs" data-act="review-flagged" ${flagged.length ? "" : "disabled"}><b>${flagged.length}</b><span>Flagged</span><small>Flag any question in a quiz</small></button>
 </div></section>
@@ -678,7 +679,7 @@ ${logs.length ? `<div class="list" style="font-size:.88rem">${logs.slice().rever
 function startSession(o) {
   o.qids = (o.qids || []).filter(id => E.ensureQ(id));
   if (!o.qids.length) { toast("No questions available for that selection yet."); return; }
-  const s = { id: Date.now(), v2: true, title: o.title, mode: o.mode, qids: o.qids, i: 0, resp: {}, checked: {}, start: Date.now(), limit: o.limit || 0, div: o.div || null, caseId: o.caseId || null, lessonId: o.lessonId || null, back: o.back || "#exams", done: false, meta: {}, form: o.form || null, planStep: o.planStep, conf: {}, strike: {}, hl: {}, view: "item", maxSeen: 0, lockBefore: 0, breakUsed: false, onBreak: null, breakMin: o.breakMin || 0 };
+  const s = { id: Date.now(), v2: true, title: o.title, mode: o.mode, why: o.why || null, qids: o.qids, i: 0, resp: {}, checked: {}, start: Date.now(), limit: o.limit || 0, div: o.div || null, caseId: o.caseId || null, lessonId: o.lessonId || null, back: o.back || "#exams", done: false, meta: {}, form: o.form || null, planStep: o.planStep, conf: {}, strike: {}, hl: {}, view: "item", maxSeen: 0, lockBefore: 0, breakUsed: false, onBreak: null, breakMin: o.breakMin || 0 };
   if (ARE.UI) ARE.UI.resetTools();
   s.qids.forEach(id => {
     const q = E.QMAP[id];
@@ -732,10 +733,11 @@ function vQuiz() {
 <div class="quiz ${c ? "case" : ""}">
 ${c ? `<aside class="panel case-res stack" aria-label="Case resources"><span class="eyebrow">Case study</span><h3>${esc(c.title)}</h3><p class="muted" style="font-size:.9rem">${esc(c.brief)}</p><div class="tabs" role="tablist">${c.resources.map((r, i) => `<button role="tab" class="${(s.resTab || 0) === i ? "on" : ""}" data-act="restab" data-i="${i}">${esc(r.name)}</button>`).join("")}</div><div class="scroll">${c.resources[s.resTab || 0].html}</div></aside>` : ""}
 <div class="stack" style="min-width:0">
-<div class="qcard"><div class="qmeta"><span class="chip code">${objLabel(q.obj)}</span><span class="chip">${esc(isDrill(q) ? typeLabel(q) + " · not an ARE item type" : (q.fmt || typeLabel(q)))}</span><span class="chip">${["", "Foundational", "Applied", "Analytical"][q.diff || 1]}</span>
-<button class="btn small ghost" data-act="flag" style="margin-left:auto" aria-pressed="${!!E.S.flags[id]}">${E.S.flags[id] ? "⚑ Flagged" : "⚐ Flag"}</button></div>
+<div class="qcard"><div class="qmeta"><span class="chip code">${objLabel(q.obj)}</span><span class="chip">${esc(isDrill(q) ? typeLabel(q) + " · not an ARE item type" : (q.fmt || typeLabel(q)))}</span>${ARE.A ? `<span class="chip" title="Cognitive demand: what the question asks you to do">L${ARE.A.lv(q)} · ${["", "Recall", "Application", "Analysis & judgment"][ARE.A.lv(q)]}</span><span class="chip ghost-chip" title="Estimated difficulty, set by the author; not measured from candidate data">Est. difficulty ${"●".repeat(q.diff || 1)}${"○".repeat(3 - (q.diff || 1))}</span>` : `<span class="chip">${["", "Foundational", "Applied", "Analytical"][q.diff || 1]}</span>`}
+${s.why && s.why[id] ? `<span class="chip why-chip" title="Why this question is in your session">↳ ${esc(s.why[id])}</span>` : ""}<button class="btn small ghost" data-act="flag" style="margin-left:auto" aria-pressed="${!!E.S.flags[id]}">${E.S.flags[id] ? "⚑ Flagged" : "⚐ Flag"}</button></div>
 <div class="qstem">${q.q}</div>
 <div id="qbody">${renderInput(q, s, checked)}</div>
+${(s.mode === "practice" || s.mode === "review") && !checked && !isDrill(q) && ARE.A ? ARE.A.helpRow(q, s) : ""}
 ${instant && !checked && !isDrill(q) ? confRow(s, id) : ""}
 ${checked ? feedback(q, s.resp[id], s) : ""}
 </div>
@@ -836,7 +838,7 @@ function renderInput(q, s, checked) {
 const ELAB = ["Why is this the right answer? Explain it in one or two sentences, in your own words.", "What would change if the conditions in the question were different?", "Why would someone pick the most tempting wrong answer? What's the misconception?", "How does this connect to another ARE division or to your own project work?", "Why is this approach preferable to the alternatives?"];
 function confRow(s, id) {
   const c = (s.conf || {})[id];
-  return `<div class="confrow" role="group" aria-label="How sure are you?"><span class="muted">How sure are you?</span>${[[1, "Guessing"], [2, "Fairly sure"], [3, "Certain"]].map(([v, t]) => `<button class="chip ${c === v ? "on" : ""}" data-act="conf" data-v="${v}" aria-pressed="${c === v}">${t}</button>`).join("")}</div>`;
+  return `<div class="confrow" role="group" aria-label="How sure are you?"><span class="muted">How sure are you?</span>${[[1, "Guessing"], [2, "Somewhat sure"], [3, "Very sure"]].map(([v, t]) => `<button class="chip ${c === v ? "on" : ""}" data-act="conf" data-v="${v}" aria-pressed="${c === v}">${t}</button>`).join("")}</div>`;
 }
 function feedback(q, r, s) {
   const ok = E.grade(q, r);
@@ -849,10 +851,12 @@ function feedback(q, r, s) {
   const choices = (q.type === "mc" || q.type === "ms") && Array.isArray(q.opts) && q.why ? `<div class="fb-choices"><span class="eyebrow">Why each choice is right or wrong</span>${q.opts.map((o, i) => { const k = keys.includes(i), me = picked.includes(i); return `<div class="fbc ${k ? "is-key" : ""} ${me ? "is-me" : ""}"><span class="fbc-mk">${k ? "✓" : String.fromCharCode(65 + i)}</span><div><b>${String.fromCharCode(65 + i)}. ${o}</b>${k ? ` <span class="fbc-tag">correct answer</span>` : me ? ` <span class="fbc-tag">your answer</span>` : ""}<p>${String(q.why[i] || "").replace(/^Correct\.?\s*/, "")}</p></div></div>`; }).join("")}</div>` : "";
   return `<div class="feedback ${ok ? "good" : "bad"}" role="status"><h3>${ok ? "✓ Correct" : "✕ Not quite"}</h3>${cal}
 <div class="fb-key"><span class="eyebrow">Key idea</span><p>${q.explain}</p></div>
-${choices}
+${choices}${ARE.A ? ARE.A.explainPlus(q) : ""}
+${!ok && s && s.mode !== "exam" && s.mode !== "case" && ARE.A ? ARE.A.mistakeBox(q) : ""}
+${!ok && s && (s.mode === "practice" || s.mode === "review") && !s.done && s.qids[s.i] === q.id ? `<div class="row"><button class="btn small" data-act="qretry">Try again</button><span class="muted" style="font-size:var(--t-xs)">A retry is saved as an assisted answer.</span></div>` : ""}
 <div class="fb-meta"><span class="eyebrow">What this tests</span><p><span class="chip code">${objLabel(q.obj)}</span> ${esc(ARE.OBJ[q.obj].title)}</p>${ARE.R ? `<p class="muted" style="font-size:var(--t-sm);margin:2px 0 6px">Cognitive demand: <b>${cogLevel(q)}</b></p>` : ""}${lesson ? (q.sec && (ARE.LSEC || {})[lesson.id] && ARE.LSEC[lesson.id][q.sec] ? `<button class="btn small" data-act="gosec" data-lesson="${lesson.id}" data-sec="${esc(q.sec)}">Review this section: ${esc(ARE.LSEC[lesson.id][q.sec])}</button>` : `<a class="btn small" href="#lesson-${lesson.id}">Review the lesson: ${esc(lesson.title)}</a>`) : ""}${q.ref ? `<p class="muted" style="font-size:var(--t-sm);margin-top:6px">Reference: ${refLink(q.ref)}</p>` : ""}${ARE.QA && ARE.QA.isCode(q) ? `<p class="muted" style="font-size:var(--t-sm);margin-top:4px">Code-dependent: the ARE uses the model edition cited; real projects follow the edition and amendments the jurisdiction adopts.</p>` : ""}</div>
 <details class="elab"><summary>Think deeper: ${esc(elab)}</summary><textarea data-note="elab:${q.id}" placeholder="Write your explanation before moving on">${esc(E.S.notes["elab:" + q.id] || "")}</textarea></details>
-<div class="row fb-acts"><button class="btn small ghost" data-act="saveexpl" data-id="${q.id}">Save explanation to notes</button><button class="btn small ghost" data-act="tutor" data-m="${ok ? "why" : "simple"}">✦ Ask the tutor</button>${bmBtn("question", q.id, q.q.replace(/<[^>]+>/g, "").slice(0, 80))}</div></div>`;
+<div class="row fb-acts"><button class="btn small ghost" data-act="saveexpl" data-id="${q.id}">Save explanation to notes</button><button class="btn small ghost" data-act="tutor" data-m="${ok ? "why" : "simple"}">✦ Ask the tutor</button><button class="btn small ghost" data-act="similar" data-id="${q.id}">Practice a similar question</button>${q.lesson && E.LMAP[q.lesson] ? `<button class="btn small ghost" data-act="fcdeck" data-lesson="${q.lesson}">Flashcards</button>` : ""}${bmBtn("question", q.id, q.q.replace(/<[^>]+>/g, "").slice(0, 80))}</div></div>`;
 }
 function tick() {
   if (SESSION && SESSION.onBreak) {
@@ -914,7 +918,7 @@ function finishSession() {
   let correct = 0; const byObj = {}; durTick(s, null);
   s.qids.forEach(id => {
     const q = E.QMAP[id], r = s.resp[id], ok = E.grade(q, r);
-    if (!s.checked[id]) E.record(id, ok, s.mode === "exam" ? (q.case ? "case" : "exam") : s.mode, { conf: (s.conf || {})[id], chosen: typeof r === "number" ? r : null, ms: (s.dur || {})[id] });
+    if (!s.checked[id]) E.record(id, ok, s.mode === "exam" ? (q.case ? "case" : "exam") : s.mode, { conf: (s.conf || {})[id], chosen: typeof r === "number" ? r : null, ms: (s.dur || {})[id], assist: (s.assist || {})[id] || null });
     if (ok) correct++;
     byObj[q.obj] = byObj[q.obj] || [0, 0]; byObj[q.obj][0]++; if (ok) byObj[q.obj][1]++;
   });
@@ -946,6 +950,7 @@ ${s.mode === "check" ? `<p>${s.correct >= need ? `Lesson complete. “${esc(less
 ${s.planStep !== undefined ? `<div class="row"><a class="btn primary" href="#today">Back to Today's Study Plan →</a></div>` : ""}
 <div class="row"><button class="btn ${s.planStep !== undefined ? "" : "primary"}" data-act="retake">Retake</button>${missed.length ? `<button class="btn" data-act="practicemissed">Practice the ${missed.length} missed</button>` : ""}${lesson ? `<a class="btn" href="#lesson-${lesson.id}">Back to lesson</a>` : `<a class="btn" href="#exams">Practice exams</a>`}<a class="btn ghost" href="#dashboard">Dashboard</a></div></div>
 <div class="tb-side"><div><small>Score</small><b>${pct(p)}</b></div><div><small>Mode</small><b style="font-size:.9rem">${s.mode}</b></div></div></div>
+${ARE.A ? ARE.A.analysis(s) : ""}
 ${(() => { if (s.mode !== "exam" && s.mode !== "case") return ""; const bySec = {}; s.qids.forEach(id => { const q = E.QMAP[id], o = ARE.OBJ[q.obj], k = o.div + "|" + o.sec; bySec[k] = bySec[k] || [0, 0, o]; bySec[k][0]++; if (E.grade(q, s.resp[id])) bySec[k][1]++; }); return `<section class="panel stack"><h2>Performance by section</h2><p class="muted" style="font-size:.88rem">Like NCARB's score report: how you did in each content section. Focus review where the bar is shortest.</p><div class="list">${Object.values(bySec).map(([n, ok, o]) => `<div class="stack" style="gap:6px"><div class="row between"><span>${divCode(o.div)} · Section ${o.sec}: ${esc(o.secName)}</span><b class="mono">${ok}/${n} · ${pct(ok / n)}</b></div>${bar(ok / n, ok / n >= 0.7 ? "var(--ok)" : ok / n >= 0.5 ? "var(--warn)" : "var(--bad)")}</div>`).join("")}</div></section>`; })()}
 ${missed.length ? `<section class="panel stack"><h2>Close the gaps</h2><p class="muted" style="font-size:.9rem">Each format reinforces the others: re-read, retest the same topics with different questions, then lock the terms in with flashcards.</p><div class="row"><button class="btn primary" data-act="retest">Quiz me on the missed topics</button><button class="btn" data-act="fcmissed">Flashcards for missed topics</button>${[...new Set(missed.map(id => E.QMAP[id].lesson).filter(Boolean))].slice(0, 4).map(lid => E.LMAP[lid] ? `<a class="btn ghost" href="#lesson-${lid}">Lesson: ${esc(E.LMAP[lid].title)}</a>` : "").join("")}</div></section>` : ""}
 <section class="panel stack"><h2>By objective <small class="muted" style="font-weight:400">weakest first</small></h2><div class="list">${Object.entries(s.byObj).sort((a, b) => a[1][1] / a[1][0] - b[1][1] / b[1][0]).map(([k, [n, ok]]) => { const weak = ok / n < 0.7; const ls = E.lessons.filter(x => (x.obj || []).includes(k)); return `<div class="stack" style="gap:6px"><div class="row between"><span style="min-width:0"><span class="chip code">${objLabel(k)}</span> ${esc(ARE.OBJ[k].title)}</span><span class="row">${lvPill(E.comp(k).level)}<b class="mono" style="color:${weak ? "var(--bad)" : "var(--ok)"}">${ok}/${n}</b></span></div>${weak ? `<div class="row" style="gap:6px"><span class="muted" style="font-size:var(--t-sm)">Study next:</span>${ls.slice(0, 2).map(x => `<a class="btn small" href="#lesson-${x.id}">${esc(x.title)}</a>`).join("")}${E.objQ[k].length ? `<button class="btn small ghost" data-act="quiz" data-obj="${k}">Quiz ${objLabel(k)}</button>` : ""}</div>` : ""}</div>`; }).join("")}</div></section>
@@ -1374,7 +1379,7 @@ document.addEventListener("click", (e) => {
     case "toggle": { const id = s.qids[s.i]; const cur = (s.resp[id] || []).slice(); const i = +t.dataset.i; const k = cur.indexOf(i); k >= 0 ? cur.splice(k, 1) : cur.push(i); s.resp[id] = cur; E.saveSession(s); rerender(); break; }
     case "mv": { const id = s.qids[s.i]; const ord = (s.resp[id] || s.resp[id + "__init"]).slice(); const p = +t.dataset.pos, d = +t.dataset.d, np = p + d; if (np < 0 || np >= ord.length) break; [ord[p], ord[np]] = [ord[np], ord[p]]; s.resp[id] = ord; E.saveSession(s); rerender(); break; }
     case "confirmorder": { const id = s.qids[s.i]; s.resp[id] = s.resp[id + "__init"].slice(); E.saveSession(s); rerender(); break; }
-    case "checkans": { const id = s.qids[s.i], q = E.QMAP[id]; if (!E.answered(q, s.resp[id])) { toast("Answer the question first."); break; } s.checked[id] = true; durTick(s, id); E.record(id, E.grade(q, s.resp[id]), s.mode, { conf: (s.conf || {})[id], chosen: typeof s.resp[id] === "number" ? s.resp[id] : null, ms: (s.dur || {})[id] }); E.save(); E.saveSession(s); rerender(); break; }
+    case "checkans": { const id = s.qids[s.i], q = E.QMAP[id]; if (!E.answered(q, s.resp[id])) { toast("Answer the question first."); break; } s.checked[id] = true; durTick(s, id); E.record(id, E.grade(q, s.resp[id]), s.mode, { conf: (s.conf || {})[id], chosen: typeof s.resp[id] === "number" ? s.resp[id] : null, ms: (s.dur || {})[id], assist: (s.assist || {})[id] || null }); E.save(); E.saveSession(s); rerender(); break; }
     case "conf": { const id = s.qids[s.i]; s.conf = s.conf || {}; s.conf[id] = +t.dataset.v; E.saveSession(s); rerender(); break; }
     case "tutor": ARE.TUTOR.ask(null, t.dataset.m || "simple"); break;
     case "confused": { const obj = t.dataset.obj || (ARE.CTX && ARE.CTX.lesson && (E.LMAP[ARE.CTX.lesson].obj || [])[0]); if (!obj) break; ARE.L.addTrigger(obj, "confused", { via: location.hash }); E.save(); toast("Added to My Learning Notes"); t.textContent = "Added to Learning Notes ✓"; t.disabled = true; break; }

@@ -301,7 +301,7 @@ L.buildToday = (minutes) => {
     items: [{ t: fc ? `${fc} flashcard${fc === 1 ? "" : "s"} due; you'll do up to ${Math.max(5, Math.round(8 * scale))}` : "Flashcards from lessons you've studied (none are due yet)" }] });
   // 2 fix previous mistakes: questions whose latest answer was wrong, exam division first, weakest objective first
   const missed = E.missedIds(q => !q.case).map(id => E.QMAP[id]).filter(Boolean)
-    .sort((x, y) => (inFocus(y.div) - inFocus(x.div)) || ((E.comp(x.obj).score || 0) - (E.comp(y.obj).score || 0)));
+    .sort((x, y) => { const cw = (q) => { const a = ARE.A && ARE.A.last(q.id); return a && (a.c === 3 || a.mk === "concept" || a.mk === "repeat") ? 1 : 0; }; return (cw(y) - cw(x)) || (inFocus(y.div) - inFocus(x.div)) || ((E.comp(x.obj).score || 0) - (E.comp(y.obj).score || 0)); });
   const mN = Math.min(missed.length, Math.max(3, Math.round(4 * scale)));
   if (mN) { const qs = missed.slice(0, mN); plan.steps.push({ k: "missed", t: "Fix previous mistakes", d: `${mN} question${mN === 1 ? "" : "s"} you answered wrong last time${missed.length > mN ? ` (of ${missed.length})` : ""}. After each answer, read why every choice is right or wrong.`, qids: qs.map(q => q.id), n: mN, min: Math.max(2, Math.round(mN * 1.3)),
     items: Array.from(new Set(qs.map(q => q.obj))).slice(0, 4).map(oItem) }); }

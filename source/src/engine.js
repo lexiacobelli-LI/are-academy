@@ -249,8 +249,10 @@ E.startOfDay = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.
 function memo() {
   const S = E.S, key = S.attempts.length + ":" + (S.attempts.length ? S.attempts[S.attempts.length - 1].t : 0) + ":" + Object.keys(S.lessons).length + ":" + S.updatedAt;
   if (E._memo && E._memo.key === key) return E._memo;
-  const byObj = {};
-  S.attempts.forEach(a => { const q = E.QMAP[a.q]; if (!q) return; (byObj[q.obj] = byObj[q.obj] || []).push(a); });
+  // evidence counts only independent answers: not assisted (hint, worked solution, tutor, retry),
+  // and not the same question answered again within 24 hours of the previous try
+  const byObj = {}, prevQ = {};
+  S.attempts.forEach(a => { const q = E.QMAP[a.q]; if (!q) return; const p = prevQ[a.q]; prevQ[a.q] = a; if (a.as) return; if (p && a.t - p.t < DAY) return; (byObj[q.obj] = byObj[q.obj] || []).push(a); });
   const comp = {};
   Object.keys(ARE.OBJ).forEach(k => comp[k] = computeObj(k, byObj[k] || []));
   E._memo = { key, byObj, comp };
@@ -315,6 +317,7 @@ E.record = (qid, ok, mode, extra) => {
   const prev = E.S.srs[qid] ? Object.assign({}, E.S.srs[qid]) : null;
   const a = { q: qid, ok, d: q.diff || 1, t, m: mode, v: 2 };
   if (extra && extra.conf) a.c = extra.conf;
+  if (extra && extra.assist) a.as = extra.assist;
   if (extra && extra.ms > 0) a.s = Math.max(1, Math.round(Math.min(extra.ms, 900000) / 1000));
   if (extra && extra.chosen !== undefined && extra.chosen !== null && typeof extra.chosen === "number") a.ch = extra.chosen;
   E.S.attempts.push(a);

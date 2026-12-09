@@ -130,7 +130,9 @@ AI.context = () => {
       "\nCourse explanation (verified): " + strip(q.explain) +
       (q.why ? "\nWhy each option is right/wrong: " + q.why.map((w, i) => String.fromCharCode(65 + i) + ": " + w).join(" | ") : "") +
       (C.chosen !== undefined && C.chosen !== null && q.opts ? "\nThe learner chose: " + String.fromCharCode(65 + C.chosen) + ") " + strip(q.opts[C.chosen]) : "") +
-      (q.ref ? "\nReference: " + q.ref : ""));
+      (q.ref ? "\nReference: " + q.ref : "") +
+      (q.principle ? "\nUnderlying principle: " + q.principle : "") +
+      (ARE.A && ARE.A.last(q.id) && ARE.A.last(q.id).mk ? "\nThe learner says the mistake was: " + ARE.A.MK[ARE.A.last(q.id).mk][0] + ". Tailor the explanation to that kind of mistake." : ""));
     if (!out.lesson && q.lesson && E.LMAP[q.lesson]) { const l = E.LMAP[q.lesson]; out.parts.push("RELATED LESSON: " + l.title + " — " + l.summary + "\nTakeaways: " + (ARE.TAKEAWAYS[l.id] || l.takeaways || []).join(" | ")); }
   }
   if (!out.lesson && !out.q && C.div && ARE.DIV[C.div]) { const d = ARE.DIV[C.div]; out.label = "Division · " + d.code; out.parts.push("CURRENT DIVISION: " + d.code + " " + d.name + "\nSections: " + d.sections.map(s => s.n + " " + s.name + " (" + s.w[0] + "–" + s.w[1] + "%)").join("; ")); }

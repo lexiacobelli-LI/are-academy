@@ -84,6 +84,7 @@ R.obj = (key) => {
     }
   });
   r.medSec = median(r.secs);
+  r.distinctOk = new Set(at.filter(a => a.ok).map(a => a.q)).size;
   const hi = ["apply", "analyze", "judge"].reduce((s, L) => [s[0] + r.lvl[L][0], s[1] + r.lvl[L][1]], [0, 0]);
   r.hi = hi; r.hiAcc = hi[0] ? hi[1] / hi[0] : null;
   r.loAcc = r.lvl.recall[0] ? r.lvl.recall[1] / r.lvl.recall[0] : null;
@@ -92,6 +93,7 @@ R.obj = (key) => {
   if (!r.n) r.status = "none";
   else if (r.n < 4 || r.days < 2) { r.status = "thin"; r.why.push(r.n < 4 ? `${r.n} answer${r.n === 1 ? "" : "s"} so far; at least 4 needed` : "all answers on one day"); }
   else if ((r.acc !== null && r.acc < 0.6) || r.misconceptions.length >= 2) { r.status = "weak"; if (r.acc < 0.6) r.why.push(`recent weighted accuracy ${Math.round(r.acc * 100)}%`); if (r.misconceptions.length) r.why.push(`${r.misconceptions.length} unresolved misconception${r.misconceptions.length === 1 ? "" : "s"}`); }
+  else if (r.distinctOk < 3) { r.status = "recall"; r.why.push(`correct on ${r.distinctOk} different question${r.distinctOk === 1 ? "" : "s"}; at least 3 needed`); }
   else if (hi[1] < 2 || (r.hiAcc !== null && r.hiAcc < 0.65)) { r.status = "recall"; r.why.push(hi[0] ? `application-level accuracy ${Math.round((r.hiAcc || 0) * 100)}% on ${hi[0]}` : "no application-level answers yet"); }
   else if (r.retest[0] && r.retest[1] / r.retest[0] >= 0.75 && !r.misconceptions.length && r.acc !== null && r.acc >= 0.8) r.status = "retained";
   else { r.status = "applied"; if (!r.retest[0]) r.why.push("not yet re-tested after a week"); else if (r.acc !== null && r.acc < 0.8) r.why.push("recent accuracy below 80%"); }

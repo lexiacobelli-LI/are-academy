@@ -1354,6 +1354,25 @@ body.exam-mode .rail-tutor, body.exam-mode .tb-tutor{display:none}
 .rx-hint{display:none; font-size:var(--t-xs); margin:0}
 @media (max-width:600px){ .rx-svg{min-width:430px; font-size:14px} .rx-hint{display:block} }
 
+/* ---------- Phase 3 assessment ---------- */
+.why-chip{background:var(--accent-soft, var(--bg)); border-color:var(--accent-line, var(--line2)); color:var(--accent); max-width:100%; white-space:normal; text-align:left}
+.help-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:var(--t-xs); margin-top:var(--s2)}
+.q-hint, .q-steps{margin-top:var(--s2); padding:10px 12px; border-left:3px solid var(--warn, var(--terra)); background:var(--warn-soft, var(--bg)); border-radius:0 var(--r) var(--r) 0; font-size:var(--t-sm)}
+.q-steps ol, .fb-steps ol{margin:6px 0 0; padding-left:20px; display:grid; gap:4px}
+.fb-steps, .fb-prin, .fb-misc{margin-top:var(--s3)} .fb-prin p{margin:4px 0 0} .fb-misc ul{margin:4px 0 0; padding-left:18px}
+.mk-box{margin-top:var(--s3); padding:12px; border:1px dashed var(--line2); border-radius:var(--r); display:grid; gap:6px}
+.mk-chips{display:flex; flex-wrap:wrap; gap:6px}
+.mk-recs .row{gap:6px; margin-top:4px}
+.sess-an .tbl td, .sess-an .tbl th{padding:6px 8px}
+.conf-grid td.bad{color:var(--terra); font-weight:700}
+.qstart{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){ .qstart{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.qb-f{align-items:flex-end; gap:10px} .qb-f select{max-width:260px}
+.qb-kpi{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px}
+.qb-kpi > div{border:1px solid var(--line); border-radius:var(--r); padding:8px 10px; display:grid} .qb-kpi b{font:700 1.3rem/1.1 var(--f-display)} .qb-kpi span{font-size:var(--t-xs); color:var(--muted)}
+.qb-bar{display:inline-block; width:90px; height:8px; background:var(--line); border-radius:4px; overflow:hidden; vertical-align:middle} .qb-bar i{display:block; height:100%; background:var(--accent)}
+.ghost-chip{background:transparent; color:var(--muted); border-style:dashed}
+
 </style>
 </head><body><div id="app"><p style="padding:24px">Loading ARE Academy…</p></div>
 <noscript><p style="padding:24px">ARE Academy needs JavaScript enabled.</p></noscript>
@@ -15031,6 +15050,79 @@ Q({ id: "q-pcm-p11", obj: "pcm-3.2", lvl: 2, sec: "pd-delivery", type: "ms", pic
   ans: [0, 1], why: ["Correct. For example AIA C191, or a single-purpose entity.", "Correct. Incentives align the parties around project results.", "Risk and reward are shared, not held by the owner alone.", "That describes fast-track, which is not a delivery method.", "In IPD the architect is a party to the same agreement as the contractor, not its subcontractor."],
   explain: "IPD is defined by one agreement among the core parties and shared risk and reward. The specific terms, including any limits on claims between parties, depend on the agreement.", ref: "AIA C191 synopsis; Architect's Handbook of Professional Practice, 15th ed. — project delivery" });
 
+/* ---------- Phase 3 pilot: five more formats ---------- */
+const box = (x, y, w, t, cls) => `<rect x="${x}" y="${y}" width="${w}" height="34" rx="3" class="${cls || "dg-soft"}"/><text x="${x + w / 2}" y="${y + 22}" text-anchor="middle" ${cls === "dg-accent" ? 'class="dg-ontint"' : ""}>${t}</text>`;
+const exhibit = (svg) => `<div class="figure qfig">${svg}</div>`;
+Q({ id: "q-pcm-p12", obj: "pcm-3.2", lvl: 2, sec: "pd-delivery", fmt: "Diagram interpretation",
+  q: "Exhibit: the contract relationships on a project. Solid lines are contracts; the dashed line is communication only. Which delivery method does the exhibit show?" + exhibit(`<svg viewBox="0 0 520 250" role="img" aria-label="Owner has contracts with the Architect and with Party X. Party X's contract is cost of the work plus a fee with a guaranteed maximum price. Party X holds contracts with trade contractors. Architect and Party X are linked by a dashed line labelled preconstruction services."><g class="dg-text" font-size="13">
+${box(190, 14, 140, "Owner", "dg-accent")}${box(20, 110, 140, "Architect")}${box(360, 110, 140, "Party X")}${box(360, 200, 140, "Trade contractors")}
+<line x1="230" y1="48" x2="110" y2="110" class="dg-line"/><line x1="290" y1="48" x2="410" y2="110" class="dg-line"/><line x1="430" y1="144" x2="430" y2="200" class="dg-line"/>
+<line x1="160" y1="127" x2="360" y2="127" class="dg-line" stroke-dasharray="5 4"/>
+<text x="260" y="120" text-anchor="middle" font-size="11">preconstruction services</text>
+<text x="372" y="82" font-size="11">cost of the work + fee,</text><text x="372" y="96" font-size="11">with a GMP</text>
+<text x="96" y="74" font-size="11" text-anchor="end">agreement</text></g></svg>`),
+  opts: ["Design-bid-build", "Construction manager as adviser", "Construction manager at risk", "Design-build"],
+  ans: 2, why: ["In design-bid-build the contractor isn't involved during design and is paid a stipulated sum after bidding, not cost plus a fee with a GMP.", "A CM adviser holds no trade contracts and gives no GMP; the owner would contract with the trade contractors directly.", "Correct. Party X advises during design (preconstruction), is paid the cost of the work plus a fee capped by a GMP, and holds the trade contracts.", "In design-build the owner has one contract covering design and construction; here the architect contracts separately with the owner."],
+  explain: "Read the contract lines, not the labels: a separate owner–architect contract, a builder involved during design, a cost-plus-fee contract with a GMP, and trade contracts held by that builder identify CM at risk.", ref: "AIA A133/B133 synopses" });
+Q({ id: "q-pcm-p13", obj: "pcm-3.3", lvl: 2, sec: "pd-delivery", type: "hot", fmt: "Hotspot",
+  q: "The exhibit shows a project delivered with a construction manager as adviser and several prime contractors. Click the party that carries the risk that the <b>total</b> construction cost exceeds the estimate.",
+  svg: `<svg viewBox="0 0 520 240" role="img" aria-label="Owner at top with contracts to the Architect, the CM as adviser and three prime contractors"><g class="dg-text" font-size="13">
+<line x1="260" y1="48" x2="90" y2="110" class="dg-line"/><line x1="260" y1="48" x2="260" y2="110" class="dg-line"/><line x1="260" y1="48" x2="110" y2="196" class="dg-line"/><line x1="260" y1="48" x2="260" y2="196" class="dg-line"/><line x1="260" y1="48" x2="410" y2="196" class="dg-line"/>
+<line x1="330" y1="127" x2="400" y2="190" class="dg-line" stroke-dasharray="5 4"/>
+<g class="hs" data-hs="own" tabindex="0" role="button" aria-label="Owner">${box(190, 14, 140, "Owner", "dg-accent")}</g>
+<g class="hs" data-hs="arch" tabindex="0" role="button" aria-label="Architect">${box(20, 110, 140, "Architect")}</g>
+<g class="hs" data-hs="cm" tabindex="0" role="button" aria-label="CM as adviser">${box(190, 110, 140, "CM as adviser")}</g>
+<g class="hs" data-hs="p1" tabindex="0" role="button" aria-label="Prime contractor, sitework">${box(40, 196, 140, "Prime: sitework")}</g>
+<g class="hs" data-hs="p2" tabindex="0" role="button" aria-label="Prime contractor, structure">${box(190, 196, 140, "Prime: structure")}</g>
+<g class="hs" data-hs="p3" tabindex="0" role="button" aria-label="Prime contractor, interiors">${box(340, 196, 140, "Prime: interiors")}</g></g></svg>`,
+  ans: "own",
+  explain: "The owner. Each prime contractor is bound only to its own contract price, and the CM adviser gives estimates but no guarantee. The total (the sum of all prime contracts, plus changes and coordination gaps between them) is the owner's risk.", ref: "AIA C132/A132 synopses; Architect's Handbook of Professional Practice, 15th ed. — project delivery" });
+Q({ id: "q-pcm-p14", obj: "pcm-3.1", lvl: 2, sec: "pd-rate", fmt: "Calculation",
+  q: "On a finished project, the architect's own fee (excluding consultants and reimbursables) was $210,000. Direct labor charged to the project was $75,000, and the firm's overhead rate is 1.65. What was the project's effective multiplier, and did it make money?",
+  opts: ["2.80; yes, it is above the break-even multiplier of 2.65", "2.80; no, it is below the break-even multiplier of 3.65", "2.65; it broke even exactly", "1.80; no, the firm lost money"],
+  ans: 0, why: ["Correct. 210,000 ÷ 75,000 = 2.80. Break-even = 1 + 1.65 = 2.65, so the project earned a profit of about 5% of its fee.", "The multiplier is right, but break-even is 1 + overhead rate = 2.65, not 3.65.", "2.65 is the break-even multiplier, not this project's effective multiplier.", "1.80 is (210,000 − 75,000) ÷ 75,000, which subtracts the labor before dividing."],
+  explain: "Effective multiplier = fee for the architect's own services ÷ direct labor. Compare it with the break-even multiplier (1 + overhead rate): above it the project made money; below it, it lost money.", ref: "Architect's Handbook of Professional Practice, 15th ed. — financial management" });
+Q({ id: "q-pcm-p15", obj: "pcm-3.3", lvl: 3, sec: "pd-comp", fmt: "Exhibit",
+  q: `Exhibit (an original sample clause for practice, not an AIA text):<div class="exhibit"><p><b>Compensation.</b> 1. The Owner shall compensate the Architect for Basic Services on an hourly basis at the rates in Exhibit A, not to exceed $48,000 without the Owner's prior written authorization.</p><p>2. The Architect shall notify the Owner in writing when billings reach 80% of the not-to-exceed amount.</p></div>The architect has billed $41,500. It estimates $12,000 more is needed, partly because of program items the owner added. What does the clause require now?`,
+  opts: ["No action is needed yet; notice and authorization only matter once billings actually reach the $48,000 limit", "The 80% notice point ($38,400) has passed: notify the owner in writing now, and get written authorization before billing beyond $48,000", "Continue the work, and include the expected $5,500 overrun with the final invoice once the owner sees the finished design", "Stop all work immediately and refuse to continue until the owner signs a new agreement with a higher fee"],
+  ans: 1, why: ["The clause sets an earlier notice point: 80% of $48,000 = $38,400, already passed.", "Correct. $41,500 ÷ $48,000 ≈ 86%. Notice was due at $38,400, and the cap can't be exceeded without written authorization. The notice should explain that the owner's added program items drive the increase.", "41,500 + 12,000 = 53,500, which is $5,500 over the cap. Billing it without authorization isn't permitted by the clause.", "Nothing in the clause calls for stopping work; it calls for notice and authorization."],
+  explain: "Read caps and notice triggers as numbers: 80% × 48,000 = 38,400; billings of 41,500 have passed it. Early written notice protects both the fee and the relationship, and documents the cause.", ref: "Original sample clause; Architect's Handbook of Professional Practice, 15th ed. — compensation" });
+ARE.Q.push({ id: "q-pcm-p16", div: "pcm", obj: "pcm-3.2", lesson: "pcm-delivery", sec: "pd-delivery", type: "order", diff: 2, lvl: 2, fmt: "Drag to sequence",
+  q: "Put these milestones of a CM at risk project in their usual order.",
+  items: ["The owner selects the construction manager, typically on qualifications and fee", "The CM provides estimates and constructability reviews during design", "The CM proposes a GMP with its assumptions and exclusions", "The owner accepts the GMP by amendment to the owner–CM agreement", "The CM awards the trade subcontracts and builds the project"],
+  explain: "The CM joins early as an adviser, prices the design as it develops, then commits to a GMP once documents allow. Only after the owner accepts the GMP does the CM, now at risk, buy out the trades and build.", ref: "AIA A133 synopsis" });
+ARE.QLEVEL["q-pcm-p16"] = "apply";
+
+/* ---------- extended schema for the 20-question pilot set ---------- */
+const REV = { s: "internal", by: "Claude (AI), Phase 3 pilot review", d: "2026-12-09", note: "logic, objective fit and arithmetic checked; AIA document references not checked against the documents themselves" };
+const NEWH = [{ d: "2026-12-09", n: "Written for the Phase 2 pilot lesson" }, { d: "2026-12-09", n: "Phase 3: hint, principle, misconceptions and tags added" }];
+const OLDH = [{ d: "2026-12-09", n: "Explanation expanded and linked to a lesson section" }, { d: "2026-12-09", n: "Phase 3: hint, principle, misconceptions and tags added" }];
+const META = {
+  "q-pcm-p01": { lvl: 1, tags: ["delivery", "contracts"], vg: "cm-types", hint: "Ask who signs the construction contracts and whether anyone guarantees the price.", principle: "A construction manager is either an adviser (a consultant) or a constructor (a builder at risk). Contracts and the price guarantee decide which.", misc: ["Any builder input during design means CM at risk."] },
+  "q-pcm-p02": { lvl: 2, tags: ["fee-calc", "billing-rate"], vg: "billing-rate", hint: "Build DPE from salary first, then apply the multiplier.", steps: ["DPE = salary × (1 + benefits) = 36.00 × 1.35 = $48.60/h", "Billing rate = DPE × multiplier = 48.60 × 2.7 = <b>$131.22/h</b>", "Check: direct-salary multiplier = 2.7 × 1.35 = 3.645; 36.00 × 3.645 = $131.22/h"], principle: "A billing rate is a cost (salary plus benefits) times a multiplier that must cover overhead and profit.", misc: ["Applying the multiplier to salary alone when it is quoted on DPE."] },
+  "q-pcm-p03": { lvl: 2, tags: ["fee-calc", "compensation", "risk"], vg: "stip-overrun", hint: "The fee doesn't change. Work out the real cost: labor plus overhead.", steps: ["Direct labor = 1,350 h × $40/h = $54,000", "Overhead = 54,000 × 1.5 = $81,000; total cost = $135,000", "Profit = 150,000 − 135,000 = <b>$15,000</b> (planned: 150,000 − 120,000 = $30,000)"], principle: "Under a stipulated sum, the firm keeps savings and absorbs overruns: every extra hour costs salary plus overhead.", misc: ["Forgetting that overhead grows with every extra labor hour."] },
+  "q-pcm-p04": { lvl: 3, tags: ["delivery", "owner-priorities", "scenario"], vg: "choose-method", hint: "List the three priorities, then eliminate each method that fails any one of them.", principle: "Choose a delivery method by matching the owner's priorities to who holds the contracts, when the builder joins and when the price is fixed.", misc: ["Assuming design-build is always fastest and therefore always best for a deadline."] },
+  "q-pcm-p05": { lvl: 3, tags: ["delivery", "risk", "gmp", "scenario"], obj2: ["pjm-3.3"], hint: "A GMP guarantees only the scope it describes.", principle: "A guaranteed maximum price is only as complete as its assumptions and exclusions; gaps return to the owner as changes.", misc: ["A GMP transfers all cost risk to the CM."] },
+  "q-pcm-p06": { lvl: 2, tags: ["fee-calc", "compensation"], vg: "pct-fee", hint: "Apply the fee percentage to the change in cost.", steps: ["Change in fee = fee % × change in cost", "= 0.06 × (−$1,500,000) = <b>−$90,000</b>"], principle: "A percentage fee follows the cost figure the agreement names, so reducing cost reduces the fee even when it adds work.", misc: ["A percentage fee is fixed once design starts."] },
+  "q-pcm-p07": { lvl: 2, tags: ["delivery", "contracts", "design-build"], vg: "db-role", hint: "Follow the contract line from the architect: who signs its agreement?", principle: "Duties, direction and payment follow the contract. In design-build the architect's client is usually the design-builder.", misc: ["The owner can still direct the architect, because the owner is paying for the building."] },
+  "q-pcm-p08": { lvl: 1, tags: ["contracts", "gmp"], vg: "cm-types", hint: "Think about how a builder can start before the design is complete but still cap the owner's cost.", principle: "Cost of the work plus a fee, capped by a GMP, lets construction start early while limiting the owner's exposure for the scope covered." },
+  "q-pcm-p09": { lvl: 3, tags: ["compensation", "risk", "scenario"], vg: "nte-cap", obj2: ["pjm-3.1"], hint: "What does the owner need in order to make a decision before the cap is reached?", principle: "A not-to-exceed amount moves overrun risk to the architect only if the architect keeps working past it without authorization.", misc: ["It's better to keep the client happy by finishing quietly and billing later."] },
+  "q-pcm-p10": { lvl: 2, tags: ["compensation", "unit-fee"], hint: "Which method rewards repetition, and what does it need to define?", principle: "Unit compensation fits repetitive work; the risk sits in the exceptions, so define a standard unit and price exceptions separately." },
+  "q-pcm-p11": { lvl: 2, tags: ["delivery", "ipd"], hint: "IPD is defined by its agreement and how profit is earned.", principle: "Integrated project delivery binds the core parties in one agreement and ties part of their profit to shared outcomes.", misc: ["IPD and fast-track are the same thing."] },
+  "q-pcm-p12": { lvl: 2, tags: ["delivery", "contracts", "diagram"], vg: "cm-types", hint: "Look at what Party X is paid and what it holds.", principle: "Contract lines identify the delivery method: who signs with whom, how the builder is paid, and who holds the trade contracts." },
+  "q-pcm-p13": { lvl: 2, tags: ["delivery", "risk", "diagram"], vg: "cm-types", hint: "Which party signed every one of the construction contracts?", principle: "Under CM as adviser the owner holds the construction contracts, so it carries the total construction cost risk.", misc: ["A CM adviser's estimate is a price guarantee."] },
+  "q-pcm-p14": { lvl: 2, tags: ["fee-calc", "multiplier", "firm-finance"], vg: "multiplier", hint: "Divide the fee by direct labor, then compare with 1 + overhead rate.", steps: ["Effective multiplier = fee ÷ direct labor = 210,000 ÷ 75,000 = <b>2.80</b>", "Break-even multiplier = 1 + overhead rate = 1 + 1.65 = <b>2.65</b>", "2.80 > 2.65, so the project made money: profit = 210,000 − 75,000 × 2.65 = 210,000 − 198,750 = $11,250 (about 5% of the fee)"], principle: "A project is profitable only if its effective multiplier exceeds the firm's break-even multiplier." },
+  "q-pcm-p15": { lvl: 3, tags: ["compensation", "risk", "exhibit"], vg: "nte-cap", obj2: ["pjm-3.1"], hint: "Turn the percentages in the clause into dollar amounts first.", steps: ["Notice point = 80% × $48,000 = $38,400", "Billed so far = $41,500 ÷ $48,000 ≈ 86%, past the notice point", "Projected total = 41,500 + 12,000 = $53,500, which is $5,500 over the cap without authorization"], principle: "Read compensation caps and notice triggers as numbers, and act at the trigger, not at the cap.", misc: ["A cap only matters once it is reached."] },
+  "q-pcm-p16": { lvl: 2, tags: ["delivery", "gmp", "sequence"], obj2: ["pjm-4.3"], principle: "Under CM at risk, the CM's role changes from adviser to builder when the owner accepts the GMP." },
+  "q-pcm-08": { lvl: 2, tags: ["compensation", "existing-building"], hint: "How well can anyone estimate the hours today?", principle: "Match the compensation method to how well the scope is defined." },
+  "q-pcm-09": { lvl: 1, tags: ["delivery", "contracts"], vg: "cm-types", hint: "Which party in CM at risk is the builder?", principle: "Holding the trade contracts is what puts a construction manager 'at risk'." },
+  "q-pcm-x17": { lvl: 2, tags: ["delivery", "owner-priorities"], vg: "choose-method", hint: "Which method puts design and construction in one contract?", principle: "A single point of responsibility for design and construction is the defining feature of design-build." },
+  "q-pcm-v30": { lvl: 1, tags: ["delivery", "design-build"], vg: "db-role", hint: "Think about what the owner's own architect produces before design-builders take over.", principle: "Bridging keeps owner control over early design within design-build." }
+};
+ARE.PILOT = Object.keys(META);
+ARE.LXFIX = ARE.LXFIX || [];
+ARE.LXFIX.push(() => (ARE.Q || []).forEach(q => { const m = META[q.id]; if (!m) return; Object.assign(q, m); q.verify = Object.assign({}, REV); q.hist = /^q-pcm-p/.test(q.id) ? NEWH.slice() : OLDH.slice(); if (m.lvl) ARE.QLEVEL[q.id] = m.lvl === 1 ? "recall" : m.lvl === 2 ? "apply" : "judge"; }));
+
 /* ---------- fuller explanations for existing questions on this lesson ---------- */
 const EXPL = {
   "q-pcm-08": "With no drawings and an unknown structure, nobody can estimate the hours reliably. Hourly pay lets the fee follow the actual effort, and the not-to-exceed amount gives the client a cost limit. Fix a fee only after the study defines the scope. Percentage and unit fees need a construction cost or unit count that doesn't exist yet.",
@@ -15049,7 +15141,7 @@ const EXPL = {
 const SEC = { "q-pcm-08": "pd-comp", "q-pcm-09": "pd-delivery", "q-pcm-x17": "pd-choose", "q-pcm-x18": "pd-comp", "q-pcm-y18": "pd-comp", "q-pcm-z03": "pd-comp", "q-pcm-v14": "pd-choose", "q-pcm-v15": "pd-delivery", "q-pcm-w16": "pd-delivery", "q-pcm-y17": "pd-delivery", "q-pcm-u07": "pd-comp", "q-pcm-v30": "pd-delivery", "q-pcm-z01": "pd-rate", "q-pcm-07": "pd-choose" };
 ARE.LXFIX = ARE.LXFIX || [];
 ARE.LXFIX.push(() => (ARE.Q || []).forEach(q => { if (EXPL[q.id]) q.explain = EXPL[q.id]; if (SEC[q.id]) { q.sec = SEC[q.id]; q.lesson = "pcm-delivery"; } }));
-ARE.LXFIX[ARE.LXFIX.length - 1]();
+ARE.LXFIX.forEach(f => f());
 })();
 
 /* ============================================================
@@ -15499,8 +15591,10 @@ E.startOfDay = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.
 function memo() {
   const S = E.S, key = S.attempts.length + ":" + (S.attempts.length ? S.attempts[S.attempts.length - 1].t : 0) + ":" + Object.keys(S.lessons).length + ":" + S.updatedAt;
   if (E._memo && E._memo.key === key) return E._memo;
-  const byObj = {};
-  S.attempts.forEach(a => { const q = E.QMAP[a.q]; if (!q) return; (byObj[q.obj] = byObj[q.obj] || []).push(a); });
+  // evidence counts only independent answers: not assisted (hint, worked solution, tutor, retry),
+  // and not the same question answered again within 24 hours of the previous try
+  const byObj = {}, prevQ = {};
+  S.attempts.forEach(a => { const q = E.QMAP[a.q]; if (!q) return; const p = prevQ[a.q]; prevQ[a.q] = a; if (a.as) return; if (p && a.t - p.t < DAY) return; (byObj[q.obj] = byObj[q.obj] || []).push(a); });
   const comp = {};
   Object.keys(ARE.OBJ).forEach(k => comp[k] = computeObj(k, byObj[k] || []));
   E._memo = { key, byObj, comp };
@@ -15565,6 +15659,7 @@ E.record = (qid, ok, mode, extra) => {
   const prev = E.S.srs[qid] ? Object.assign({}, E.S.srs[qid]) : null;
   const a = { q: qid, ok, d: q.diff || 1, t, m: mode, v: 2 };
   if (extra && extra.conf) a.c = extra.conf;
+  if (extra && extra.assist) a.as = extra.assist;
   if (extra && extra.ms > 0) a.s = Math.max(1, Math.round(Math.min(extra.ms, 900000) / 1000));
   if (extra && extra.chosen !== undefined && extra.chosen !== null && typeof extra.chosen === "number") a.ch = extra.chosen;
   E.S.attempts.push(a);
@@ -15866,6 +15961,7 @@ R.obj = (key) => {
     }
   });
   r.medSec = median(r.secs);
+  r.distinctOk = new Set(at.filter(a => a.ok).map(a => a.q)).size;
   const hi = ["apply", "analyze", "judge"].reduce((s, L) => [s[0] + r.lvl[L][0], s[1] + r.lvl[L][1]], [0, 0]);
   r.hi = hi; r.hiAcc = hi[0] ? hi[1] / hi[0] : null;
   r.loAcc = r.lvl.recall[0] ? r.lvl.recall[1] / r.lvl.recall[0] : null;
@@ -15874,6 +15970,7 @@ R.obj = (key) => {
   if (!r.n) r.status = "none";
   else if (r.n < 4 || r.days < 2) { r.status = "thin"; r.why.push(r.n < 4 ? `${r.n} answer${r.n === 1 ? "" : "s"} so far; at least 4 needed` : "all answers on one day"); }
   else if ((r.acc !== null && r.acc < 0.6) || r.misconceptions.length >= 2) { r.status = "weak"; if (r.acc < 0.6) r.why.push(`recent weighted accuracy ${Math.round(r.acc * 100)}%`); if (r.misconceptions.length) r.why.push(`${r.misconceptions.length} unresolved misconception${r.misconceptions.length === 1 ? "" : "s"}`); }
+  else if (r.distinctOk < 3) { r.status = "recall"; r.why.push(`correct on ${r.distinctOk} different question${r.distinctOk === 1 ? "" : "s"}; at least 3 needed`); }
   else if (hi[1] < 2 || (r.hiAcc !== null && r.hiAcc < 0.65)) { r.status = "recall"; r.why.push(hi[0] ? `application-level accuracy ${Math.round((r.hiAcc || 0) * 100)}% on ${hi[0]}` : "no application-level answers yet"); }
   else if (r.retest[0] && r.retest[1] / r.retest[0] >= 0.75 && !r.misconceptions.length && r.acc !== null && r.acc >= 0.8) r.status = "retained";
   else { r.status = "applied"; if (!r.retest[0]) r.why.push("not yet re-tested after a week"); else if (r.acc !== null && r.acc < 0.8) r.why.push("recent accuracy below 80%"); }
@@ -16783,7 +16880,7 @@ L.buildToday = (minutes) => {
     items: [{ t: fc ? `${fc} flashcard${fc === 1 ? "" : "s"} due; you'll do up to ${Math.max(5, Math.round(8 * scale))}` : "Flashcards from lessons you've studied (none are due yet)" }] });
   // 2 fix previous mistakes: questions whose latest answer was wrong, exam division first, weakest objective first
   const missed = E.missedIds(q => !q.case).map(id => E.QMAP[id]).filter(Boolean)
-    .sort((x, y) => (inFocus(y.div) - inFocus(x.div)) || ((E.comp(x.obj).score || 0) - (E.comp(y.obj).score || 0)));
+    .sort((x, y) => { const cw = (q) => { const a = ARE.A && ARE.A.last(q.id); return a && (a.c === 3 || a.mk === "concept" || a.mk === "repeat") ? 1 : 0; }; return (cw(y) - cw(x)) || (inFocus(y.div) - inFocus(x.div)) || ((E.comp(x.obj).score || 0) - (E.comp(y.obj).score || 0)); });
   const mN = Math.min(missed.length, Math.max(3, Math.round(4 * scale)));
   if (mN) { const qs = missed.slice(0, mN); plan.steps.push({ k: "missed", t: "Fix previous mistakes", d: `${mN} question${mN === 1 ? "" : "s"} you answered wrong last time${missed.length > mN ? ` (of ${missed.length})` : ""}. After each answer, read why every choice is right or wrong.`, qids: qs.map(q => q.id), n: mN, min: Math.max(2, Math.round(mN * 1.3)),
     items: Array.from(new Set(qs.map(q => q.obj))).slice(0, 4).map(oItem) }); }
@@ -17027,7 +17124,9 @@ AI.context = () => {
       "\nCourse explanation (verified): " + strip(q.explain) +
       (q.why ? "\nWhy each option is right/wrong: " + q.why.map((w, i) => String.fromCharCode(65 + i) + ": " + w).join(" | ") : "") +
       (C.chosen !== undefined && C.chosen !== null && q.opts ? "\nThe learner chose: " + String.fromCharCode(65 + C.chosen) + ") " + strip(q.opts[C.chosen]) : "") +
-      (q.ref ? "\nReference: " + q.ref : ""));
+      (q.ref ? "\nReference: " + q.ref : "") +
+      (q.principle ? "\nUnderlying principle: " + q.principle : "") +
+      (ARE.A && ARE.A.last(q.id) && ARE.A.last(q.id).mk ? "\nThe learner says the mistake was: " + ARE.A.MK[ARE.A.last(q.id).mk][0] + ". Tailor the explanation to that kind of mistake." : ""));
     if (!out.lesson && q.lesson && E.LMAP[q.lesson]) { const l = E.LMAP[q.lesson]; out.parts.push("RELATED LESSON: " + l.title + " — " + l.summary + "\nTakeaways: " + (ARE.TAKEAWAYS[l.id] || l.takeaways || []).join(" | ")); }
   }
   if (!out.lesson && !out.q && C.div && ARE.DIV[C.div]) { const d = ARE.DIV[C.div]; out.label = "Division · " + d.code; out.parts.push("CURRENT DIVISION: " + d.code + " " + d.name + "\nSections: " + d.sections.map(s => s.n + " " + s.name + " (" + s.w[0] + "–" + s.w[1] + "%)").join("; ")); }
@@ -17463,6 +17562,8 @@ async function ask(text, mode) {
   if (T.busy) return;
   if (!AI.active()) { renderLog(); return; }
   ctx = AI.context(); key = AI.ctxKey(ctx);
+  // help on a question that hasn't been answered yet makes the answer an assisted one
+  { const S = ARE.H && ARE.H.session && ARE.H.session(); if (ctx.q && S && !S.done && S.mode !== "exam" && S.qids && S.qids.includes(ctx.q) && !(S.checked || {})[ctx.q]) { S.assist = S.assist || {}; S.assist[ctx.q] = S.assist[ctx.q] || "tutor"; ARE.E.saveSession(S); } }
   const show = mode ? "▸ " + AI.MODES[mode].t : text;
   const content = mode ? AI.MODES[mode].p : text;
   AI.pushLog(key, { role: "user", content, show, t: Date.now() });
@@ -18146,7 +18247,8 @@ ${resume && !resume.done ? `<div class="panel row between"><span><b>Unfinished: 
 <nav class="row pjump" aria-label="Jump to">${[["px-quick", "Quick start"], ["px-build", "Build a quiz"], ["px-forms", "Full exams"], ["cases", "Case studies"], ["px-ncarb", "NCARB official"], ["px-hist", "History"]].map(([k, t]) => k === "cases" ? `<a class="chip" href="#cases">${t}</a>` : `<a class="chip" href="#exams" data-act="toc" data-target="${k}">${t}</a>`).join("")}</nav>
 <section class="panel stack" id="px-quick"><div class="sec-h"><h2>Quick start</h2><span class="muted" style="font-size:var(--t-xs)">Original ARE Academy questions</span></div>
 <div class="qstart">
-  <button class="qs ${due.length ? "on" : ""}" data-act="review-due" ${due.length ? "" : "disabled"}><b>${due.length}</b><span>Due for review</span><small>Spaced repetition (SM-2)</small></button>
+  ${(() => { const t = ARE.A ? ARE.A.targetedSummary() : { n: 0, c: {} }; return `<button class="qs on qs-t" data-act="targeted" ${t.n ? "" : "disabled"}><b>${t.n}</b><span>Targeted practice</span><small>${Object.entries(t.c).map(([k, v]) => v + " · " + esc(k.toLowerCase())).join("; ") || "Answer some questions first"}</small></button>`; })()}
+  <button class="qs ${due.length ? "" : ""}" data-act="review-due" ${due.length ? "" : "disabled"}><b>${due.length}</b><span>Due for review</span><small>Spaced repetition (SM-2)</small></button>
   <button class="qs" data-act="review-missed" ${missed.length ? "" : "disabled"}><b>${missed.length}</b><span>Previously missed</span><small>Latest answer was wrong</small></button>
   <button class="qs" data-act="review-flagged" ${flagged.length ? "" : "disabled"}><b>${flagged.length}</b><span>Flagged</span><small>Flag any question in a quiz</small></button>
 </div></section>
@@ -18197,7 +18299,7 @@ ${logs.length ? `<div class="list" style="font-size:.88rem">${logs.slice().rever
 function startSession(o) {
   o.qids = (o.qids || []).filter(id => E.ensureQ(id));
   if (!o.qids.length) { toast("No questions available for that selection yet."); return; }
-  const s = { id: Date.now(), v2: true, title: o.title, mode: o.mode, qids: o.qids, i: 0, resp: {}, checked: {}, start: Date.now(), limit: o.limit || 0, div: o.div || null, caseId: o.caseId || null, lessonId: o.lessonId || null, back: o.back || "#exams", done: false, meta: {}, form: o.form || null, planStep: o.planStep, conf: {}, strike: {}, hl: {}, view: "item", maxSeen: 0, lockBefore: 0, breakUsed: false, onBreak: null, breakMin: o.breakMin || 0 };
+  const s = { id: Date.now(), v2: true, title: o.title, mode: o.mode, why: o.why || null, qids: o.qids, i: 0, resp: {}, checked: {}, start: Date.now(), limit: o.limit || 0, div: o.div || null, caseId: o.caseId || null, lessonId: o.lessonId || null, back: o.back || "#exams", done: false, meta: {}, form: o.form || null, planStep: o.planStep, conf: {}, strike: {}, hl: {}, view: "item", maxSeen: 0, lockBefore: 0, breakUsed: false, onBreak: null, breakMin: o.breakMin || 0 };
   if (ARE.UI) ARE.UI.resetTools();
   s.qids.forEach(id => {
     const q = E.QMAP[id];
@@ -18251,10 +18353,11 @@ function vQuiz() {
 <div class="quiz ${c ? "case" : ""}">
 ${c ? `<aside class="panel case-res stack" aria-label="Case resources"><span class="eyebrow">Case study</span><h3>${esc(c.title)}</h3><p class="muted" style="font-size:.9rem">${esc(c.brief)}</p><div class="tabs" role="tablist">${c.resources.map((r, i) => `<button role="tab" class="${(s.resTab || 0) === i ? "on" : ""}" data-act="restab" data-i="${i}">${esc(r.name)}</button>`).join("")}</div><div class="scroll">${c.resources[s.resTab || 0].html}</div></aside>` : ""}
 <div class="stack" style="min-width:0">
-<div class="qcard"><div class="qmeta"><span class="chip code">${objLabel(q.obj)}</span><span class="chip">${esc(isDrill(q) ? typeLabel(q) + " · not an ARE item type" : (q.fmt || typeLabel(q)))}</span><span class="chip">${["", "Foundational", "Applied", "Analytical"][q.diff || 1]}</span>
-<button class="btn small ghost" data-act="flag" style="margin-left:auto" aria-pressed="${!!E.S.flags[id]}">${E.S.flags[id] ? "⚑ Flagged" : "⚐ Flag"}</button></div>
+<div class="qcard"><div class="qmeta"><span class="chip code">${objLabel(q.obj)}</span><span class="chip">${esc(isDrill(q) ? typeLabel(q) + " · not an ARE item type" : (q.fmt || typeLabel(q)))}</span>${ARE.A ? `<span class="chip" title="Cognitive demand: what the question asks you to do">L${ARE.A.lv(q)} · ${["", "Recall", "Application", "Analysis & judgment"][ARE.A.lv(q)]}</span><span class="chip ghost-chip" title="Estimated difficulty, set by the author; not measured from candidate data">Est. difficulty ${"●".repeat(q.diff || 1)}${"○".repeat(3 - (q.diff || 1))}</span>` : `<span class="chip">${["", "Foundational", "Applied", "Analytical"][q.diff || 1]}</span>`}
+${s.why && s.why[id] ? `<span class="chip why-chip" title="Why this question is in your session">↳ ${esc(s.why[id])}</span>` : ""}<button class="btn small ghost" data-act="flag" style="margin-left:auto" aria-pressed="${!!E.S.flags[id]}">${E.S.flags[id] ? "⚑ Flagged" : "⚐ Flag"}</button></div>
 <div class="qstem">${q.q}</div>
 <div id="qbody">${renderInput(q, s, checked)}</div>
+${(s.mode === "practice" || s.mode === "review") && !checked && !isDrill(q) && ARE.A ? ARE.A.helpRow(q, s) : ""}
 ${instant && !checked && !isDrill(q) ? confRow(s, id) : ""}
 ${checked ? feedback(q, s.resp[id], s) : ""}
 </div>
@@ -18355,7 +18458,7 @@ function renderInput(q, s, checked) {
 const ELAB = ["Why is this the right answer? Explain it in one or two sentences, in your own words.", "What would change if the conditions in the question were different?", "Why would someone pick the most tempting wrong answer? What's the misconception?", "How does this connect to another ARE division or to your own project work?", "Why is this approach preferable to the alternatives?"];
 function confRow(s, id) {
   const c = (s.conf || {})[id];
-  return `<div class="confrow" role="group" aria-label="How sure are you?"><span class="muted">How sure are you?</span>${[[1, "Guessing"], [2, "Fairly sure"], [3, "Certain"]].map(([v, t]) => `<button class="chip ${c === v ? "on" : ""}" data-act="conf" data-v="${v}" aria-pressed="${c === v}">${t}</button>`).join("")}</div>`;
+  return `<div class="confrow" role="group" aria-label="How sure are you?"><span class="muted">How sure are you?</span>${[[1, "Guessing"], [2, "Somewhat sure"], [3, "Very sure"]].map(([v, t]) => `<button class="chip ${c === v ? "on" : ""}" data-act="conf" data-v="${v}" aria-pressed="${c === v}">${t}</button>`).join("")}</div>`;
 }
 function feedback(q, r, s) {
   const ok = E.grade(q, r);
@@ -18368,10 +18471,12 @@ function feedback(q, r, s) {
   const choices = (q.type === "mc" || q.type === "ms") && Array.isArray(q.opts) && q.why ? `<div class="fb-choices"><span class="eyebrow">Why each choice is right or wrong</span>${q.opts.map((o, i) => { const k = keys.includes(i), me = picked.includes(i); return `<div class="fbc ${k ? "is-key" : ""} ${me ? "is-me" : ""}"><span class="fbc-mk">${k ? "✓" : String.fromCharCode(65 + i)}</span><div><b>${String.fromCharCode(65 + i)}. ${o}</b>${k ? ` <span class="fbc-tag">correct answer</span>` : me ? ` <span class="fbc-tag">your answer</span>` : ""}<p>${String(q.why[i] || "").replace(/^Correct\.?\s*/, "")}</p></div></div>`; }).join("")}</div>` : "";
   return `<div class="feedback ${ok ? "good" : "bad"}" role="status"><h3>${ok ? "✓ Correct" : "✕ Not quite"}</h3>${cal}
 <div class="fb-key"><span class="eyebrow">Key idea</span><p>${q.explain}</p></div>
-${choices}
+${choices}${ARE.A ? ARE.A.explainPlus(q) : ""}
+${!ok && s && s.mode !== "exam" && s.mode !== "case" && ARE.A ? ARE.A.mistakeBox(q) : ""}
+${!ok && s && (s.mode === "practice" || s.mode === "review") && !s.done && s.qids[s.i] === q.id ? `<div class="row"><button class="btn small" data-act="qretry">Try again</button><span class="muted" style="font-size:var(--t-xs)">A retry is saved as an assisted answer.</span></div>` : ""}
 <div class="fb-meta"><span class="eyebrow">What this tests</span><p><span class="chip code">${objLabel(q.obj)}</span> ${esc(ARE.OBJ[q.obj].title)}</p>${ARE.R ? `<p class="muted" style="font-size:var(--t-sm);margin:2px 0 6px">Cognitive demand: <b>${cogLevel(q)}</b></p>` : ""}${lesson ? (q.sec && (ARE.LSEC || {})[lesson.id] && ARE.LSEC[lesson.id][q.sec] ? `<button class="btn small" data-act="gosec" data-lesson="${lesson.id}" data-sec="${esc(q.sec)}">Review this section: ${esc(ARE.LSEC[lesson.id][q.sec])}</button>` : `<a class="btn small" href="#lesson-${lesson.id}">Review the lesson: ${esc(lesson.title)}</a>`) : ""}${q.ref ? `<p class="muted" style="font-size:var(--t-sm);margin-top:6px">Reference: ${refLink(q.ref)}</p>` : ""}${ARE.QA && ARE.QA.isCode(q) ? `<p class="muted" style="font-size:var(--t-sm);margin-top:4px">Code-dependent: the ARE uses the model edition cited; real projects follow the edition and amendments the jurisdiction adopts.</p>` : ""}</div>
 <details class="elab"><summary>Think deeper: ${esc(elab)}</summary><textarea data-note="elab:${q.id}" placeholder="Write your explanation before moving on">${esc(E.S.notes["elab:" + q.id] || "")}</textarea></details>
-<div class="row fb-acts"><button class="btn small ghost" data-act="saveexpl" data-id="${q.id}">Save explanation to notes</button><button class="btn small ghost" data-act="tutor" data-m="${ok ? "why" : "simple"}">✦ Ask the tutor</button>${bmBtn("question", q.id, q.q.replace(/<[^>]+>/g, "").slice(0, 80))}</div></div>`;
+<div class="row fb-acts"><button class="btn small ghost" data-act="saveexpl" data-id="${q.id}">Save explanation to notes</button><button class="btn small ghost" data-act="tutor" data-m="${ok ? "why" : "simple"}">✦ Ask the tutor</button><button class="btn small ghost" data-act="similar" data-id="${q.id}">Practice a similar question</button>${q.lesson && E.LMAP[q.lesson] ? `<button class="btn small ghost" data-act="fcdeck" data-lesson="${q.lesson}">Flashcards</button>` : ""}${bmBtn("question", q.id, q.q.replace(/<[^>]+>/g, "").slice(0, 80))}</div></div>`;
 }
 function tick() {
   if (SESSION && SESSION.onBreak) {
@@ -18433,7 +18538,7 @@ function finishSession() {
   let correct = 0; const byObj = {}; durTick(s, null);
   s.qids.forEach(id => {
     const q = E.QMAP[id], r = s.resp[id], ok = E.grade(q, r);
-    if (!s.checked[id]) E.record(id, ok, s.mode === "exam" ? (q.case ? "case" : "exam") : s.mode, { conf: (s.conf || {})[id], chosen: typeof r === "number" ? r : null, ms: (s.dur || {})[id] });
+    if (!s.checked[id]) E.record(id, ok, s.mode === "exam" ? (q.case ? "case" : "exam") : s.mode, { conf: (s.conf || {})[id], chosen: typeof r === "number" ? r : null, ms: (s.dur || {})[id], assist: (s.assist || {})[id] || null });
     if (ok) correct++;
     byObj[q.obj] = byObj[q.obj] || [0, 0]; byObj[q.obj][0]++; if (ok) byObj[q.obj][1]++;
   });
@@ -18465,6 +18570,7 @@ ${s.mode === "check" ? `<p>${s.correct >= need ? `Lesson complete. “${esc(less
 ${s.planStep !== undefined ? `<div class="row"><a class="btn primary" href="#today">Back to Today's Study Plan →</a></div>` : ""}
 <div class="row"><button class="btn ${s.planStep !== undefined ? "" : "primary"}" data-act="retake">Retake</button>${missed.length ? `<button class="btn" data-act="practicemissed">Practice the ${missed.length} missed</button>` : ""}${lesson ? `<a class="btn" href="#lesson-${lesson.id}">Back to lesson</a>` : `<a class="btn" href="#exams">Practice exams</a>`}<a class="btn ghost" href="#dashboard">Dashboard</a></div></div>
 <div class="tb-side"><div><small>Score</small><b>${pct(p)}</b></div><div><small>Mode</small><b style="font-size:.9rem">${s.mode}</b></div></div></div>
+${ARE.A ? ARE.A.analysis(s) : ""}
 ${(() => { if (s.mode !== "exam" && s.mode !== "case") return ""; const bySec = {}; s.qids.forEach(id => { const q = E.QMAP[id], o = ARE.OBJ[q.obj], k = o.div + "|" + o.sec; bySec[k] = bySec[k] || [0, 0, o]; bySec[k][0]++; if (E.grade(q, s.resp[id])) bySec[k][1]++; }); return `<section class="panel stack"><h2>Performance by section</h2><p class="muted" style="font-size:.88rem">Like NCARB's score report: how you did in each content section. Focus review where the bar is shortest.</p><div class="list">${Object.values(bySec).map(([n, ok, o]) => `<div class="stack" style="gap:6px"><div class="row between"><span>${divCode(o.div)} · Section ${o.sec}: ${esc(o.secName)}</span><b class="mono">${ok}/${n} · ${pct(ok / n)}</b></div>${bar(ok / n, ok / n >= 0.7 ? "var(--ok)" : ok / n >= 0.5 ? "var(--warn)" : "var(--bad)")}</div>`).join("")}</div></section>`; })()}
 ${missed.length ? `<section class="panel stack"><h2>Close the gaps</h2><p class="muted" style="font-size:.9rem">Each format reinforces the others: re-read, retest the same topics with different questions, then lock the terms in with flashcards.</p><div class="row"><button class="btn primary" data-act="retest">Quiz me on the missed topics</button><button class="btn" data-act="fcmissed">Flashcards for missed topics</button>${[...new Set(missed.map(id => E.QMAP[id].lesson).filter(Boolean))].slice(0, 4).map(lid => E.LMAP[lid] ? `<a class="btn ghost" href="#lesson-${lid}">Lesson: ${esc(E.LMAP[lid].title)}</a>` : "").join("")}</div></section>` : ""}
 <section class="panel stack"><h2>By objective <small class="muted" style="font-weight:400">weakest first</small></h2><div class="list">${Object.entries(s.byObj).sort((a, b) => a[1][1] / a[1][0] - b[1][1] / b[1][0]).map(([k, [n, ok]]) => { const weak = ok / n < 0.7; const ls = E.lessons.filter(x => (x.obj || []).includes(k)); return `<div class="stack" style="gap:6px"><div class="row between"><span style="min-width:0"><span class="chip code">${objLabel(k)}</span> ${esc(ARE.OBJ[k].title)}</span><span class="row">${lvPill(E.comp(k).level)}<b class="mono" style="color:${weak ? "var(--bad)" : "var(--ok)"}">${ok}/${n}</b></span></div>${weak ? `<div class="row" style="gap:6px"><span class="muted" style="font-size:var(--t-sm)">Study next:</span>${ls.slice(0, 2).map(x => `<a class="btn small" href="#lesson-${x.id}">${esc(x.title)}</a>`).join("")}${E.objQ[k].length ? `<button class="btn small ghost" data-act="quiz" data-obj="${k}">Quiz ${objLabel(k)}</button>` : ""}</div>` : ""}</div>`; }).join("")}</div></section>
@@ -18893,7 +18999,7 @@ document.addEventListener("click", (e) => {
     case "toggle": { const id = s.qids[s.i]; const cur = (s.resp[id] || []).slice(); const i = +t.dataset.i; const k = cur.indexOf(i); k >= 0 ? cur.splice(k, 1) : cur.push(i); s.resp[id] = cur; E.saveSession(s); rerender(); break; }
     case "mv": { const id = s.qids[s.i]; const ord = (s.resp[id] || s.resp[id + "__init"]).slice(); const p = +t.dataset.pos, d = +t.dataset.d, np = p + d; if (np < 0 || np >= ord.length) break; [ord[p], ord[np]] = [ord[np], ord[p]]; s.resp[id] = ord; E.saveSession(s); rerender(); break; }
     case "confirmorder": { const id = s.qids[s.i]; s.resp[id] = s.resp[id + "__init"].slice(); E.saveSession(s); rerender(); break; }
-    case "checkans": { const id = s.qids[s.i], q = E.QMAP[id]; if (!E.answered(q, s.resp[id])) { toast("Answer the question first."); break; } s.checked[id] = true; durTick(s, id); E.record(id, E.grade(q, s.resp[id]), s.mode, { conf: (s.conf || {})[id], chosen: typeof s.resp[id] === "number" ? s.resp[id] : null, ms: (s.dur || {})[id] }); E.save(); E.saveSession(s); rerender(); break; }
+    case "checkans": { const id = s.qids[s.i], q = E.QMAP[id]; if (!E.answered(q, s.resp[id])) { toast("Answer the question first."); break; } s.checked[id] = true; durTick(s, id); E.record(id, E.grade(q, s.resp[id]), s.mode, { conf: (s.conf || {})[id], chosen: typeof s.resp[id] === "number" ? s.resp[id] : null, ms: (s.dur || {})[id], assist: (s.assist || {})[id] || null }); E.save(); E.saveSession(s); rerender(); break; }
     case "conf": { const id = s.qids[s.i]; s.conf = s.conf || {}; s.conf[id] = +t.dataset.v; E.saveSession(s); rerender(); break; }
     case "tutor": ARE.TUTOR.ask(null, t.dataset.m || "simple"); break;
     case "confused": { const obj = t.dataset.obj || (ARE.CTX && ARE.CTX.lesson && (E.LMAP[ARE.CTX.lesson].obj || [])[0]); if (!obj) break; ARE.L.addTrigger(obj, "confused", { via: location.hash }); E.save(); toast("Added to My Learning Notes"); t.textContent = "Added to Learning Notes ✓"; t.disabled = true; break; }
@@ -19494,8 +19600,10 @@ const method = `<details class="panel"><summary><b>How this is worked out</b></s
 <ul><li><b>Not started</b>: no lesson or questions yet.</li>
 <li><b>Introduced</b>: studied, or fewer than 4 answers, or all answers on one day.</li>
 <li><b>Developing</b>: recent weighted accuracy under 60% or 2+ unresolved misconceptions (<i>gaps</i>), or reliable only on recall questions (<i>recall only</i>).</li>
-<li><b>Proficient</b>: 4+ answers over 2+ days, 60%+ recent accuracy, at least 2 correct application-level answers with 65%+ accuracy at that level, and fewer than 2 misconceptions.</li>
+<li><b>Proficient</b>: 4+ answers over 2+ days, 60%+ recent accuracy, correct answers on at least 3 different questions, at least 2 correct application-level answers with 65%+ accuracy at that level, and fewer than 2 misconceptions.</li>
 <li><b>Mastered</b>: Proficient, 80%+ recent accuracy, no open misconceptions, and questions you got right answered correctly again 7 or more days later.</li></ul>
+<p><b>What counts as evidence.</b> Only independent answers: an answer given after a hint, a revealed worked solution, a tutor conversation about that question, or a retry is kept in your history but not counted. Answering the same question again within 24 hours doesn't count again either, and confidence never changes whether an answer is scored correct. Evidence is recorded against each question's primary objective. Reading a lesson or passing a short knowledge check can't, by itself, reach Proficient.</p>
+<p><b>Limits.</b> These levels are this app's own estimate from practice questions that aren't calibrated against real exam items. They are not NCARB scores, scaled scores or pass probabilities.</p>
 <p>Questions are classed by what they ask: <b>recall</b> a fact, <b>apply</b> a rule or calculation, <b>analyze</b> a drawing, document or case, or make a <b>professional judgment</b>. A <b>misconception</b> is a question you answered wrong while marking yourself sure, or where you chose the same wrong answer twice, and have not since answered correctly. Topics not practised for 21 days are flagged for a retention check.</p>
 <p>Readiness evidence weights each objective by its share of the division in NCARB's exam guidelines: Mastered 100%, Proficient 80%, Developing (recall only) 40%, Developing (gaps) 15%, Introduced 10%, Not started 0.</p>
 <p><b>This is not a pass probability.</b> NCARB reports a scaled pass/fail result against a cut score it does not publish per item, and practice questions here are not calibrated against real exam items, so no honest conversion exists. Use the report to decide what to study; use full-length timed practice exams (including NCARB's own) as the closest check of exam conditions.</p></div></details>`;
@@ -19552,6 +19660,7 @@ function vQuality() {
   const list = S.findings.filter(x => f === "all" || x.check === f);
   const lesIssues = S.lessons.filter(l => l.issues.length);
   return `<div class="stack" style="gap:6px"><span class="eyebrow">Settings · Content quality</span><h1>Content quality report</h1><p class="muted" style="max-width:75ch;margin:0">Automated checks over all ${ARE.QA.all().length} questions and ${E.lessons.length} lessons, run just now (${ms} ms). A flag means "look at this", not "this is wrong"; a clean check is not proof of accuracy. Independent reviews are logged below.</p></div>
+${ARE.A && ARE.A.bankReport ? ARE.A.bankReport() : ""}
 <section class="panel stack"><h2>Checks</h2><div class="scroll"><table class="tbl"><thead><tr><th>Check</th><th>High</th><th>Medium</th><th>Low</th></tr></thead><tbody>${Object.entries(CHECKS).map(([k, t]) => { const b = S.by[k] || { high: 0, medium: 0, low: 0 }; return `<tr><td>${t}</td>${sevs.map(s => `<td class="mono" style="${b[s] && s === "high" ? "color:var(--bad);font-weight:700" : ""}">${b[s]}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>
 <details><summary class="muted">What each check looks for</summary><ul class="prose" style="margin-top:8px">
 <li><b>Answer key validity</b>: the key points to a real choice; check-all items key as many answers as the stem asks for; calculations have numeric answers.</li>
@@ -19664,6 +19773,216 @@ ARE.ROUTE = (h) => {
   if (h.startsWith("sim-") && sim(h)) return vSim(h);
   return prevRoute(h);
 };
+})();
+
+/* ============================================================
+   ASSESS (Phase 3): learning support around the existing question bank
+     · assisted answers: hints, worked solutions, tutor help and retries are recorded (a.as)
+       and excluded from competency evidence (see engine memo)
+     · mistake analysis: inferred category, the learner can correct it; recommendations
+     · targeted practice: one session drawn from every weak signal, with a reason per question
+     · similar questions: same objective, different question, variants preferred
+     · session analysis: by objective, cognitive level, confidence vs. correctness, assistance
+   Question schema extensions (all optional, backward compatible):
+     lvl 1|2|3 · sec (lesson anchor) · obj2 [secondary objectives] · tags [] · hint · steps [] (calculation)
+     principle · misc [common misconceptions] · vg (variant group) · verify {s, by, d, note} · hist [{d, n}]
+   ============================================================ */
+(function () {
+const E = ARE.E, H = ARE.H, L = ARE.L, R = ARE.R, A = ARE.A = {};
+const esc = H.esc, DAY = 864e5;
+const strip = (t) => String(t || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+
+/* ---------- mistake analysis ---------- */
+A.MK = {
+  gap: ["Knowledge gap", "I didn't know this"],
+  concept: ["Conceptual misunderstanding", "I thought it worked differently"],
+  calc: ["Calculation error", "I made an arithmetic or units mistake"],
+  misread: ["Misread the question", "I missed a key word or detail"],
+  term: ["Terminology confusion", "I mixed up two terms"],
+  judgment: ["Professional judgment", "I chose a defensible action, but not the best one"],
+  guess: ["Low-confidence response", "I was guessing"],
+  repeat: ["Repeated misconception", "I've missed this the same way before"]
+};
+const TRIGFOR = { calc: "calc", term: "confuse_pair", concept: "confused", repeat: "repeat", gap: "wrong", misread: "wrong", judgment: "wrong", guess: "wrong" };
+A.last = (qid) => { for (let i = E.S.attempts.length - 1; i >= 0; i--) if (E.S.attempts[i].q === qid) return E.S.attempts[i]; return null; };
+A.isCalc = (q) => q.type === "calc" || /Calculation/.test(q.fmt || "") || !!(q.steps && q.steps.length);
+A.infer = (q, a) => {
+  if (!a || a.ok) return null;
+  const prev = E.S.attempts.filter(x => x.q === q.id && x !== a && !x.ok);
+  if (a.ch !== undefined && prev.some(x => x.ch === a.ch)) return { k: "repeat", why: "you chose this same answer before" };
+  if (a.c === 3) return { k: "concept", why: "you were very sure, which usually points to a misconception" };
+  if (A.isCalc(q)) return { k: "calc", why: "this is a calculation question" };
+  if (a.c === 1) return { k: "guess", why: "you marked yourself as guessing" };
+  if (q.lvl === 3 || (R && R.level(q) === "judge")) return { k: "judgment", why: "this question asks for the best professional action" };
+  return { k: "gap", why: "no other signal, so this is a best guess" };
+};
+A.setMistake = (qid, k) => {
+  const a = A.last(qid), q = E.QMAP[qid]; if (!a || !q || a.ok) return;
+  a.mk = k;
+  try { L.addTrigger(q.obj, TRIGFOR[k] || "wrong", { q: qid, mk: k, via: "self" }); } catch (e) {}
+  E.save();
+};
+/* what to do next for each kind of mistake; every item is a real destination in the app */
+A.recs = (q, k) => {
+  const l = q.lesson && E.LMAP[q.lesson];
+  const secName = l && q.sec && (ARE.LSEC || {})[l.id] && ARE.LSEC[l.id][q.sec];
+  const sec = l ? `<button class="btn small" data-act="gosec" data-lesson="${l.id}" data-sec="${esc(q.sec || "s-content")}">Re-read: ${esc(secName || l.title)}</button>` : "";
+  const sim = `<button class="btn small" data-act="similar" data-id="${q.id}">Practice a similar question</button>`;
+  const tutor = (m, t) => `<button class="btn small ghost" data-act="tutor" data-m="${m}">✦ ${t}</button>`;
+  const cards = l ? `<button class="btn small ghost" data-act="fcdeck" data-lesson="${l.id}">Flashcards for this lesson</button>` : "";
+  const out = {
+    gap: [sec, cards, sim],
+    concept: [sec, tutor("compare", "Explain it a different way"), sim],
+    calc: [q.steps ? `<span class="muted" style="font-size:var(--t-sm)">The worked steps are shown above. Redo them on paper before moving on.</span>` : "", sec, sim],
+    misread: [`<span class="muted" style="font-size:var(--t-sm)">Before choosing next time, underline the priority words (best, first, most, except) and the numbers you're given.</span>`, sim],
+    term: [cards, `<a class="btn small ghost" href="#reference">Look it up in the glossary</a>`, sim],
+    judgment: [l && /pd-/.test(q.sec || "") ? `<button class="btn small" data-act="gosec" data-lesson="${l.id}" data-sec="pd-choose">Work the scenario exercises</button>` : sec, tutor("why", "Why is the other answer better?"), sim],
+    guess: [sec, `<span class="muted" style="font-size:var(--t-sm)">It will come back sooner in your spaced reviews.</span>`],
+    repeat: [sec, tutor("compare", "Explain it a different way"), `<a class="btn small ghost" href="#note-${q.obj}">Open the learning note</a>`, sim]
+  }[k] || [sec, sim];
+  return out.filter(Boolean);
+};
+A.mistakeBox = (q) => {
+  const a = A.last(q.id); if (!a || a.ok) return "";
+  const inf = A.infer(q, a), k = a.mk || (inf && inf.k);
+  return `<div class="mk-box"><span class="eyebrow">Why did you miss it?</span>
+${!a.mk && inf ? `<p class="muted" style="font-size:var(--t-sm);margin:2px 0 6px">Inferred: <b>${esc(A.MK[inf.k][0])}</b>, because ${esc(inf.why)}. Change it if that's not right.</p>` : ""}
+<div class="mk-chips" role="group" aria-label="Reason for the mistake">${Object.entries(A.MK).map(([key, [t, d]]) => `<button class="chip ${a.mk === key ? "on" : ""}" data-act="mk" data-id="${q.id}" data-k="${key}" title="${esc(d)}">${esc(t)}</button>`).join("")}</div>
+${k ? `<div class="mk-recs"><span class="eyebrow">Recommended next</span><div class="row">${A.recs(q, k).join("")}</div></div>` : ""}</div>`;
+};
+
+/* ---------- similar questions: same objective, a different question; another variant first ---------- */
+A.similar = (q, n) => {
+  const recent = new Set(E.S.attempts.filter(a => Date.now() - a.t < 3 * DAY).map(a => a.q));
+  const ok = (x) => x.id !== q.id && !x.case && x.type !== "order" && x.type !== "match";
+  const pool = E.questions.filter(x => ok(x) && (x.obj === q.obj || (x.obj2 || []).includes(q.obj) || (q.obj2 || []).includes(x.obj)));
+  const score = (x) => (q.vg && x.vg === q.vg ? 4 : 0) + (q.sec && x.sec === q.sec ? 2 : 0) + ((x.tags || []).filter(t => (q.tags || []).includes(t)).length) - (recent.has(x.id) ? 5 : 0) + Math.random();
+  return pool.sort((a, b) => score(b) - score(a)).slice(0, n || 3).map(x => x.id);
+};
+
+/* ---------- targeted practice: weak signals → one session, each question with its reason ---------- */
+A.targeted = (n) => {
+  n = n || 10;
+  const now = Date.now(), pick = [], why = {};
+  const latest = {}; E.S.attempts.forEach(a => { if (E.QMAP[a.q]) latest[a.q] = a; });
+  const recentQ = new Set(E.S.attempts.filter(a => now - a.t < 2 * DAY).map(a => a.q));
+  const ex = (E.examDates ? E.examDates() : [])[0];
+  const focus = (q) => ex && ex.days <= 90 && q.div === ex.div ? 1 : 0;
+  const ok = (q) => q && !q.case && q.type !== "order" && q.type !== "match";
+  const add = (id, reason) => { const q = E.QMAP[id]; if (!ok(q) || pick.includes(id) || pick.length >= n) return false; pick.push(id); why[id] = reason; return true; };
+  // a question answered in the last two days is swapped for a different one on the same objective
+  const addFresh = (id, reason) => { if (!recentQ.has(id)) return add(id, reason); const alt = A.similar(E.QMAP[id], 4).find(x => !recentQ.has(x) && !pick.includes(x)); return alt ? add(alt, reason + " (a different question on the same objective)") : false; };
+  const wrong = Object.values(latest).filter(a => !a.ok).map(a => ({ a, q: E.QMAP[a.q] }));
+  // 1 confident and wrong: likely misconceptions
+  wrong.filter(x => x.a.c === 3 || x.a.mk === "concept" || x.a.mk === "repeat").sort((x, y) => focus(y.q) - focus(x.q)).slice(0, Math.ceil(n * 0.3)).forEach(x => addFresh(x.q.id, "Likely misconception: you were sure but wrong"));
+  // 2 other wrong answers
+  wrong.sort((x, y) => focus(y.q) - focus(x.q) || y.a.t - x.a.t).slice(0, Math.ceil(n * 0.3)).forEach(x => addFresh(x.q.id, "You answered this incorrectly last time"));
+  // 3 correct but guessing
+  Object.values(latest).filter(a => a.ok && a.c === 1).slice(-3).forEach(a => addFresh(a.q, "Correct last time, but you were guessing"));
+  // 4 due for spaced review
+  E.dueIds().slice(0, Math.ceil(n * 0.2)).forEach(id => add(id, "Due for spaced review"));
+  // 5 flagged
+  Object.keys(E.S.flags || {}).filter(k => E.S.flags[k]).slice(0, 2).forEach(id => addFresh(id, "You flagged this question"));
+  // 6 objectives with too little evidence: unseen questions, nearest exam's division first
+  if (R && pick.length < n) {
+    const thin = Object.keys(ARE.OBJ).filter(k => ["none", "thin"].includes(R.obj(k).status) && (E.objQAll[k] || []).length).sort((a, b) => (ex && ARE.OBJ[b].div === ex.div) - (ex && ARE.OBJ[a].div === ex.div) || ARE.OBJ[b].w - ARE.OBJ[a].w);
+    const seen = new Set(Object.keys(latest));
+    for (const k of thin) { if (pick.length >= n) break; const id = (E.objQAll[k] || []).find(x => !seen.has(x) && ok(E.QMAP[x]) && !pick.includes(x)); if (id) add(id, "Not enough evidence yet on " + ARE.DIV[ARE.OBJ[k].div].code + " " + ARE.OBJ[k].code); }
+  }
+  return { ids: pick, why };
+};
+A.targetedSummary = () => { const t = A.targeted(10); const c = {}; Object.values(t.why).forEach(r => { const k = r.replace(/ \(.*\)$/, "").replace(/ on [A-Za-z]+ [\d.]+$/, ""); c[k] = (c[k] || 0) + 1; }); return { n: t.ids.length, c }; };
+
+/* ---------- session analysis for the results screen ---------- */
+A.analysis = (s) => {
+  const rows = s.qids.map(id => { const q = E.QMAP[id]; return { id, q, ok: E.grade(q, s.resp[id]), conf: (s.conf || {})[id] || 0, as: (s.assist || {})[id] || null, lv: R ? R.level(q) : "recall", flag: !!(E.S.flags || {})[id] }; });
+  const LV = { recall: "Level 1 · recall", apply: "Level 2 · application", analyze: "Level 3 · analysis", judge: "Level 3 · judgment" };
+  const byLv = {}; rows.forEach(r => { const k = LV[r.lv]; byLv[k] = byLv[k] || [0, 0]; byLv[k][0]++; if (r.ok) byLv[k][1]++; });
+  const cell = (c, ok) => rows.filter(r => r.conf === c && r.ok === ok).length;
+  const anyConf = rows.some(r => r.conf);
+  const assisted = rows.filter(r => r.as).length, flagged = rows.filter(r => r.flag);
+  const conceptsToReview = Array.from(new Set(rows.filter(r => !r.ok || (r.ok && r.conf === 1)).map(r => r.q.obj)));
+  const pc = (a, b) => b ? Math.round(a / b * 100) + "%" : "—";
+  return `<section class="panel stack sess-an"><h2>Session analysis</h2>
+<div class="grid g2" style="gap:var(--s4)">
+<div><span class="eyebrow">By cognitive demand</span><table class="tbl"><tbody>${Object.entries(byLv).map(([k, [n, ok]]) => `<tr><td>${k}</td><td class="mono">${ok}/${n}</td><td class="mono">${pc(ok, n)}</td></tr>`).join("")}</tbody></table></div>
+<div><span class="eyebrow">Confidence vs. correctness</span>${anyConf ? `<table class="tbl conf-grid"><thead><tr><th></th><th>Correct</th><th>Incorrect</th></tr></thead><tbody>
+<tr><th scope="row">Very sure</th><td>${cell(3, true)} <small class="muted">solid</small></td><td class="${cell(3, false) ? "bad" : ""}">${cell(3, false)} <small class="muted">likely misconception</small></td></tr>
+<tr><th scope="row">Somewhat sure</th><td>${cell(2, true)}</td><td>${cell(2, false)}</td></tr>
+<tr><th scope="row">Guessing</th><td>${cell(1, true)} <small class="muted">lucky? review</small></td><td>${cell(1, false)} <small class="muted">needs teaching</small></td></tr></tbody></table>
+<p class="muted" style="font-size:var(--t-xs);margin:4px 0 0">Confidence never changes your score. ${rows.filter(r => !r.conf).length ? rows.filter(r => !r.conf).length + " answer(s) had no confidence marked." : ""}</p>` : `<p class="muted" style="font-size:var(--t-sm)">You didn't mark confidence this time. Marking it before answering helps separate guesses from understanding.</p>`}</div></div>
+<p style="font-size:var(--t-sm);margin:0">${assisted ? `<b>${assisted}</b> answer${assisted === 1 ? " was" : "s were"} given with help (hint, worked solution, tutor or retry). ${assisted === 1 ? "It's" : "They're"} saved in your history but don't count toward competency. ` : "All answers were independent. "}${flagged.length ? `<b>${flagged.length}</b> flagged: ${flagged.map(r => `<span class="chip code">${H.objLabel(r.q.obj)}</span>`).join(" ")}` : ""}</p>
+${conceptsToReview.length ? `<div><span class="eyebrow">Concepts to review</span><div class="list">${conceptsToReview.slice(0, 6).map(k => { const lid = (E.objLessons[k] || [])[0]; return `<div class="row between" style="flex-wrap:nowrap;gap:8px"><span style="min-width:0"><span class="chip code">${H.objLabel(k)}</span> ${esc(ARE.OBJ[k].title)}</span><span class="row" style="flex-wrap:nowrap">${lid ? `<a class="btn small ghost" href="#lesson-${lid}">Lesson</a>` : ""}<button class="btn small" data-act="quiz" data-obj="${k}">Practice</button></span></div>`; }).join("")}</div></div>` : ""}
+<div class="row"><span class="eyebrow" style="width:100%">Recommended next</span><button class="btn primary" data-act="targeted">Targeted practice</button>${s.qids.some(id => !E.grade(E.QMAP[id], s.resp[id])) ? `<button class="btn" data-act="practicemissed">Retry the missed questions</button>` : ""}<a class="btn ghost" href="#today">Today's plan</a></div></section>`;
+};
+
+/* ---------- actions ---------- */
+Object.assign(ARE.ACTS, {
+  mk: (t) => { A.setMistake(t.dataset.id, t.dataset.k); H.rerender(); },
+  similar: (t) => { const q = E.QMAP[t.dataset.id]; const ids = A.similar(q, 3); if (!ids.length) { H.toast("No other questions on this objective yet."); return; } H.startSession({ qids: ids, mode: "practice", title: "Similar questions · " + H.objLabel(q.obj) }); },
+  targeted: () => { const t = A.targeted(10); if (!t.ids.length) { H.toast("Nothing to target yet. Answer some questions first."); return; } H.startSession({ qids: t.ids, mode: "practice", title: "Targeted practice", why: t.why }); },
+  qhint: () => { const s = H.session(); const id = s.qids[s.i], q = E.QMAP[id]; s.assist = s.assist || {}; s.assist[id] = s.assist[id] || "hint"; s.hint = s.hint || {}; s.hint[id] = 1;
+    if (!q.hint && (q.type === "mc" || q.type === "ms") && Array.isArray(q.opts)) { const keys = Array.isArray(q.ans) ? q.ans : [q.ans]; s.strike = s.strike || {}; const cur = s.strike[id] = s.strike[id] || []; const w = q.opts.map((_, i) => i).filter(i => !keys.includes(i) && !cur.includes(i)); if (w.length > 1) cur.push(w[Math.floor(Math.random() * w.length)]); }
+    E.saveSession(s); H.rerender(); },
+  qsteps: () => { const s = H.session(); const id = s.qids[s.i]; s.assist = s.assist || {}; s.assist[id] = s.assist[id] || "solution"; s.showSteps = s.showSteps || {}; s.showSteps[id] = 1; E.saveSession(s); H.rerender(); },
+  qretry: () => { const s = H.session(); const id = s.qids[s.i]; s.assist = s.assist || {}; s.assist[id] = "retry"; delete s.checked[id]; delete s.resp[id]; if (s.strike) delete s.strike[id]; E.saveSession(s); H.rerender(); }
+});
+
+/* hint / worked-solution controls shown before answering in learning practice */
+A.helpRow = (q, s) => {
+  const id = q.id, used = (s.assist || {})[id];
+  const hint = (s.hint || {})[id] ? (q.hint ? `<div class="q-hint"><b>Hint:</b> ${q.hint}</div>` : `<div class="q-hint">One wrong answer has been struck out.</div>`) : "";
+  const steps = (s.showSteps || {})[id] && q.steps ? `<div class="q-steps"><b>Worked solution</b><ol>${q.steps.map(x => `<li>${x}</li>`).join("")}</ol></div>` : "";
+  const canHint = q.hint || q.type === "mc" || q.type === "ms";
+  return `${hint}${steps}<div class="help-row">${canHint && !(s.hint || {})[id] ? `<button class="btn small ghost" data-act="qhint">Hint</button>` : ""}${q.steps && !(s.showSteps || {})[id] ? `<button class="btn small ghost" data-act="qsteps">Show worked solution</button>` : ""}<span class="muted">${used ? "Help used: this answer won't count toward competency." : "Help is available, but answers given with help don't count toward competency."}</span></div>`;
+};
+/* extra explanation blocks for questions with the extended schema */
+A.explainPlus = (q) => {
+  const out = [];
+  if (q.steps && q.steps.length) out.push(`<div class="fb-steps"><span class="eyebrow">Calculation, step by step</span><ol>${q.steps.map(x => `<li>${x}</li>`).join("")}</ol></div>`);
+  if (q.principle) out.push(`<div class="fb-prin"><span class="eyebrow">Underlying principle</span><p>${q.principle}</p></div>`);
+  if ((q.misc || []).length) out.push(`<div class="fb-misc"><span class="eyebrow">Common misconception${q.misc.length > 1 ? "s" : ""} this targets</span><ul>${q.misc.map(m => `<li>${m}</li>`).join("")}</ul></div>`);
+  if ((q.obj2 || []).length) out.push(`<p class="muted" style="font-size:var(--t-sm);margin:0">Also relates to: ${q.obj2.filter(k => ARE.OBJ[k]).map(k => `<span class="chip code">${H.objLabel(k)}</span>`).join(" ")} <span class="muted">(evidence is recorded on the primary objective)</span></p>`);
+  if (q.verify) out.push(`<p class="muted" style="font-size:var(--t-xs);margin:0">Content status: ${esc(A.VS[q.verify.s] || q.verify.s)}${q.verify.d ? " · " + esc(q.verify.d) : ""}${q.verify.note ? " · " + esc(q.verify.note) : ""}</p>`);
+  return out.join("");
+};
+A.VS = { source: "Verified against the cited source", internal: "Internally reviewed (logic, arithmetic, objective fit); references not checked against the source documents", unreviewed: "Not yet reviewed", flagged: "Flagged for technical review" };
+/* ---------- question bank report (content administration; Settings → Content quality) ---------- */
+A.lv = (q) => q.lvl || (R ? ({ recall: 1, apply: 2, analyze: 3, judge: 3 })[R.level(q)] : 1);
+A.vs = (q) => (q.verify && q.verify.s) || "unreviewed";
+A.complete = (q) => { const ex = strip(q.explain).length >= 60; if ((q.type === "mc" || q.type === "ms") && Array.isArray(q.opts)) return ex && Array.isArray(q.why) && q.why.length === q.opts.length && q.why.every(w => strip(w).length > 0); return ex; };
+A.bankReport = () => {
+  const UI = H.UI, f = UI.qbf = UI.qbf || { div: "", obj: "", lvl: "", vs: "" };
+  const QA = ARE.QA, all = QA.all(), S = QA.summary();
+  const dup = new Set(S.findings.filter(x => x.check === "duplicate").map(x => x.id));
+  const review = new Set(S.findings.filter(x => x.sev === "high" || x.sev === "medium").map(x => x.id));
+  const qs = all.filter(q => (!f.div || q.div === f.div) && (!f.obj || q.obj === f.obj) && (!f.lvl || String(A.lv(q)) === f.lvl) && (!f.vs || A.vs(q) === f.vs));
+  const cnt = (arr, fn) => { const c = {}; arr.forEach(x => { const k = fn(x); c[k] = (c[k] || 0) + 1; }); return c; };
+  const lvC = cnt(qs, A.lv), fmtC = cnt(qs, q => q.case ? "Case study item" : (q.fmt || q.type)), vsC = cnt(qs, A.vs);
+  const objs = Object.values(ARE.OBJ).filter(o => (!f.div || o.div === f.div) && (!f.obj || o.key === f.obj));
+  const objRows = objs.map(o => { const list = all.filter(q => q.obj === o.key); const hi = list.filter(q => A.lv(q) >= 2).length; return { o, n: list.length, hi, l3: list.filter(q => A.lv(q) === 3).length, thin: list.length < 6 || hi < 2 }; });
+  const missingMap = all.filter(q => !ARE.OBJ[q.obj] || ARE.OBJ[q.obj].div !== q.div);
+  const bar = (n, tot) => `<span class="qb-bar"><i style="width:${tot ? Math.round(n / tot * 100) : 0}%"></i></span>`;
+  const sel = (id, opts, cur, label) => `<label class="f"><span>${label}</span><select id="${id}"><option value="">All</option>${opts.map(([v, t]) => `<option value="${esc(v)}" ${cur === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+  const T = qs.length;
+  return `<section class="panel stack qbank" id="qbank"><h2>Question bank</h2>
+<p class="muted" style="font-size:var(--t-sm);margin:0">Counts come straight from the bank (${all.length} questions including case-study items). Coverage thresholds are this app's own working rule: an objective is flagged when it has fewer than 6 questions or fewer than 2 above Level 1.</p>
+<div class="row qb-f">${sel("qbDiv", ARE.DIVISIONS.map(d => [d.id, d.code + " " + d.name]), f.div, "Division")}${sel("qbObj", Object.values(ARE.OBJ).filter(o => !f.div || o.div === f.div).map(o => [o.key, ARE.DIV[o.div].code + " " + o.code + " " + o.title.slice(0, 48)]), f.obj, "Objective")}${sel("qbLvl", [["1", "Level 1 · recall"], ["2", "Level 2 · application"], ["3", "Level 3 · analysis/judgment"]], f.lvl, "Cognitive demand")}${sel("qbVs", Object.entries(A.VS).map(([k, t]) => [k, t.split(";")[0]]), f.vs, "Verification")}</div>
+<div class="kv qb-kpi"><div><b>${T}</b><span>questions shown</span></div><div><b>${qs.filter(A.complete).length}</b><span>complete explanations</span></div><div><b>${qs.filter(q => q.ref).length}</b><span>cite a reference</span></div><div><b>${qs.filter(q => A.vs(q) === "source").length}</b><span>verified against source</span></div><div><b>${qs.filter(q => review.has(q.id)).length}</b><span>need technical review</span></div><div><b>${qs.filter(q => dup.has(q.id)).length}</b><span>possible duplicates</span></div></div>
+<div class="grid g3" style="gap:var(--s4)">
+<div><span class="eyebrow">Cognitive demand</span><table class="tbl"><tbody>${[1, 2, 3].map(l => `<tr><td>Level ${l}</td><td class="mono">${lvC[l] || 0}</td><td>${bar(lvC[l] || 0, T)}</td></tr>`).join("")}</tbody></table></div>
+<div><span class="eyebrow">Format</span><table class="tbl"><tbody>${Object.entries(fmtC).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<tr><td>${esc(k)}</td><td class="mono">${n}</td></tr>`).join("")}</tbody></table></div>
+<div><span class="eyebrow">Verification status</span><table class="tbl"><tbody>${Object.keys(A.VS).map(k => `<tr><td title="${esc(A.VS[k])}">${esc(A.VS[k].split(";")[0])}</td><td class="mono">${vsC[k] || 0}</td></tr>`).join("")}</tbody></table>
+<p class="muted" style="font-size:var(--t-xs);margin:4px 0 0">No question is marked verified against its source yet: that needs a person with the cited documents.</p></div></div>
+${!f.obj ? `<details ${f.div ? "open" : ""}><summary><b>Coverage by objective</b> · <span class="muted">${objRows.filter(r => r.thin).length} of ${objRows.length} flagged as insufficient</span></summary><div class="scroll"><table class="tbl"><thead><tr><th>Objective</th><th>Questions</th><th>Level 2+</th><th>Level 3</th><th></th></tr></thead><tbody>${objRows.sort((a, b) => a.n - b.n).map(r => `<tr><td><span class="chip code">${ARE.DIV[r.o.div].code} ${r.o.code}</span> ${esc(r.o.title)}</td><td class="mono">${r.n}</td><td class="mono">${r.hi}</td><td class="mono">${r.l3}</td><td>${r.thin ? `<span class="st-pill st-weak">insufficient</span>` : ""}</td></tr>`).join("")}</tbody></table></div></details>` : ""}
+${missingMap.length ? `<p><b>${missingMap.length}</b> questions have a missing or mismatched objective mapping: ${missingMap.slice(0, 12).map(q => `<span class="chip code">${esc(q.id)}</span>`).join(" ")}</p>` : `<p class="muted" style="font-size:var(--t-sm);margin:0">Every question maps to an objective in its own division.</p>`}
+<details><summary><b>Pilot set</b> · <span class="muted">${(ARE.PILOT || []).length} questions with the full Phase 3 schema</span></summary><div class="scroll"><table class="tbl"><thead><tr><th>Question</th><th>Level</th><th>Format</th><th>Section</th><th>Hint</th><th>Steps</th><th>Principle</th><th>Status</th></tr></thead><tbody>${(ARE.PILOT || []).map(id => { const q = E.QMAP[id]; if (!q) return ""; return `<tr><td class="mono">${esc(id)}</td><td>${A.lv(q)}</td><td>${esc(q.fmt || q.type)}</td><td>${esc(q.sec || "—")}</td><td>${q.hint ? "✓" : "—"}</td><td>${q.steps ? "✓" : "—"}</td><td>${q.principle ? "✓" : "—"}</td><td>${esc(A.vs(q))}</td></tr>`; }).join("")}</tbody></table></div></details></section>`;
+};
+document.addEventListener("change", (e) => {
+  const t = e.target, map = { qbDiv: "div", qbObj: "obj", qbLvl: "lvl", qbVs: "vs" }; if (!map[t.id]) return;
+  const f = H.UI.qbf = H.UI.qbf || {}; f[map[t.id]] = t.value; if (t.id === "qbDiv") f.obj = ""; H.rerender();
+});
+
 })();
 
 /* ============================================================
