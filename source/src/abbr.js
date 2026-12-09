@@ -289,6 +289,8 @@ function process(root) {
     if (!changed) return;
     out += esc(text.slice(last));
     const span = document.createElement("span"); span.innerHTML = out;
+    // inside flex or grid containers (chips, buttons) keep the text one item, or the container's gap splits it
+    if (/flex|grid/.test(getComputedStyle(par).display)) { span.className = "abx"; node.replaceWith(span); return; }
     const frag = document.createDocumentFragment(); while (span.firstChild) frag.appendChild(span.firstChild);
     node.replaceWith(frag);
   });

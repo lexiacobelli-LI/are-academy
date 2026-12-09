@@ -182,6 +182,8 @@ function afterRender(h) {
     big.addEventListener("pointerup", end); big.addEventListener("pointercancel", end); big.addEventListener("pointerleave", end); }
   const ti = $("#fcTypeIn"); if (ti) { ti.focus(); ti.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("[data-act=fctype]").click(); } }); }
   tocSecs = null; hideTerm();
+  if (h.startsWith("lesson-") && UI.pendingSec) setTimeout(goSec, 60);
+  if (h.startsWith("lesson-")) trackReading(h.slice(7));
   if (h.startsWith("lesson-")) { tocSecs = $$(".lesson-toc a[data-target]").map(a => ({ a, el: document.getElementById(a.dataset.target) })).filter(x => x.el); setTimeout(updateToc, 0);
     $$(".prose .term").forEach(t => { t.addEventListener("mouseenter", () => showTerm(t)); t.addEventListener("mouseleave", hideTerm); t.addEventListener("focus", () => showTerm(t)); t.addEventListener("blur", hideTerm); t.addEventListener("click", (e) => { e.stopPropagation(); termPop && !termPop.hidden && termPop.innerHTML.includes(esc(t.dataset.term)) ? hideTerm() : showTerm(t); }); });
     bindLessonInteractive(); if (!progBar) { progBar = document.createElement("div"); progBar.className = "readbar"; document.body.appendChild(progBar); } progBar.hidden = false; updateProgress(); }
@@ -251,6 +253,26 @@ function updateProgress() {
   progBar.style.width = (h > 0 ? Math.min(100, getScroll() / h * 100) : 100) + "%";
 }
 let tocSecs = null;
+/* reading position: remembered per lesson so the reader can resume, and kept apart from competency */
+let readHook = null;
+function trackReading(id) {
+  const sc = scroller() || window, st = E.S.lessons[id] = E.S.lessons[id] || { viewed: Date.now() };
+  if (readHook) readHook.t.removeEventListener("scroll", readHook.f);
+  let tm = null;
+  const f = () => { clearTimeout(tm); tm = setTimeout(() => {
+    if (location.hash !== "#lesson-" + id) return;
+    const art = $(".lesson-art"); if (!art) return;
+    const r = art.getBoundingClientRect(), vh = window.innerHeight;
+    const pct = Math.max(0, Math.min(1, (vh - r.top) / (r.height || 1)));
+    const heads = $$(".lesson-art h3[id], .lesson-art section.sec[id]").filter(x => x.getBoundingClientRect().top < vh * 0.35);
+    const cur = heads[heads.length - 1];
+    const title = cur ? (cur.tagName === "H3" ? cur.textContent.replace(/Save to notes|Saved/g, "").replace(/^\d+\s*/, "").trim() : (cur.querySelector("h2") || {}).textContent) : "";
+    const prev = st.pos || {};
+    st.pos = { sec: cur ? cur.id : prev.sec, title: title || prev.title, pct, max: Math.max(prev.max || 0, pct), t: Date.now() };
+    E.save();
+  }, 400); };
+  sc.addEventListener("scroll", f, { passive: true }); readHook = { t: sc, f };
+}
 function updateToc() {
   if (!tocSecs) return; const top = (scroller() ? scroller().getBoundingClientRect().top : 0) + 110;
   let cur = tocSecs[0]; tocSecs.forEach(x => { if (x.el.getBoundingClientRect().top <= top) cur = x; });
@@ -459,7 +481,7 @@ function reinforceRow(objs) {
 }
 function richBody(l) {
   // number the h3 sections and mark glossary terms (first use only) for hover/tap definitions
-  let n = 0; let html = String(l.body).replace(/<h3>/g, () => `<h3><span class="hn">${String(++n).padStart(2, "0")}</span>`);
+  let n = 0; let html = String(l.body).replace(/<h3([^>]*)>/g, (m, at) => `<h3${at}><span class="hn">${String(++n).padStart(2, "0")}</span>`);
   const terms = E.glossary.filter(g => g.term.length > 3).sort((a, b) => b.term.length - a.term.length).slice(0, 400);
   const used = new Set();
   html = html.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, text) => {
@@ -494,6 +516,44 @@ function recallSection(l) {
 <textarea data-note="explain:${l.id}" placeholder="Your explanation">${esc(E.S.notes["explain:" + l.id] || "")}</textarea>
 <div class="row"><button class="btn small" data-act="toc" data-target="s-takeaways">Compare with summary</button>${ARE.AI.active() ? `<button class="btn small" data-act="gradeexplain" data-id="${l.id}">Tutor: grade my explanation</button>` : ""}</div></div></details>`;
 }
+/* cognitive demand on a 3-level scale, from the readiness engine's question levels */
+function cogLevel(q) { const L = ARE.R.level(q); return L === "recall" ? "Level 1 · recall and comprehension" : L === "apply" ? "Level 2 · application" : "Level 3 · analysis and judgment"; }
+/* knowledge check: lessons marked "varied" draw a fresh set each attempt, one item per objective first,
+   at least two above recall level, avoiding questions answered in the last 14 days where possible */
+function checkSet(l) {
+  const fixed = (l.check || []).filter(q => E.QMAP[q]);
+  if (l.checkMode !== "varied") return fixed;
+  const pool = E.questions.filter(q => q.lesson === l.id && !q.case && !isDrill(q) && (q.type === "mc" || q.type === "ms" || q.type === "calc"));
+  if (pool.length < 6) return fixed;
+  const recent = new Set(E.S.attempts.filter(a => Date.now() - a.t < 14 * DAY).map(a => a.q));
+  const sh = E.shuffle(pool.slice()).sort((a, b) => recent.has(a.id) - recent.has(b.id));
+  const pick = [];
+  (l.obj || []).forEach(k => { const q = sh.find(x => x.obj === k && !pick.includes(x)); if (q) pick.push(q); });
+  const hi = (q) => ARE.R && ARE.R.level(q) !== "recall";
+  while (pick.filter(hi).length < 2) { const q = sh.find(x => hi(x) && !pick.includes(x)); if (!q) break; const lo = pick.findIndex(x => !hi(x)); if (pick.length >= 5 && lo >= 0) pick.splice(lo, 1); pick.push(q); }
+  sh.forEach(q => { if (pick.length < 5 && !pick.includes(q)) pick.push(q); });
+  return pick.slice(0, 5).map(q => q.id);
+}
+/* what this lesson has shown so far: reading, completion, initial comprehension, competency, retention */
+function lessonProgress(l, st) {
+  const read = st.pos ? Math.round((st.pos.max || st.pos.pct || 0) * 100) : 0;
+  const objs = (l.obj || []).map(k => ({ k, c: E.comp(k), e: ARE.R ? ARE.R.obj(k) : null }));
+  const prof = objs.filter(o => o.c.level >= 3).length, mast = objs.filter(o => o.c.level >= 4).length;
+  const row = (t, v, d) => `<div class="lp-row"><span class="lp-t">${t}</span><span class="lp-v">${v}</span><span class="lp-d muted">${d}</span></div>`;
+  return `<div class="panel lprog"><span class="eyebrow">Your progress in this lesson</span>
+${row("Engagement", read ? read + "% read" : st.viewed ? "Opened" : "Not started", "How far you've read. Reading builds familiarity, not competency.")}
+${row("Completion", st.done ? "Complete ✓" : "Not yet", "Pass the knowledge check (two-thirds correct) to complete the lesson.")}
+${row("Initial comprehension", st.check ? `${st.check.c} of ${st.check.n} on the last check` : "No check yet", "A short check shows first understanding. It doesn't prove mastery of an objective.")}
+${row("Demonstrated competency", `${prof} of ${objs.length} objectives Proficient or better`, "Comes from questions answered correctly across more than one day, including application questions.")}
+${row("Long-term retention", `${mast} of ${objs.length} Mastered`, "Needs correct answers again a week or more later.")}
+<div class="lp-objs">${objs.map(o => `<div class="row" style="gap:6px;flex-wrap:nowrap"><span class="chip code">${objLabel(o.k)}</span>${lvPill(o.c.level)}<span class="muted" style="font-size:var(--t-xs);min-width:0">${esc(ARE.OBJ[o.k].title)}</span></div>`).join("")}</div></div>`;
+}
+function goSec() {
+  const sec = UI.pendingSec; UI.pendingSec = null; if (!sec) return;
+  const el = document.getElementById(sec); if (!el) return;
+  const d = el.closest("details"); if (d) d.open = true;
+  el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.add("sec-flash"); setTimeout(() => el.classList.remove("sec-flash"), 1800);
+}
 function vLesson(id) {
   const l = E.LMAP[id], d = ARE.DIV[l.div], st = E.S.lessons[id] || {};
   const takeaways = (ARE.TAKEAWAYS[id] || l.takeaways || []);
@@ -516,10 +576,12 @@ function vLesson(id) {
 <details class="reinf-wrap"><summary class="muted">Repetitions toward each objective</summary>${reinforceRow(l.obj || [])}</details></div>
 <div class="tb-side"><div><small>Status</small>${lessonStatus(id)}${lastCheck ? `<small style="margin-top:8px">Last check</small><b>${lastCheck.c}/${lastCheck.n}</b>` : ""}</div><div><small>Sheet</small><b>${d.sheet}</b></div></div></div>
 <nav class="lesson-jump" aria-label="Jump to section">${tocLinks}</nav>
+${st.pos && st.pos.pct > 0.08 && st.pos.pct < 0.95 && st.pos.sec ? `<div class="resume-bar" role="note"><span>You stopped at <b>${esc(st.pos.title || "a section")}</b> (${Math.round(st.pos.pct * 100)}% through).</span><button class="btn small primary" data-act="gosec" data-lesson="${id}" data-sec="${esc(st.pos.sec)}">Resume reading</button></div>` : ""}
 <div class="lesson"><article class="stack lesson-art" style="min-width:0">
 <section class="sec" id="s-obj"><h2>Overview</h2>
 <div class="intro prose"><p>${esc(l.why)}</p></div>
-<div class="panel objbox"><span class="eyebrow">By the end of this lesson you can</span><ul>${l.objectives.map(o => `<li>${esc(o)}</li>`).join("")}</ul></div></section>
+<div class="panel objbox"><span class="eyebrow">By the end of this lesson you can</span><ul>${l.objectives.map(o => `<li>${esc(o)}</li>`).join("")}</ul></div>
+${lessonProgress(l, st)}</section>
 <section class="sec" id="s-content"><h2>Lesson</h2><div class="prose" id="lessonBody">${richBody({ ...l, body: l.body + deepSecs })}</div></section>
 ${l.diagram ? `<section class="sec" id="s-fig"><h2>Diagram ${hasTips ? "<small>Tap the underlined labels</small>" : ""}</h2><div class="figure lfig">${l.diagram}</div>${hasTips ? `<div class="tipbox" id="tipbox" aria-live="polite"><span class="muted">Tap any underlined label in the diagram to see what it is and why it matters.</span></div>` : ""}</section>` : ""}
 ${terms.length ? `<section class="sec" id="s-terms"><h2>Key terms <small>${terms.length}</small></h2><dl class="terms">${terms.slice(0, 5).map(g => `<div class="term-row"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join("")}</dl>${terms.length > 5 ? `<details class="fold"><summary>Show ${terms.length - 5} more term${terms.length - 5 === 1 ? "" : "s"}</summary><dl class="terms">${terms.slice(5).map(g => `<div class="term-row"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join("")}</dl></details>` : ""}<div class="row"><button class="btn small" data-act="fcdeck" data-lesson="${id}">Study these as flashcards</button></div></section>` : ""}
@@ -788,7 +850,7 @@ function feedback(q, r, s) {
   return `<div class="feedback ${ok ? "good" : "bad"}" role="status"><h3>${ok ? "✓ Correct" : "✕ Not quite"}</h3>${cal}
 <div class="fb-key"><span class="eyebrow">Key idea</span><p>${q.explain}</p></div>
 ${choices}
-<div class="fb-meta"><span class="eyebrow">What this tests</span><p><span class="chip code">${objLabel(q.obj)}</span> ${esc(ARE.OBJ[q.obj].title)}${ARE.R ? ` <span class="muted">· ${ARE.R.LEVELS[ARE.R.level(q)]}</span>` : ""}</p>${lesson ? `<a class="btn small" href="#lesson-${lesson.id}">Review the lesson: ${esc(lesson.title)}</a>` : ""}${q.ref ? `<p class="muted" style="font-size:var(--t-sm);margin-top:6px">Reference: ${refLink(q.ref)}</p>` : ""}${ARE.QA && ARE.QA.isCode(q) ? `<p class="muted" style="font-size:var(--t-sm);margin-top:4px">Code-dependent: the ARE uses the model edition cited; real projects follow the edition and amendments the jurisdiction adopts.</p>` : ""}</div>
+<div class="fb-meta"><span class="eyebrow">What this tests</span><p><span class="chip code">${objLabel(q.obj)}</span> ${esc(ARE.OBJ[q.obj].title)}</p>${ARE.R ? `<p class="muted" style="font-size:var(--t-sm);margin:2px 0 6px">Cognitive demand: <b>${cogLevel(q)}</b></p>` : ""}${lesson ? (q.sec && (ARE.LSEC || {})[lesson.id] && ARE.LSEC[lesson.id][q.sec] ? `<button class="btn small" data-act="gosec" data-lesson="${lesson.id}" data-sec="${esc(q.sec)}">Review this section: ${esc(ARE.LSEC[lesson.id][q.sec])}</button>` : `<a class="btn small" href="#lesson-${lesson.id}">Review the lesson: ${esc(lesson.title)}</a>`) : ""}${q.ref ? `<p class="muted" style="font-size:var(--t-sm);margin-top:6px">Reference: ${refLink(q.ref)}</p>` : ""}${ARE.QA && ARE.QA.isCode(q) ? `<p class="muted" style="font-size:var(--t-sm);margin-top:4px">Code-dependent: the ARE uses the model edition cited; real projects follow the edition and amendments the jurisdiction adopts.</p>` : ""}</div>
 <details class="elab"><summary>Think deeper: ${esc(elab)}</summary><textarea data-note="elab:${q.id}" placeholder="Write your explanation before moving on">${esc(E.S.notes["elab:" + q.id] || "")}</textarea></details>
 <div class="row fb-acts"><button class="btn small ghost" data-act="saveexpl" data-id="${q.id}">Save explanation to notes</button><button class="btn small ghost" data-act="tutor" data-m="${ok ? "why" : "simple"}">✦ Ask the tutor</button>${bmBtn("question", q.id, q.q.replace(/<[^>]+>/g, "").slice(0, 80))}</div></div>`;
 }
@@ -1231,7 +1293,8 @@ document.addEventListener("click", (e) => {
     case "review-flagged": startSession({ qids: Object.keys(E.S.flags).filter(k => E.S.flags[k] && E.QMAP[k] && !E.QMAP[k].case), mode: "review", title: "Flagged questions" }); break;
     case "qone": startSession({ qids: [t.dataset.id], mode: "practice", title: "Bookmarked question" }); break;
     case "qset": startSession({ qids: E.shuffle(t.dataset.ids.split(",")).slice(0, 25), mode: "practice", title: "Search results quiz" }); break;
-    case "check": { const l = E.LMAP[t.dataset.id]; startSession({ qids: l.check.filter(q => E.QMAP[q]), mode: "check", title: "Knowledge check: " + l.title, lessonId: l.id, div: l.div }); break; }
+    case "check": { const l = E.LMAP[t.dataset.id]; startSession({ qids: checkSet(l), mode: "check", title: "Knowledge check: " + l.title, lessonId: l.id, div: l.div }); break; }
+    case "gosec": { const id = t.dataset.lesson, sec = t.dataset.sec; UI.pendingSec = sec; if (location.hash !== "#lesson-" + id) location.hash = "#lesson-" + id; else goSec(); break; }
     case "build": {
       const div = $("#exDiv").value, obj = $("#exObj").value, n = Math.max(3, Math.min(100, +$("#exN").value || 10));
       UI.examN = n; UI.examTimed = $("#exTimed").checked;

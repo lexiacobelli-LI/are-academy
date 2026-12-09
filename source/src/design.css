@@ -675,3 +675,79 @@ body.exam-mode .rail-tutor, body.exam-mode .tb-tutor{display:none}
   .rtbl td, .rtbl th{padding:8px 6px}
 }
 .lfig .tip text.dg-ontint{fill:var(--accent-ink)}
+
+/* ---------- Phase 2 instructional components (ix.js) ---------- */
+.ix{margin:var(--s5) 0; padding:var(--s4); border:1px solid var(--line2); border-radius:var(--r-lg); background:var(--surface); display:grid; gap:var(--s3); font-family:var(--f-ui, inherit)}
+.ix .ix-head{display:grid; gap:2px} .ix .ix-head b{font-size:var(--t-lg); line-height:1.25}
+.ix p{margin:0}
+.prose h4{font-size:var(--t-md, 1.05rem); margin:var(--s4) 0 var(--s1); font-weight:700}
+.prose h3[id]{scroll-margin-top:90px}
+/* relations */
+.rx-tabs{display:flex; flex-wrap:wrap; gap:6px}
+.rx-layers{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:var(--t-sm)}
+.rx-l{display:inline-flex; align-items:center; gap:6px; cursor:pointer}
+.rx-l-price{color:var(--terra)} .rx-l-design{color:var(--accent)}
+.rx-fig{border:1px solid var(--line); border-radius:var(--r); background:var(--bg); padding:6px; overflow-x:auto}
+.rx-svg{display:block; width:100%; min-width:520px; height:auto; font:500 13px/1 var(--f-mono)}
+.rx-n rect{fill:var(--surface); stroke:var(--ink); stroke-width:1.2}
+.rx-n.main rect{fill:var(--accent); stroke:var(--accent)} .rx-n.main > text{fill:var(--accent-ink)}
+.rx-n.opt rect{stroke-dasharray:5 4}
+.rx-n text{fill:var(--ink)} .rx-n .rx-sub{font-size:10.5px; fill:var(--muted)} .rx-n.main .rx-sub{fill:var(--accent-ink)}
+.rx-n, .rx-e{cursor:pointer; outline:none}
+.rx-n:focus-visible rect, .rx-n.on rect{stroke:var(--terra); stroke-width:2.5}
+.rx-n.has-price rect{stroke:var(--terra); stroke-width:2.5}
+.rx-n.has-design:not(.has-price) rect{stroke:var(--accent); stroke-width:2.5}
+.rx-tag rect{stroke:none} .rx-tag text{font-size:10.5px; font-weight:700}
+.rx-tag.price rect{fill:var(--terra)} .rx-tag.price text{fill:#fff}
+.rx-tag.design rect{fill:var(--accent)} .rx-tag.design text{fill:var(--accent-ink)}
+.rx-e .rx-hit{stroke:transparent; stroke-width:16}
+.rx-e .rx-ln{stroke:var(--ink); stroke-width:1.8}
+.rx-e.rx-advice .rx-ln{stroke:var(--muted); stroke-dasharray:6 5; stroke-width:1.5}
+.rx-e:focus-visible .rx-ln, .rx-e.on .rx-ln{stroke:var(--terra); stroke-width:3}
+.rx-lb{fill:var(--bg); stroke:var(--line2)} .rx-lt{font-size:10.5px; fill:var(--ink2, var(--ink))}
+.rx-info{min-height:3.2em; padding:10px 12px; border-left:3px solid var(--accent); background:var(--accent-soft, var(--bg)); border-radius:0 var(--r) var(--r) 0; font-size:var(--t-sm)}
+.rx-info p{margin:4px 0 0}
+.rx-words p{font-size:var(--t-sm); margin-top:4px}
+/* decision */
+.dx-prompt{font-size:var(--t-md, 1rem); line-height:1.55}
+.dx-opts{display:grid; gap:8px}
+.dx-o{display:flex; gap:10px; align-items:flex-start; text-align:left; padding:10px 12px; border:1px solid var(--line2); border-radius:var(--r); background:var(--bg); color:var(--ink); font:inherit; font-size:var(--t-sm); cursor:pointer}
+.dx-o:hover:not([aria-disabled]){border-color:var(--accent)}
+.dx-o[aria-disabled]{cursor:default}
+.dx-k{font:700 .8rem/1.5 var(--f-mono); color:var(--muted); flex:none}
+.dx-o.best{border-color:var(--ok); background:var(--ok-soft)} .dx-o.miss{border-color:var(--terra); background:var(--terra-soft)}
+.dx-fb{padding:10px 12px; border-radius:var(--r); font-size:var(--t-sm)} .dx-fb.good{background:var(--ok-soft)} .dx-fb.bad{background:var(--terra-soft)}
+.dx-all summary{cursor:pointer; color:var(--accent); font-size:var(--t-sm)} .dx-all ul{margin:8px 0 0; padding-left:18px; font-size:var(--t-sm); display:grid; gap:6px}
+.dx-take{font-size:var(--t-sm)}
+/* steps */
+.st-list{margin:0; padding-left:22px; display:grid; gap:10px} .st-list li div{font-size:var(--t-sm); margin-top:2px}
+.st-res{padding:8px 12px; background:var(--accent-soft, var(--bg)); border-radius:var(--r); font-size:var(--t-sm)}
+/* calc */
+.cx-in{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:6px 18px}
+.cx-tbl th[scope=row]{font-weight:500; text-align:left} .cx-tbl td{text-align:right; white-space:nowrap} .cx-tbl thead th{font-size:var(--t-xs)}
+.cx-tbl td.neg{color:var(--terra); font-weight:700}
+.cx-note{font-size:var(--t-sm)}
+/* tables that become cards on phones */
+@media (max-width:700px){
+  .tbl.stack-sm thead{display:none}
+  .tbl.stack-sm, .tbl.stack-sm tbody, .tbl.stack-sm tr, .tbl.stack-sm td{display:block; width:100%}
+  .tbl.stack-sm tr{border:1px solid var(--line); border-radius:var(--r); margin-bottom:10px; padding:6px 10px; background:var(--surface)}
+  .tbl.stack-sm td{border:0; padding:4px 0; display:grid; grid-template-columns:42% 1fr; gap:8px}
+  .tbl.stack-sm td::before{content:attr(data-label); font:600 .72rem/1.4 var(--f-mono); letter-spacing:.04em; text-transform:uppercase; color:var(--muted)}
+  .tbl.stack-sm td:first-child{grid-template-columns:1fr; font-size:1.02rem} .tbl.stack-sm td:first-child::before{display:none}
+  .ix{padding:var(--s3)}
+}
+/* lesson progress, resume, Canadian notes */
+.lprog{display:grid; gap:6px; margin-top:var(--s3)}
+.lp-row{display:grid; grid-template-columns:170px 190px minmax(0,1fr); gap:10px; align-items:baseline; padding:6px 0; border-bottom:1px solid var(--line); font-size:var(--t-sm)}
+.lp-t{font-weight:600} .lp-v{font-family:var(--f-mono); font-size:.85rem} .lp-d{font-size:var(--t-xs)}
+.lp-objs{display:grid; gap:6px; margin-top:6px}
+@media (max-width:820px){ .lp-row{grid-template-columns:1fr auto} .lp-d{grid-column:1 / -1} }
+.resume-bar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin:var(--s3) 0; padding:10px 14px; border:1px solid var(--accent-line, var(--line2)); background:var(--accent-soft, var(--surface)); border-radius:var(--r); font-size:var(--t-sm)}
+.canada-note{border-left:3px solid var(--terra); margin-top:var(--s3)} .canada-note p{margin:6px 0 0; font-size:var(--t-sm)}
+.sec-flash{animation:secflash 1.8s ease}
+@keyframes secflash{0%,40%{background:var(--accent-soft, #e6f0f1)}100%{background:transparent}}
+.ix{grid-template-columns:minmax(0,1fr); font-family:var(--f-body)} .ix > *{min-width:0}
+.abx{display:inline}
+.rx-hint{display:none; font-size:var(--t-xs); margin:0}
+@media (max-width:600px){ .rx-svg{min-width:430px; font-size:14px} .rx-hint{display:block} }
