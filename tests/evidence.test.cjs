@@ -1,0 +1,26 @@
+// Run: node --test tests/evidence.test.cjs
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const path=require('node:path');
+const src=n=>fs.readFileSync(path.join(__dirname,'../source/src',n),'utf8');
+test('all source modules parse',()=>{
+ for(const f of fs.readdirSync(path.join(__dirname,'../source/src')).filter(f=>f.endsWith('.js'))) new vm.Script(src(f),{filename:f});
+});
+test('sync round trip retains evidence and accepts legacy records',()=>{
+ const s=src('engine.js');
+ const c=vm.createContext({});
+ vm.runInContext(s.slice(s.indexOf('function compactAttempts'),s.indexOf('const DOCS ='))+';this.round=a=>expandAttempts(JSON.parse(JSON.stringify(compactAttempts(a))));this.expand=expandAttempts;',c);
+ const a={q:'q1',ok:true,d:2,t:123,m:'practice',as:'tutor',dup:1,n:2,seen:true,lv:2,cn:['fee']};
+ assert.deepEqual(JSON.parse(JSON.stringify(c.round([a]))),[a]);
+ assert.equal(c.expand([['q1',1,2,123,'q',0,-1,0,0]])[0].ok,true);
+});
+test('retrieval prioritizes matching lesson and bounds context',()=>{
+ const s=src('ai.js');
+ const c=vm.createContext({AI:{},E:{QMAP:{},lessons:[{id:'a',title:'Fee proposals',summary:'Billing',body:'x'.repeat(5000),obj:['pcm-1'],refs:[{t:'Handbook'}]},{id:'b',title:'Roof',summary:'Roof',body:'Roof'}]},strip:s=>String(s)});
+ vm.runInContext(s.slice(s.indexOf('AI.retrieve ='),s.indexOf('AI.RULES =')),c);
+ const r=c.AI.retrieve('fee proposals',{});
+ assert.equal(r[0].id,'a');assert.ok(r[0].excerpt.length<=3500);
+ assert.equal(c.AI.retrieve('unmatchedxyz',{}).length,0);
+});
