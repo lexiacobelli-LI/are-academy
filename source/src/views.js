@@ -73,12 +73,12 @@ function shell() {
   <aside class="rail" id="rail" aria-label="Main navigation">
     <div class="rail-head"><a class="brand" href="#dashboard" aria-label="ARE Academy home"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-t"><b>ARE Academy</b><small>ARE 5.0 study</small></span></a>
       <button class="icon-btn rail-toggle" id="railToggle" aria-label="${railPref.mini ? "Expand" : "Collapse"} sidebar" aria-expanded="${!railPref.mini}">${icon("collapse")}</button></div>
-    <div class="rail-search"><div class="searchbox">${icon("search")}<input id="gsearch" type="search" placeholder="Search" aria-label="Search lessons, terms and questions"></div></div>
+    <div class="rail-search"><div class="searchbox">${icon("search")}<input id="gsearch" type="search" placeholder="Search" aria-label="Search lessons, terms and questions"></div><button class="rail-tutor" data-tutor-open aria-label="Open AI tutor"><span aria-hidden="true">✦</span><span class="rt-t">AI Tutor</span></button></div>
     <nav class="nav" id="nav">${NAVG.map(([g, items], gi) => g ? `<div class="ngroup ${railPref.closed[g] ? "closed" : ""}" data-g="${g}"><button class="ng-h" data-ng="${g}" aria-expanded="${!railPref.closed[g]}"><span>${g}</span>${icon("chev")}</button><div class="ng-items">${items.map(([k, l]) => navLink(k, l)).join("")}</div></div>` : `<div class="ngroup top">${items.map(([k, l]) => navLink(k, l)).join("")}</div>`).join("")}</nav>
     <div class="rail-foot">${navLink("settings", "Settings")}${navLink("data", "Backup & data")}<div class="sync" id="sync"><i></i><span>Saved on this device</span></div></div>
   </aside>
   <div class="content" id="scroller">
-    <header class="topbar"><a class="brand" href="#dashboard"><span class="brand-mark" aria-hidden="true">A</span><b>ARE Academy</b></a><span class="tb-title" id="tbTitle"></span><a class="icon-btn" href="#search" aria-label="Search">${icon("search")}</a></header>
+    <header class="topbar"><a class="brand" href="#dashboard"><span class="brand-mark" aria-hidden="true">A</span><b>ARE Academy</b></a><span class="tb-title" id="tbTitle"></span><button class="icon-btn tb-tutor" data-tutor-open aria-label="Open AI tutor"><span aria-hidden="true">✦</span></button><a class="icon-btn" href="#search" aria-label="Search">${icon("search")}</a></header>
     <div class="savebar" id="saveBar" role="alert" hidden></div>
     <main class="main" id="main" tabindex="-1"></main>
   </div>
@@ -322,44 +322,70 @@ function ring(v, label) {
 function vDashboard() {
   const L = ARE.L, ov = E.overall(), recs = E.recommend(), top = recs[0];
   const st = L.streak(), plan = L.todayPlan(), pdone = plan ? plan.steps.filter(x => x.done).length : 0;
-  const due = E.dueIds().length + fcDue().length, notes = L.activeNotes();
-  const P = E.S.planner, dte = P.examDate ? Math.ceil((new Date(P.examDate + "T00:00") - Date.now()) / DAY) : null;
+  const dueQ = E.dueIds().length, dueF = fcDue().length, notes = L.activeNotes();
+  const exd = E.examDates(), nx = exd[0];
   const all = Object.keys(ARE.OBJ).map(k => E.comp(k)); const dist = [0, 0, 0, 0, 0]; all.forEach(c => dist[c.level]++);
   const exams = E.S.results.filter(r => r.mode === "exam" || r.mode === "case" || r.mode === "official" || r.form).slice(-8);
-  const weakObjs = all.filter(c => c.n >= 3 && (c.outstanding > 0 || c.score < 0.6)).sort((x, y) => x.score - y.score);
-  const reviewList = notes.slice(0, 5).map(n => ({ k: n.obj, href: "#note-" + n.obj, why: "Learning note" })).concat(weakObjs.filter(c => !notes.some(n => n.obj === c.key)).slice(0, 5 - Math.min(5, notes.length)).map(c => { const lid = (E.objLessons[c.key] || [])[0]; return { k: c.key, href: lid ? "#lesson-" + lid : "#div-" + ARE.OBJ[c.key].div, why: pct(c.score) + (lid ? " · review lesson" : "") }; }));
+  const weakObjs = all.filter(c => c.level === 2).sort((x, y) => (x.score || 0) - (y.score || 0));
+  const reviewList = notes.slice(0, 4).map(n => ({ k: n.obj, href: "#note-" + n.obj, why: "Learning note" })).concat(weakObjs.filter(c => !notes.some(n => n.obj === c.key)).slice(0, 4 - Math.min(4, notes.length)).map(c => { const lid = (E.objLessons[c.key] || [])[0]; return { k: c.key, href: lid ? "#lesson-" + lid : "#div-" + ARE.OBJ[c.key].div, why: "Developing · " + pct(c.score) }; }));
   const lvCol = ["var(--l0)", "var(--l1)", "var(--l2)", "var(--l3)", "var(--l4)"];
   const g = new Date().getHours(), hello = g < 12 ? "Good morning" : g < 18 ? "Good afternoon" : "Good evening";
+  // four separate measures
+  const lDone = E.lessons.filter(l => E.S.lessons[l.id] && E.S.lessons[l.id].done).length;
+  const intro = all.filter(c => c.level >= 1).length;
+  const comp = ARE.DIVISIONS.reduce((s, d) => { let w = 0, v = 0; d.objectives.forEach(o => { w += o.w; if (E.comp(o.key).level >= 3) v += o.w; }); return s + (w ? v / w : 0); }, 0) / ARE.DIVISIONS.length;
+  const kpi = (v, label, sub, href) => `<a class="pm" href="${href}"><b>${v}</b><span>${label}</span><small>${sub}</small></a>`;
+  // the next session card
+  let next;
+  if (plan && !plan.finished) {
+    const i = plan.steps.findIndex(x => !x.done), s = plan.steps[i];
+    next = `<span class="eyebrow">Today's session · ${pdone} of ${plan.steps.length} done</span><h2 id="nbsH">Next: ${esc(s.t)}</h2><p class="why">${esc(s.d)}</p>
+    <div class="planbar">${bar(pdone / plan.steps.length, "var(--ok)")}</div>
+    <div class="row"><button class="btn primary" data-act="planstep" data-i="${i}">Continue</button><a class="btn ghost" href="#today">See the whole plan</a></div>`;
+  } else {
+    const miss = E.missedIds(q => !q.case).length, nl = E.lessons.find(l => !(E.S.lessons[l.id] && E.S.lessons[l.id].done) && (!nx || l.div === nx.div)) || E.lessons.find(l => !(E.S.lessons[l.id] && E.S.lessons[l.id].done));
+    const parts = [miss ? `${miss} missed question${miss === 1 ? "" : "s"}` : "", nl ? `the lesson “${nl.title}”` : "", dueQ ? `${dueQ} review${dueQ === 1 ? "" : "s"} due` : ""].filter(Boolean);
+    next = `<span class="eyebrow">${plan && plan.finished ? "Today's session is done ✓ · go again?" : "Recommended next"}</span><h2 id="nbsH">${plan && plan.finished ? "Another short session" : "Start today's study session"}</h2>
+    <p class="why">A guided session built from your record${parts.length ? ": " + esc(parts.join(", ")) : ""}${nx ? `, weighted toward ${ARE.DIV[nx.div].code}` : ""}. Pick the time you have.</p>
+    <div class="row tchips">${[15, 30, 45, 60].map(m => `<button class="btn ${m === 30 ? "primary" : ""}" data-act="dashplan" data-m="${m}">${m} min</button>`).join("")}</div>
+    ${top ? `<p class="muted" style="font-size:var(--t-xs);margin:0">Or just: <button class="linkbtn" ${actAttrs(top.act)}>${esc(top.title)}</button></p>` : ""}`;
+  }
   return `
 <header class="phead"><div class="stack"><span class="eyebrow">${new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</span><h1>${hello}</h1></div>
-${dte !== null && dte >= 0 ? `<a class="chip code" href="#planner">${dte} day${dte === 1 ? "" : "s"} to ${P.divs.map(divCode).join(", ") || "your exam"}</a>` : `<a class="btn small" href="#planner">Set an exam date</a>`}</header>
+${nx ? `<a class="chip code" href="#planner">${nx.days} day${nx.days === 1 ? "" : "s"} to ${ARE.DIV[nx.div].code}</a>` : `<a class="btn small" href="#planner">Set exam dates</a>`}</header>
 
 <div class="dash">
-<section class="panel d-hero" aria-labelledby="nbsH">${ring(ov.readiness, "Evidence")}
-  <div class="stack" style="gap:10px"><span class="eyebrow">Next best study activity</span><h2 id="nbsH">${esc(top.title)}</h2><p class="why">${esc(top.why)}</p>
-  <div class="row"><button class="btn primary" ${actAttrs(top.act)}>Start now</button>${recs[1] ? `<button class="btn ghost alt-btn" ${actAttrs(recs[1].act)} title="${esc(recs[1].why)}">or ${esc(recs[1].title.replace(/^Start /, "").length > 44 ? recs[1].title.replace(/^Start /, "").slice(0, 42) + "…" : recs[1].title.replace(/^Start /, ""))}</button>` : ""}</div>
-  <div class="muted" style="font-size:var(--t-xs)">${ov.n} answers · ${pct(ov.acc)} accuracy · evidence of what your answers show, weighted by NCARB objective share · <a href="#readiness">readiness report</a></div></div></section>
+<section class="panel d-next" aria-labelledby="nbsH"><div class="stack" style="gap:10px">${next}</div></section>
 
-<div class="d-side">
-  <a class="d-stat streak" href="#analytics"><span class="ds-i">${icon("badge")}</span><span><b>${st.days} day${st.days === 1 ? "" : "s"}</b><small>${st.today ? "Streak · today counts ✓" : "Streak · " + (st.need ? st.need + " answers to keep it today" : "study today to keep it")}</small></span><span class="ds-go">›</span></a>
-  <a class="d-stat plan" href="#today"><span class="ds-i">${icon("today")}</span><span style="flex:1;min-width:0"><b>${plan ? pdone + " of " + plan.steps.length + " steps" : "Today's plan"}</b><small>${plan ? (plan.finished ? "Done for today ✓" : plan.min + "-minute session · continue") : "Build a 15–60 minute session"}</small>${plan ? bar(pdone / plan.steps.length, "var(--ok)") : ""}</span><span class="ds-go">›</span></a>
-  <a class="d-stat review" href="${due ? "#flashcards" : "#lnotes"}"><span class="ds-i">${icon("lnotes")}</span><span><b>${due} due · ${notes.length} note${notes.length === 1 ? "" : "s"}</b><small>Concepts needing review</small></span><span class="ds-go">›</span></a>
+<section class="panel d-prog" aria-labelledby="progH"><div class="sec-h"><h2 id="progH">Your ARE preparation</h2><a href="#readiness">Readiness report →</a></div>
+<div class="pmeasures">
+${kpi(`${lDone}<small>/${E.lessons.length}</small>`, "Lessons completed", "What you've read", "#divisions")}
+${kpi(`${intro}<small>/${all.length}</small>`, "Objectives introduced", "What you've seen", "#tracker")}
+${kpi(pct(comp), "Competency shown", "Objectives Proficient or Mastered", "#tracker")}
+${kpi(pct(ov.readiness), "Readiness evidence", E.readyLabel(ov.readiness), "#readiness")}
+</div>
+<details class="mhelp"><summary>What these measure, and the five levels</summary><div class="prose" style="font-size:var(--t-sm)">
+<p>Reading a lesson is not the same as being able to answer exam questions, so these are kept apart. <b>Competency shown</b> counts only objectives your answers prove (Proficient or Mastered), weighted by NCARB's exam share. <b>Readiness evidence</b> also gives partial credit for lower levels and is not a pass probability.</p>
+<ul>${(ARE.R ? ARE.R.LEVEL_HELP : []).map(([t, d], i) => `<li>${lvPill(i)} ${esc(d)}</li>`).join("")}</ul></div></details>
+<div class="seg" style="height:10px;margin:6px 0 4px" role="img" aria-label="Objectives by level: ${[4, 3, 2, 1, 0].map(i => dist[i] + " " + E.LV[i]).join(", ")}">${[4, 3, 2, 1, 0].map(i => dist[i] ? `<i style="flex:${dist[i]};background:${lvCol[i]}" title="${E.LV[i]}: ${dist[i]}"></i>` : "").join("")}</div>
+<div class="comp-legend">${[4, 3, 2, 1, 0].map(i => `<span class="cl-i">${lvPill(i)}<b class="mono">${dist[i]}</b></span>`).join("")}</div></section>
+
+<section class="panel d-div"><div class="sec-h"><h2>Six divisions</h2><a href="#tracker">By objective →</a></div>
+<div class="dv-head" aria-hidden="true"><span></span><span>Objectives by level</span><span>Readiness</span></div>
+${ARE.DIVISIONS.map(d => { const ds = E.divStats(d.id); const tot = ds.dist.reduce((x, y) => x + y, 0) || 1; const ex = exd.find(x => x.div === d.id); return `<a class="dv-row" href="#div-${d.id}"><span class="dv-code">${d.code}</span><span style="min-width:0"><span class="dv-n">${esc(d.name)}${ex ? ` <span class="dv-ex">${ex.days} d</span>` : ""}</span><span class="seg" aria-hidden="true">${[4, 3, 2, 1].map(i => ds.dist[i] ? `<i style="flex:${ds.dist[i] / tot};background:${lvCol[i]}"></i>` : "").join("")}<i style="flex:${ds.dist[0] / tot};background:transparent"></i></span></span><span class="dv-pct" title="Readiness evidence: ${E.readyLabel(ds.readiness)}">${pct(ds.readiness)}</span></a>`; }).join("")}</section>
+
+<div class="d-mini">
+  <a class="mini" href="#analytics"><b>${st.days} day${st.days === 1 ? "" : "s"}</b><span>${st.today ? "Streak · today counts ✓" : "Streak" + (st.need ? " · " + st.need + " answers today" : "")}</span></a>
+  <a class="mini" href="${dueF ? "#flashcards" : "#exams"}"><b>${dueQ + dueF}</b><span>Reviews due</span></a>
+  <a class="mini" href="#lnotes"><b>${notes.length}</b><span>Learning note${notes.length === 1 ? "" : "s"}</span></a>
 </div>
 
-<section class="panel d-div"><div class="sec-h"><h2>Six divisions</h2><a href="#tracker">Competency tracker →</a></div>
-${ARE.DIVISIONS.map(d => { const ds = E.divStats(d.id); const tot = ds.dist.reduce((x, y) => x + y, 0) || 1; return `<a class="dv-row" href="#div-${d.id}"><span class="dv-code">${d.code}</span><span style="min-width:0"><span class="dv-n">${esc(d.name)}</span><span class="seg" aria-hidden="true">${[4, 3, 2, 1].map(i => ds.dist[i] ? `<i style="flex:${ds.dist[i] / tot};background:${lvCol[i]}"></i>` : "").join("")}<i style="flex:${ds.dist[0] / tot};background:transparent"></i></span></span><span class="dv-pct" title="${E.readyLabel(ds.readiness)}">${pct(ds.readiness)}</span></a>`; }).join("")}
-<div class="comp-legend" style="margin-top:12px">${[4, 3, 2, 1, 0].map(i => lvPill(i)).join("")}</div></section>
-
 <section class="panel d-rev"><div class="sec-h"><h2>Needs review</h2><a href="#lnotes">All notes →</a></div>
-${reviewList.length ? reviewList.map(x => `<a class="rv-item" href="${x.href}"><span class="chip code">${objLabel(x.k)}</span><span class="t">${esc(ARE.OBJ[x.k].title)}</span><span class="muted" style="font-size:var(--t-xs)">${esc(x.why)}</span></a>`).join("") : `<div class="empty"><span>Nothing flagged yet. Concepts you miss will collect here automatically.</span><button class="btn small" data-act="interleave">Try a mixed set</button></div>`}
-<div class="quick-row" style="margin-top:12px"><button class="btn small" data-act="quick5">5-minute review</button><button class="btn small" data-act="review-due" ${E.dueIds().length ? "" : "disabled"}>Due questions (${E.dueIds().length})</button><button class="btn small" data-act="challenge">${L.dailyChallenge().done ? "Challenge done ✓" : "Daily challenge"}</button></div></section>
+${reviewList.length ? reviewList.map(x => `<a class="rv-item" href="${x.href}"><span class="chip code">${objLabel(x.k)}</span><span class="t">${esc(ARE.OBJ[x.k].title)}</span><span class="muted" style="font-size:var(--t-xs)">${esc(x.why)}</span></a>`).join("") : `<div class="empty"><span>Nothing flagged yet. Concepts you miss collect here automatically.</span></div>`}
+<div class="quick-row" style="margin-top:10px"><button class="btn small" data-act="quick5">5-minute review</button><button class="btn small" data-act="review-due" ${dueQ ? "" : "disabled"}>Due questions (${dueQ})</button><button class="btn small" data-act="challenge">${L.dailyChallenge().done ? "Challenge done ✓" : "Daily challenge"}</button></div></section>
 
 <section class="panel d-exam"><div class="sec-h"><h2>Recent exam performance</h2><a href="#exams">Practice exams →</a></div>
-${exams.length ? `<div class="ex-bars" role="img" aria-label="Last ${exams.length} exam scores">${exams.map(r => { const p = r.correct / r.n; return `<a class="ex-bar" href="#exams" title="${esc(r.title)} · ${fmtDate(r.t)}"><b>${Math.round(p * 100)}</b><i class="${p < 0.7 ? "lo" : ""}" style="height:${Math.max(4, Math.round(p * 100))}%"></i><small>${esc(r.div ? divCode(r.div) : "Mix")}${r.form ? " " + (r.form === "R" ? "R" : r.form) : ""}</small></a>`; }).join("")}</div><p class="muted" style="font-size:var(--t-xs);margin-top:8px">Bars below 70% are amber. Timed forms, case studies and logged NCARB practice exams count.</p>` : `<div class="empty"><span>No timed exams yet. A practice form shows how you'd do under real conditions.</span><a class="btn small primary" href="#exams">Choose a practice exam</a></div>`}</section>
-
-<section class="panel d-comp"><div class="sec-h"><h2>Competency overview</h2><a href="#analytics">Analytics →</a></div>
-<div class="seg" style="height:12px;margin:4px 0 14px" role="img" aria-label="Objectives by level">${[4, 3, 2, 1, 0].map(i => dist[i] ? `<i style="flex:${dist[i]};background:${lvCol[i]}" title="${E.LV[i]}: ${dist[i]}"></i>` : "").join("")}</div>
-<div class="grid g2" style="gap:10px">${[4, 3, 2, 1, 0].map(i => `<div class="row between" style="flex-wrap:nowrap">${lvPill(i)}<b class="mono">${dist[i]}</b></div>`).join("")}<div class="row between"><span class="muted" style="font-size:var(--t-xs)">Objectives</span><b class="mono">91</b></div></div></section>
+${exams.length ? `<div class="ex-bars" role="img" aria-label="Last ${exams.length} exam scores">${exams.map(r => { const p = r.correct / r.n; return `<a class="ex-bar" href="#exams" title="${esc(r.title)} · ${fmtDate(r.t)}"><b>${Math.round(p * 100)}</b><i class="${p < 0.7 ? "lo" : ""}" style="height:${Math.max(4, Math.round(p * 100))}%"></i><small>${esc(r.div ? divCode(r.div) : "Mix")}${r.form ? " " + (r.form === "R" ? "R" : r.form) : ""}</small></a>`; }).join("")}</div><p class="muted" style="font-size:var(--t-xs);margin-top:8px">Bars below 70% are amber. Timed forms, case studies and logged NCARB practice exams count.</p>` : `<div class="empty"><span>No timed exams yet. A practice form shows how you'd do under real conditions.</span><a class="btn small" href="#exams">Choose a practice exam</a></div>`}</section>
 </div>`;
 }
 function objLine(c, act) {
@@ -479,7 +505,7 @@ function vLesson(id) {
   const eps = ARE.PODCAST.forLesson(id);
   const hasTips = l.diagram && /data-tip=/.test(l.diagram);
   const nBody = (l.body.match(/<h3/g) || []).length;
-  const deepSecs = (deep.sections || []).map((s, i) => `<h3>${esc(s.h)}</h3>${s.html}`).join("");
+  const deepSecs = (deep.sections || []).map((s, i) => `<details class="godeeper"><summary><h3>${esc(s.h)}</h3><span class="gd-tag">Go deeper</span></summary>${s.html}</details>`).join("");
   const secs = [["obj", "Overview"], ["content", "Lesson"], l.diagram ? ["fig", "Diagram"] : null, terms.length ? ["terms", "Key terms"] : null, (l.formulas || []).length ? ["formulas", "Formulas"] : null, (l.tryit || []).length ? ["try", "Try it"] : null, ["example", "Worked example"], ["exam", "On the exam"], ["practice", "Practice"], ["takeaways", "Summary"], ["check", "Knowledge check"], ["refs", "References"], ["notes", "My notes"]].filter(Boolean);
   const tocLinks = secs.map(([k, t]) => `<a href="#lesson-${id}" data-act="toc" data-target="s-${k}">${t}</a>`).join("");
   return `
@@ -496,7 +522,7 @@ function vLesson(id) {
 <div class="panel objbox"><span class="eyebrow">By the end of this lesson you can</span><ul>${l.objectives.map(o => `<li>${esc(o)}</li>`).join("")}</ul></div></section>
 <section class="sec" id="s-content"><h2>Lesson</h2><div class="prose" id="lessonBody">${richBody({ ...l, body: l.body + deepSecs })}</div></section>
 ${l.diagram ? `<section class="sec" id="s-fig"><h2>Diagram ${hasTips ? "<small>Tap the underlined labels</small>" : ""}</h2><div class="figure lfig">${l.diagram}</div>${hasTips ? `<div class="tipbox" id="tipbox" aria-live="polite"><span class="muted">Tap any underlined label in the diagram to see what it is and why it matters.</span></div>` : ""}</section>` : ""}
-${terms.length ? `<section class="sec" id="s-terms"><h2>Key terms <small>${terms.length}</small></h2><dl class="terms">${terms.map(g => `<div class="term-row"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join("")}</dl><div class="row"><button class="btn small" data-act="fcdeck" data-lesson="${id}">Study these as flashcards</button></div></section>` : ""}
+${terms.length ? `<section class="sec" id="s-terms"><h2>Key terms <small>${terms.length}</small></h2><dl class="terms">${terms.slice(0, 5).map(g => `<div class="term-row"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join("")}</dl>${terms.length > 5 ? `<details class="fold"><summary>Show ${terms.length - 5} more term${terms.length - 5 === 1 ? "" : "s"}</summary><dl class="terms">${terms.slice(5).map(g => `<div class="term-row"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join("")}</dl></details>` : ""}<div class="row"><button class="btn small" data-act="fcdeck" data-lesson="${id}">Study these as flashcards</button></div></section>` : ""}
 ${(l.formulas || []).length ? `<section class="sec" id="s-formulas"><h2>Formulas</h2><div>${l.formulas.map(f => `<div class="formula"><b>${esc(f.name)}</b><span><code>${esc(f.f)}</code>${f.note ? `<br><span class="muted" style="font-size:.85rem">${esc(f.note)}</span>` : ""}</span></div>`).join("")}</div></section>` : ""}
 ${(l.tryit || []).length ? `<section class="sec" id="s-try"><h2>Try it <small>Move the sliders</small></h2><div class="grid g2">${l.tryit.filter(k => TRY[k]).map(tryWidget).join("")}</div></section>` : ""}
 <section class="sec" id="s-example"><h2>Worked example <small>${esc(l.example.title.replace(/^(Worked example|Applying it)\s*[:·—-]\s*/i, ""))}</small></h2><div class="prose panel">${l.example.html}</div></section>
@@ -512,11 +538,12 @@ ${recallSection(l)}</section>
 ${l.canada ? `<div class="note-canada"><b>Canadian practice note (not on the ARE).</b> ${esc(l.canada)}</div>` : ""}</section>
 <section class="sec" id="s-check"><h2>Knowledge check</h2>${completeCard(l, st, check)}
 <div class="row" style="margin-top:10px">${(l.obj || []).map(k => E.objQ[k].length ? `<button class="btn small" data-act="quiz" data-obj="${k}">More questions on ${objLabel(k)}</button>` : "").join("")}</div></section>
-<section class="sec" id="s-refs"><h2>References</h2>
+<section class="sec" id="s-refs"><h2>References <small>${l.refs.length}</small></h2>
+<details class="fold"><summary>Show the ${l.refs.length} sources for this lesson, the Handbook pages and podcast episodes</summary>
 <div class="scroll"><table class="tbl"><thead><tr><th>Source</th><th>Access</th></tr></thead><tbody>${l.refs.map(r => `<tr><td>${refLink(r.t)}</td><td>${esc(r.a)}</td></tr>`).join("")}</tbody></table></div>
 ${hbs.length ? `<div class="panel stack"><span class="eyebrow">${esc(ARE.HANDBOOK.title)}, ${esc(ARE.HANDBOOK.edition)}</span>${hbs.map(t => `<div class="row between" style="flex-wrap:nowrap"><span style="min-width:0"><b>${esc(t.topic)}</b><br><span class="muted" style="font-size:.85rem">${t.sections.map(sn => "§" + sn + " p. " + ARE.HB_SEC[sn].p).join(" · ")}${E.S.hbLoc[t.id] ? " · Your note: " + esc(E.S.hbLoc[t.id]) : ""}</span></span><button class="btn small" data-act="hbopen" data-id="${t.id}">Open topic</button></div>`).join("")}
 ${(l.obj || []).some(k => hbRefs(k).length) ? `<details><summary class="muted">Handbook pages for each objective</summary>${(l.obj || []).filter(k => hbRefs(k).length).map(k => `<div style="margin-top:8px"><span class="chip code">${objLabel(k)}</span><ul style="margin:6px 0 0;padding-left:18px">${hbRefs(k).map(r => `<li style="font-size:.9rem">${hbRefLine(r)}</li>`).join("")}</ul></div>`).join("")}<p style="margin-top:8px"><a href="${ARE.HANDBOOK.fileUrl}" target="_blank" rel="noopener">Open your Handbook PDF in Drive ↗</a></p></details>` : ""}</div>` : ""}
-${eps.length ? `<div class="stack" id="s-listen"><h3 class="sub">Listen <span class="muted" style="font-weight:400">· ${esc(ARE.PODCAST.by)}, free</span></h3><div class="pod-list">${eps.map(e => ARE.PODCAST.row(e, { lessons: false })).join("")}</div></div>` : ""}</section>
+${eps.length ? `<div class="stack" id="s-listen"><h3 class="sub">Listen <span class="muted" style="font-weight:400">· ${esc(ARE.PODCAST.by)}, free</span></h3><div class="pod-list">${eps.map(e => ARE.PODCAST.row(e, { lessons: false })).join("")}</div></div>` : ""}</details></section>
 <section class="sec" id="s-notes"><h2>My notes</h2><textarea data-note="lesson:${id}" placeholder="Notes for this lesson save automatically" style="min-height:160px">${esc(E.S.notes["lesson:" + id] || "")}</textarea></section>
 ${lessonNav(l)}
 </article>
@@ -535,12 +562,14 @@ function vExams() {
   return `
 <div class="stack" style="gap:6px"><span class="eyebrow">${E.questions.length + ARE.CASES.reduce((s, c) => s + c.questions.length, 0)} original items in the bank</span><h1>Practice Exams</h1></div>
 ${resume && !resume.done ? `<div class="panel row between"><span><b>Unfinished: ${esc(resume.title)}</b><br><span class="muted">${Object.keys(resume.resp).length} of ${resume.qids.length} answered</span></span><span class="row"><a class="btn primary" href="#quiz">Resume</a><button class="btn small" data-act="discard">Discard</button></span></div>` : ""}
-<div class="grid g3">
-  <div class="panel stack"><h3>Review queue</h3><p class="muted">Each question you answer is rescheduled with the SM-2 method: sooner when you miss it or were unsure, later as you keep getting it right.</p><button class="btn primary" data-act="review-due" ${due.length ? "" : "disabled"}>Review ${due.length} due</button></div>
-  <div class="panel stack"><h3>Previously missed</h3><p class="muted">Questions whose most recent answer was wrong.</p><button class="btn" data-act="review-missed" ${missed.length ? "" : "disabled"}>Practice ${missed.length} missed</button></div>
-  <div class="panel stack"><h3>Flagged for review</h3><p class="muted">Flag any question during a quiz to collect it here.</p><button class="btn" data-act="review-flagged" ${flagged.length ? "" : "disabled"}>Practice ${flagged.length} flagged</button></div>
-</div>
-<section class="panel stack"><h2>Build a quiz</h2>
+<nav class="row pjump" aria-label="Jump to">${[["px-quick", "Quick start"], ["px-build", "Build a quiz"], ["px-forms", "Full exams"], ["cases", "Case studies"], ["px-ncarb", "NCARB official"], ["px-hist", "History"]].map(([k, t]) => k === "cases" ? `<a class="chip" href="#cases">${t}</a>` : `<a class="chip" href="#exams" data-act="toc" data-target="${k}">${t}</a>`).join("")}</nav>
+<section class="panel stack" id="px-quick"><div class="sec-h"><h2>Quick start</h2><span class="muted" style="font-size:var(--t-xs)">Original ARE Academy questions</span></div>
+<div class="qstart">
+  <button class="qs ${due.length ? "on" : ""}" data-act="review-due" ${due.length ? "" : "disabled"}><b>${due.length}</b><span>Due for review</span><small>Spaced repetition (SM-2)</small></button>
+  <button class="qs" data-act="review-missed" ${missed.length ? "" : "disabled"}><b>${missed.length}</b><span>Previously missed</span><small>Latest answer was wrong</small></button>
+  <button class="qs" data-act="review-flagged" ${flagged.length ? "" : "disabled"}><b>${flagged.length}</b><span>Flagged</span><small>Flag any question in a quiz</small></button>
+</div></section>
+<section class="panel stack" id="px-build"><h2>Build a quiz</h2>
 <div class="row" style="align-items:flex-end">
 <label class="f">Division<select id="exDiv"><option value="all">All divisions (random)</option>${ARE.DIVISIONS.map(d => `<option value="${d.id}" ${UI.examDiv === d.id ? "selected" : ""}>${d.code} ${d.name}</option>`).join("")}</select></label>
 <label class="f">Objective<select id="exObj"><option value="">Any objective</option>${(UI.examDiv !== "all" ? ARE.DIV[UI.examDiv].objectives : []).map(o => `<option value="${o.key}">${o.code} ${esc(o.title.slice(0, 60))}</option>`).join("")}</select></label>
@@ -549,13 +578,13 @@ ${resume && !resume.done ? `<div class="panel row between"><span><b>Unfinished: 
 <label class="f" style="flex-direction:row;display:flex;gap:8px;align-items:center;padding-bottom:8px"><input type="checkbox" id="exTimed" ${UI.examTimed ? "checked" : ""}> Timed (NCARB pace)</label>
 <button class="btn primary" data-act="build">Start</button></div>
 <p class="muted" style="font-size:.85rem">Practice mode shows feedback after each answer and includes matching and sequencing drills. Timed mode works like the exam: only multiple choice, check-all-that-apply and hotspot items, calculations shown as multiple choice, no feedback until you submit, and time per item matched to the division's real pace.</p></section>
-<section class="stack"><h2>Full-length practice exams</h2><p class="muted" style="max-width:75ch">Every division has three fixed forms (A, B, C) plus a randomized form that changes every time. Each form has the real exam's item count, uses only original questions from this bank, follows NCARB's section weights, and runs in the NCARB-style testing screen (calculator, whiteboard, highlight, strike-through, flag, review screen, optional break) at the real pace. Retake any form as often as you like.</p>
+<section class="stack" id="px-forms"><h2>Full-length practice exams</h2><p class="muted" style="max-width:75ch">Every division has three fixed forms (A, B, C) plus a randomized form that changes every time. Each form has the real exam's item count, uses only original questions from this bank, follows NCARB's section weights, and runs in the NCARB-style testing screen (calculator, whiteboard, highlight, strike-through, flag, review screen, optional break) at the real pace. Retake any form as often as you like.</p>
 <div class="grid g3">${ARE.DIVISIONS.map(d => { const last = E.S.results.filter(r => r.mode === "exam" && r.div === d.id).slice(-1)[0]; return `<div class="panel stack"><div class="row between"><h3>${d.code}</h3><span class="chip code">real: ${d.items} items · ${d.time}</span></div><p class="muted" style="font-size:.88rem">${d.name}${last ? `<br>Last: ${last.correct}/${last.n} (${pct(last.correct / last.n)}) on ${fmtDate(last.t)}` : ""}</p><div class="row">${formButtons(d.id, true)}</div></div>`; }).join("")}</div>
 <div class="panel stack"><h3>Learn the testing screen first</h3><p class="muted" style="font-size:.9rem">Open the calculator and whiteboard now to get used to them. In an exam they sit in the top bar. Drag either panel by its title bar.</p><div class="row"><button class="btn" data-act="tool-calc">Open calculator</button><button class="btn" data-act="tool-board">Open whiteboard</button><button class="btn" data-act="tutorial">5-item interface tutorial</button></div></div></section>
-<section class="stack"><h2>NCARB official practice exams</h2><p class="muted" style="max-width:75ch">${esc(ARE.NCARB_PE.note)} A logged result counts like a timed simulation toward that division's readiness for 30 days.</p>
+<section class="stack" id="px-ncarb"><h2>NCARB official practice exams <small class="muted" style="font-weight:400">kept separate · taken on NCARB\'s site</small></h2><p class="muted" style="max-width:75ch">${esc(ARE.NCARB_PE.note)} A logged result counts like a timed simulation toward that division's readiness for 30 days.</p>
 <div class="grid g3">${ARE.DIVISIONS.map(d => officialCard(d.id)).join("")}</div></section>
 <section class="panel stack"><h2>Accuracy by question type</h2>${Object.keys(byType).length ? `<div class="list">${Object.entries(byType).map(([t, [n, ok]]) => `<div class="row between"><span>${typeName[t] || t}</span><span class="row"><span class="muted mono">${ok}/${n}</span><b class="mono" style="width:56px;text-align:right">${pct(ok / n)}</b></span></div>`).join("")}</div>` : '<div class="empty">No answers yet.</div>'}</section>
-<section class="panel stack"><h2>History</h2>${E.S.results.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th>Session</th><th>Mode</th><th>Score</th><th>Time</th></tr></thead><tbody>${E.S.results.slice(-25).reverse().map(r => `<tr><td class="mono">${fmtDate(r.t)}</td><td>${esc(r.title)}</td><td>${r.mode}</td><td class="mono">${r.correct}/${r.n} (${pct(r.correct / r.n)})</td><td class="mono">${fmtMin(r.dur / 60000)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">Completed quizzes appear here.</div>'}</section>`;
+<section class="panel stack" id="px-hist"><h2>History</h2>${E.S.results.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th>Session</th><th>Mode</th><th>Score</th><th>Time</th></tr></thead><tbody>${E.S.results.slice(-25).reverse().map(r => `<tr><td class="mono">${fmtDate(r.t)}</td><td>${esc(r.title)}</td><td>${r.mode}</td><td class="mono">${r.correct}/${r.n} (${pct(r.correct / r.n)})</td><td class="mono">${fmtMin(r.dur / 60000)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">Completed quizzes appear here.</div>'}</section>`;
 }
 function formButtons(div, compact) {
   const done = (f) => E.S.results.filter(r => r.div === div && r.form === f).length;
@@ -1045,9 +1074,10 @@ function vPlanner() {
   return `
 <div class="stack" style="gap:6px"><span class="eyebrow">Plan built from exam weighting, your competency, difficulty and your time</span><h1>Study Planner</h1></div>
 <section class="panel stack"><h2>Your target</h2><div class="row" style="align-items:flex-end">
-<label class="f">Target exam date<input type="date" id="plDate" value="${esc(P.examDate)}"></label>
 <label class="f">Study hours per week<input type="number" id="plHours" min="1" max="60" value="${P.hours}" style="width:100px"></label>
-<div class="f"><span>Divisions, in the order you will take them</span><div class="row">${ARE.DIVISIONS.map(d => `<button class="chip ${P.divs.includes(d.id) ? "on" : ""}" data-act="pldiv" data-div="${d.id}">${P.divs.includes(d.id) ? P.divs.indexOf(d.id) + 1 + ". " : ""}${d.code}</button>`).join("")}</div></div></div></section>
+<div class="f"><span>Divisions, in the order you will take them</span><div class="row">${ARE.DIVISIONS.map(d => `<button class="chip ${P.divs.includes(d.id) ? "on" : ""}" data-act="pldiv" data-div="${d.id}">${P.divs.includes(d.id) ? P.divs.indexOf(d.id) + 1 + ". " : ""}${d.code}</button>`).join("")}</div></div></div>
+<h3 style="margin-top:6px">Exam dates</h3><p class="muted" style="margin:0;font-size:.9rem">Add a date for each division you've booked. Today's sessions lean toward the nearest exam, and the weekly plan runs up to it.</p>
+<div class="exdates">${(() => { const m = Object.assign({}, P.examDates || {}); if (P.examDate && P.divs.length && !Object.keys(m).length) m[P.divs[0]] = P.examDate; return ARE.DIVISIONS.map(d => `<label class="f"><span>${d.code}</span><input type="date" id="pld-${d.id}" value="${esc(m[d.id] || "")}" aria-label="${esc(d.name)} exam date"></label>`).join(""); })()}</div></section>
 ${plan ? `<section class="stack"><div class="row between"><h2>${plan.weeks}-week plan · ${plan.total} hours</h2><button class="btn" data-act="plgoals">Add this week's plan to my daily goals</button></div>
 <p class="muted">The plan recalculates as your competency changes. Mastered objectives drop out; weak, heavily weighted objectives get more time. The final week is reserved for timed exams and review.</p>
 ${plan.sched.map((w, i) => w.tasks.length ? `<details class="qrev" ${i === 0 ? "open" : ""}><summary><span style="flex:1"><span class="row between"><b>Week ${i + 1} · ${fmtDate(w.start)}</b><span class="mono">${w.hours.toFixed(1)} h</span></span></span></summary><div class="body"><div class="list">${w.tasks.map(t => planTask(t)).join("")}</div></div></details>` : "").join("")}</section>`
@@ -1190,6 +1220,7 @@ document.addEventListener("click", (e) => {
   const s = SESSION;
   const preventFor = ["toc", "qone", "hbopen", "term"];
   if (preventFor.includes(a)) e.preventDefault();
+  if (t.closest("summary") && t.tagName === "BUTTON") e.preventDefault();
   if (ARE.ACTS && ARE.ACTS[a]) { ARE.ACTS[a](t, e, s); return; }
   switch (a) {
     case "lesson": location.hash = "#lesson-" + t.dataset.id; break;
@@ -1355,6 +1386,13 @@ document.addEventListener("change", (e) => {
   if (t.id === "gcat") { UI.gcat = t.value; rerender(); }
   if (t.id === "exDiv") { UI.examDiv = t.value; rerender(); }
   if (t.id === "plDate") { E.S.planner.examDate = t.value; E.save(); rerender(); }
+  if (t.id && t.id.indexOf("pld-") === 0) {
+    const P = E.S.planner, div = t.id.slice(4);
+    if (!P.examDates || !Object.keys(P.examDates).length) { P.examDates = {}; if (P.examDate && P.divs.length) P.examDates[P.divs[0]] = P.examDate; }
+    if (t.value) { P.examDates[div] = t.value; if (!P.divs.includes(div)) P.divs.push(div); } else delete P.examDates[div];
+    const nx = E.examDates()[0]; P.examDate = nx ? nx.date : "";
+    E.save(); rerender();
+  }
   if (t.id === "plHours") { E.S.planner.hours = Math.max(1, Math.min(60, +t.value || 8)); E.save(); rerender(); }
   if (t.dataset.goal) { const g = E.S.planner.goals.find(x => x.id === t.dataset.goal); if (g) { g.done = t.checked; E.save(); rerender(); } }
   if (t.id === "importFile") readJSONFile(t, (j) => {

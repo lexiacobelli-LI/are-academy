@@ -7,6 +7,7 @@
 (function () {
 const E = ARE.E, DAY = 864e5;
 const R = ARE.R = {};
+const baseComp = E.comp;
 
 /* ---------- cognitive level of each question ----------
    recall: remember a fact or definition
@@ -41,12 +42,12 @@ const keyNow = () => E.S.attempts.length + ":" + (E.S.attempts.length ? E.S.atte
 const median = (a) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 R.STATUS = {
-  none: { t: "No evidence", d: "Not attempted yet.", pts: 0, cls: "st-none" },
-  thin: { t: "Insufficient evidence", d: "Too few answers, or all on one day, to judge.", pts: 0.1, cls: "st-thin" },
-  weak: { t: "Not yet understood", d: "Recent accuracy is low or misconceptions are unresolved.", pts: 0.15, cls: "st-weak" },
-  recall: { t: "Recall only", d: "Facts are known, but application, analysis or judgment questions are not yet answered reliably.", pts: 0.4, cls: "st-recall" },
-  applied: { t: "Demonstrated", d: "Answers application-level questions correctly across more than one session.", pts: 0.8, cls: "st-applied" },
-  retained: { t: "Demonstrated and retained", d: "Demonstrated, and still answered correctly a week or more later.", pts: 1, cls: "st-retained" }
+  none: { t: "Not started", d: "No questions answered yet.", pts: 0, cls: "st-none" },
+  thin: { t: "Introduced", d: "Studied or tried, but fewer than 4 answers or all on one day, so too early to judge", pts: 0.1, cls: "st-thin" },
+  weak: { t: "Developing: gaps", d: "Recent accuracy is below 60% or misconceptions are unresolved", pts: 0.15, cls: "st-weak" },
+  recall: { t: "Developing: recall only", d: "Facts are known, but application, analysis or judgment questions are not yet answered reliably", pts: 0.4, cls: "st-recall" },
+  applied: { t: "Proficient", d: "Answers application-level questions correctly across more than one session", pts: 0.8, cls: "st-applied" },
+  retained: { t: "Mastered", d: "Proficient, at least 80% recent accuracy, and still answered correctly a week or more later", pts: 1, cls: "st-retained" }
 };
 
 R.obj = (key) => {
@@ -54,7 +55,7 @@ R.obj = (key) => {
   if (memo[key]) return memo[key];
   const now = Date.now();
   const at = E.objAttempts(key).filter(a => E.QMAP[a.q]);
-  const c = E.comp(key);
+  const c = baseComp(key);
   const r = { key, n: at.length, acc: c.score, lvl: { recall: [0, 0], apply: [0, 0], analyze: [0, 0], judge: [0, 0] }, misconceptions: [], guesses: 0, secs: [], retest: [0, 0], last: c.last, days: c.days, lessonDone: c.lessonDone, status: "none", why: [] };
   const byQ = {};
   at.forEach(a => {
@@ -92,8 +93,8 @@ R.obj = (key) => {
   else if (r.n < 4 || r.days < 2) { r.status = "thin"; r.why.push(r.n < 4 ? `${r.n} answer${r.n === 1 ? "" : "s"} so far; at least 4 needed` : "all answers on one day"); }
   else if ((r.acc !== null && r.acc < 0.6) || r.misconceptions.length >= 2) { r.status = "weak"; if (r.acc < 0.6) r.why.push(`recent weighted accuracy ${Math.round(r.acc * 100)}%`); if (r.misconceptions.length) r.why.push(`${r.misconceptions.length} unresolved misconception${r.misconceptions.length === 1 ? "" : "s"}`); }
   else if (hi[1] < 2 || (r.hiAcc !== null && r.hiAcc < 0.65)) { r.status = "recall"; r.why.push(hi[0] ? `application-level accuracy ${Math.round((r.hiAcc || 0) * 100)}% on ${hi[0]}` : "no application-level answers yet"); }
-  else if (r.retest[0] && r.retest[1] / r.retest[0] >= 0.75 && !r.misconceptions.length) r.status = "retained";
-  else { r.status = "applied"; if (!r.retest[0]) r.why.push("not yet re-tested after a week"); }
+  else if (r.retest[0] && r.retest[1] / r.retest[0] >= 0.75 && !r.misconceptions.length && r.acc !== null && r.acc >= 0.8) r.status = "retained";
+  else { r.status = "applied"; if (!r.retest[0]) r.why.push("not yet re-tested after a week"); else if (r.acc !== null && r.acc < 0.8) r.why.push("recent accuracy below 80%"); }
   if (r.staleDays !== null && r.staleDays > 21 && (r.status === "applied" || r.status === "retained" || r.status === "recall")) r.stale = true;
   if (r.guesses >= 2) r.why.push(`${r.guesses} correct answers marked as guesses`);
   memo[key] = r; return r;
@@ -124,6 +125,19 @@ R.div = (divId) => {
     stale: objs.filter(x => x.e.stale)
   };
 };
+/* ---------- one competency scale for the whole app ----------
+   Not started → Introduced → Developing → Proficient → Mastered, all from the evidence above.
+   Finishing a lesson moves an objective to Introduced at most; Mastered needs a correct re-test a week later. */
+R.LEVEL_OF = { none: 0, thin: 1, weak: 2, recall: 2, applied: 3, retained: 4 };
+R.objLevel = (key) => { const e = R.obj(key); const lv = R.LEVEL_OF[e.status]; return lv === 0 && (e.lessonDone || baseComp(key).level > 0) ? 1 : lv; };
+E.comp = (key) => { const c = baseComp(key); if (c) c.level = R.objLevel(key); return c; };
+R.LEVEL_HELP = [
+  ["Not started", "No lesson or questions yet."],
+  ["Introduced", "You've studied it or answered a few questions. Too early to judge."],
+  ["Developing", "Answering, but accuracy is under 60%, misconceptions remain, or only recall questions are reliable."],
+  ["Proficient", "Application, analysis or judgment questions answered correctly on more than one day."],
+  ["Mastered", "Proficient, 80%+ recent accuracy, and still correct when re-tested a week or more later."]
+];
 R.evidenceLabel = (v) => v < 0.25 ? "Little shown yet" : v < 0.5 ? "Partly shown" : v < 0.75 ? "Mostly shown" : "Broadly shown";
 
 /* ---------- daily trend snapshots (one per division per day, kept 180 days) ---------- */

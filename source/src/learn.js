@@ -284,36 +284,57 @@ L.fcRated = (ok, box) => { dayRec(day()).fc++; if (ok && box >= 3) L.addXP(3, "F
 /* ============================================================
    TODAY'S STUDY PLAN
    ============================================================ */
+/* Today's session: recall → fix past mistakes → new learning → practice → weak areas → retention.
+   Every step carries the real lessons, objectives and questions it will use, so the plan can be previewed. */
+L.focusDiv = () => { const x = (E.examDates ? E.examDates() : [])[0]; return x && x.days <= 90 ? x : null; };
 L.buildToday = (minutes) => {
   const plan = { day: day(), min: minutes, created: Date.now(), steps: [], before: L.snapshotLevels(), xp0: E.S.game.xp || 0, n0: E.S.attempts.length };
   const scale = minutes / 30;
+  const F = L.focusDiv(); if (F) plan.focus = { div: F.div, days: F.days };
+  const inFocus = (div) => !!F && div === F.div;
   const recs = E.recommend();
+  const oName = (k) => ARE.DIV[ARE.OBJ[k].div].code + " " + ARE.OBJ[k].code;
+  const oItem = (k) => { const lid = (E.objLessons[k] || [])[0]; return { t: oName(k) + " · " + ARE.OBJ[k].title, sub: E.LV[E.comp(k).level], href: lid ? "#lesson-" + lid : "#div-" + ARE.OBJ[k].div }; };
   // 1 quick recall: flashcards due (or new) — ~3 min
-  plan.steps.push({ k: "recall", t: "Quick recall", d: "Flashcards due today. Answer from memory before flipping.", min: Math.max(2, Math.round(3 * scale)), n: Math.max(5, Math.round(8 * scale)) });
-  // 2 new learning: next lesson not done, guided by recommendations / plan
+  const fc = ARE.H && ARE.H.fcDue ? ARE.H.fcDue().length : 0;
+  plan.steps.push({ k: "recall", t: "Quick recall", d: "Flashcards due today. Answer from memory before flipping.", min: Math.max(2, Math.round(3 * scale)), n: Math.max(5, Math.round(8 * scale)),
+    items: [{ t: fc ? `${fc} flashcard${fc === 1 ? "" : "s"} due; you'll do up to ${Math.max(5, Math.round(8 * scale))}` : "Flashcards from lessons you've studied (none are due yet)" }] });
+  // 2 fix previous mistakes: questions whose latest answer was wrong, exam division first, weakest objective first
+  const missed = E.missedIds(q => !q.case).map(id => E.QMAP[id]).filter(Boolean)
+    .sort((x, y) => (inFocus(y.div) - inFocus(x.div)) || ((E.comp(x.obj).score || 0) - (E.comp(y.obj).score || 0)));
+  const mN = Math.min(missed.length, Math.max(3, Math.round(4 * scale)));
+  if (mN) { const qs = missed.slice(0, mN); plan.steps.push({ k: "missed", t: "Fix previous mistakes", d: `${mN} question${mN === 1 ? "" : "s"} you answered wrong last time${missed.length > mN ? ` (of ${missed.length})` : ""}. After each answer, read why every choice is right or wrong.`, qids: qs.map(q => q.id), n: mN, min: Math.max(2, Math.round(mN * 1.3)),
+    items: Array.from(new Set(qs.map(q => q.obj))).slice(0, 4).map(oItem) }); }
+  // 3 new learning: next lesson not done — the nearest exam's division first, then recommendations / plan order
   const planned = E.S.planner.divs && E.S.planner.divs.length ? E.S.planner.divs : ARE.DIVISIONS.map(d => d.id);
+  const undone = (l) => !(E.S.lessons[l.id] && E.S.lessons[l.id].done);
   const recLesson = recs.find(r => r.act && r.act.a === "lesson");
-  const nextLesson = (recLesson && E.LMAP[recLesson.act.id]) || E.lessons.find(l => planned.includes(l.div) && !(E.S.lessons[l.id] && E.S.lessons[l.id].done)) || E.lessons[0];
-  if (minutes >= 30) plan.steps.push({ k: "learn", t: "New learning", d: "Study: " + nextLesson.title, lesson: nextLesson.id, min: Math.round(10 * scale) });
-  // 3 deep understanding: lecture/video or try-it on that lesson
-  if (minutes >= 45) plan.steps.push({ k: "deep", t: "Deep understanding", d: "Watch the narrated lesson video for " + nextLesson.title + ", then explain it back.", lesson: nextLesson.id, min: Math.round(7 * scale) });
-  // 4 practice on the new material
-  const pObjs = (nextLesson.obj || []);
-  plan.steps.push({ k: "practice", t: "Practice", d: "Questions on " + (minutes >= 30 ? nextLesson.title : "your weakest topics") + ", difficulty matched to your level.", objs: minutes >= 30 ? pObjs : null, n: Math.max(4, Math.round(6 * scale)), min: Math.round(6 * scale) });
-  // 5 weak areas: from learning notes / weak objectives
+  const nextLesson = (F && E.lessons.find(l => l.div === F.div && undone(l))) || (recLesson && E.LMAP[recLesson.act.id]) || E.lessons.find(l => planned.includes(l.div) && undone(l)) || E.lessons.find(undone) || E.lessons[0];
+  const lItem = { t: nextLesson.title, sub: ARE.DIV[nextLesson.div].code + " · " + nextLesson.minutes + " min", href: "#lesson-" + nextLesson.id };
+  if (minutes >= 30) plan.steps.push({ k: "learn", t: "New learning", d: "Study: " + nextLesson.title, lesson: nextLesson.id, min: Math.round(10 * scale), items: [lItem] });
+  // 4 deep understanding: lecture/video or try-it on that lesson
+  if (minutes >= 45) plan.steps.push({ k: "deep", t: "Deep understanding", d: "Watch the narrated lesson video for " + nextLesson.title + ", then explain it back.", lesson: nextLesson.id, min: Math.round(7 * scale), items: [lItem] });
+  // 5 practice on the new material (or, for short sessions, the exam division's weakest objectives)
+  let pObjs = minutes >= 30 ? (nextLesson.obj || []) : null;
+  if (!pObjs && F) pObjs = ARE.DIV[F.div].objectives.map(o => o.key).filter(k => E.comp(k).level < 3).sort((x, y) => ARE.OBJ[y].w - ARE.OBJ[x].w).slice(0, 3);
+  if (pObjs && !pObjs.length) pObjs = null;
+  plan.steps.push({ k: "practice", t: "Applied practice", d: "Questions on " + (minutes >= 30 ? nextLesson.title : F ? "your " + ARE.DIV[F.div].code + " objectives not yet proficient" : "mixed topics") + ", difficulty matched to your level.", objs: pObjs, n: Math.max(4, Math.round(6 * scale)), min: Math.round(6 * scale),
+    items: pObjs ? pObjs.slice(0, 4).map(oItem) : [{ t: "An interleaved set across the divisions you've studied" }] });
+  // 6 weak areas: misconceptions, then learning notes, then recall-only objectives
   const notes = L.activeNotes().slice(0, 4).map(n => n.obj);
   let weak;
   if (ARE.R) {
-    // misconceptions first, then learning notes, then recall-only objectives (known facts not yet applied)
     const ev = Object.keys(ARE.OBJ).map(k => ARE.R.obj(k));
-    const mis = ev.filter(e => e.status === "weak").sort((a, b) => b.misconceptions.length - a.misconceptions.length || (a.acc || 0) - (b.acc || 0)).map(e => e.key);
+    const mis = ev.filter(e => e.status === "weak").sort((a, b) => (inFocus(ARE.OBJ[b.key].div) - inFocus(ARE.OBJ[a.key].div)) || b.misconceptions.length - a.misconceptions.length || (a.acc || 0) - (b.acc || 0)).map(e => e.key);
     const rec = ev.filter(e => e.status === "recall").map(e => e.key);
-    weak = Array.from(new Set(mis.concat(notes, rec))).slice(0, 3);
+    weak = Array.from(new Set(mis.concat(notes, rec))).filter(k => !(pObjs || []).includes(k)).slice(0, 3);
   } else weak = notes.length ? notes : Object.keys(ARE.OBJ).map(k => E.comp(k)).filter(c => c.n >= 3 && c.score < 0.7).sort((a, b) => a.score - b.score).slice(0, 3).map(c => c.key);
-  if (weak.length) plan.steps.push({ k: "weak", t: "Weak-area review", d: "Revisit concepts you previously missed: " + weak.map(k => ARE.OBJ[k].div.toUpperCase() + " " + ARE.OBJ[k].code).join(", ") + ".", objs: weak, n: Math.max(3, Math.round(5 * scale)), min: Math.round(5 * scale) });
-  // 6 retention check: interleaved, due reviews + older material
-  const stale = ARE.R ? Object.keys(ARE.OBJ).filter(k => ARE.R.obj(k).stale).length : 0;
-  plan.steps.push({ k: "retain", t: "Retention check", d: "An interleaved mix across divisions, including items due for spaced review" + (stale ? " and " + stale + " topic" + (stale === 1 ? "" : "s") + " not practised for three weeks" : "") + ".", n: Math.max(4, Math.round(6 * scale)), min: Math.round(5 * scale) });
+  if (weak.length) plan.steps.push({ k: "weak", t: "Weak-area review", d: "Objectives still Developing: " + weak.map(oName).join(", ") + ".", objs: weak, n: Math.max(3, Math.round(5 * scale)), min: Math.round(5 * scale), items: weak.map(oItem) });
+  // 7 retention check: interleaved, due reviews + older material
+  const due = E.dueIds().length;
+  const stale = ARE.R ? Object.keys(ARE.OBJ).filter(k => ARE.R.obj(k).stale) : [];
+  plan.steps.push({ k: "retain", t: "Retention check", d: "An interleaved mix across divisions, including items due for spaced review" + (stale.length ? " and " + stale.length + " topic" + (stale.length === 1 ? "" : "s") + " not practised for three weeks" : "") + ".", n: Math.max(4, Math.round(6 * scale)), min: Math.round(5 * scale),
+    items: [{ t: due ? `${due} question${due === 1 ? "" : "s"} due for spaced review; the set mixes some in` : "No reviews due; older material from across divisions" }].concat(stale.slice(0, 2).map(oItem)) });
   plan.steps.forEach((s, i) => { s.i = i; s.done = false; });
   E.S.today = plan;
   return plan;

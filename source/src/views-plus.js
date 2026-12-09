@@ -57,16 +57,20 @@ function vToday() {
   let p = L.todayPlan();
   const mins = [15, 30, 45, 60];
   if (!p) return `<div class="stack" style="gap:6px"><span class="eyebrow">${new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</span><h1>Today's Study Plan</h1></div>
-<section class="panel stack"><h2>How much time do you have?</h2><p class="muted">I'll build a session from your performance: recall first, then new learning, practice, your weak spots and a retention check, in that order, because retrieving before re-reading makes memories stronger.</p>
-<div class="row">${mins.map(m => `<button class="btn ${m === 30 ? "primary" : ""} big" data-act="mkplan" data-m="${m}">${m} min</button>`).join("")}</div></section>
+<section class="panel stack"><h2>How much time do you have?</h2><p class="muted" style="margin:0">Pick a length and I'll build a session from your own record: recall first, then the questions you got wrong, new learning, applied practice, weak objectives and a retention check.</p>
+<div class="row">${mins.map(m => `<button class="btn ${m === 30 ? "primary" : ""} big" data-act="mkplan" data-m="${m}">${m} min</button>`).join("")}</div>
+${(() => { const ex = E.examDates(), miss = E.missedIds(q => !q.case).length, due = E.dueIds().length, nl = E.lessons.filter(l => !(E.S.lessons[l.id] && E.S.lessons[l.id].done)).length, wk = ARE.R ? Object.keys(ARE.OBJ).filter(k => ["weak", "recall"].includes(ARE.R.obj(k).status)).length : 0;
+  return `<div class="today-inputs"><span><b>${miss}</b> missed questions</span><span><b>${wk}</b> objectives Developing</span><span><b>${nl}</b> lessons not finished</span><span><b>${due}</b> reviews due</span><span>${ex.length ? `<b>${ex[0].days}</b> days to ${ARE.DIV[ex[0].div].code}` : `<a href="#planner">Add exam dates</a>`}</span></div>`; })()}</section>
 ${planScience()}`;
   const done = p.steps.filter(s => s.done).length;
-  const icons = { recall: "◷", learn: "◫", deep: "▶", practice: "✎", weak: "⚑", retain: "↻" };
-  return `<div class="row between"><div class="stack" style="gap:6px"><span class="eyebrow">${p.min}-minute session · ${done} of ${p.steps.length} done</span><h1>Today's Study Plan</h1></div><button class="btn small ghost" data-act="replan">Change time</button></div>
+  const icons = { recall: "◷", missed: "✕", learn: "◫", deep: "▶", practice: "✎", weak: "⚑", retain: "↻" };
+  const F = p.focus && ARE.DIV[p.focus.div] ? `<p class="muted" style="margin:0">Weighted toward <b>${ARE.DIV[p.focus.div].code}</b>: your exam is in ${p.focus.days} day${p.focus.days === 1 ? "" : "s"}.</p>` : "";
+  return `<div class="row between"><div class="stack" style="gap:6px"><span class="eyebrow">${p.min}-minute session · ${done} of ${p.steps.length} done</span><h1>Today's Study Plan</h1>${F}</div><button class="btn small ghost" data-act="replan">Change time</button></div>
 <div class="planbar">${bar(done / p.steps.length, "var(--ok)")}</div>
 <ol class="plan">${p.steps.map((s, i) => {
   const cur = !s.done && p.steps.slice(0, i).every(x => x.done);
   return `<li class="pstep ${s.done ? "done" : cur ? "cur" : ""}"><span class="ps-i" aria-hidden="true">${s.done ? "✓" : icons[s.k]}</span><div style="min-width:0;flex:1"><div class="row between"><b>${i + 1}. ${esc(s.t)}</b><span class="chip code">~${s.min} min</span></div><p class="muted" style="margin:4px 0 0">${esc(s.d)}</p>${s.result && s.result.n ? `<p class="mono" style="font-size:.85rem;margin:4px 0 0">${s.result.ok}/${s.result.n} correct</p>` : ""}</div>
+${(s.items || []).length ? `<ul class="ps-items">${s.items.map(x => `<li>${x.href ? `<a href="${x.href}">${esc(x.t)}</a>` : esc(x.t)}${x.sub ? ` <span class="muted">· ${esc(x.sub)}</span>` : ""}</li>`).join("")}</ul>` : ""}
 ${s.done ? "" : `<div class="ps-a"><button class="btn ${cur ? "primary" : ""} small" data-act="planstep" data-i="${i}">${s.k === "learn" ? "Open lesson" : s.k === "deep" ? "Watch" : "Start"}</button>${s.k === "learn" || s.k === "deep" ? `<button class="btn ghost small" data-act="plandone" data-i="${i}">Mark done</button>` : ""}</div>`}</li>`;
 }).join("")}</ol>
 ${p.finished || done ? summaryCard(p) : ""}
@@ -84,6 +88,7 @@ ${s.still.length ? `<p><b>Still to understand:</b> ${s.still.map(k => `<a href="
 ${s.next ? `<p><b>Study next:</b> ${esc(s.next.title)}</p>` : ""}</section>`;
 }
 ACTS.mkplan = (t) => { L.buildToday(+t.dataset.m); E.save(); rer(); };
+ACTS.dashplan = (t) => { L.buildToday(+t.dataset.m); E.save(); location.hash = "#today"; };
 ACTS.replan = () => { E.S.today = null; E.save(); rer(); };
 ACTS.plandone = (t) => { L.completeStep(+t.dataset.i); rer(); };
 ACTS.planstep = (t) => {
@@ -92,7 +97,8 @@ ACTS.planstep = (t) => {
   if (s.k === "learn") { location.hash = "#lesson-" + s.lesson; return; }
   if (s.k === "deep") { ST.create({ kind: "lesson", id: s.lesson }, p.min >= 60 ? "standard" : "quick", { planStep: i }); return; }
   let ids;
-  if (s.k === "practice") ids = s.objs ? E.pick({ objs: s.objs, n: s.n }) : L.interleave(s.n);
+  if (s.k === "missed") ids = (s.qids || []).filter(id => E.QMAP[id]);
+  else if (s.k === "practice") ids = s.objs ? E.pick({ objs: s.objs, n: s.n }) : L.interleave(s.n);
   else if (s.k === "weak") ids = E.pick({ objs: s.objs, n: s.n });
   else ids = (E.dueIds().slice(0, Math.ceil(s.n / 2))).concat(L.interleave(s.n * 2)).filter((v, k, a) => a.indexOf(v) === k).slice(0, s.n);
   if (!ids.length) ids = L.interleave(s.n);

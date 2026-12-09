@@ -15,7 +15,7 @@ E.blank = () => ({
   v: 1, updatedAt: 0, created: Date.now(),
   lessons: {}, attempts: [], srs: {}, flags: {}, bookmarks: [], notes: {}, hbLoc: {},
   results: [], time: [], packs: { lessons: [], questions: [], glossary: [] },
-  planner: { examDate: "", divs: [], hours: 8, goals: [], sessions: [] },
+  planner: { examDate: "", examDates: {}, divs: [], hours: 8, goals: [], sessions: [] },
   weakFlags: {}, touch: {}, fc: {},
   lnotes: {}, rtrend: {}, sims: {}, game: { xp: 0, days: {}, badges: {}, bests: {}, log: [] }, cards: [], videos: {}, ailog: {}, today: null, pod: {},
   ui: {}
@@ -378,6 +378,13 @@ E.pick = ({ div, obj, objs, n = 10, ids, adaptive = true }) => {
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 E.shuffle = shuffle;
 
+/* ---------- exam dates: one per division (older saves had a single target date) ---------- */
+E.examDates = () => {
+  const P = E.S.planner, m = Object.assign({}, P.examDates || {});
+  if (P.examDate && P.divs && P.divs.length && !Object.keys(m).length) m[P.divs[0]] = P.examDate;
+  const t0 = new Date(new Date().toDateString()).getTime();
+  return Object.entries(m).filter(([d, v]) => ARE.DIV[d] && v).map(([div, date]) => ({ div, date, days: Math.ceil((new Date(date + "T00:00") - t0) / DAY) })).filter(x => x.days >= 0).sort((a, b) => a.days - b.days);
+};
 /* ---------- Next Best Study Session ---------- */
 E.recommend = () => {
   const P = E.S.planner, planned = P.divs && P.divs.length ? P.divs : null;

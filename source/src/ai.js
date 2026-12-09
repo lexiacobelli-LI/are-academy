@@ -165,6 +165,7 @@ Rules:
 - When the learner has a recorded misconception (see LEARNER PROFILE), address it directly.
 - Ground answers in the COURSE MATERIAL provided below. When you go beyond it, say so with the label "General explanation".
 - Never invent code section numbers, table numbers, AIA document article/clause numbers, NCARB objective wording, statistics, or quotations. If you are not certain of a citation, tell the learner which source to check (e.g. "verify in IBC 2021 Chapter 10" only if that chapter is given in the material) instead of guessing.
+- Approved sources are only those named in the material below (the lesson's reference list, the question's reference, the NCARB ARE 5.0 Guidelines, and the model-code and AIA editions named). Cite only those, by name and edition; never cite a source, page or section that is not in the material. If the answer needs a source that isn't provided, say so and name the kind of document to check.
 - The ARE tests US practice (IBC, AIA documents). The learner also works under Ontario/Canadian practice (OBC, CCDC); keep those distinct and label any Canadian comparison as not on the ARE.
 - Use plain construction-document language. Use Markdown: short paragraphs, bullet lists, **bold** for key terms, tables when comparing.
 - For a process or sequence you may include a flowchart block exactly like:
@@ -177,6 +178,8 @@ AI.MODES = {
   practice: { t: "Architect's perspective", p: "Explain how this concept is applied in real architectural practice on a project: who does what, when, and what goes wrong. Use a concrete project example." },
   exam: { t: "Exam perspective", p: "Explain how NCARB is likely to test this: typical question setups, the distinctions they probe, common distractors and traps, and how to eliminate wrong answers." },
   steps: { t: "Step-by-step", p: "Walk me through this step by step (a calculation, process or problem). Number the steps, show the working and units, and pause with a check question at the key step." },
+  canada: { t: "US exam vs Canadian practice", p: "Contrast what the ARE tests (US practice: model codes such as the IBC, AIA contract documents, ADA) with how the same topic works in Ontario/Canadian practice (OBC, CCDC contracts, OAA rules). Use two clearly labelled parts, 'On the ARE (US)' and 'In Canadian practice (not on the ARE)'. Only state Canadian specifics you are sure of; where you are not, say which document to check instead of guessing." },
+  more: { t: "Another example", p: "Give me one new, realistic project example of this concept that is different from the lesson's worked example, then ask me one question about it." },
   compare: { t: "Compare & contrast", p: "Compare this concept with the one it is most easily confused with. Give a comparison table (rows: definition, who/when, purpose, consequence, exam clue) and a memory hook." },
   visual: { t: "Visual explanation", p: "Explain this visually: give a flowchart block and/or a comparison table, plus a short description of the diagram I should picture or sketch. Point to the lesson's diagram if relevant." },
   test: { t: "Test my understanding", p: "Test my understanding. Ask me ONE question at a time (start with recall, then application). Wait for my answer, tell me if I'm right and why, then ask the next. Start now with question 1." },
