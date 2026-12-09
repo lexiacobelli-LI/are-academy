@@ -63,7 +63,7 @@ ${Object.keys(byConcept).length ? table("By concept", byConcept, { byAcc: true }
 const BO = () => { E.S.ui = E.S.ui || {}; return E.S.ui.p5b = Object.assign({ div: (E.S.planner.divs || [])[0] || ARE.DIVISIONS[0].id, n: 25, lv: "any", src: "all", fb: "now" }, E.S.ui.p5b || {}); };
 P5.pool = (o) => {
   const flags = E.S.flags || {}, seen = new Set(E.S.attempts.map(a => a.q)), missed = new Set(E.missedIds ? E.missedIds() : []);
-  return E.questions.filter(q => q.div === o.div && !q.case && q.type !== "order" && q.type !== "match")
+  return E.questions.filter(q => q.div === o.div && !q.case && !q.ai && !String(q.id).startsWith("ai-") && q.type !== "order" && q.type !== "match")
     .filter(q => o.lv === "any" || (R && (o.lv === "3" ? ["analyze", "judge"].includes(R.level(q)) : R.level(q) === (o.lv === "1" ? "recall" : "apply"))))
     .filter(q => o.src === "all" || (o.src === "unseen" && !seen.has(q.id)) || (o.src === "missed" && missed.has(q.id)) || (o.src === "flagged" && flags[q.id]))
     .map(q => q.id);
@@ -84,7 +84,7 @@ P5.coverage = () => {
   const rows = ARE.DIVISIONS.map(d0 => {
     const d = ARE.DIV[d0.id], msum = d.sections.reduce((a, x) => a + (x.mid || (x.w[0] + x.w[1]) / 2), 0);
     const caseQ = ARE.CASES.filter(c => c.divs.includes(d.id)).flatMap(c => c.questions.map(q => Object.assign({ case: c.id }, q))).filter(q => String(q.obj).startsWith(d.id + "-"));
-    const qs = E.questions.filter(q => q.div === d.id && !q.case && q.type !== "order" && q.type !== "match").concat(caseQ.filter(q => q.type !== "order" && q.type !== "match"));
+    const qs = E.questions.filter(q => q.div === d.id && !q.case && !q.ai && !String(q.id).startsWith("ai-") && q.type !== "order" && q.type !== "match").concat(caseQ.filter(q => q.type !== "order" && q.type !== "match"));
     const secs = d.sections.map(sec => {
       const want = Math.round(d.items * (sec.mid || (sec.w[0] + sec.w[1]) / 2) / msum);
       const bank = qs.filter(q => !q.case && secOf(q.obj) === sec.n).length, cs = qs.filter(q => q.case && secOf(q.obj) === sec.n).length;
@@ -131,7 +131,7 @@ Object.assign(ARE.ACTS, {
   },
   pacedset: (t) => {
     const div = t.dataset.div || (E.S.planner.divs || [])[0] || ARE.DIVISIONS[0].id;
-    const ids = E.shuffle(E.questions.filter(q => q.div === div && !q.case && q.type !== "order" && q.type !== "match").map(q => q.id)).slice(0, 15);
+    const ids = E.shuffle(E.questions.filter(q => q.div === div && !q.case && !q.ai && !String(q.id).startsWith("ai-") && q.type !== "order" && q.type !== "match").map(q => q.id)).slice(0, 15);
     H.startSession({ qids: ids, mode: "exam", div, title: `${ARE.DIV[div].code} timed set at NCARB pace`, limit: Math.round(P5.pace(div) * ids.length), breakMin: 0 });
   },
   p5flagged: (t) => H.startSession({ qids: t.dataset.ids.split(","), mode: "review", title: "Flagged in the last exam" })
