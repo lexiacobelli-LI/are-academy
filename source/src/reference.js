@@ -1,7 +1,7 @@
 /* REFERENCE LIBRARY — glossary, formulas, calculators, sources */
 ARE.GLOSSARY = [
 // [term, category, definition, lessonId]
-["Additional services", "Contracts", "Services beyond basic services in the owner–architect agreement; provided only after the owner's written authorization.", "pjm-contracts"],
+["Additional services", "Contracts", "Services beyond the agreed basic services; scope, notice, authorization and compensation depend on the applicable agreement and circumstances.", "pjm-contracts"],
 ["Addendum", "Construction admin", "A written change to the bidding documents issued before bids are received.", "ce-admin"],
 ["Adjacency matrix", "Programming", "A grid rating the required closeness between each pair of program spaces.", "pa-program"],
 ["Air barrier", "Envelope", "A continuous system of materials that controls airflow through the building enclosure.", "pdd-envelope"],

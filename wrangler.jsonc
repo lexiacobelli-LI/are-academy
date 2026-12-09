@@ -1,11 +1,12 @@
 {
-  // Static site: Cloudflare serves the files in ./public
+  // Build the reviewed source before deploying static assets
   "name": "fragrant-dew-8189",
   "compatibility_date": "2026-11-04",
   // no per-version preview links: only the main address is public
   "preview_urls": false,
+  "build": { "command": "python3 source/build.py" },
   "assets": {
-    "directory": "./public",
+    "directory": "./source/pwa",
     "not_found_handling": "single-page-application"
   }
 }

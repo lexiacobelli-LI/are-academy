@@ -37,7 +37,7 @@ E.hooks.record.push((q, a) => {
   const cn = P4.conceptsOf(q); if (cn.length) a.cn = cn;
   const last = prior[prior.length - 1];
   if (last && last.ok === a.ok && last.m === a.m && a.t - last.t < 5000) a.dup = 1; // same submission twice
-  if (!a.as && !a.dup) cn.forEach(c => P4.schedule(c, a));
+  if (!q.ai && !String(q.id).startsWith("ai-") && !a.as && !a.dup) cn.forEach(c => P4.schedule(c, a));
 });
 
 /* ---------- 2. concepts beneath objectives ---------- */
@@ -72,7 +72,7 @@ P4.conceptsOf = (q) => {
   const tags = q.tags || [];
   return Object.values(ARE.CONCEPTS).filter(c => c.tags.some(t => tags.includes(t))).map(c => c.id);
 };
-P4.conceptQs = (cid) => E.questions.filter(q => !q.case && P4.conceptsOf(q).includes(cid)).map(q => q.id);
+P4.conceptQs = (cid) => E.questions.filter(q => !q.case && !q.ai && !String(q.id).startsWith("ai-") && P4.conceptsOf(q).includes(cid)).map(q => q.id);
 /* concept status from independent answers; "limited evidence" is never read as poor performance */
 P4.concept = (cid) => {
   const c = ARE.CONCEPTS[cid]; if (!c) return null;
