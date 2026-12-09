@@ -17,7 +17,9 @@ const strip = L.strip;
 
 /* ---------- configuration (device-local; never synced or exported) ---------- */
 AI.cfg = (() => { try { return Object.assign({ provider: "auto", gemini: { key: "", model: "gemini-flash-latest" }, openai: { base: "http://localhost:11434/v1", key: "", model: "llama3.2" } }, JSON.parse(localStorage.getItem(CFG_KEY) || "{}")); } catch (e) { return { provider: "auto", gemini: { key: "", model: "gemini-flash-latest" }, openai: { base: "http://localhost:11434/v1", key: "", model: "llama3.2" } }; } })();
-AI.saveCfg = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(AI.cfg)); } catch (e) {} };
+AI.saveCfg = () => { try { const safe = {...AI.cfg, gemini:{...AI.cfg.gemini,key:""}, openai:{...AI.cfg.openai,key:"",ok:false}}; localStorage.setItem(CFG_KEY, JSON.stringify(safe)); } catch (e) {} };
+// Migrate previously stored keys into memory for this session, then remove persisted copies.
+AI.saveCfg();
 AI.sample = null; AI.sampleState = "checking"; // checking | ready | none | denied
 AI.init = async () => {
   if (window.claude && window.claude.use) {
@@ -51,6 +53,8 @@ async function readSSE(res, onLine, signal) {
 AI.call = async (rules, turns, opt = {}) => {
   const p = AI.active();
   if (!p) throw { code: "no_provider", message: "No AI provider is connected." };
+  if (opt.signal && opt.signal.aborted) throw {code:"cancelled"};
+  if (String(rules).length + turns.reduce((n,t)=>n+String(t.content).length,0)>90000) throw {code:"context_limit",message:"Study context is too long. Start a shorter conversation."};
   let text = "";
   const emit = (t) => { text = t; opt.onText && opt.onText(text); };
   if (p === "claude") {
@@ -60,7 +64,7 @@ AI.call = async (rules, turns, opt = {}) => {
   }
   if (p === "gemini") {
     const g = AI.cfg.gemini;
-    const body = { systemInstruction: { parts: [{ text: rules }] }, contents: turns.map(t => ({ role: t.role === "assistant" ? "model" : "user", parts: [{ text: t.content }] })), generationConfig: { temperature: 0.4 } };
+    const body = { systemInstruction: { parts: [{ text: rules }] }, contents: turns.map(t => ({ role: t.role === "assistant" ? "model" : "user", parts: [{ text: t.content }] })), generationConfig: { temperature: 0.4, maxOutputTokens: 4096 } };
     const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(g.model) + ":streamGenerateContent?alt=sse", { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": g.key }, body: JSON.stringify(body), signal: opt.signal });
     if (!res.ok) { const e = await res.text().catch(() => ""); throw { code: res.status === 429 ? "rate_limited" : "http_" + res.status, message: e.slice(0, 300) }; }
     await readSSE(res, (d) => { try { const j = JSON.parse(d); const parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []; const add = parts.map(x => x.text || "").join(""); if (add) emit(text + add); } catch (e) {} }, opt.signal);
@@ -69,7 +73,7 @@ AI.call = async (rules, turns, opt = {}) => {
   if (p === "openai") {
     const o = AI.cfg.openai;
     const headers = { "Content-Type": "application/json" }; if (o.key) headers.Authorization = "Bearer " + o.key;
-    const res = await fetch(o.base.replace(/\/$/, "") + "/chat/completions", { method: "POST", headers, body: JSON.stringify({ model: o.model, stream: true, temperature: 0.4, messages: [{ role: "system", content: rules }, ...turns] }), signal: opt.signal });
+    const res = await fetch(o.base.replace(/\/$/, "") + "/chat/completions", { method: "POST", headers, body: JSON.stringify({ model: o.model, stream: true, temperature: 0.4, max_tokens: 4096, messages: [{ role: "system", content: rules }, ...turns] }), signal: opt.signal });
     if (!res.ok) { const e = await res.text().catch(() => ""); throw { code: res.status === 429 ? "rate_limited" : "http_" + res.status, message: e.slice(0, 300) }; }
     await readSSE(res, (d) => { if (d === "[DONE]") return; try { const j = JSON.parse(d); const add = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content; if (add) emit(text + add); } catch (e) {} }, opt.signal);
     return { text, provider: p };
