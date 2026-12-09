@@ -175,6 +175,13 @@ AI.context = () => {
   out.parts.push(prof.join("\n"));
   return out;
 };
+// Private reference excerpts: session-only, never synced, exported or automatically transmitted.
+AI.privateRefs = [];
+AI.addPrivateRef = (meta, excerpt) => {
+  const title=String(meta.title||"").trim().slice(0,200), location=String(meta.location||"").trim().slice(0,150), edition=String(meta.edition||"").trim().slice(0,100), jurisdiction=String(meta.jurisdiction||"").trim().slice(0,100), body=String(excerpt||"").trim();
+  if(!meta.authorized || !title || !location || !body || body.length>12000 || AI.privateRefs.length>=20) return false;
+  AI.privateRefs.push({title,location,edition,jurisdiction,body}); return true;
+};
 AI.retrieve = (query, ctx) => {
   const tokens = [...new Set(String(query || "").toLowerCase().match(/[a-z0-9]{3,}/g) || [])].filter(t => !["the","and","for","with","what","how","this","that","explain","about"].includes(t));
   const related = ctx.q && E.QMAP[ctx.q] ? E.QMAP[ctx.q].lesson : ctx.lesson;
