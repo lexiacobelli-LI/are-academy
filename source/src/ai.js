@@ -246,6 +246,23 @@ Return a JSON array of objects: {"q": stem, "opts": [4 strings], "ans": index 0-
   E.rebuild(); E.save();
   return qs.map(q => q.id);
 };
+AI.flashcardDrafts = async (ctx, signal) => {
+  if (!ctx.obj || !ARE.OBJ[ctx.obj]) throw {code:"no_context",message:"Open a lesson or question first."};
+  const sources = AI.retrieve("",ctx);
+  if (!sources.length) throw {code:"no_context",message:"No bundled course material found."};
+  const arr = await AI.json(AI.RULES+"\n"+AI.sourceContext(sources), "Draft three concise flashcards based only on these excerpts. Return a JSON array of {front,back} strings. Each card tests one concept. No invented citations.", {signal});
+  return AI.cleanCards(arr);
+};
+AI.cleanCards = arr => Array.isArray(arr) ? arr.filter(x=>x && typeof x.front==="string" && typeof x.back==="string").map(x=>({front:x.front.trim().slice(0,300),back:x.back.trim().slice(0,1200)})).filter(x=>x.front && x.back).slice(0,3) : [];
+AI.saveDraftCards = (obj, drafts) => {
+  if (!ARE.OBJ[obj]) return 0;
+  let n=0; E.S.cards=E.S.cards||[];
+  for(const c of AI.cleanCards(drafts)){
+    if(E.S.cards.some(x=>x.obj===obj && x.front.toLowerCase()===c.front.toLowerCase())) continue;
+    E.S.cards.push({id:"ai-card:"+Date.now()+":"+Math.random().toString(36).slice(2),obj,front:c.front,back:c.back,t:Date.now(),ai:true}); n++;
+  }
+  if(n) E.save(); return n;
+};
 AI.enrichNote = async (obj, signal, onText) => {
   const n = E.S.lnotes[obj]; if (!n) throw { code: "no_context" };
   const b = L.buildNote(n);
