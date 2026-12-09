@@ -17,7 +17,7 @@ T.mount = () => {
 <div class="tu-prov" id="tuProv"></div>
 <div class="tu-modes" id="tuModes" role="toolbar" aria-label="Explanation modes"></div>
 <div class="tu-log" id="tuLog" aria-live="polite"></div>
-<div class="tu-tools" id="tuTools"></div><details class="panel" style="margin:8px"><summary>Private reference excerpts</summary><p class="muted">Session only. Paste material you are authorized to use. Select an excerpt to send it to your AI provider with your next question.</p><input id="tuRefTitle" placeholder="Source title" aria-label="Source title"><input id="tuRefEdition" placeholder="Edition" aria-label="Edition"><input id="tuRefJurisdiction" placeholder="Jurisdiction" aria-label="Jurisdiction"><input id="tuRefLocation" placeholder="Page or section" aria-label="Page or section"><textarea id="tuRefBody" maxlength="12000" placeholder="Authorized excerpt" aria-label="Authorized excerpt"></textarea><label><input type="checkbox" id="tuRefAuth"> I am authorized to use and send this excerpt.</label><button class="btn small" data-tu="addref">Add excerpt</button><select id="tuRefPick" aria-label="Excerpt to send"><option value="">No excerpt</option></select><button class="btn small" data-tu="clearrefs">Clear excerpts</button></details><div id="tuDraft" hidden></div>
+<div class="tu-tools" id="tuTools"></div><details class="panel" style="margin:8px"><summary>Private reference excerpts</summary><p class="muted">Session only. Paste material you are authorized to use. Select an excerpt to send it to your AI provider with your next question. The response is temporary and disappears when the conversation refreshes. Your question itself is saved; do not paste private text into the question field.</p><input id="tuRefTitle" placeholder="Source title" aria-label="Source title"><input id="tuRefEdition" placeholder="Edition" aria-label="Edition"><input id="tuRefJurisdiction" placeholder="Jurisdiction" aria-label="Jurisdiction"><input id="tuRefLocation" placeholder="Page or section" aria-label="Page or section"><textarea id="tuRefBody" maxlength="12000" placeholder="Authorized excerpt" aria-label="Authorized excerpt"></textarea><label><input type="checkbox" id="tuRefAuth"> I am authorized to use and send this excerpt.</label><button class="btn small" data-tu="addref">Add excerpt</button><select id="tuRefPick" aria-label="Excerpt to send"><option value="">No excerpt</option></select><button class="btn small" data-tu="clearrefs">Clear excerpts</button></details><div id="tuDraft" hidden></div>
 <form class="tu-form" id="tuForm"><textarea id="tuIn" rows="2" placeholder="Ask about this page…" aria-label="Ask the tutor"></textarea><div class="tu-send"><button class="btn primary small" type="submit" id="tuSend">Send</button><button class="btn small" type="button" data-tu="stop" id="tuStop" hidden>Stop</button></div></form>
 </aside>`);
   document.body.appendChild(panel); document.body.appendChild(fab);
@@ -96,12 +96,12 @@ async function ask(text, mode) {
   try {
     const r = await AI.call(rules, turns, { signal: ctl.signal, onText: (t) => { bubble.firstChild.innerHTML = AI.md(t); logEl.scrollTop = logEl.scrollHeight; } });
     if (ctl.signal.aborted || T.blocked()) return;
-    AI.pushLog(requestKey, { role: "assistant", content: AI.checkSources(r.text, sources), t: Date.now(), p: r.provider, sources: sources.map(s => ({id:s.id,title:s.title})) });
+    if (privateRef) { bubble.firstChild.innerHTML = AI.md(AI.checkSources(r.text, sources)); bubble.dataset.private = "true"; } else AI.pushLog(requestKey, { role: "assistant", content: AI.checkSources(r.text, sources), t: Date.now(), p: r.provider, sources: sources.map(s => ({id:s.id,title:s.title})) });
   } catch (e) {
     const partial = e && e.text ? e.text + "\n\n" : "";
-    if (!ctl.signal.aborted && !T.blocked()) AI.pushLog(requestKey, { role: "assistant", content: partial + "_" + AI.errText(e) + "_", err: true, t: Date.now() });
+    if (privateRef) { bubble.firstChild.textContent = AI.errText(e); } else if (!ctl.signal.aborted && !T.blocked()) AI.pushLog(requestKey, { role: "assistant", content: partial + "_" + AI.errText(e) + "_", err: true, t: Date.now() });
   } finally {
-    T.busy = null; panel.querySelector("#tuStop").hidden = true; panel.querySelector("#tuSend").disabled = false; renderLog();
+    T.busy = null; panel.querySelector("#tuStop").hidden = true; panel.querySelector("#tuSend").disabled = false; if (!privateRef || ctl.signal.aborted || T.blocked() || key !== requestKey) renderLog();
   }
 }
 T.ask = (text, mode) => { if (T.blocked()) return; T.toggle(true); ask(text, mode); };
@@ -126,7 +126,7 @@ async function onClick(e) {
   }
   else if (a === "addref" || a === "clearrefs") {
     const get=id=>panel.querySelector("#tuRef"+id);
-    if(a==="clearrefs") AI.privateRefs.length=0;
+    if(a==="clearrefs") { AI.privateRefs.length=0; if(T.busy) T.busy.abort(); renderLog(); }
     else {
       if(!AI.addPrivateRef({title:get("Title").value,edition:get("Edition").value,jurisdiction:get("Jurisdiction").value,location:get("Location").value,authorized:get("Auth").checked},get("Body").value)){ARE.H.toast("Enter title, page or section, authorized excerpt (max 12,000 characters; 20 excerpts per session).");return;}
       ["Title","Edition","Jurisdiction","Location","Body"].forEach(id=>get(id).value="");get("Auth").checked=false;
