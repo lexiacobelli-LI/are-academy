@@ -770,3 +770,18 @@ body.exam-mode .rail-tutor, body.exam-mode .tb-tutor{display:none}
 .qb-kpi > div{border:1px solid var(--line); border-radius:var(--r); padding:8px 10px; display:grid} .qb-kpi b{font:700 1.3rem/1.1 var(--f-display)} .qb-kpi span{font-size:var(--t-xs); color:var(--muted)}
 .qb-bar{display:inline-block; width:90px; height:8px; background:var(--line); border-radius:4px; overflow:hidden; vertical-align:middle} .qb-bar i{display:block; height:100%; background:var(--accent)}
 .ghost-chip{background:transparent; color:var(--muted); border-style:dashed}
+/* ---------- Phase 4 ---------- */
+.d-recs{grid-column:span 12; display:grid; gap:0}
+.rec{display:flex; gap:12px; align-items:flex-start; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line)}
+.rec:first-of-type{border-top:0}
+.rec-main{min-width:0; display:grid; gap:4px} .rec-main b{font-size:var(--t-md, 1rem)}
+.rec-meta{display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:var(--t-xs)}
+.rec-why summary{cursor:pointer; color:var(--accent); font-size:var(--t-xs)} .rec-why p{margin:4px 0 0; font-size:var(--t-sm)}
+.ps-note{margin:6px 0 0; font-size:var(--t-sm); color:var(--accent); font-weight:600}
+.cap-warn{margin:0; padding:10px 12px; border-left:3px solid var(--terra); background:var(--terra-soft); border-radius:0 var(--r) var(--r) 0; font-size:var(--t-sm)}
+.ph-wrap{display:grid; gap:4px}
+.ph-bar{display:flex; gap:2px; border-radius:var(--r); overflow:hidden; min-height:44px}
+.ph{display:flex; flex-direction:column; justify-content:center; padding:4px 8px; min-width:0; font-size:var(--t-xs); color:var(--ink); overflow:hidden}
+.ph b, .ph small{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ph0{background:var(--l1, #d9e4e6)} .ph1{background:var(--l2, #b9d0d4)} .ph2{background:var(--l3, #8fb3ba)} .ph3{background:var(--accent-soft, #cfe0e2)} .ph4{background:var(--terra-soft, #f2ddd3)}
+.af-f{align-items:flex-end; gap:10px} .af-f select{max-width:220px}

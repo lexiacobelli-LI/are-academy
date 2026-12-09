@@ -29,7 +29,7 @@ const method = `<details class="panel"><summary><b>How this is worked out</b></s
 <ul><li><b>Lessons completed</b>: lessons you have finished. This is what you have <i>read</i>.</li>
 <li><b>Objectives introduced</b>: NCARB objectives you have met in a lesson or a question. This is what you have <i>seen</i>.</li>
 <li><b>Competency shown</b>: the exam-weighted share of objectives at <b>Proficient</b> or <b>Mastered</b>. This is what your answers <i>prove</i>.</li>
-<li><b>Readiness evidence</b>: a weighted score across every level (below), including timed results and retention. It shows how much of the division your answers cover, not a pass chance.</li></ul>
+<li><b>Evidence coverage</b>: how much of the division your independent answers have demonstrated, weighting every level (below) by NCARB's objective weights. 0% means no evidence yet, not zero understanding. It is not a score or a pass chance.</li></ul>
 <p>Each objective has one of five levels, worked out from your answers, never from lesson completion alone:</p>
 <ul><li><b>Not started</b>: no lesson or questions yet.</li>
 <li><b>Introduced</b>: studied, or fewer than 4 answers, or all answers on one day.</li>
@@ -39,7 +39,7 @@ const method = `<details class="panel"><summary><b>How this is worked out</b></s
 <p><b>What counts as evidence.</b> Only independent answers: an answer given after a hint, a revealed worked solution, a tutor conversation about that question, or a retry is kept in your history but not counted. Answering the same question again within 24 hours doesn't count again either, and confidence never changes whether an answer is scored correct. Evidence is recorded against each question's primary objective. Reading a lesson or passing a short knowledge check can't, by itself, reach Proficient.</p>
 <p><b>Limits.</b> These levels are this app's own estimate from practice questions that aren't calibrated against real exam items. They are not NCARB scores, scaled scores or pass probabilities.</p>
 <p>Questions are classed by what they ask: <b>recall</b> a fact, <b>apply</b> a rule or calculation, <b>analyze</b> a drawing, document or case, or make a <b>professional judgment</b>. A <b>misconception</b> is a question you answered wrong while marking yourself sure, or where you chose the same wrong answer twice, and have not since answered correctly. Topics not practised for 21 days are flagged for a retention check.</p>
-<p>Readiness evidence weights each objective by its share of the division in NCARB's exam guidelines: Mastered 100%, Proficient 80%, Developing (recall only) 40%, Developing (gaps) 15%, Introduced 10%, Not started 0.</p>
+<p>Evidence coverage weights each objective by its share of the division in NCARB's exam guidelines: Mastered 100%, Proficient 80%, Developing (recall only) 40%, Developing (gaps) 15%, Introduced 10%, Not started 0.</p>
 <p><b>This is not a pass probability.</b> NCARB reports a scaled pass/fail result against a cut score it does not publish per item, and practice questions here are not calibrated against real exam items, so no honest conversion exists. Use the report to decide what to study; use full-length timed practice exams (including NCARB's own) as the closest check of exam conditions.</p></div></details>`;
 
 function vReadiness(divId) {
@@ -48,7 +48,7 @@ function vReadiness(divId) {
   if (!divId) {
     const reps = ARE.DIVISIONS.map(d => R.div(d.id));
     return `<div class="stack" style="gap:6px"><span class="eyebrow">Progress</span><h1>Readiness</h1><p class="muted" style="max-width:72ch;margin:0">What you have done, and what your answers show you can do, for each division and NCARB objective. No pass probability is given; see how this is worked out below.</p></div>${tabs}
-<div class="scroll"><table class="tbl rtbl"><thead><tr><th>Division</th><th>Learning progress</th><th>Readiness evidence</th><th>Gaps</th><th>Misconceptions</th><th>Last timed exam</th></tr></thead><tbody>
+<div class="scroll"><table class="tbl rtbl"><thead><tr><th>Division</th><th>Learning progress</th><th>Evidence coverage</th><th>Gaps</th><th>Misconceptions</th><th>Last timed exam</th></tr></thead><tbody>
 ${reps.map(r => `<tr><td><a href="#readiness-${r.d.id}"><b>${r.d.code}</b> ${esc(r.d.name)}</a></td><td>${r.progress.lessons[0]}/${r.progress.lessons[1]} lessons<br><span class="muted">${r.progress.questions[0]}/${r.progress.questions[1]} questions seen</span></td><td style="min-width:150px">${bar(r.evidence)}<span class="muted">${pct(r.evidence)} · ${R.evidenceLabel(r.evidence)}</span></td><td>${r.gaps.length}/${r.objs.length}</td><td>${r.misconceptions.length}</td><td>${r.lastExam ? pct(r.lastExam.correct / r.lastExam.n) + `<br><span class="muted">${ago(r.lastExam.t)}</span>` : `<span class="muted">none</span>`}</td></tr>`).join("")}
 </tbody></table></div>
 ${method}`;
@@ -61,7 +61,7 @@ ${method}`;
   return `<div class="stack" style="gap:6px"><a href="#readiness" class="muted" style="font-size:.9rem">← All divisions</a><span class="eyebrow">${d.code} · Readiness report</span><h1>${esc(d.name)}</h1></div>${tabs}
 <div class="grid g2">
 <section class="panel stack"><span class="eyebrow">Learning progress</span><div class="kv"><div><b>${r.progress.lessons[0]}/${r.progress.lessons[1]}</b><span>lessons completed</span></div><div><b>${r.progress.questions[0]}/${r.progress.questions[1]}</b><span>questions seen</span></div><div><b>${r.progress.objectivesPracticed}/${r.objs.length}</b><span>objectives practised</span></div></div>${spark(tr, 2, "var(--muted)")}</section>
-<section class="panel stack"><span class="eyebrow">Readiness evidence</span><div class="row between"><b style="font-size:1.6rem">${pct(r.evidence)}</b><span class="muted">${R.evidenceLabel(r.evidence)} · weighted by NCARB objective share</span></div>${bar(r.evidence)}${distBar(r.dist)}${spark(tr, 1, "var(--accent)")}</section>
+<section class="panel stack"><span class="eyebrow">Evidence coverage</span><div class="row between"><b style="font-size:1.6rem">${pct(r.evidence)}</b><span class="muted">${R.evidenceLabel(r.evidence)} · weighted by NCARB objective share</span></div>${bar(r.evidence)}${distBar(r.dist)}${spark(tr, 1, "var(--accent)")}</section>
 </div>
 <div class="grid g2">
 <section class="panel stack"><h2>Understanding vs. memorizing</h2><div class="scroll"><table class="tbl"><thead><tr><th>Question level</th><th>Answers</th><th>Accuracy</th><th></th></tr></thead><tbody>${lvRows}</tbody></table></div><p style="margin:0">${recallVsHi}</p></section>

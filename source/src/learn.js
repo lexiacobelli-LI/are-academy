@@ -333,8 +333,14 @@ L.buildToday = (minutes) => {
   // 7 retention check: interleaved, due reviews + older material
   const due = E.dueIds().length;
   const stale = ARE.R ? Object.keys(ARE.OBJ).filter(k => ARE.R.obj(k).stale) : [];
-  plan.steps.push({ k: "retain", t: "Retention check", d: "An interleaved mix across divisions, including items due for spaced review" + (stale.length ? " and " + stale.length + " topic" + (stale.length === 1 ? "" : "s") + " not practised for three weeks" : "") + ".", n: Math.max(4, Math.round(6 * scale)), min: Math.round(5 * scale),
-    items: [{ t: due ? `${due} question${due === 1 ? "" : "s"} due for spaced review; the set mixes some in` : "No reviews due; older material from across divisions" }].concat(stale.slice(0, 2).map(oItem)) });
+  const cdue = ARE.P4 ? ARE.P4.dueConcepts() : [];
+  plan.steps.push({ k: "retain", t: "Retention check", concepts: cdue.slice(0, 3).map(d => d.id), d: "An interleaved mix across divisions, including items due for spaced review" + (stale.length ? " and " + stale.length + " topic" + (stale.length === 1 ? "" : "s") + " not practised for three weeks" : "") + ".", n: Math.max(4, Math.round(6 * scale)), min: Math.round(5 * scale),
+    items: cdue.slice(0, 3).map(d => ({ t: "Concept review: " + ARE.CONCEPTS[d.id].name, sub: d.days > 0 ? `due ${d.days} day${d.days === 1 ? "" : "s"} ago` : "due today" })).concat([{ t: due ? `${due} question${due === 1 ? "" : "s"} due for spaced review; the set mixes some in` : "No question reviews due; older material from across divisions" }]).concat(stale.slice(0, 2).map(oItem)) });
+  // fit the plan inside the time chosen: trim the optional steps first, then shorten the rest
+  const order = ["deep", "weak", "practice", "retain", "recall", "missed", "learn"];
+  const total = () => plan.steps.reduce((a, s) => a + s.min, 0);
+  for (const k of order) { if (total() <= minutes) break; const s = plan.steps.find(x => x.k === k); if (!s) continue; const over = total() - minutes; const cut = Math.min(over, s.min - 2); if (cut > 0) { s.min -= cut; if (s.n) s.n = Math.max(2, Math.round(s.n * s.min / (s.min + cut))); } }
+  if (total() > minutes) { const s = plan.steps.find(x => x.k === "deep"); if (s) plan.steps.splice(plan.steps.indexOf(s), 1); }
   plan.steps.forEach((s, i) => { s.i = i; s.done = false; });
   E.S.today = plan;
   return plan;
@@ -343,6 +349,12 @@ L.todayPlan = () => { const p = E.S.today; return p && p.day === day() ? p : nul
 L.completeStep = (i, result) => {
   const p = L.todayPlan(); if (!p || !p.steps[i] || p.steps[i].done) return;
   p.steps[i].done = Date.now(); if (result) p.steps[i].result = result;
+  // new evidence: a confident-wrong answer during the plan adds that objective to the next unstarted weak-area step (once)
+  const nextWeak = p.steps.find((s, j) => j > i && s.k === "weak" && !s.done && !s.replanned);
+  if (nextWeak) {
+    const fresh = E.S.attempts.filter(a => a.t >= p.created && !a.ok && !a.as && (a.c === 3 || a.mk === "concept" || a.mk === "repeat")).map(a => E.QMAP[a.q] && E.QMAP[a.q].obj).filter(k => k && !nextWeak.objs.includes(k));
+    if (fresh.length) { const k = fresh[fresh.length - 1]; nextWeak.objs = [k].concat(nextWeak.objs).slice(0, 3); nextWeak.replanned = Date.now(); nextWeak.note = "Updated after your last answers: added " + ARE.DIV[ARE.OBJ[k].div].code + " " + ARE.OBJ[k].code + ", where you were sure but wrong."; nextWeak.items = [{ t: ARE.DIV[ARE.OBJ[k].div].code + " " + ARE.OBJ[k].code + " · " + ARE.OBJ[k].title, sub: "added from this session" }].concat(nextWeak.items || []).slice(0, 4); }
+  }
   if (p.steps.every(s => s.done)) { p.finished = Date.now(); dayRec(day()).plan = 1; L.addXP(60, "Today's plan completed"); L.checkBadges(); }
   E.save();
 };

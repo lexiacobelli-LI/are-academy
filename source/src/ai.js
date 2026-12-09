@@ -157,6 +157,17 @@ AI.context = () => {
     if (used.length) prof.push("Explanations already given for this concept used: " + used.join(", ") + ". The learner still needs help, so use a DIFFERENT teaching approach (new analogy, worked example, visual, or comparison) rather than repeating.");
   }
   if (C.lesson && E.S.notes["lesson:" + C.lesson]) prof.push("Learner's lesson notes: " + E.S.notes["lesson:" + C.lesson].slice(0, 600));
+  // Phase 4 context: summaries only, no full history and no personal details
+  if (ARE.P4) {
+    const P4 = ARE.P4;
+    const ex = (E.examDates ? E.examDates() : []).slice(0, 3);
+    if (ex.length) prof.push("Upcoming exams: " + ex.map(x => ARE.DIV[x.div].code + " in " + x.days + " days").join(", ") + ".");
+    const qq = out.q && E.QMAP[out.q], cns = qq ? P4.conceptsOf(qq) : out.lesson ? Object.values(ARE.CONCEPTS).filter(c => c.lessons.some(([lid]) => lid === out.lesson)).map(c => c.id) : [];
+    if (cns.length) prof.push("Concepts here: " + cns.slice(0, 4).map(id => { const c = P4.concept(id); return c.c.name + " (" + P4.CSTATUS[c.status][0] + (c.n ? ", " + c.n + " independent answers" : "") + ")"; }).join("; ") + ". Concept status is descriptive only; you cannot change competency or history.");
+    if (out.obj) { const wrong = E.S.attempts.filter(a => !a.ok && !a.as && E.QMAP[a.q] && E.QMAP[a.q].obj === out.obj).slice(-3); if (wrong.length) prof.push("Recent incorrect answers on this objective: " + wrong.map(a => "“" + String(E.QMAP[a.q].q).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 100) + "”" + (a.mk && ARE.A ? " (learner's reason: " + ARE.A.MK[a.mk][0] + ")" : "")).join("; ")); }
+    const recs = P4.recommend().slice(0, 3);
+    if (recs.length) prof.push("Current study recommendations and why (from the app's rules, which you may explain but not change): " + recs.map((r, i) => (i + 1) + ". " + r.title + ": " + r.why + " Evidence: " + r.evidence).join(" | "));
+  }
   out.parts.push(prof.join("\n"));
   return out;
 };
@@ -180,6 +191,7 @@ AI.MODES = {
   practice: { t: "Architect's perspective", p: "Explain how this concept is applied in real architectural practice on a project: who does what, when, and what goes wrong. Use a concrete project example." },
   exam: { t: "Exam perspective", p: "Explain how NCARB is likely to test this: typical question setups, the distinctions they probe, common distractors and traps, and how to eliminate wrong answers." },
   steps: { t: "Step-by-step", p: "Walk me through this step by step (a calculation, process or problem). Number the steps, show the working and units, and pause with a check question at the key step." },
+  whyrec: { t: "Why is this recommended?", p: "Explain, in plain words, why the app is recommending my current study activities, using only the recommendation reasons and evidence in your context. Say what each activity should fix and what would show it worked. Do not invent statistics." },
   canada: { t: "US exam vs Canadian practice", p: "Contrast what the ARE tests (US practice: model codes such as the IBC, AIA contract documents, ADA) with how the same topic works in Ontario/Canadian practice (OBC, CCDC contracts, OAA rules). Use two clearly labelled parts, 'On the ARE (US)' and 'In Canadian practice (not on the ARE)'. Only state Canadian specifics you are sure of; where you are not, say which document to check instead of guessing." },
   more: { t: "Another example", p: "Give me one new, realistic project example of this concept that is different from the lesson's worked example, then ask me one question about it." },
   compare: { t: "Compare & contrast", p: "Compare this concept with the one it is most easily confused with. Give a comparison table (rows: definition, who/when, purpose, consequence, exam clue) and a memory hook." },

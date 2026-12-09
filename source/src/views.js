@@ -269,6 +269,7 @@ function trackReading(id) {
     const title = cur ? (cur.tagName === "H3" ? cur.textContent.replace(/Save to notes|Saved/g, "").replace(/^\d+\s*/, "").trim() : (cur.querySelector("h2") || {}).textContent) : "";
     const prev = st.pos || {};
     st.pos = { sec: cur ? cur.id : prev.sec, title: title || prev.title, pct, max: Math.max(prev.max || 0, pct), t: Date.now() };
+    if (cur && cur.id !== prev.sec && ARE.P4) ARE.P4.log("section", { key: id + "#" + cur.id, lesson: id, sec: cur.id }, 24 * 60);
     E.save();
   }, 400); };
   sc.addEventListener("scroll", f, { passive: true }); readHook = { t: sc, f };
@@ -370,7 +371,7 @@ function vDashboard() {
     next = `<span class="eyebrow">${plan && plan.finished ? "Today's session is done ✓ · go again?" : "Recommended next"}</span><h2 id="nbsH">${plan && plan.finished ? "Another short session" : "Start today's study session"}</h2>
     <p class="why">A guided session built from your record${parts.length ? ": " + esc(parts.join(", ")) : ""}${nx ? `, weighted toward ${ARE.DIV[nx.div].code}` : ""}. Pick the time you have.</p>
     <div class="row tchips">${[15, 30, 45, 60].map(m => `<button class="btn ${m === 30 ? "primary" : ""}" data-act="dashplan" data-m="${m}">${m} min</button>`).join("")}</div>
-    ${top ? `<p class="muted" style="font-size:var(--t-xs);margin:0">Or just: <button class="linkbtn" ${actAttrs(top.act)}>${esc(top.title)}</button></p>` : ""}`;
+    `;
   }
   return `
 <header class="phead"><div class="stack"><span class="eyebrow">${new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</span><h1>${hello}</h1></div>
@@ -379,22 +380,23 @@ ${nx ? `<a class="chip code" href="#planner">${nx.days} day${nx.days === 1 ? "" 
 <div class="dash">
 <section class="panel d-next" aria-labelledby="nbsH"><div class="stack" style="gap:10px">${next}</div></section>
 
+${ARE.P4 ? (() => { const rs = ARE.P4.recommend().slice(0, 3); return rs.length ? `<section class="panel d-recs" aria-labelledby="recH"><div class="sec-h"><h2 id="recH">Recommended for you</h2><span class="muted" style="font-size:var(--t-xs)">from your own answers and dates</span></div>${rs.map(ARE.P4.recCard).join("")}</section>` : ""; })() : ""}
 <section class="panel d-prog" aria-labelledby="progH"><div class="sec-h"><h2 id="progH">Your ARE preparation</h2><a href="#readiness">Readiness report →</a></div>
 <div class="pmeasures">
 ${kpi(`${lDone}<small>/${E.lessons.length}</small>`, "Lessons completed", "What you've read", "#divisions")}
 ${kpi(`${intro}<small>/${all.length}</small>`, "Objectives introduced", "What you've seen", "#tracker")}
 ${kpi(pct(comp), "Competency shown", "Objectives Proficient or Mastered", "#tracker")}
-${kpi(pct(ov.readiness), "Readiness evidence", E.readyLabel(ov.readiness), "#readiness")}
+${kpi(pct(ov.readiness), "Evidence coverage", E.readyLabel(ov.readiness), "#readiness")}
 </div>
 <details class="mhelp"><summary>What these measure, and the five levels</summary><div class="prose" style="font-size:var(--t-sm)">
-<p>Reading a lesson is not the same as being able to answer exam questions, so these are kept apart. <b>Competency shown</b> counts only objectives your answers prove (Proficient or Mastered), weighted by NCARB's exam share. <b>Readiness evidence</b> also gives partial credit for lower levels and is not a pass probability.</p>
+<p>Reading a lesson is not the same as being able to answer exam questions, so these are kept apart. <b>Competency shown</b> counts only objectives your independent answers prove (Proficient or Mastered), weighted by NCARB's exam share. <b>Evidence coverage</b> also gives partial credit for lower levels; 0% means no evidence yet, not zero understanding. Neither is an NCARB score or a pass probability.</p>
 <ul>${(ARE.R ? ARE.R.LEVEL_HELP : []).map(([t, d], i) => `<li>${lvPill(i)} ${esc(d)}</li>`).join("")}</ul></div></details>
 <div class="seg" style="height:10px;margin:6px 0 4px" role="img" aria-label="Objectives by level: ${[4, 3, 2, 1, 0].map(i => dist[i] + " " + E.LV[i]).join(", ")}">${[4, 3, 2, 1, 0].map(i => dist[i] ? `<i style="flex:${dist[i]};background:${lvCol[i]}" title="${E.LV[i]}: ${dist[i]}"></i>` : "").join("")}</div>
 <div class="comp-legend">${[4, 3, 2, 1, 0].map(i => `<span class="cl-i">${lvPill(i)}<b class="mono">${dist[i]}</b></span>`).join("")}</div></section>
 
 <section class="panel d-div"><div class="sec-h"><h2>Six divisions</h2><a href="#tracker">By objective →</a></div>
 <div class="dv-head" aria-hidden="true"><span></span><span>Objectives by level</span><span>Readiness</span></div>
-${ARE.DIVISIONS.map(d => { const ds = E.divStats(d.id); const tot = ds.dist.reduce((x, y) => x + y, 0) || 1; const ex = exd.find(x => x.div === d.id); return `<a class="dv-row" href="#div-${d.id}"><span class="dv-code">${d.code}</span><span style="min-width:0"><span class="dv-n">${esc(d.name)}${ex ? ` <span class="dv-ex">${ex.days} d</span>` : ""}</span><span class="seg" aria-hidden="true">${[4, 3, 2, 1].map(i => ds.dist[i] ? `<i style="flex:${ds.dist[i] / tot};background:${lvCol[i]}"></i>` : "").join("")}<i style="flex:${ds.dist[0] / tot};background:transparent"></i></span></span><span class="dv-pct" title="Readiness evidence: ${E.readyLabel(ds.readiness)}">${pct(ds.readiness)}</span></a>`; }).join("")}</section>
+${ARE.DIVISIONS.map(d => { const ds = E.divStats(d.id); const tot = ds.dist.reduce((x, y) => x + y, 0) || 1; const ex = exd.find(x => x.div === d.id); return `<a class="dv-row" href="#div-${d.id}"><span class="dv-code">${d.code}</span><span style="min-width:0"><span class="dv-n">${esc(d.name)}${ex ? ` <span class="dv-ex">${ex.days} d</span>` : ""}</span><span class="seg" aria-hidden="true">${[4, 3, 2, 1].map(i => ds.dist[i] ? `<i style="flex:${ds.dist[i] / tot};background:${lvCol[i]}"></i>` : "").join("")}<i style="flex:${ds.dist[0] / tot};background:transparent"></i></span></span><span class="dv-pct" title="Evidence coverage: ${E.readyLabel(ds.readiness)}">${pct(ds.readiness)}</span></a>`; }).join("")}</section>
 
 <div class="d-mini">
   <a class="mini" href="#analytics"><b>${st.days} day${st.days === 1 ? "" : "s"}</b><span>${st.today ? "Streak · today counts ✓" : "Streak" + (st.need ? " · " + st.need + " answers today" : "")}</span></a>
@@ -677,6 +679,8 @@ ${logs.length ? `<div class="list" style="font-size:.88rem">${logs.slice().rever
 
 /* ---------- start sessions ---------- */
 function startSession(o) {
+  if (o.planStep === undefined && UI.planStepPending !== undefined) o.planStep = UI.planStepPending;
+  UI.planStepPending = undefined;
   o.qids = (o.qids || []).filter(id => E.ensureQ(id));
   if (!o.qids.length) { toast("No questions available for that selection yet."); return; }
   const s = { id: Date.now(), v2: true, title: o.title, mode: o.mode, why: o.why || null, qids: o.qids, i: 0, resp: {}, checked: {}, start: Date.now(), limit: o.limit || 0, div: o.div || null, caseId: o.caseId || null, lessonId: o.lessonId || null, back: o.back || "#exams", done: false, meta: {}, form: o.form || null, planStep: o.planStep, conf: {}, strike: {}, hl: {}, view: "item", maxSeen: 0, lockBefore: 0, breakUsed: false, onBreak: null, breakMin: o.breakMin || 0 };
@@ -1025,7 +1029,7 @@ function vTracker() {
   const f = UI.trackFilter;
   return `
 <div class="stack" style="gap:6px"><span class="eyebrow">Measured by answers over time, not pages read</span><h1>Competency Tracker</h1></div>
-<div class="grid g4"><div class="panel kpi"><b>${pct(ov.readiness)}</b><span>Readiness evidence</span></div><div class="panel kpi"><b>${dist[3] + dist[4]}<small class="muted" style="font-size:1rem">/91</small></b><span>Objectives proficient or mastered</span></div><div class="panel kpi"><b>${ov.n}</b><span>Answers recorded</span></div><div class="panel kpi"><b>${fmtMin(E.minutesSince(0))}</b><span>Total study time</span></div></div>
+<div class="grid g4"><div class="panel kpi"><b>${pct(ov.readiness)}</b><span>Evidence coverage</span></div><div class="panel kpi"><b>${dist[3] + dist[4]}<small class="muted" style="font-size:1rem">/91</small></b><span>Objectives proficient or mastered</span></div><div class="panel kpi"><b>${ov.n}</b><span>Answers recorded</span></div><div class="panel kpi"><b>${fmtMin(E.minutesSince(0))}</b><span>Total study time</span></div></div>
 <section class="panel stack"><h2>How levels are earned</h2><div class="grid g3" style="font-size:.9rem">
 <p>${lvPill(1)}<br>Lesson opened or completed, or fewer than 3 answers.</p>
 <p>${lvPill(2)}<br>At least 3 answers, but fewer than 5 or a weighted score under 60% (or 60–69%).</p>
@@ -1141,10 +1145,13 @@ function vPlanner() {
   return `
 <div class="stack" style="gap:6px"><span class="eyebrow">Plan built from exam weighting, your competency, difficulty and your time</span><h1>Study Planner</h1></div>
 <section class="panel stack"><h2>Your target</h2><div class="row" style="align-items:flex-end">
-<label class="f">Study hours per week<input type="number" id="plHours" min="1" max="60" value="${P.hours}" style="width:100px"></label>
+<label class="f">Study days per week<input type="number" id="plDays" min="1" max="7" value="${P.days || Math.min(7, Math.max(1, Math.round((+P.hours || 8) / 1.5)))}" style="width:90px"></label>
+<label class="f">Minutes per study day<input type="number" id="plMins" min="15" max="480" step="15" value="${P.mins || Math.round(((+P.hours || 8) * 60) / (P.days || Math.min(7, Math.max(1, Math.round((+P.hours || 8) / 1.5))))) }" style="width:100px"></label>
+<span class="muted" style="font-size:var(--t-xs);align-self:center">= ${(+P.hours || 8).toFixed(1)} h a week</span>
 <div class="f"><span>Divisions, in the order you will take them</span><div class="row">${ARE.DIVISIONS.map(d => `<button class="chip ${P.divs.includes(d.id) ? "on" : ""}" data-act="pldiv" data-div="${d.id}">${P.divs.includes(d.id) ? P.divs.indexOf(d.id) + 1 + ". " : ""}${d.code}</button>`).join("")}</div></div></div>
 <h3 style="margin-top:6px">Exam dates</h3><p class="muted" style="margin:0;font-size:.9rem">Add a date for each division you've booked. Today's sessions lean toward the nearest exam, and the weekly plan runs up to it.</p>
 <div class="exdates">${(() => { const m = Object.assign({}, P.examDates || {}); if (P.examDate && P.divs.length && !Object.keys(m).length) m[P.divs[0]] = P.examDate; return ARE.DIVISIONS.map(d => `<label class="f"><span>${d.code}</span><input type="date" id="pld-${d.id}" value="${esc(m[d.id] || "")}" aria-label="${esc(d.name)} exam date"></label>`).join(""); })()}</div></section>
+${ARE.P4 ? ARE.P4.capacityView() : ""}
 ${plan ? `<section class="stack"><div class="row between"><h2>${plan.weeks}-week plan · ${plan.total} hours</h2><button class="btn" data-act="plgoals">Add this week's plan to my daily goals</button></div>
 <p class="muted">The plan recalculates as your competency changes. Mastered objectives drop out; weak, heavily weighted objectives get more time. The final week is reserved for timed exams and review.</p>
 ${plan.sched.map((w, i) => w.tasks.length ? `<details class="qrev" ${i === 0 ? "open" : ""}><summary><span style="flex:1"><span class="row between"><b>Week ${i + 1} · ${fmtDate(w.start)}</b><span class="mono">${w.hours.toFixed(1)} h</span></span></span></summary><div class="body"><div class="list">${w.tasks.map(t => planTask(t)).join("")}</div></div></details>` : "").join("")}</section>`
@@ -1273,7 +1280,7 @@ function fcRate(ok) {
   E.S.fc = E.S.fc || {};
   const st = E.sm2(E.S.fc[c.id], ok ? (UI.fcEasy ? 5 : 4) : 1, Date.now());
   if (!ok) st.due = Date.now() + 60000;
-  E.S.fc[c.id] = st; E.touch(c.l.obj || []); ARE.L.fcRated(ok, st.box); UI.fcEasy = false; UI.fcTyped = null;
+  E.S.fc[c.id] = st; E.touch(c.l.obj || []); if (ARE.P4) ARE.P4.log("flashcard", { key: c.id, lesson: c.l.id, ok }, 0); ARE.L.fcRated(ok, st.box); UI.fcEasy = false; UI.fcTyped = null;
   if (UI.fcPlanLeft !== undefined && UI.fcPlanLeft !== null) { UI.fcPlanLeft--; if (UI.fcPlanLeft <= 0) { UI.fcPlanLeft = null; ARE.L.completeStep(UI.fcPlanStep, {}); toast("Quick recall done — back to your plan"); location.hash = "#today"; return; } }
   UI.fcFlip = false;
   const nd = fcDeck(); UI.fcI = nd.length ? ((UI.fcI || 0) + (nd.length === deck.length ? 1 : 0)) % nd.length : 0;

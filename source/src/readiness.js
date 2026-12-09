@@ -8,6 +8,24 @@
 const E = ARE.E, DAY = 864e5;
 const R = ARE.R = {};
 const baseComp = E.comp;
+/* ---------- competency thresholds: one place, each with its reason ----------
+   These are working rules for a study tool, not psychometric cut scores. They can be changed here
+   (or with ARE.R.setConfig) and every view follows. */
+R.CFG = {
+  minAnswers: 4,       // independent answers before judging; fewer is "Introduced", never "poor"
+  minDays: 2,          // spread over 2+ days so one sitting can't decide a level
+  weakAcc: 0.6,        // below this recent weighted accuracy = Developing (gaps)
+  maxMisconceptions: 2,// this many unresolved misconceptions = Developing (gaps)
+  minDistinct: 3,      // correct on at least 3 different questions, so repeating one item can't qualify
+  minHiCorrect: 2,     // correct application/analysis/judgment answers needed for Proficient
+  hiAcc: 0.65,         // accuracy needed at those levels
+  masteryAcc: 0.8,     // recent accuracy needed for Mastered
+  retestDays: 7,       // a re-test counts for retention only after a week
+  retestRatio: 0.75,   // share of re-tests answered correctly for Mastered
+  staleDays: 21,       // after this long without practice, retention is unconfirmed (the level is kept)
+  repeatWindowH: 24    // the same question answered again within this many hours counts once (engine)
+};
+R.setConfig = (o) => { Object.assign(R.CFG, o || {}); memoKey = null; };
 
 /* ---------- cognitive level of each question ----------
    recall: remember a fact or definition
@@ -53,7 +71,7 @@ R.STATUS = {
 R.obj = (key) => {
   const k = keyNow(); if (k !== memoKey) { memoKey = k; memo = {}; }
   if (memo[key]) return memo[key];
-  const now = Date.now();
+  const now = Date.now(), C = R.CFG;
   const at = E.objAttempts(key).filter(a => E.QMAP[a.q]);
   const c = baseComp(key);
   const r = { key, n: at.length, acc: c.score, lvl: { recall: [0, 0], apply: [0, 0], analyze: [0, 0], judge: [0, 0] }, misconceptions: [], guesses: 0, secs: [], retest: [0, 0], last: c.last, days: c.days, lessonDone: c.lessonDone, status: "none", why: [] };
@@ -79,7 +97,7 @@ R.obj = (key) => {
     // retention: a correct answer followed by another attempt 7+ days later
     for (let i = 0; i < list.length; i++) {
       if (!list[i].ok) continue;
-      const later = list.slice(i + 1).find(b => b.t - list[i].t >= 7 * DAY);
+      const later = list.slice(i + 1).find(b => b.t - list[i].t >= C.retestDays * DAY);
       if (later) { r.retest[0]++; if (later.ok) r.retest[1]++; break; }
     }
   });
@@ -91,13 +109,13 @@ R.obj = (key) => {
   r.staleDays = r.last ? Math.floor((now - r.last) / DAY) : null;
   // status
   if (!r.n) r.status = "none";
-  else if (r.n < 4 || r.days < 2) { r.status = "thin"; r.why.push(r.n < 4 ? `${r.n} answer${r.n === 1 ? "" : "s"} so far; at least 4 needed` : "all answers on one day"); }
-  else if ((r.acc !== null && r.acc < 0.6) || r.misconceptions.length >= 2) { r.status = "weak"; if (r.acc < 0.6) r.why.push(`recent weighted accuracy ${Math.round(r.acc * 100)}%`); if (r.misconceptions.length) r.why.push(`${r.misconceptions.length} unresolved misconception${r.misconceptions.length === 1 ? "" : "s"}`); }
-  else if (r.distinctOk < 3) { r.status = "recall"; r.why.push(`correct on ${r.distinctOk} different question${r.distinctOk === 1 ? "" : "s"}; at least 3 needed`); }
-  else if (hi[1] < 2 || (r.hiAcc !== null && r.hiAcc < 0.65)) { r.status = "recall"; r.why.push(hi[0] ? `application-level accuracy ${Math.round((r.hiAcc || 0) * 100)}% on ${hi[0]}` : "no application-level answers yet"); }
-  else if (r.retest[0] && r.retest[1] / r.retest[0] >= 0.75 && !r.misconceptions.length && r.acc !== null && r.acc >= 0.8) r.status = "retained";
-  else { r.status = "applied"; if (!r.retest[0]) r.why.push("not yet re-tested after a week"); else if (r.acc !== null && r.acc < 0.8) r.why.push("recent accuracy below 80%"); }
-  if (r.staleDays !== null && r.staleDays > 21 && (r.status === "applied" || r.status === "retained" || r.status === "recall")) r.stale = true;
+  else if (r.n < C.minAnswers || r.days < C.minDays) { r.status = "thin"; r.why.push(r.n < C.minAnswers ? `${r.n} independent answer${r.n === 1 ? "" : "s"} so far; at least ${C.minAnswers} needed` : `all answers on one day; ${C.minDays} days needed`); }
+  else if ((r.acc !== null && r.acc < C.weakAcc) || r.misconceptions.length >= C.maxMisconceptions) { r.status = "weak"; if (r.acc < C.weakAcc) r.why.push(`recent weighted accuracy ${Math.round(r.acc * 100)}%`); if (r.misconceptions.length) r.why.push(`${r.misconceptions.length} unresolved misconception${r.misconceptions.length === 1 ? "" : "s"}`); }
+  else if (r.distinctOk < C.minDistinct) { r.status = "recall"; r.why.push(`correct on ${r.distinctOk} different question${r.distinctOk === 1 ? "" : "s"}; at least ${C.minDistinct} needed`); }
+  else if (hi[1] < C.minHiCorrect || (r.hiAcc !== null && r.hiAcc < C.hiAcc)) { r.status = "recall"; r.why.push(hi[0] ? `application-level accuracy ${Math.round((r.hiAcc || 0) * 100)}% on ${hi[0]}` : "no application-level answers yet"); }
+  else if (r.retest[0] && r.retest[1] / r.retest[0] >= C.retestRatio && !r.misconceptions.length && r.acc !== null && r.acc >= C.masteryAcc) r.status = "retained";
+  else { r.status = "applied"; if (!r.retest[0]) r.why.push("not yet re-tested after a week"); else if (r.acc !== null && r.acc < C.masteryAcc) r.why.push(`recent accuracy below ${Math.round(C.masteryAcc * 100)}%`); }
+  if (r.staleDays !== null && r.staleDays > C.staleDays && (r.status === "applied" || r.status === "retained" || r.status === "recall")) r.stale = true;
   if (r.guesses >= 2) r.why.push(`${r.guesses} correct answers marked as guesses`);
   memo[key] = r; return r;
 };

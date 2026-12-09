@@ -38,7 +38,7 @@ ARE.HOME = () => {
   const ch = L.dailyChallenge();
   return `<section class="home" aria-label="Today at a glance">
 <a class="hm hm-streak" href="#analytics"><span class="hm-k">Streak</span><b>${st.days}<small> day${st.days === 1 ? "" : "s"}</small></b><span class="hm-s">${st.today ? "Today counts ✓" : st.need ? st.need + " more answers today" : "Study today to keep it"}</span></a>
-<a class="hm" href="#readiness"><span class="hm-k">Readiness evidence</span><b>${pct(ov.readiness)}</b>${bar(ov.readiness)}<span class="hm-s">What your answers show</span></a>
+<a class="hm" href="#readiness"><span class="hm-k">Evidence coverage</span><b>${pct(ov.readiness)}</b>${bar(ov.readiness)}<span class="hm-s">What your answers show</span></a>
 <a class="hm hm-plan" href="#today"><span class="hm-k">Today's goal</span><b>${plan ? done + "/" + plan.steps.length : "Plan"}<small>${plan ? " steps" : ""}</small></b>${plan ? bar(done / plan.steps.length, "var(--ok)") : ""}<span class="hm-s">${plan ? (plan.finished ? "Done for today ✓" : "Continue your plan") : "Build a 15–60 min session"}</span></a>
 <a class="hm" href="#flashcards"><span class="hm-k">Needs review</span><b>${due}</b><span class="hm-s">${notes} learning note${notes === 1 ? "" : "s"} open</span></a>
 ${next ? `<a class="hm hm-wide" href="#lesson-${next.id}"><span class="hm-k">Next lesson</span><b class="hm-t">${esc(next.title)}</b><span class="hm-s">${divCode(next.div)} · ${next.minutes} min</span></a>` : ""}
@@ -71,7 +71,8 @@ ${planScience()}`;
   const cur = !s.done && p.steps.slice(0, i).every(x => x.done);
   return `<li class="pstep ${s.done ? "done" : cur ? "cur" : ""}"><span class="ps-i" aria-hidden="true">${s.done ? "✓" : icons[s.k]}</span><div style="min-width:0;flex:1"><div class="row between"><b>${i + 1}. ${esc(s.t)}</b><span class="chip code">~${s.min} min</span></div><p class="muted" style="margin:4px 0 0">${esc(s.d)}</p>${s.result && s.result.n ? `<p class="mono" style="font-size:.85rem;margin:4px 0 0">${s.result.ok}/${s.result.n} correct</p>` : ""}</div>
 ${(s.items || []).length ? `<ul class="ps-items">${s.items.map(x => `<li>${x.href ? `<a href="${x.href}">${esc(x.t)}</a>` : esc(x.t)}${x.sub ? ` <span class="muted">· ${esc(x.sub)}</span>` : ""}</li>`).join("")}</ul>` : ""}
-${s.done ? "" : `<div class="ps-a"><button class="btn ${cur ? "primary" : ""} small" data-act="planstep" data-i="${i}">${s.k === "learn" ? "Open lesson" : "Start"}</button>${s.k === "learn" || s.k === "deep" ? `<button class="btn ghost small" data-act="plandone" data-i="${i}">Mark done</button>` : ""}</div>`}</li>`;
+${s.note ? `<p class="ps-note">${esc(s.note)}</p>` : ""}${s.skipped ? `<p class="muted" style="font-size:var(--t-xs);margin:4px 0 0">Skipped</p>` : ""}
+${s.done ? "" : `<div class="ps-a">${(() => { const ss = E.loadSession(); return ss && !ss.done && ss.planStep === i ? `<a class="btn primary small" href="#quiz">Resume</a>` : `<button class="btn ${cur ? "primary" : ""} small" data-act="planstep" data-i="${i}">${s.k === "learn" ? "Open lesson" : "Start"}</button>`; })()}<button class="btn ghost small" data-act="planskip" data-i="${i}">Skip</button><button class="btn ghost small" data-act="planrep" data-i="${i}">Replace</button>${s.k === "learn" || s.k === "deep" ? `<button class="btn ghost small" data-act="plandone" data-i="${i}">Mark done</button>` : ""}</div>`}</li>`;
 }).join("")}</ol>
 ${p.finished || done ? summaryCard(p) : ""}
 ${planScience()}`;
@@ -91,16 +92,29 @@ ACTS.mkplan = (t) => { L.buildToday(+t.dataset.m); E.save(); rer(); };
 ACTS.dashplan = (t) => { L.buildToday(+t.dataset.m); E.save(); location.hash = "#today"; };
 ACTS.replan = () => { E.S.today = null; E.save(); rer(); };
 ACTS.plandone = (t) => { L.completeStep(+t.dataset.i); rer(); };
+ACTS.planskip = (t) => { const p = L.todayPlan(), s = p && p.steps[+t.dataset.i]; if (!s) return; s.skipped = Date.now(); L.completeStep(+t.dataset.i, { skipped: true }); rer(); };
+ACTS.planrep = (t) => {
+  const p = L.todayPlan(), i = +t.dataset.i, s = p && p.steps[i]; if (!s || !ARE.P4) return;
+  const used = new Set(p.steps.map(x => x.rec && x.rec.id).filter(Boolean));
+  const r = ARE.P4.recommend({ maxMins: Math.max(6, Math.round(s.min * 1.5)) }).find(x => !used.has(x.id));
+  if (!r) { H.toast("No other activity fits this time slot right now."); return; }
+  p.steps[i] = { k: "rec", t: r.title, d: r.why, min: Math.min(r.mins, Math.max(s.min, 4)), rec: { id: r.id, act: r.act, href: r.href }, items: [{ t: "Evidence: " + r.evidence }], i, done: false, replaced: s.t };
+  E.save(); rer();
+};
 ACTS.planstep = (t) => {
   const p = L.todayPlan(), i = +t.dataset.i, s = p.steps[i];
   if (s.k === "recall") { UI.fcFilter = "due"; UI.fcLesson = null; UI.fcI = 0; UI.fcFlip = false; UI.fcPlanLeft = s.n; UI.fcPlanStep = i; location.hash = "#flashcards"; return; }
   if (s.k === "learn") { location.hash = "#lesson-" + s.lesson; return; }
   if (s.k === "deep") { location.hash = "#lesson-" + s.lesson; return; }
   let ids;
+  if (s.k === "rec" && s.rec) { const r = s.rec; if (r.href) { location.hash = r.href; L.completeStep(i); return; } const b = document.createElement("button"); b.hidden = true; Object.entries(r.act).forEach(([k, val]) => b.dataset[k === "a" ? "act" : k] = val);
+    const starts = ["quiz", "similar", "targeted", "conceptset", "retention", "diagnostic", "review-due"].includes(r.act.a);
+    if (starts) UI.planStepPending = i; else L.completeStep(i);
+    document.body.appendChild(b); b.click(); b.remove(); return; }
   if (s.k === "missed") ids = (s.qids || []).filter(id => E.QMAP[id]);
   else if (s.k === "practice") ids = s.objs ? E.pick({ objs: s.objs, n: s.n }) : L.interleave(s.n);
   else if (s.k === "weak") ids = E.pick({ objs: s.objs, n: s.n });
-  else ids = (E.dueIds().slice(0, Math.ceil(s.n / 2))).concat(L.interleave(s.n * 2)).filter((v, k, a) => a.indexOf(v) === k).slice(0, s.n);
+  else { const rs = ARE.P4 ? ARE.P4.retentionSet(Math.ceil(s.n / 2)).ids : []; ids = rs.concat(E.dueIds().slice(0, Math.ceil(s.n / 2))).concat(L.interleave(s.n * 2)).filter((v, k, a) => a.indexOf(v) === k).slice(0, s.n); }
   if (!ids.length) ids = L.interleave(s.n);
   H.startSession({ qids: ids, mode: s.k === "retain" ? "review" : "practice", title: "Today · " + s.t, planStep: i });
 };
@@ -195,6 +209,7 @@ function vAnalytics() {
   const maxT = Math.max(1, ...Object.values(A.timeByDiv));
   const lvls = (A.levels || []).slice(-30);
   return `<div class="stack" style="gap:6px"><span class="eyebrow">How well you know it, and how well it's sticking</span><h1>Learning Analytics</h1></div>
+${ARE.P4 ? ARE.P4.analyticsView() : ""}
 <div class="grid g4"><div class="panel kpi"><b>${A.retention === null ? "—" : pct(A.retention)}</b><span>Long-term retention (correct after 6+ days, ${A.retentionN} items)</span></div><div class="panel kpi"><b>${cal.accuracy === null ? "—" : pct(cal.accuracy)}</b><span>Confidence calibration (${cal.n} rated answers)</span></div><div class="panel kpi"><b>${A.srs.mature}</b><span>Mature review items (21+ day interval)</span></div><div class="panel kpi"><b>${A.reviewAcc === null ? "—" : pct(A.reviewAcc)}</b><span>Spaced-review accuracy</span></div></div>
 
 <section class="panel stack"><h2>Confidence vs. results</h2><p class="muted" style="font-size:.88rem">Rate your confidence before checking practice answers. Being sure and wrong points to a misconception; being unsure and right means you need more retrieval practice, not more reading.</p>

@@ -17,7 +17,7 @@ E.blank = () => ({
   results: [], time: [], packs: { lessons: [], questions: [], glossary: [] },
   planner: { examDate: "", examDates: {}, divs: [], hours: 8, goals: [], sessions: [] },
   weakFlags: {}, touch: {}, fc: {},
-  lnotes: {}, rtrend: {}, sims: {}, game: { xp: 0, days: {}, badges: {}, bests: {}, log: [] }, cards: [], videos: {}, ailog: {}, today: null, pod: {},
+  lnotes: {}, rtrend: {}, sims: {}, events: [], cret: {}, game: { xp: 0, days: {}, badges: {}, bests: {}, log: [] }, cards: [], videos: {}, ailog: {}, today: null, pod: {},
   ui: {}
 });
 E.S = E.blank();
@@ -252,7 +252,7 @@ function memo() {
   // evidence counts only independent answers: not assisted (hint, worked solution, tutor, retry),
   // and not the same question answered again within 24 hours of the previous try
   const byObj = {}, prevQ = {};
-  S.attempts.forEach(a => { const q = E.QMAP[a.q]; if (!q) return; const p = prevQ[a.q]; prevQ[a.q] = a; if (a.as) return; if (p && a.t - p.t < DAY) return; (byObj[q.obj] = byObj[q.obj] || []).push(a); });
+  S.attempts.forEach(a => { const q = E.QMAP[a.q]; if (!q) return; if (a.dup) return; const p = prevQ[a.q]; prevQ[a.q] = a; if (a.as) return; if (p && a.t - p.t < ((ARE.R && ARE.R.CFG.repeatWindowH) || 24) * 3600000) return; (byObj[q.obj] = byObj[q.obj] || []).push(a); });
   const comp = {};
   Object.keys(ARE.OBJ).forEach(k => comp[k] = computeObj(k, byObj[k] || []));
   E._memo = { key, byObj, comp };

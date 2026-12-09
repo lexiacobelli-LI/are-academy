@@ -1372,6 +1372,21 @@ body.exam-mode .rail-tutor, body.exam-mode .tb-tutor{display:none}
 .qb-kpi > div{border:1px solid var(--line); border-radius:var(--r); padding:8px 10px; display:grid} .qb-kpi b{font:700 1.3rem/1.1 var(--f-display)} .qb-kpi span{font-size:var(--t-xs); color:var(--muted)}
 .qb-bar{display:inline-block; width:90px; height:8px; background:var(--line); border-radius:4px; overflow:hidden; vertical-align:middle} .qb-bar i{display:block; height:100%; background:var(--accent)}
 .ghost-chip{background:transparent; color:var(--muted); border-style:dashed}
+/* ---------- Phase 4 ---------- */
+.d-recs{grid-column:span 12; display:grid; gap:0}
+.rec{display:flex; gap:12px; align-items:flex-start; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line)}
+.rec:first-of-type{border-top:0}
+.rec-main{min-width:0; display:grid; gap:4px} .rec-main b{font-size:var(--t-md, 1rem)}
+.rec-meta{display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:var(--t-xs)}
+.rec-why summary{cursor:pointer; color:var(--accent); font-size:var(--t-xs)} .rec-why p{margin:4px 0 0; font-size:var(--t-sm)}
+.ps-note{margin:6px 0 0; font-size:var(--t-sm); color:var(--accent); font-weight:600}
+.cap-warn{margin:0; padding:10px 12px; border-left:3px solid var(--terra); background:var(--terra-soft); border-radius:0 var(--r) var(--r) 0; font-size:var(--t-sm)}
+.ph-wrap{display:grid; gap:4px}
+.ph-bar{display:flex; gap:2px; border-radius:var(--r); overflow:hidden; min-height:44px}
+.ph{display:flex; flex-direction:column; justify-content:center; padding:4px 8px; min-width:0; font-size:var(--t-xs); color:var(--ink); overflow:hidden}
+.ph b, .ph small{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ph0{background:var(--l1, #d9e4e6)} .ph1{background:var(--l2, #b9d0d4)} .ph2{background:var(--l3, #8fb3ba)} .ph3{background:var(--accent-soft, #cfe0e2)} .ph4{background:var(--terra-soft, #f2ddd3)}
+.af-f{align-items:flex-end; gap:10px} .af-f select{max-width:220px}
 
 </style>
 </head><body><div id="app"><p style="padding:24px">Loading ARE Academy…</p></div>
@@ -15359,7 +15374,7 @@ E.blank = () => ({
   results: [], time: [], packs: { lessons: [], questions: [], glossary: [] },
   planner: { examDate: "", examDates: {}, divs: [], hours: 8, goals: [], sessions: [] },
   weakFlags: {}, touch: {}, fc: {},
-  lnotes: {}, rtrend: {}, sims: {}, game: { xp: 0, days: {}, badges: {}, bests: {}, log: [] }, cards: [], videos: {}, ailog: {}, today: null, pod: {},
+  lnotes: {}, rtrend: {}, sims: {}, events: [], cret: {}, game: { xp: 0, days: {}, badges: {}, bests: {}, log: [] }, cards: [], videos: {}, ailog: {}, today: null, pod: {},
   ui: {}
 });
 E.S = E.blank();
@@ -15594,7 +15609,7 @@ function memo() {
   // evidence counts only independent answers: not assisted (hint, worked solution, tutor, retry),
   // and not the same question answered again within 24 hours of the previous try
   const byObj = {}, prevQ = {};
-  S.attempts.forEach(a => { const q = E.QMAP[a.q]; if (!q) return; const p = prevQ[a.q]; prevQ[a.q] = a; if (a.as) return; if (p && a.t - p.t < DAY) return; (byObj[q.obj] = byObj[q.obj] || []).push(a); });
+  S.attempts.forEach(a => { const q = E.QMAP[a.q]; if (!q) return; if (a.dup) return; const p = prevQ[a.q]; prevQ[a.q] = a; if (a.as) return; if (p && a.t - p.t < ((ARE.R && ARE.R.CFG.repeatWindowH) || 24) * 3600000) return; (byObj[q.obj] = byObj[q.obj] || []).push(a); });
   const comp = {};
   Object.keys(ARE.OBJ).forEach(k => comp[k] = computeObj(k, byObj[k] || []));
   E._memo = { key, byObj, comp };
@@ -15885,6 +15900,24 @@ E.plan = () => {
 const E = ARE.E, DAY = 864e5;
 const R = ARE.R = {};
 const baseComp = E.comp;
+/* ---------- competency thresholds: one place, each with its reason ----------
+   These are working rules for a study tool, not psychometric cut scores. They can be changed here
+   (or with ARE.R.setConfig) and every view follows. */
+R.CFG = {
+  minAnswers: 4,       // independent answers before judging; fewer is "Introduced", never "poor"
+  minDays: 2,          // spread over 2+ days so one sitting can't decide a level
+  weakAcc: 0.6,        // below this recent weighted accuracy = Developing (gaps)
+  maxMisconceptions: 2,// this many unresolved misconceptions = Developing (gaps)
+  minDistinct: 3,      // correct on at least 3 different questions, so repeating one item can't qualify
+  minHiCorrect: 2,     // correct application/analysis/judgment answers needed for Proficient
+  hiAcc: 0.65,         // accuracy needed at those levels
+  masteryAcc: 0.8,     // recent accuracy needed for Mastered
+  retestDays: 7,       // a re-test counts for retention only after a week
+  retestRatio: 0.75,   // share of re-tests answered correctly for Mastered
+  staleDays: 21,       // after this long without practice, retention is unconfirmed (the level is kept)
+  repeatWindowH: 24    // the same question answered again within this many hours counts once (engine)
+};
+R.setConfig = (o) => { Object.assign(R.CFG, o || {}); memoKey = null; };
 
 /* ---------- cognitive level of each question ----------
    recall: remember a fact or definition
@@ -15930,7 +15963,7 @@ R.STATUS = {
 R.obj = (key) => {
   const k = keyNow(); if (k !== memoKey) { memoKey = k; memo = {}; }
   if (memo[key]) return memo[key];
-  const now = Date.now();
+  const now = Date.now(), C = R.CFG;
   const at = E.objAttempts(key).filter(a => E.QMAP[a.q]);
   const c = baseComp(key);
   const r = { key, n: at.length, acc: c.score, lvl: { recall: [0, 0], apply: [0, 0], analyze: [0, 0], judge: [0, 0] }, misconceptions: [], guesses: 0, secs: [], retest: [0, 0], last: c.last, days: c.days, lessonDone: c.lessonDone, status: "none", why: [] };
@@ -15956,7 +15989,7 @@ R.obj = (key) => {
     // retention: a correct answer followed by another attempt 7+ days later
     for (let i = 0; i < list.length; i++) {
       if (!list[i].ok) continue;
-      const later = list.slice(i + 1).find(b => b.t - list[i].t >= 7 * DAY);
+      const later = list.slice(i + 1).find(b => b.t - list[i].t >= C.retestDays * DAY);
       if (later) { r.retest[0]++; if (later.ok) r.retest[1]++; break; }
     }
   });
@@ -15968,13 +16001,13 @@ R.obj = (key) => {
   r.staleDays = r.last ? Math.floor((now - r.last) / DAY) : null;
   // status
   if (!r.n) r.status = "none";
-  else if (r.n < 4 || r.days < 2) { r.status = "thin"; r.why.push(r.n < 4 ? `${r.n} answer${r.n === 1 ? "" : "s"} so far; at least 4 needed` : "all answers on one day"); }
-  else if ((r.acc !== null && r.acc < 0.6) || r.misconceptions.length >= 2) { r.status = "weak"; if (r.acc < 0.6) r.why.push(`recent weighted accuracy ${Math.round(r.acc * 100)}%`); if (r.misconceptions.length) r.why.push(`${r.misconceptions.length} unresolved misconception${r.misconceptions.length === 1 ? "" : "s"}`); }
-  else if (r.distinctOk < 3) { r.status = "recall"; r.why.push(`correct on ${r.distinctOk} different question${r.distinctOk === 1 ? "" : "s"}; at least 3 needed`); }
-  else if (hi[1] < 2 || (r.hiAcc !== null && r.hiAcc < 0.65)) { r.status = "recall"; r.why.push(hi[0] ? `application-level accuracy ${Math.round((r.hiAcc || 0) * 100)}% on ${hi[0]}` : "no application-level answers yet"); }
-  else if (r.retest[0] && r.retest[1] / r.retest[0] >= 0.75 && !r.misconceptions.length && r.acc !== null && r.acc >= 0.8) r.status = "retained";
-  else { r.status = "applied"; if (!r.retest[0]) r.why.push("not yet re-tested after a week"); else if (r.acc !== null && r.acc < 0.8) r.why.push("recent accuracy below 80%"); }
-  if (r.staleDays !== null && r.staleDays > 21 && (r.status === "applied" || r.status === "retained" || r.status === "recall")) r.stale = true;
+  else if (r.n < C.minAnswers || r.days < C.minDays) { r.status = "thin"; r.why.push(r.n < C.minAnswers ? `${r.n} independent answer${r.n === 1 ? "" : "s"} so far; at least ${C.minAnswers} needed` : `all answers on one day; ${C.minDays} days needed`); }
+  else if ((r.acc !== null && r.acc < C.weakAcc) || r.misconceptions.length >= C.maxMisconceptions) { r.status = "weak"; if (r.acc < C.weakAcc) r.why.push(`recent weighted accuracy ${Math.round(r.acc * 100)}%`); if (r.misconceptions.length) r.why.push(`${r.misconceptions.length} unresolved misconception${r.misconceptions.length === 1 ? "" : "s"}`); }
+  else if (r.distinctOk < C.minDistinct) { r.status = "recall"; r.why.push(`correct on ${r.distinctOk} different question${r.distinctOk === 1 ? "" : "s"}; at least ${C.minDistinct} needed`); }
+  else if (hi[1] < C.minHiCorrect || (r.hiAcc !== null && r.hiAcc < C.hiAcc)) { r.status = "recall"; r.why.push(hi[0] ? `application-level accuracy ${Math.round((r.hiAcc || 0) * 100)}% on ${hi[0]}` : "no application-level answers yet"); }
+  else if (r.retest[0] && r.retest[1] / r.retest[0] >= C.retestRatio && !r.misconceptions.length && r.acc !== null && r.acc >= C.masteryAcc) r.status = "retained";
+  else { r.status = "applied"; if (!r.retest[0]) r.why.push("not yet re-tested after a week"); else if (r.acc !== null && r.acc < C.masteryAcc) r.why.push(`recent accuracy below ${Math.round(C.masteryAcc * 100)}%`); }
+  if (r.staleDays !== null && r.staleDays > C.staleDays && (r.status === "applied" || r.status === "retained" || r.status === "recall")) r.stale = true;
   if (r.guesses >= 2) r.why.push(`${r.guesses} correct answers marked as guesses`);
   memo[key] = r; return r;
 };
@@ -16912,8 +16945,14 @@ L.buildToday = (minutes) => {
   // 7 retention check: interleaved, due reviews + older material
   const due = E.dueIds().length;
   const stale = ARE.R ? Object.keys(ARE.OBJ).filter(k => ARE.R.obj(k).stale) : [];
-  plan.steps.push({ k: "retain", t: "Retention check", d: "An interleaved mix across divisions, including items due for spaced review" + (stale.length ? " and " + stale.length + " topic" + (stale.length === 1 ? "" : "s") + " not practised for three weeks" : "") + ".", n: Math.max(4, Math.round(6 * scale)), min: Math.round(5 * scale),
-    items: [{ t: due ? `${due} question${due === 1 ? "" : "s"} due for spaced review; the set mixes some in` : "No reviews due; older material from across divisions" }].concat(stale.slice(0, 2).map(oItem)) });
+  const cdue = ARE.P4 ? ARE.P4.dueConcepts() : [];
+  plan.steps.push({ k: "retain", t: "Retention check", concepts: cdue.slice(0, 3).map(d => d.id), d: "An interleaved mix across divisions, including items due for spaced review" + (stale.length ? " and " + stale.length + " topic" + (stale.length === 1 ? "" : "s") + " not practised for three weeks" : "") + ".", n: Math.max(4, Math.round(6 * scale)), min: Math.round(5 * scale),
+    items: cdue.slice(0, 3).map(d => ({ t: "Concept review: " + ARE.CONCEPTS[d.id].name, sub: d.days > 0 ? `due ${d.days} day${d.days === 1 ? "" : "s"} ago` : "due today" })).concat([{ t: due ? `${due} question${due === 1 ? "" : "s"} due for spaced review; the set mixes some in` : "No question reviews due; older material from across divisions" }]).concat(stale.slice(0, 2).map(oItem)) });
+  // fit the plan inside the time chosen: trim the optional steps first, then shorten the rest
+  const order = ["deep", "weak", "practice", "retain", "recall", "missed", "learn"];
+  const total = () => plan.steps.reduce((a, s) => a + s.min, 0);
+  for (const k of order) { if (total() <= minutes) break; const s = plan.steps.find(x => x.k === k); if (!s) continue; const over = total() - minutes; const cut = Math.min(over, s.min - 2); if (cut > 0) { s.min -= cut; if (s.n) s.n = Math.max(2, Math.round(s.n * s.min / (s.min + cut))); } }
+  if (total() > minutes) { const s = plan.steps.find(x => x.k === "deep"); if (s) plan.steps.splice(plan.steps.indexOf(s), 1); }
   plan.steps.forEach((s, i) => { s.i = i; s.done = false; });
   E.S.today = plan;
   return plan;
@@ -16922,6 +16961,12 @@ L.todayPlan = () => { const p = E.S.today; return p && p.day === day() ? p : nul
 L.completeStep = (i, result) => {
   const p = L.todayPlan(); if (!p || !p.steps[i] || p.steps[i].done) return;
   p.steps[i].done = Date.now(); if (result) p.steps[i].result = result;
+  // new evidence: a confident-wrong answer during the plan adds that objective to the next unstarted weak-area step (once)
+  const nextWeak = p.steps.find((s, j) => j > i && s.k === "weak" && !s.done && !s.replanned);
+  if (nextWeak) {
+    const fresh = E.S.attempts.filter(a => a.t >= p.created && !a.ok && !a.as && (a.c === 3 || a.mk === "concept" || a.mk === "repeat")).map(a => E.QMAP[a.q] && E.QMAP[a.q].obj).filter(k => k && !nextWeak.objs.includes(k));
+    if (fresh.length) { const k = fresh[fresh.length - 1]; nextWeak.objs = [k].concat(nextWeak.objs).slice(0, 3); nextWeak.replanned = Date.now(); nextWeak.note = "Updated after your last answers: added " + ARE.DIV[ARE.OBJ[k].div].code + " " + ARE.OBJ[k].code + ", where you were sure but wrong."; nextWeak.items = [{ t: ARE.DIV[ARE.OBJ[k].div].code + " " + ARE.OBJ[k].code + " · " + ARE.OBJ[k].title, sub: "added from this session" }].concat(nextWeak.items || []).slice(0, 4); }
+  }
   if (p.steps.every(s => s.done)) { p.finished = Date.now(); dayRec(day()).plan = 1; L.addXP(60, "Today's plan completed"); L.checkBadges(); }
   E.save();
 };
@@ -17151,6 +17196,17 @@ AI.context = () => {
     if (used.length) prof.push("Explanations already given for this concept used: " + used.join(", ") + ". The learner still needs help, so use a DIFFERENT teaching approach (new analogy, worked example, visual, or comparison) rather than repeating.");
   }
   if (C.lesson && E.S.notes["lesson:" + C.lesson]) prof.push("Learner's lesson notes: " + E.S.notes["lesson:" + C.lesson].slice(0, 600));
+  // Phase 4 context: summaries only, no full history and no personal details
+  if (ARE.P4) {
+    const P4 = ARE.P4;
+    const ex = (E.examDates ? E.examDates() : []).slice(0, 3);
+    if (ex.length) prof.push("Upcoming exams: " + ex.map(x => ARE.DIV[x.div].code + " in " + x.days + " days").join(", ") + ".");
+    const qq = out.q && E.QMAP[out.q], cns = qq ? P4.conceptsOf(qq) : out.lesson ? Object.values(ARE.CONCEPTS).filter(c => c.lessons.some(([lid]) => lid === out.lesson)).map(c => c.id) : [];
+    if (cns.length) prof.push("Concepts here: " + cns.slice(0, 4).map(id => { const c = P4.concept(id); return c.c.name + " (" + P4.CSTATUS[c.status][0] + (c.n ? ", " + c.n + " independent answers" : "") + ")"; }).join("; ") + ". Concept status is descriptive only; you cannot change competency or history.");
+    if (out.obj) { const wrong = E.S.attempts.filter(a => !a.ok && !a.as && E.QMAP[a.q] && E.QMAP[a.q].obj === out.obj).slice(-3); if (wrong.length) prof.push("Recent incorrect answers on this objective: " + wrong.map(a => "“" + String(E.QMAP[a.q].q).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 100) + "”" + (a.mk && ARE.A ? " (learner's reason: " + ARE.A.MK[a.mk][0] + ")" : "")).join("; ")); }
+    const recs = P4.recommend().slice(0, 3);
+    if (recs.length) prof.push("Current study recommendations and why (from the app's rules, which you may explain but not change): " + recs.map((r, i) => (i + 1) + ". " + r.title + ": " + r.why + " Evidence: " + r.evidence).join(" | "));
+  }
   out.parts.push(prof.join("\n"));
   return out;
 };
@@ -17174,6 +17230,7 @@ AI.MODES = {
   practice: { t: "Architect's perspective", p: "Explain how this concept is applied in real architectural practice on a project: who does what, when, and what goes wrong. Use a concrete project example." },
   exam: { t: "Exam perspective", p: "Explain how NCARB is likely to test this: typical question setups, the distinctions they probe, common distractors and traps, and how to eliminate wrong answers." },
   steps: { t: "Step-by-step", p: "Walk me through this step by step (a calculation, process or problem). Number the steps, show the working and units, and pause with a check question at the key step." },
+  whyrec: { t: "Why is this recommended?", p: "Explain, in plain words, why the app is recommending my current study activities, using only the recommendation reasons and evidence in your context. Say what each activity should fix and what would show it worked. Do not invent statistics." },
   canada: { t: "US exam vs Canadian practice", p: "Contrast what the ARE tests (US practice: model codes such as the IBC, AIA contract documents, ADA) with how the same topic works in Ontario/Canadian practice (OBC, CCDC contracts, OAA rules). Use two clearly labelled parts, 'On the ARE (US)' and 'In Canadian practice (not on the ARE)'. Only state Canadian specifics you are sure of; where you are not, say which document to check instead of guessing." },
   more: { t: "Another example", p: "Give me one new, realistic project example of this concept that is different from the lesson's worked example, then ask me one question about it." },
   compare: { t: "Compare & contrast", p: "Compare this concept with the one it is most easily confused with. Give a comparison table (rows: definition, who/when, purpose, consequence, exam clue) and a memory hook." },
@@ -17541,7 +17598,7 @@ T.refresh = () => {
   const p = AI.active();
   panel.querySelector("#tuProv").innerHTML = p ? `<span class="dot ok"></span>${esc(AI.label(p))}` : `<span class="dot"></span>No AI connected · <a href="#settings" data-tu="settings">Connect a free provider</a>`;
   const isQ = !!ctx.q;
-  const modes = isQ ? ["hint", "guide", "full", "why", "simple", "steps", "compare", "more", "canada", "visual"] : ["simple", "practice", "exam", "steps", "compare", "more", "canada", "visual", "test", "challenge"];
+  const modes = isQ ? ["hint", "guide", "full", "why", "simple", "steps", "compare", "more", "canada", "visual"] : ["simple", "practice", "exam", "steps", "compare", "more", "canada", "whyrec", "visual", "test", "challenge"];
   panel.querySelector("#tuModes").innerHTML = modes.map(m => `<button class="chip" data-tu="mode" data-m="${m}">${esc(AI.MODES[m].t)}</button>`).join("");
   panel.querySelector("#tuTools").innerHTML = (ctx.obj || ctx.lesson) ? `<button class="chip" data-tu="genq">Make practice questions</button><button class="chip" data-tu="confused">I don't get this</button>` : "";
   renderLog();
@@ -17889,6 +17946,7 @@ function trackReading(id) {
     const title = cur ? (cur.tagName === "H3" ? cur.textContent.replace(/Save to notes|Saved/g, "").replace(/^\d+\s*/, "").trim() : (cur.querySelector("h2") || {}).textContent) : "";
     const prev = st.pos || {};
     st.pos = { sec: cur ? cur.id : prev.sec, title: title || prev.title, pct, max: Math.max(prev.max || 0, pct), t: Date.now() };
+    if (cur && cur.id !== prev.sec && ARE.P4) ARE.P4.log("section", { key: id + "#" + cur.id, lesson: id, sec: cur.id }, 24 * 60);
     E.save();
   }, 400); };
   sc.addEventListener("scroll", f, { passive: true }); readHook = { t: sc, f };
@@ -17990,7 +18048,7 @@ function vDashboard() {
     next = `<span class="eyebrow">${plan && plan.finished ? "Today's session is done ✓ · go again?" : "Recommended next"}</span><h2 id="nbsH">${plan && plan.finished ? "Another short session" : "Start today's study session"}</h2>
     <p class="why">A guided session built from your record${parts.length ? ": " + esc(parts.join(", ")) : ""}${nx ? `, weighted toward ${ARE.DIV[nx.div].code}` : ""}. Pick the time you have.</p>
     <div class="row tchips">${[15, 30, 45, 60].map(m => `<button class="btn ${m === 30 ? "primary" : ""}" data-act="dashplan" data-m="${m}">${m} min</button>`).join("")}</div>
-    ${top ? `<p class="muted" style="font-size:var(--t-xs);margin:0">Or just: <button class="linkbtn" ${actAttrs(top.act)}>${esc(top.title)}</button></p>` : ""}`;
+    `;
   }
   return `
 <header class="phead"><div class="stack"><span class="eyebrow">${new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</span><h1>${hello}</h1></div>
@@ -17999,22 +18057,23 @@ ${nx ? `<a class="chip code" href="#planner">${nx.days} day${nx.days === 1 ? "" 
 <div class="dash">
 <section class="panel d-next" aria-labelledby="nbsH"><div class="stack" style="gap:10px">${next}</div></section>
 
+${ARE.P4 ? (() => { const rs = ARE.P4.recommend().slice(0, 3); return rs.length ? `<section class="panel d-recs" aria-labelledby="recH"><div class="sec-h"><h2 id="recH">Recommended for you</h2><span class="muted" style="font-size:var(--t-xs)">from your own answers and dates</span></div>${rs.map(ARE.P4.recCard).join("")}</section>` : ""; })() : ""}
 <section class="panel d-prog" aria-labelledby="progH"><div class="sec-h"><h2 id="progH">Your ARE preparation</h2><a href="#readiness">Readiness report →</a></div>
 <div class="pmeasures">
 ${kpi(`${lDone}<small>/${E.lessons.length}</small>`, "Lessons completed", "What you've read", "#divisions")}
 ${kpi(`${intro}<small>/${all.length}</small>`, "Objectives introduced", "What you've seen", "#tracker")}
 ${kpi(pct(comp), "Competency shown", "Objectives Proficient or Mastered", "#tracker")}
-${kpi(pct(ov.readiness), "Readiness evidence", E.readyLabel(ov.readiness), "#readiness")}
+${kpi(pct(ov.readiness), "Evidence coverage", E.readyLabel(ov.readiness), "#readiness")}
 </div>
 <details class="mhelp"><summary>What these measure, and the five levels</summary><div class="prose" style="font-size:var(--t-sm)">
-<p>Reading a lesson is not the same as being able to answer exam questions, so these are kept apart. <b>Competency shown</b> counts only objectives your answers prove (Proficient or Mastered), weighted by NCARB's exam share. <b>Readiness evidence</b> also gives partial credit for lower levels and is not a pass probability.</p>
+<p>Reading a lesson is not the same as being able to answer exam questions, so these are kept apart. <b>Competency shown</b> counts only objectives your independent answers prove (Proficient or Mastered), weighted by NCARB's exam share. <b>Evidence coverage</b> also gives partial credit for lower levels; 0% means no evidence yet, not zero understanding. Neither is an NCARB score or a pass probability.</p>
 <ul>${(ARE.R ? ARE.R.LEVEL_HELP : []).map(([t, d], i) => `<li>${lvPill(i)} ${esc(d)}</li>`).join("")}</ul></div></details>
 <div class="seg" style="height:10px;margin:6px 0 4px" role="img" aria-label="Objectives by level: ${[4, 3, 2, 1, 0].map(i => dist[i] + " " + E.LV[i]).join(", ")}">${[4, 3, 2, 1, 0].map(i => dist[i] ? `<i style="flex:${dist[i]};background:${lvCol[i]}" title="${E.LV[i]}: ${dist[i]}"></i>` : "").join("")}</div>
 <div class="comp-legend">${[4, 3, 2, 1, 0].map(i => `<span class="cl-i">${lvPill(i)}<b class="mono">${dist[i]}</b></span>`).join("")}</div></section>
 
 <section class="panel d-div"><div class="sec-h"><h2>Six divisions</h2><a href="#tracker">By objective →</a></div>
 <div class="dv-head" aria-hidden="true"><span></span><span>Objectives by level</span><span>Readiness</span></div>
-${ARE.DIVISIONS.map(d => { const ds = E.divStats(d.id); const tot = ds.dist.reduce((x, y) => x + y, 0) || 1; const ex = exd.find(x => x.div === d.id); return `<a class="dv-row" href="#div-${d.id}"><span class="dv-code">${d.code}</span><span style="min-width:0"><span class="dv-n">${esc(d.name)}${ex ? ` <span class="dv-ex">${ex.days} d</span>` : ""}</span><span class="seg" aria-hidden="true">${[4, 3, 2, 1].map(i => ds.dist[i] ? `<i style="flex:${ds.dist[i] / tot};background:${lvCol[i]}"></i>` : "").join("")}<i style="flex:${ds.dist[0] / tot};background:transparent"></i></span></span><span class="dv-pct" title="Readiness evidence: ${E.readyLabel(ds.readiness)}">${pct(ds.readiness)}</span></a>`; }).join("")}</section>
+${ARE.DIVISIONS.map(d => { const ds = E.divStats(d.id); const tot = ds.dist.reduce((x, y) => x + y, 0) || 1; const ex = exd.find(x => x.div === d.id); return `<a class="dv-row" href="#div-${d.id}"><span class="dv-code">${d.code}</span><span style="min-width:0"><span class="dv-n">${esc(d.name)}${ex ? ` <span class="dv-ex">${ex.days} d</span>` : ""}</span><span class="seg" aria-hidden="true">${[4, 3, 2, 1].map(i => ds.dist[i] ? `<i style="flex:${ds.dist[i] / tot};background:${lvCol[i]}"></i>` : "").join("")}<i style="flex:${ds.dist[0] / tot};background:transparent"></i></span></span><span class="dv-pct" title="Evidence coverage: ${E.readyLabel(ds.readiness)}">${pct(ds.readiness)}</span></a>`; }).join("")}</section>
 
 <div class="d-mini">
   <a class="mini" href="#analytics"><b>${st.days} day${st.days === 1 ? "" : "s"}</b><span>${st.today ? "Streak · today counts ✓" : "Streak" + (st.need ? " · " + st.need + " answers today" : "")}</span></a>
@@ -18297,6 +18356,8 @@ ${logs.length ? `<div class="list" style="font-size:.88rem">${logs.slice().rever
 
 /* ---------- start sessions ---------- */
 function startSession(o) {
+  if (o.planStep === undefined && UI.planStepPending !== undefined) o.planStep = UI.planStepPending;
+  UI.planStepPending = undefined;
   o.qids = (o.qids || []).filter(id => E.ensureQ(id));
   if (!o.qids.length) { toast("No questions available for that selection yet."); return; }
   const s = { id: Date.now(), v2: true, title: o.title, mode: o.mode, why: o.why || null, qids: o.qids, i: 0, resp: {}, checked: {}, start: Date.now(), limit: o.limit || 0, div: o.div || null, caseId: o.caseId || null, lessonId: o.lessonId || null, back: o.back || "#exams", done: false, meta: {}, form: o.form || null, planStep: o.planStep, conf: {}, strike: {}, hl: {}, view: "item", maxSeen: 0, lockBefore: 0, breakUsed: false, onBreak: null, breakMin: o.breakMin || 0 };
@@ -18645,7 +18706,7 @@ function vTracker() {
   const f = UI.trackFilter;
   return `
 <div class="stack" style="gap:6px"><span class="eyebrow">Measured by answers over time, not pages read</span><h1>Competency Tracker</h1></div>
-<div class="grid g4"><div class="panel kpi"><b>${pct(ov.readiness)}</b><span>Readiness evidence</span></div><div class="panel kpi"><b>${dist[3] + dist[4]}<small class="muted" style="font-size:1rem">/91</small></b><span>Objectives proficient or mastered</span></div><div class="panel kpi"><b>${ov.n}</b><span>Answers recorded</span></div><div class="panel kpi"><b>${fmtMin(E.minutesSince(0))}</b><span>Total study time</span></div></div>
+<div class="grid g4"><div class="panel kpi"><b>${pct(ov.readiness)}</b><span>Evidence coverage</span></div><div class="panel kpi"><b>${dist[3] + dist[4]}<small class="muted" style="font-size:1rem">/91</small></b><span>Objectives proficient or mastered</span></div><div class="panel kpi"><b>${ov.n}</b><span>Answers recorded</span></div><div class="panel kpi"><b>${fmtMin(E.minutesSince(0))}</b><span>Total study time</span></div></div>
 <section class="panel stack"><h2>How levels are earned</h2><div class="grid g3" style="font-size:.9rem">
 <p>${lvPill(1)}<br>Lesson opened or completed, or fewer than 3 answers.</p>
 <p>${lvPill(2)}<br>At least 3 answers, but fewer than 5 or a weighted score under 60% (or 60–69%).</p>
@@ -18761,10 +18822,13 @@ function vPlanner() {
   return `
 <div class="stack" style="gap:6px"><span class="eyebrow">Plan built from exam weighting, your competency, difficulty and your time</span><h1>Study Planner</h1></div>
 <section class="panel stack"><h2>Your target</h2><div class="row" style="align-items:flex-end">
-<label class="f">Study hours per week<input type="number" id="plHours" min="1" max="60" value="${P.hours}" style="width:100px"></label>
+<label class="f">Study days per week<input type="number" id="plDays" min="1" max="7" value="${P.days || Math.min(7, Math.max(1, Math.round((+P.hours || 8) / 1.5)))}" style="width:90px"></label>
+<label class="f">Minutes per study day<input type="number" id="plMins" min="15" max="480" step="15" value="${P.mins || Math.round(((+P.hours || 8) * 60) / (P.days || Math.min(7, Math.max(1, Math.round((+P.hours || 8) / 1.5))))) }" style="width:100px"></label>
+<span class="muted" style="font-size:var(--t-xs);align-self:center">= ${(+P.hours || 8).toFixed(1)} h a week</span>
 <div class="f"><span>Divisions, in the order you will take them</span><div class="row">${ARE.DIVISIONS.map(d => `<button class="chip ${P.divs.includes(d.id) ? "on" : ""}" data-act="pldiv" data-div="${d.id}">${P.divs.includes(d.id) ? P.divs.indexOf(d.id) + 1 + ". " : ""}${d.code}</button>`).join("")}</div></div></div>
 <h3 style="margin-top:6px">Exam dates</h3><p class="muted" style="margin:0;font-size:.9rem">Add a date for each division you've booked. Today's sessions lean toward the nearest exam, and the weekly plan runs up to it.</p>
 <div class="exdates">${(() => { const m = Object.assign({}, P.examDates || {}); if (P.examDate && P.divs.length && !Object.keys(m).length) m[P.divs[0]] = P.examDate; return ARE.DIVISIONS.map(d => `<label class="f"><span>${d.code}</span><input type="date" id="pld-${d.id}" value="${esc(m[d.id] || "")}" aria-label="${esc(d.name)} exam date"></label>`).join(""); })()}</div></section>
+${ARE.P4 ? ARE.P4.capacityView() : ""}
 ${plan ? `<section class="stack"><div class="row between"><h2>${plan.weeks}-week plan · ${plan.total} hours</h2><button class="btn" data-act="plgoals">Add this week's plan to my daily goals</button></div>
 <p class="muted">The plan recalculates as your competency changes. Mastered objectives drop out; weak, heavily weighted objectives get more time. The final week is reserved for timed exams and review.</p>
 ${plan.sched.map((w, i) => w.tasks.length ? `<details class="qrev" ${i === 0 ? "open" : ""}><summary><span style="flex:1"><span class="row between"><b>Week ${i + 1} · ${fmtDate(w.start)}</b><span class="mono">${w.hours.toFixed(1)} h</span></span></span></summary><div class="body"><div class="list">${w.tasks.map(t => planTask(t)).join("")}</div></div></details>` : "").join("")}</section>`
@@ -18893,7 +18957,7 @@ function fcRate(ok) {
   E.S.fc = E.S.fc || {};
   const st = E.sm2(E.S.fc[c.id], ok ? (UI.fcEasy ? 5 : 4) : 1, Date.now());
   if (!ok) st.due = Date.now() + 60000;
-  E.S.fc[c.id] = st; E.touch(c.l.obj || []); ARE.L.fcRated(ok, st.box); UI.fcEasy = false; UI.fcTyped = null;
+  E.S.fc[c.id] = st; E.touch(c.l.obj || []); if (ARE.P4) ARE.P4.log("flashcard", { key: c.id, lesson: c.l.id, ok }, 0); ARE.L.fcRated(ok, st.box); UI.fcEasy = false; UI.fcTyped = null;
   if (UI.fcPlanLeft !== undefined && UI.fcPlanLeft !== null) { UI.fcPlanLeft--; if (UI.fcPlanLeft <= 0) { UI.fcPlanLeft = null; ARE.L.completeStep(UI.fcPlanStep, {}); toast("Quick recall done — back to your plan"); location.hash = "#today"; return; } }
   UI.fcFlip = false;
   const nd = fcDeck(); UI.fcI = nd.length ? ((UI.fcI || 0) + (nd.length === deck.length ? 1 : 0)) % nd.length : 0;
@@ -19182,7 +19246,7 @@ ARE.HOME = () => {
   const ch = L.dailyChallenge();
   return `<section class="home" aria-label="Today at a glance">
 <a class="hm hm-streak" href="#analytics"><span class="hm-k">Streak</span><b>${st.days}<small> day${st.days === 1 ? "" : "s"}</small></b><span class="hm-s">${st.today ? "Today counts ✓" : st.need ? st.need + " more answers today" : "Study today to keep it"}</span></a>
-<a class="hm" href="#readiness"><span class="hm-k">Readiness evidence</span><b>${pct(ov.readiness)}</b>${bar(ov.readiness)}<span class="hm-s">What your answers show</span></a>
+<a class="hm" href="#readiness"><span class="hm-k">Evidence coverage</span><b>${pct(ov.readiness)}</b>${bar(ov.readiness)}<span class="hm-s">What your answers show</span></a>
 <a class="hm hm-plan" href="#today"><span class="hm-k">Today's goal</span><b>${plan ? done + "/" + plan.steps.length : "Plan"}<small>${plan ? " steps" : ""}</small></b>${plan ? bar(done / plan.steps.length, "var(--ok)") : ""}<span class="hm-s">${plan ? (plan.finished ? "Done for today ✓" : "Continue your plan") : "Build a 15–60 min session"}</span></a>
 <a class="hm" href="#flashcards"><span class="hm-k">Needs review</span><b>${due}</b><span class="hm-s">${notes} learning note${notes === 1 ? "" : "s"} open</span></a>
 ${next ? `<a class="hm hm-wide" href="#lesson-${next.id}"><span class="hm-k">Next lesson</span><b class="hm-t">${esc(next.title)}</b><span class="hm-s">${divCode(next.div)} · ${next.minutes} min</span></a>` : ""}
@@ -19215,7 +19279,8 @@ ${planScience()}`;
   const cur = !s.done && p.steps.slice(0, i).every(x => x.done);
   return `<li class="pstep ${s.done ? "done" : cur ? "cur" : ""}"><span class="ps-i" aria-hidden="true">${s.done ? "✓" : icons[s.k]}</span><div style="min-width:0;flex:1"><div class="row between"><b>${i + 1}. ${esc(s.t)}</b><span class="chip code">~${s.min} min</span></div><p class="muted" style="margin:4px 0 0">${esc(s.d)}</p>${s.result && s.result.n ? `<p class="mono" style="font-size:.85rem;margin:4px 0 0">${s.result.ok}/${s.result.n} correct</p>` : ""}</div>
 ${(s.items || []).length ? `<ul class="ps-items">${s.items.map(x => `<li>${x.href ? `<a href="${x.href}">${esc(x.t)}</a>` : esc(x.t)}${x.sub ? ` <span class="muted">· ${esc(x.sub)}</span>` : ""}</li>`).join("")}</ul>` : ""}
-${s.done ? "" : `<div class="ps-a"><button class="btn ${cur ? "primary" : ""} small" data-act="planstep" data-i="${i}">${s.k === "learn" ? "Open lesson" : "Start"}</button>${s.k === "learn" || s.k === "deep" ? `<button class="btn ghost small" data-act="plandone" data-i="${i}">Mark done</button>` : ""}</div>`}</li>`;
+${s.note ? `<p class="ps-note">${esc(s.note)}</p>` : ""}${s.skipped ? `<p class="muted" style="font-size:var(--t-xs);margin:4px 0 0">Skipped</p>` : ""}
+${s.done ? "" : `<div class="ps-a">${(() => { const ss = E.loadSession(); return ss && !ss.done && ss.planStep === i ? `<a class="btn primary small" href="#quiz">Resume</a>` : `<button class="btn ${cur ? "primary" : ""} small" data-act="planstep" data-i="${i}">${s.k === "learn" ? "Open lesson" : "Start"}</button>`; })()}<button class="btn ghost small" data-act="planskip" data-i="${i}">Skip</button><button class="btn ghost small" data-act="planrep" data-i="${i}">Replace</button>${s.k === "learn" || s.k === "deep" ? `<button class="btn ghost small" data-act="plandone" data-i="${i}">Mark done</button>` : ""}</div>`}</li>`;
 }).join("")}</ol>
 ${p.finished || done ? summaryCard(p) : ""}
 ${planScience()}`;
@@ -19235,16 +19300,29 @@ ACTS.mkplan = (t) => { L.buildToday(+t.dataset.m); E.save(); rer(); };
 ACTS.dashplan = (t) => { L.buildToday(+t.dataset.m); E.save(); location.hash = "#today"; };
 ACTS.replan = () => { E.S.today = null; E.save(); rer(); };
 ACTS.plandone = (t) => { L.completeStep(+t.dataset.i); rer(); };
+ACTS.planskip = (t) => { const p = L.todayPlan(), s = p && p.steps[+t.dataset.i]; if (!s) return; s.skipped = Date.now(); L.completeStep(+t.dataset.i, { skipped: true }); rer(); };
+ACTS.planrep = (t) => {
+  const p = L.todayPlan(), i = +t.dataset.i, s = p && p.steps[i]; if (!s || !ARE.P4) return;
+  const used = new Set(p.steps.map(x => x.rec && x.rec.id).filter(Boolean));
+  const r = ARE.P4.recommend({ maxMins: Math.max(6, Math.round(s.min * 1.5)) }).find(x => !used.has(x.id));
+  if (!r) { H.toast("No other activity fits this time slot right now."); return; }
+  p.steps[i] = { k: "rec", t: r.title, d: r.why, min: Math.min(r.mins, Math.max(s.min, 4)), rec: { id: r.id, act: r.act, href: r.href }, items: [{ t: "Evidence: " + r.evidence }], i, done: false, replaced: s.t };
+  E.save(); rer();
+};
 ACTS.planstep = (t) => {
   const p = L.todayPlan(), i = +t.dataset.i, s = p.steps[i];
   if (s.k === "recall") { UI.fcFilter = "due"; UI.fcLesson = null; UI.fcI = 0; UI.fcFlip = false; UI.fcPlanLeft = s.n; UI.fcPlanStep = i; location.hash = "#flashcards"; return; }
   if (s.k === "learn") { location.hash = "#lesson-" + s.lesson; return; }
   if (s.k === "deep") { location.hash = "#lesson-" + s.lesson; return; }
   let ids;
+  if (s.k === "rec" && s.rec) { const r = s.rec; if (r.href) { location.hash = r.href; L.completeStep(i); return; } const b = document.createElement("button"); b.hidden = true; Object.entries(r.act).forEach(([k, val]) => b.dataset[k === "a" ? "act" : k] = val);
+    const starts = ["quiz", "similar", "targeted", "conceptset", "retention", "diagnostic", "review-due"].includes(r.act.a);
+    if (starts) UI.planStepPending = i; else L.completeStep(i);
+    document.body.appendChild(b); b.click(); b.remove(); return; }
   if (s.k === "missed") ids = (s.qids || []).filter(id => E.QMAP[id]);
   else if (s.k === "practice") ids = s.objs ? E.pick({ objs: s.objs, n: s.n }) : L.interleave(s.n);
   else if (s.k === "weak") ids = E.pick({ objs: s.objs, n: s.n });
-  else ids = (E.dueIds().slice(0, Math.ceil(s.n / 2))).concat(L.interleave(s.n * 2)).filter((v, k, a) => a.indexOf(v) === k).slice(0, s.n);
+  else { const rs = ARE.P4 ? ARE.P4.retentionSet(Math.ceil(s.n / 2)).ids : []; ids = rs.concat(E.dueIds().slice(0, Math.ceil(s.n / 2))).concat(L.interleave(s.n * 2)).filter((v, k, a) => a.indexOf(v) === k).slice(0, s.n); }
   if (!ids.length) ids = L.interleave(s.n);
   H.startSession({ qids: ids, mode: s.k === "retain" ? "review" : "practice", title: "Today · " + s.t, planStep: i });
 };
@@ -19339,6 +19417,7 @@ function vAnalytics() {
   const maxT = Math.max(1, ...Object.values(A.timeByDiv));
   const lvls = (A.levels || []).slice(-30);
   return `<div class="stack" style="gap:6px"><span class="eyebrow">How well you know it, and how well it's sticking</span><h1>Learning Analytics</h1></div>
+${ARE.P4 ? ARE.P4.analyticsView() : ""}
 <div class="grid g4"><div class="panel kpi"><b>${A.retention === null ? "—" : pct(A.retention)}</b><span>Long-term retention (correct after 6+ days, ${A.retentionN} items)</span></div><div class="panel kpi"><b>${cal.accuracy === null ? "—" : pct(cal.accuracy)}</b><span>Confidence calibration (${cal.n} rated answers)</span></div><div class="panel kpi"><b>${A.srs.mature}</b><span>Mature review items (21+ day interval)</span></div><div class="panel kpi"><b>${A.reviewAcc === null ? "—" : pct(A.reviewAcc)}</b><span>Spaced-review accuracy</span></div></div>
 
 <section class="panel stack"><h2>Confidence vs. results</h2><p class="muted" style="font-size:.88rem">Rate your confidence before checking practice answers. Being sure and wrong points to a misconception; being unsure and right means you need more retrieval practice, not more reading.</p>
@@ -19595,7 +19674,7 @@ const method = `<details class="panel"><summary><b>How this is worked out</b></s
 <ul><li><b>Lessons completed</b>: lessons you have finished. This is what you have <i>read</i>.</li>
 <li><b>Objectives introduced</b>: NCARB objectives you have met in a lesson or a question. This is what you have <i>seen</i>.</li>
 <li><b>Competency shown</b>: the exam-weighted share of objectives at <b>Proficient</b> or <b>Mastered</b>. This is what your answers <i>prove</i>.</li>
-<li><b>Readiness evidence</b>: a weighted score across every level (below), including timed results and retention. It shows how much of the division your answers cover, not a pass chance.</li></ul>
+<li><b>Evidence coverage</b>: how much of the division your independent answers have demonstrated, weighting every level (below) by NCARB's objective weights. 0% means no evidence yet, not zero understanding. It is not a score or a pass chance.</li></ul>
 <p>Each objective has one of five levels, worked out from your answers, never from lesson completion alone:</p>
 <ul><li><b>Not started</b>: no lesson or questions yet.</li>
 <li><b>Introduced</b>: studied, or fewer than 4 answers, or all answers on one day.</li>
@@ -19605,7 +19684,7 @@ const method = `<details class="panel"><summary><b>How this is worked out</b></s
 <p><b>What counts as evidence.</b> Only independent answers: an answer given after a hint, a revealed worked solution, a tutor conversation about that question, or a retry is kept in your history but not counted. Answering the same question again within 24 hours doesn't count again either, and confidence never changes whether an answer is scored correct. Evidence is recorded against each question's primary objective. Reading a lesson or passing a short knowledge check can't, by itself, reach Proficient.</p>
 <p><b>Limits.</b> These levels are this app's own estimate from practice questions that aren't calibrated against real exam items. They are not NCARB scores, scaled scores or pass probabilities.</p>
 <p>Questions are classed by what they ask: <b>recall</b> a fact, <b>apply</b> a rule or calculation, <b>analyze</b> a drawing, document or case, or make a <b>professional judgment</b>. A <b>misconception</b> is a question you answered wrong while marking yourself sure, or where you chose the same wrong answer twice, and have not since answered correctly. Topics not practised for 21 days are flagged for a retention check.</p>
-<p>Readiness evidence weights each objective by its share of the division in NCARB's exam guidelines: Mastered 100%, Proficient 80%, Developing (recall only) 40%, Developing (gaps) 15%, Introduced 10%, Not started 0.</p>
+<p>Evidence coverage weights each objective by its share of the division in NCARB's exam guidelines: Mastered 100%, Proficient 80%, Developing (recall only) 40%, Developing (gaps) 15%, Introduced 10%, Not started 0.</p>
 <p><b>This is not a pass probability.</b> NCARB reports a scaled pass/fail result against a cut score it does not publish per item, and practice questions here are not calibrated against real exam items, so no honest conversion exists. Use the report to decide what to study; use full-length timed practice exams (including NCARB's own) as the closest check of exam conditions.</p></div></details>`;
 
 function vReadiness(divId) {
@@ -19614,7 +19693,7 @@ function vReadiness(divId) {
   if (!divId) {
     const reps = ARE.DIVISIONS.map(d => R.div(d.id));
     return `<div class="stack" style="gap:6px"><span class="eyebrow">Progress</span><h1>Readiness</h1><p class="muted" style="max-width:72ch;margin:0">What you have done, and what your answers show you can do, for each division and NCARB objective. No pass probability is given; see how this is worked out below.</p></div>${tabs}
-<div class="scroll"><table class="tbl rtbl"><thead><tr><th>Division</th><th>Learning progress</th><th>Readiness evidence</th><th>Gaps</th><th>Misconceptions</th><th>Last timed exam</th></tr></thead><tbody>
+<div class="scroll"><table class="tbl rtbl"><thead><tr><th>Division</th><th>Learning progress</th><th>Evidence coverage</th><th>Gaps</th><th>Misconceptions</th><th>Last timed exam</th></tr></thead><tbody>
 ${reps.map(r => `<tr><td><a href="#readiness-${r.d.id}"><b>${r.d.code}</b> ${esc(r.d.name)}</a></td><td>${r.progress.lessons[0]}/${r.progress.lessons[1]} lessons<br><span class="muted">${r.progress.questions[0]}/${r.progress.questions[1]} questions seen</span></td><td style="min-width:150px">${bar(r.evidence)}<span class="muted">${pct(r.evidence)} · ${R.evidenceLabel(r.evidence)}</span></td><td>${r.gaps.length}/${r.objs.length}</td><td>${r.misconceptions.length}</td><td>${r.lastExam ? pct(r.lastExam.correct / r.lastExam.n) + `<br><span class="muted">${ago(r.lastExam.t)}</span>` : `<span class="muted">none</span>`}</td></tr>`).join("")}
 </tbody></table></div>
 ${method}`;
@@ -19627,7 +19706,7 @@ ${method}`;
   return `<div class="stack" style="gap:6px"><a href="#readiness" class="muted" style="font-size:.9rem">← All divisions</a><span class="eyebrow">${d.code} · Readiness report</span><h1>${esc(d.name)}</h1></div>${tabs}
 <div class="grid g2">
 <section class="panel stack"><span class="eyebrow">Learning progress</span><div class="kv"><div><b>${r.progress.lessons[0]}/${r.progress.lessons[1]}</b><span>lessons completed</span></div><div><b>${r.progress.questions[0]}/${r.progress.questions[1]}</b><span>questions seen</span></div><div><b>${r.progress.objectivesPracticed}/${r.objs.length}</b><span>objectives practised</span></div></div>${spark(tr, 2, "var(--muted)")}</section>
-<section class="panel stack"><span class="eyebrow">Readiness evidence</span><div class="row between"><b style="font-size:1.6rem">${pct(r.evidence)}</b><span class="muted">${R.evidenceLabel(r.evidence)} · weighted by NCARB objective share</span></div>${bar(r.evidence)}${distBar(r.dist)}${spark(tr, 1, "var(--accent)")}</section>
+<section class="panel stack"><span class="eyebrow">Evidence coverage</span><div class="row between"><b style="font-size:1.6rem">${pct(r.evidence)}</b><span class="muted">${R.evidenceLabel(r.evidence)} · weighted by NCARB objective share</span></div>${bar(r.evidence)}${distBar(r.dist)}${spark(tr, 1, "var(--accent)")}</section>
 </div>
 <div class="grid g2">
 <section class="panel stack"><h2>Understanding vs. memorizing</h2><div class="scroll"><table class="tbl"><thead><tr><th>Question level</th><th>Answers</th><th>Accuracy</th><th></th></tr></thead><tbody>${lvRows}</tbody></table></div><p style="margin:0">${recallVsHi}</p></section>
@@ -19983,6 +20062,315 @@ document.addEventListener("change", (e) => {
   const f = H.UI.qbf = H.UI.qbf || {}; f[map[t.id]] = t.value; if (t.id === "qbDiv") f.obj = ""; H.rerender();
 });
 
+})();
+
+/* ============================================================
+   ADAPT (Phase 4): one evidence model feeding competency, retention, recommendations and plans.
+   Data (all in the existing saved state; older saves simply start empty):
+     attempts[]   question answers (existing) + n (attempt number), seen, lv (level at the time), cn (concepts), dup
+     events[]     other learning events: lesson_open, section, ix, flashcard, note, check, exam, hint, reveal
+     cret{}       concept retention schedule: { iv days, due, last, n, lapses }
+   Rules:
+     · competency (readiness.js) uses only independent, non-duplicate answers; thresholds in R.CFG
+     · concepts sit under objectives; concept results never award objective competency
+     · an overdue review means "retention unconfirmed", never a lower level
+   ============================================================ */
+(function () {
+const E = ARE.E, H = ARE.H, L = ARE.L, R = ARE.R;
+const esc = H.esc, DAY = 864e5;
+const strip = (t) => String(t || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const P4 = ARE.P4 = {};
+
+/* ---------- 1. learning events ---------- */
+P4.EVENT_TYPES = { lesson_open: "Lesson opened", section: "Lesson section studied", ix: "Interactive exercise completed", flashcard: "Flashcard reviewed", note: "Note written", check: "Knowledge check completed", exam: "Practice exam completed", hint: "Hint requested", reveal: "Worked solution revealed" };
+/* the same event for the same thing within the window is merged, so refreshes and double taps don't multiply */
+P4.log = (type, data, windowMin) => {
+  const S = E.S; S.events = S.events || [];
+  const key = type + "|" + (data && (data.key || data.lesson || data.q || data.obj) || "");
+  const now = Date.now(), w = (windowMin == null ? 10 : windowMin) * 60000;
+  for (let i = S.events.length - 1; i >= 0 && i >= S.events.length - 60; i--) { const e = S.events[i]; if (e.k === key && now - e.t < w) { e.t2 = now; return e; } }
+  const q = data && data.q ? E.QMAP[data.q] : null, l = data && data.lesson ? E.LMAP[data.lesson] : null;
+  const ev = Object.assign({ id: now.toString(36) + Math.random().toString(36).slice(2, 6), type, t: now, k: key, div: (q && q.div) || (l && l.div) || (data && data.div) || null, obj: (q && q.obj) || (data && data.obj) || (l && (l.obj || [])[0]) || null }, data || {});
+  S.events.push(ev); if (S.events.length > 3000) S.events.splice(0, S.events.length - 3000);
+  E.save(); return ev;
+};
+
+/* answers: attempt number, previously seen, level and concepts at the time; duplicates marked */
+E.hooks.record.push((q, a) => {
+  const prior = E.S.attempts.filter(x => x.q === q.id && x !== a);
+  a.n = prior.length + 1; a.seen = prior.length > 0;
+  a.lv = ARE.A ? ARE.A.lv(q) : undefined;
+  const cn = P4.conceptsOf(q); if (cn.length) a.cn = cn;
+  const last = prior[prior.length - 1];
+  if (last && last.ok === a.ok && last.m === a.m && a.t - last.t < 5000) a.dup = 1; // same submission twice
+  if (!a.as && !a.dup) cn.forEach(c => P4.schedule(c, a));
+});
+
+/* ---------- 2. concepts beneath objectives ---------- */
+/* Each concept names the objectives it informs and the lesson sections that teach it. Concept results
+   are shown on their own; they never raise or lower objective competency. */
+ARE.CONCEPTS = ARE.CONCEPTS || {};
+const C = (id, name, objs, lessons, tags) => ARE.CONCEPTS[id] = { id, name, objs, lessons, tags };
+C("stipulated-sum", "Stipulated sum compensation", ["pcm-3.2", "pcm-3.3"], [["pcm-delivery", "pd-comp"]], ["stip"]);
+C("hourly-cap", "Hourly compensation and not-to-exceed caps", ["pcm-3.2", "pcm-3.3"], [["pcm-delivery", "pd-comp"]], ["nte"]);
+C("percentage-fee", "Percentage of construction cost", ["pcm-3.1", "pcm-3.2"], [["pcm-delivery", "pd-comp"]], ["pct"]);
+C("unit-fee", "Unit cost compensation", ["pcm-3.1"], [["pcm-delivery", "pd-comp"]], ["unit-fee"]);
+C("billing-rate", "Billing rates and DPE multipliers", ["pcm-3.1", "pcm-3.2"], [["pcm-delivery", "pd-rate"]], ["billing-rate"]);
+C("break-even", "Break-even and effective multipliers", ["pcm-3.1", "pcm-2.1"], [["pcm-delivery", "pd-rate"], ["pcm-finance", null]], ["multiplier", "firm-finance"]);
+C("cm-types", "CM as adviser vs. CM at risk", ["pcm-3.2"], [["pcm-delivery", "pd-delivery"]], ["cm"]);
+C("gmp", "Guaranteed maximum price", ["pcm-3.2", "pcm-3.3", "pjm-3.3"], [["pcm-delivery", "pd-delivery"], ["pcm-delivery", "pd-price"]], ["gmp"]);
+C("design-build", "Design-build roles and bridging", ["pcm-3.2"], [["pcm-delivery", "pd-delivery"]], ["design-build"]);
+C("ipd", "Integrated project delivery", ["pcm-3.2"], [["pcm-delivery", "pd-delivery"]], ["ipd"]);
+C("delivery-choice", "Choosing a delivery method from owner priorities", ["pcm-3.2"], [["pcm-delivery", "pd-choose"]], ["owner-priorities"]);
+/* explicit question → concept mapping for the pilot; other questions fall back to tags */
+P4.QCN = {
+  "q-pcm-p01": ["cm-types"], "q-pcm-p02": ["billing-rate"], "q-pcm-p03": ["stipulated-sum"], "q-pcm-p04": ["delivery-choice", "cm-types"], "q-pcm-p05": ["gmp"],
+  "q-pcm-p06": ["percentage-fee"], "q-pcm-p07": ["design-build"], "q-pcm-p08": ["gmp", "cm-types"], "q-pcm-p09": ["hourly-cap"], "q-pcm-p10": ["unit-fee"],
+  "q-pcm-p11": ["ipd"], "q-pcm-p12": ["cm-types"], "q-pcm-p13": ["cm-types"], "q-pcm-p14": ["break-even"], "q-pcm-p15": ["hourly-cap"], "q-pcm-p16": ["gmp", "cm-types"],
+  "q-pcm-08": ["hourly-cap"], "q-pcm-09": ["cm-types"], "q-pcm-x17": ["delivery-choice", "design-build"], "q-pcm-v30": ["design-build"],
+  "q-pcm-x18": ["hourly-cap"], "q-pcm-y18": ["stipulated-sum"], "q-pcm-z03": ["percentage-fee"], "q-pcm-v14": ["delivery-choice"], "q-pcm-v15": ["design-build"],
+  "q-pcm-w16": ["ipd"], "q-pcm-y17": ["gmp"], "q-pcm-u07": ["hourly-cap"], "q-pcm-z01": ["billing-rate"], "q-pcm-02": ["break-even"], "q-pcm-x09": ["break-even"], "q-pcm-w02": ["break-even"], "q-pcm-v05": ["break-even"], "q-pcm-z02": ["billing-rate"]
+};
+P4.conceptsOf = (q) => {
+  if (!q) return [];
+  if (q.cn) return q.cn;
+  if (P4.QCN[q.id]) return P4.QCN[q.id];
+  const tags = q.tags || [];
+  return Object.values(ARE.CONCEPTS).filter(c => c.tags.some(t => tags.includes(t))).map(c => c.id);
+};
+P4.conceptQs = (cid) => E.questions.filter(q => !q.case && P4.conceptsOf(q).includes(cid)).map(q => q.id);
+/* concept status from independent answers; "limited evidence" is never read as poor performance */
+P4.concept = (cid) => {
+  const c = ARE.CONCEPTS[cid]; if (!c) return null;
+  const ids = new Set(P4.conceptQs(cid));
+  const at = E.S.attempts.filter(a => ids.has(a.q) && !a.as && !a.dup);
+  const latest = {}; at.forEach(a => latest[a.q] = a);
+  const recent = at.slice(-8), n = at.length, ok = at.filter(a => a.ok).length, rok = recent.filter(a => a.ok).length;
+  const distinct = new Set(at.map(a => a.q)).size;
+  const confWrong = Object.values(latest).filter(a => !a.ok && (a.c === 3 || a.mk === "concept" || a.mk === "repeat")).length;
+  const guesses = Object.values(latest).filter(a => a.ok && a.c === 1).length;
+  const ret = (E.S.cret || {})[cid];
+  let status = "none";
+  if (!n) status = "none";
+  else if (n < 3 || distinct < 2) status = "limited";
+  else if (rok / recent.length < 0.6 || confWrong) status = "gap";
+  else if (rok / recent.length >= 0.8 && distinct >= 3) status = "secure";
+  else status = "mixed";
+  return { c, n, ok, acc: n ? ok / n : null, recentAcc: recent.length ? rok / recent.length : null, distinct, bank: ids.size, confWrong, guesses, status, last: n ? at[at.length - 1].t : 0, due: ret ? ret.due : null, overdue: ret && ret.due < Date.now() };
+};
+P4.CSTATUS = { none: ["Not assessed", "No independent answers yet; this is not a sign of weak understanding."], limited: ["Limited evidence", "Fewer than 3 answers, or only one question: too early to judge."], gap: ["Needs work", "Recent accuracy under 60%, or a likely misconception not yet corrected."], mixed: ["Mixed", "Some correct, some not; more practice will clarify."], secure: ["Secure", "80%+ recent accuracy on 3 or more different questions."] };
+
+/* ---------- 3. retention scheduling by concept ---------- */
+/* Simple expanding intervals: correct and sure → interval × 2.2 (first review after 3 days);
+   correct but guessing → 2 days; wrong → 1 day. Only independent answers move the schedule. */
+P4.schedule = (cid, a) => {
+  const S = E.S; S.cret = S.cret || {};
+  const r = S.cret[cid] = S.cret[cid] || { iv: 0, due: 0, last: 0, n: 0, lapses: 0 };
+  if (a.ok && a.c !== 1) r.iv = r.iv ? Math.min(120, r.iv * 2.2) : 3;
+  else if (a.ok) r.iv = 2;
+  else { r.iv = 1; r.lapses++; if (a.c === 3) r.mis = a.t; }
+  r.last = a.t; r.n++; r.due = a.t + r.iv * DAY;
+};
+P4.dueConcepts = () => Object.entries(E.S.cret || {}).filter(([k, r]) => ARE.CONCEPTS[k] && r.due <= Date.now()).sort((a, b) => (b[1].mis || 0) - (a[1].mis || 0) || a[1].due - b[1].due).map(([k, r]) => ({ id: k, r, days: Math.floor((Date.now() - r.due) / DAY) }));
+/* a review question: same concept, preferring one not answered in the last 7 days (a different variant) */
+P4.reviewQ = (cid, used) => {
+  const recent = new Set(E.S.attempts.filter(a => Date.now() - a.t < 7 * DAY).map(a => a.q));
+  const pool = P4.conceptQs(cid).filter(id => !(used || []).includes(id) && E.QMAP[id].type !== "order" && E.QMAP[id].type !== "match");
+  return pool.find(id => !recent.has(id)) || pool[0] || null;
+};
+P4.retentionSet = (n) => { const out = [], why = {}; P4.dueConcepts().forEach(d => { if (out.length >= n) return; const id = P4.reviewQ(d.id, out); if (id) { out.push(id); why[id] = `Retention review: ${ARE.CONCEPTS[d.id].name}${d.days > 0 ? ` (due ${d.days} day${d.days === 1 ? "" : "s"} ago)` : ""}`; } }); return { ids: out, why }; };
+
+/* ---------- 4. recommendations ---------- */
+/* Every recommendation names the activity, the concept/objective, a time estimate, the reason and the
+   evidence behind it, and links straight to the activity. Sources are only data the app holds. */
+const MINQ = 2; // minutes per question, close to the exam's own pace
+const objName = (k) => ARE.DIV[ARE.OBJ[k].div].code + " " + ARE.OBJ[k].code;
+P4.recommend = (opts) => {
+  opts = opts || {};
+  const now = Date.now(), out = [];
+  const ex = (E.examDates ? E.examDates() : [])[0];
+  const exDiv = ex && ex.days <= 120 ? ex.div : null;
+  const boost = (div) => div && div === exDiv ? 1.5 : 1;
+  const indep = E.S.attempts.filter(a => !a.as && !a.dup && E.QMAP[a.q]);
+  const today = E.dayKey(now);
+  const doneToday = new Set((E.S.events || []).filter(e => E.dayKey(e.t) === today).map(e => e.k));
+  // a new student: a diagnostic first, then the first lesson
+  if (indep.length < 5) {
+    const d = exDiv || (E.S.planner.divs || [])[0] || ARE.DIVISIONS[0].id;
+    out.push({ id: "diag-" + d, kind: "diagnostic", pri: 100, title: `Take a ${ARE.DIV[d].code} diagnostic`, obj: null, div: d, mins: 12 * MINQ,
+      why: "There isn't enough answer history yet to tell what you know.", evidence: `${indep.length} independent answers so far.`, act: { a: "diagnostic", div: d } });
+    const l = E.lessons.find(x => x.div === d && !(E.S.lessons[x.id] && E.S.lessons[x.id].done));
+    if (l) out.push({ id: "lesson-" + l.id, kind: "lesson", pri: 90, title: `Study “${l.title}”`, obj: (l.obj || [])[0], div: d, mins: l.minutes, why: "First lesson not yet completed in this division.", evidence: "Lesson not completed.", href: "#lesson-" + l.id });
+  }
+  // possible misconceptions: sure-but-wrong or the same wrong choice twice, not since corrected
+  Object.keys(ARE.OBJ).forEach(k => {
+    const ev = R.obj(k); if (!ev.misconceptions.length) return;
+    const m = ev.misconceptions[0], q = E.QMAP[m.q]; if (!q) return;
+    const cn = P4.conceptsOf(q)[0], cname = cn ? ARE.CONCEPTS[cn].name : ARE.OBJ[k].title;
+    out.push({ id: "mis-" + m.q, kind: "misconception", pri: 80 * boost(q.div), title: `Re-study ${cname}, then try a different question`, concept: cn, obj: k, div: q.div, mins: 8,
+      why: "A likely misconception: " + (m.confident ? "you were very sure but chose a wrong answer" : "you chose the same wrong answer twice") + ".",
+      evidence: `${objName(k)} · “${strip(m.stem).slice(0, 90)}…”${m.chosen ? ` → you chose “${strip(m.chosen).slice(0, 60)}”` : ""}`,
+      act: q.lesson && q.sec ? { a: "gosec", lesson: q.lesson, sec: q.sec } : { a: "similar", id: q.id }, then: { a: "similar", id: q.id } });
+  });
+  // weak concepts with enough evidence
+  Object.keys(ARE.CONCEPTS).forEach(cid => {
+    const s = P4.concept(cid); if (!s || s.status !== "gap" || s.confWrong) return;
+    out.push({ id: "con-" + cid, kind: "concept", pri: 70 * boost(ARE.OBJ[s.c.objs[0]] && ARE.OBJ[s.c.objs[0]].div), title: `Practise ${s.c.name}`, concept: cid, obj: s.c.objs[0], mins: 5 * MINQ,
+      why: "Recent accuracy on this concept is low.", evidence: `${Math.round(s.recentAcc * 100)}% on your last ${Math.min(8, s.n)} independent answers across ${s.distinct} questions.`, act: { a: "conceptset", c: cid } });
+  });
+  // retention reviews due
+  P4.dueConcepts().slice(0, 3).forEach(d => {
+    const c = ARE.CONCEPTS[d.id];
+    out.push({ id: "ret-" + d.id, kind: "retention", pri: (d.r.mis ? 65 : 50) + Math.min(10, d.days), title: `Retention review: ${c.name}`, concept: d.id, obj: c.objs[0], mins: 3 * MINQ,
+      why: d.days > 0 ? `Due ${d.days} day${d.days === 1 ? "" : "s"} ago; your retention isn't confirmed until you answer again.` : "Due today.",
+      evidence: `Last answered ${H.fmtDate(d.r.last)}; review interval ${Math.round(d.r.iv)} day${Math.round(d.r.iv) === 1 ? "" : "s"}.`, act: { a: "retention" } });
+  });
+  // correct guesses
+  const lastByQ = {}; indep.forEach(a => lastByQ[a.q] = a);
+  const guesses = Object.values(lastByQ).filter(a => a.ok && a.c === 1);
+  if (guesses.length) out.push({ id: "guess", kind: "guess", pri: 45, title: `Check ${guesses.length} answer${guesses.length === 1 ? "" : "s"} you guessed right`, obj: E.QMAP[guesses[0].q].obj, mins: Math.min(6, guesses.length) * MINQ,
+    why: "A correct guess isn't evidence of understanding.", evidence: `${guesses.length} question${guesses.length === 1 ? "" : "s"} answered correctly while marked "Guessing".`, act: { a: "targeted" } });
+  // unassessed objectives in the exam division (or the first planned)
+  const d2 = exDiv || (E.S.planner.divs || [])[0];
+  if (d2) {
+    const none = ARE.DIV[d2].objectives.filter(o => R.obj(o.key).status === "none" && (E.objQAll[o.key] || []).length).sort((a, b) => b.w - a.w);
+    none.slice(0, 2).forEach(o => out.push({ id: "un-" + o.key, kind: "unassessed", pri: 40 * boost(d2), title: `First questions on ${objName(o.key)}`, obj: o.key, div: d2, mins: 5 * MINQ,
+      why: "No evidence yet on this objective. That isn't the same as not knowing it.", evidence: `${o.title}. Exam weight ${Math.round(o.w * 100) / 100}.`, act: { a: "quiz", obj: o.key } }));
+  }
+  // next incomplete lesson (curriculum order is the prerequisite order)
+  const ld = d2 || (indep.length ? E.QMAP[indep[indep.length - 1].q].div : ARE.DIVISIONS[0].id);
+  const nl = E.lessons.find(x => x.div === ld && !(E.S.lessons[x.id] && E.S.lessons[x.id].done));
+  if (nl && !out.some(r => r.id === "lesson-" + nl.id)) out.push({ id: "lesson-" + nl.id, kind: "lesson", pri: 35 * boost(ld), title: `Study “${nl.title}”`, obj: (nl.obj || [])[0], div: ld, mins: nl.minutes,
+    why: "Next lesson in curriculum order that isn't complete.", evidence: E.S.lessons[nl.id] ? "Opened but the knowledge check isn't passed yet." : "Not opened yet.", href: "#lesson-" + nl.id });
+  // don't repeat what was just done today
+  out.forEach(r => { if (r.href && doneToday.has("lesson_open|" + r.href.slice(8))) r.pri -= 20; });
+  const list = out.sort((a, b) => b.pri - a.pri);
+  if (opts.maxMins) return list.filter(r => r.mins <= opts.maxMins);
+  return list;
+};
+P4.recBtn = (r, cls) => r.href ? `<a class="btn ${cls || "small"}" href="${r.href}">Start</a>` : `<button class="btn ${cls || "small"}" data-act="${r.act.a}" ${Object.entries(r.act).filter(([k]) => k !== "a").map(([k, v]) => `data-${k}="${esc(v)}"`).join(" ")}>Start</button>`;
+P4.recCard = (r) => `<div class="rec"><div class="rec-main"><b>${esc(r.title)}</b><span class="rec-meta">${r.obj && ARE.OBJ[r.obj] ? `<span class="chip code">${objName(r.obj)}</span>` : ""}${r.concept && ARE.CONCEPTS[r.concept] ? `<span class="chip">${esc(ARE.CONCEPTS[r.concept].name)}</span>` : ""}<span class="muted">~${r.mins} min</span></span>
+<details class="rec-why"><summary>Why this?</summary><p>${esc(r.why)}</p><p class="muted">Evidence: ${esc(r.evidence)}</p></details></div>${P4.recBtn(r)}</div>`;
+
+/* ---------- 5. diagnostic for new students: one question per section of a division, mixed levels ---------- */
+P4.diagnostic = (div) => {
+  const d = ARE.DIV[div], ids = [];
+  d.sections.forEach(sec => {
+    const objs = d.objectives.filter(o => o.sec === sec.n).map(o => o.key);
+    const pool = E.questions.filter(q => objs.includes(q.obj) && !q.case && (q.type === "mc" || q.type === "ms"));
+    const lv = [1, 2, 3].map(l => pool.filter(q => ARE.A.lv(q) === l));
+    lv.forEach(arr => { if (arr.length && ids.length < 12) ids.push(arr[Math.floor(Math.random() * arr.length)].id); });
+  });
+  return E.shuffle(ids).slice(0, 12);
+};
+
+/* ---------- 6. exam-date planning: estimated need vs. time available ---------- */
+/* Estimates (documented working assumptions, shown to the student):
+     lessons not completed: their stated minutes
+     each objective below Proficient: 0.6 h of practice; Proficient: 0.25 h upkeep; Mastered: 0
+     retention reviews: +15% of the above
+     two full timed practice exams per division, each at the real test time plus 1 h to review
+     final review: 4 h per division
+   The plan is recalculated every time it is shown, from the current answers, dates and settings. */
+const hrs = (t) => { const m = /(\d+)\s*h\s*(\d+)?/.exec(t || ""); return m ? (+m[1]) + (+(m[2] || 0)) / 60 : 3; };
+P4.need = (div) => {
+  const d = ARE.DIV[div];
+  const lessons = E.lessons.filter(l => l.div === div && !(E.S.lessons[l.id] && E.S.lessons[l.id].done)).reduce((a, l) => a + (l.minutes || 30), 0) / 60;
+  let practice = 0; d.objectives.forEach(o => { const lv = E.comp(o.key).level; practice += lv >= 4 ? 0 : lv === 3 ? 0.25 : 0.6; });
+  const retention = (lessons + practice) * 0.15, exams = 2 * (hrs(d.time) + 1), final = 4;
+  return { lessons, practice, retention, exams, final, total: lessons + practice + retention + exams + final };
+};
+P4.capacity = () => {
+  const P = E.S.planner, perWeek = (P.days || 5) * (P.mins || 60) / 60, perDay = perWeek / 7;
+  const ex = E.examDates ? E.examDates() : [];
+  let cumNeed = 0;
+  return ex.map(x => { const n = P4.need(x.div); cumNeed += n.total; const avail = x.days * perDay; return Object.assign({}, x, { need: n, cumNeed, avail, short: Math.max(0, cumNeed - avail), perWeek }); });
+};
+P4.capacityView = () => {
+  const P = E.S.planner, rows = P4.capacity();
+  if (!rows.length) return `<section class="panel stack"><h2>Time check</h2><p class="muted" style="margin:0">Add an exam date above to see whether your weekly study time covers what's left before it.</p></section>`;
+  const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
+  const seg = (r) => { const n = r.need, tot = n.total || 1, parts = [["Learning", n.lessons], ["Applied practice", n.practice], ["Retention reviews", n.retention], ["Timed exams", n.exams], ["Final review", n.final]]; const start = Date.now(), end = new Date(r.date + "T00:00").getTime(); let acc = 0;
+    return `<div class="ph-bar" role="img" aria-label="Phases before the ${ARE.DIV[r.div].code} exam">${parts.map(([t, h], i) => { const from = start + (end - start) * acc / tot; acc += h; return h > 0.05 ? `<span class="ph ph${i}" style="flex:${h}" title="${t}: about ${f1(h)} h, from ${H.fmtDate(from)}"><b>${t}</b><small>${f1(h)} h</small></span>` : ""; }).join("")}</div>`; };
+  return `<section class="panel stack"><h2>Time check</h2>
+<p class="muted" style="margin:0;font-size:var(--t-sm)">Your settings give about <b>${f1(rows[0].perWeek)} h a week</b>. The estimate below is recalculated from your current answers each time you open this page, so missed days, early finishes and new gaps all show up. The rules are listed underneath.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Exam</th><th>Date</th><th>Time available</th><th>Estimated need (cumulative)</th><th></th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${ARE.DIV[r.div].code}</b></td><td>${esc(r.date)} · ${r.days} days</td><td class="mono">${f1(r.avail)} h</td><td class="mono">${f1(r.cumNeed)} h</td><td>${r.short > 0.5 ? `<span class="st-pill st-weak">short by ${f1(r.short)} h</span>` : `<span class="st-pill st-applied">fits</span>`}</td></tr>`).join("")}</tbody></table></div>
+${rows.filter(r => r.short > 0.5).map(r => { const extraPerWeek = r.short / Math.max(1, r.days / 7); return `<p class="cap-warn"><b>${ARE.DIV[r.div].code} doesn't fit as planned.</b> You'd need about ${f1(extraPerWeek)} more hours a week, a later exam date, or to accept less practice in some areas. This plan won't squeeze the work into time that isn't there.</p>`; }).join("")}
+${rows.map(r => `<div class="ph-wrap"><span class="eyebrow">${ARE.DIV[r.div].code} · phases until ${esc(r.date)}</span>${seg(r)}</div>`).join("")}
+<details><summary class="muted">How the estimate is made</summary><ul class="prose" style="font-size:var(--t-sm);margin-top:6px"><li>Lessons not yet completed count at their stated length.</li><li>Each objective below Proficient adds 0.6 h of practice; Proficient objectives add 0.25 h of upkeep; Mastered add nothing.</li><li>Retention reviews add 15% on top.</li><li>Two full timed practice exams per division, at the real test time plus an hour each to review.</li><li>Four hours of final review per division.</li><li>Divisions are taken in date order, so time before an earlier exam goes to that division first.</li></ul><p class="muted" style="font-size:var(--t-xs)">These are planning estimates, not a prediction of your result. No plan can guarantee passing.</p></details></section>`;
+};
+document.addEventListener("change", (e) => {
+  const t = e.target; if (t.id !== "plDays" && t.id !== "plMins") return;
+  const P = E.S.planner;
+  if (t.id === "plDays") P.days = Math.max(1, Math.min(7, +t.value || 5));
+  if (t.id === "plMins") P.mins = Math.max(15, Math.min(480, +t.value || 60));
+  P.days = P.days || 5; P.mins = P.mins || 60;
+  P.hours = Math.round(P.days * P.mins / 60 * 10) / 10;
+  E.save(); H.rerender();
+});
+
+/* ---------- 7. Progress → Analytics: the evidence itself, filterable ---------- */
+P4.analyticsView = () => {
+  const UI = H.UI, f = UI.af = UI.af || { div: "", obj: "", cn: "", range: "", mode: "", fmt: "", lvl: "" };
+  const now = Date.now(), from = f.range ? now - (+f.range) * DAY : 0;
+  const fmtOf = (q) => q.case ? "Case study item" : (q.fmt || q.type);
+  const all = E.S.attempts.filter(a => E.QMAP[a.q]);
+  const at = all.filter(a => { const q = E.QMAP[a.q]; return a.t >= from && (!f.div || q.div === f.div) && (!f.obj || q.obj === f.obj) && (!f.cn || P4.conceptsOf(q).includes(f.cn)) && (!f.mode || a.m === f.mode) && (!f.fmt || fmtOf(q) === f.fmt) && (!f.lvl || String(ARE.A.lv(q)) === f.lvl); });
+  const ind = at.filter(a => !a.as && !a.dup), asd = at.filter(a => a.as);
+  const pc = (n, d) => d ? Math.round(n / d * 100) + "%" : "—";
+  const uniq = new Set(at.map(a => a.q)).size;
+  const sel = (id, opts, cur, label) => `<label class="f"><span>${label}</span><select id="${id}"><option value="">All</option>${opts.map(([v, t]) => `<option value="${esc(v)}" ${String(cur) === String(v) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+  const modes = Array.from(new Set(all.map(a => a.m).filter(Boolean)));
+  const fmts = Array.from(new Set(all.map(a => fmtOf(E.QMAP[a.q]))));
+  const filters = `<div class="row af-f">${sel("afDiv", ARE.DIVISIONS.map(d => [d.id, d.code]), f.div, "Division")}${sel("afObj", Object.values(ARE.OBJ).filter(o => !f.div || o.div === f.div).map(o => [o.key, objName(o.key) + " " + o.title.slice(0, 40)]), f.obj, "Objective")}${sel("afCn", Object.values(ARE.CONCEPTS).map(c => [c.id, c.name]), f.cn, "Concept")}${sel("afRange", [["7", "Last 7 days"], ["30", "Last 30 days"], ["90", "Last 90 days"]], f.range, "Dates")}${sel("afMode", modes.map(m => [m, m]), f.mode, "Mode")}${sel("afFmt", fmts.map(x => [x, x]), f.fmt, "Format")}${sel("afLvl", [["1", "Level 1"], ["2", "Level 2"], ["3", "Level 3"]], f.lvl, "Cognitive demand")}</div>`;
+  if (!at.length) return `<section class="panel stack" id="evidence"><h2>Learning evidence</h2>${filters}<div class="empty"><span>${all.length ? "No answers match these filters." : "No answers yet. Evidence appears here as soon as you answer questions; nothing is estimated or filled in."}</span>${all.length ? "" : `<button class="btn small primary" data-act="diagnostic" data-div="${(E.examDates()[0] || {}).div || (E.S.planner.divs || [])[0] || "pcm"}">Take a diagnostic</button>`}</div></section>`;
+  const lvT = [1, 2, 3].map(l => { const x = ind.filter(a => (a.lv || ARE.A.lv(E.QMAP[a.q])) === l); return [l, x.length, x.filter(a => a.ok).length]; });
+  const cc = (c, ok) => ind.filter(a => a.c === c && a.ok === ok).length;
+  // retention: a later independent answer 7+ days after a correct one on the same question
+  const byQ = {}; ind.forEach(a => (byQ[a.q] = byQ[a.q] || []).push(a)); let rt = 0, rok = 0;
+  Object.values(byQ).forEach(list => { for (let i = 0; i < list.length; i++) if (list[i].ok) { const later = list.slice(i + 1).find(b => b.t - list[i].t >= 7 * DAY); if (later) { rt++; if (later.ok) rok++; } break; } });
+  const concepts = Object.values(ARE.CONCEPTS).filter(c => (!f.cn || c.id === f.cn) && (!f.div || c.objs.some(k => ARE.OBJ[k] && ARE.OBJ[k].div === f.div)) && (!f.obj || c.objs.includes(f.obj))).map(c => P4.concept(c.id));
+  const lessonLink = (c) => { const [lid, sec] = c.lessons[0] || []; return lid && E.LMAP[lid] ? (sec ? `<button class="btn small ghost" data-act="gosec" data-lesson="${lid}" data-sec="${sec}">Lesson section</button>` : `<a class="btn small ghost" href="#lesson-${lid}">Lesson</a>`) : ""; };
+  const exams = E.S.results.filter(r => (r.mode === "exam" || r.mode === "official" || r.form) && (!f.div || r.div === f.div) && r.t >= from).slice(-10).reverse();
+  const divL = f.div ? E.lessons.filter(l => l.div === f.div) : E.lessons, lDone = divL.filter(l => E.S.lessons[l.id] && E.S.lessons[l.id].done).length;
+  return `<section class="panel stack" id="evidence"><h2>Learning evidence</h2>
+<p class="muted" style="margin:0;font-size:var(--t-sm)">Every figure below is counted from your saved answers. <b>Independent</b> means no hint, worked solution, tutor help or retry; only those count toward competency.</p>
+${filters}
+<div class="kv qb-kpi"><div><b>${at.length}</b><span>answers</span></div><div><b>${uniq}</b><span>different questions</span></div><div><b>${(at.length / (uniq || 1)).toFixed(1)}</b><span>answers per question (exposure)</span></div><div><b>${pc(ind.filter(a => a.ok).length, ind.length)}</b><span>independent accuracy (${ind.length})</span></div><div><b>${pc(asd.filter(a => a.ok).length, asd.length)}</b><span>assisted accuracy (${asd.length})</span></div><div><b>${rt ? pc(rok, rt) : "—"}</b><span>retention re-tests (${rt})</span></div><div><b>${lDone}/${divL.length}</b><span>lessons completed</span></div></div>
+<div class="grid g2" style="gap:var(--s4)">
+<div><span class="eyebrow">By cognitive demand (independent)</span><table class="tbl"><tbody>${lvT.map(([l, n, ok]) => `<tr><td>Level ${l}</td><td class="mono">${ok}/${n}</td><td class="mono">${pc(ok, n)}</td></tr>`).join("")}</tbody></table></div>
+<div><span class="eyebrow">Confidence vs. correctness (independent)</span>${ind.some(a => a.c) ? `<table class="tbl conf-grid"><thead><tr><th></th><th>Correct</th><th>Incorrect</th></tr></thead><tbody><tr><th scope="row">Very sure</th><td>${cc(3, true)}</td><td class="${cc(3, false) ? "bad" : ""}">${cc(3, false)}</td></tr><tr><th scope="row">Somewhat sure</th><td>${cc(2, true)}</td><td>${cc(2, false)}</td></tr><tr><th scope="row">Guessing</th><td>${cc(1, true)}</td><td>${cc(1, false)}</td></tr></tbody></table>` : `<p class="muted" style="font-size:var(--t-sm)">No confidence marked on these answers.</p>`}</div></div>
+<div><span class="eyebrow">Concepts</span>${concepts.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Concept</th><th>Status</th><th>Answers</th><th>Different questions</th><th>Recent accuracy</th><th>Next review</th><th></th></tr></thead><tbody>${concepts.map(s => `<tr><td>${esc(s.c.name)}<br><span class="muted" style="font-size:var(--t-xs)">${s.c.objs.filter(k => ARE.OBJ[k]).map(objName).join(", ")}</span></td><td><span class="st-pill ${({ none: "st-none", limited: "st-thin", gap: "st-weak", mixed: "st-recall", secure: "st-applied" })[s.status]}" title="${esc(P4.CSTATUS[s.status][1])}">${P4.CSTATUS[s.status][0]}</span></td><td class="mono">${s.n}</td><td class="mono">${s.distinct}/${s.bank}</td><td class="mono">${s.recentAcc === null ? "—" : pc(s.recentAcc * 100, 100)}</td><td>${s.due ? (s.overdue ? `<span class="st-pill st-thin">due</span>` : H.fmtDate(s.due)) : "—"}</td><td class="row" style="flex-wrap:nowrap;gap:4px">${lessonLink(s.c)}<button class="btn small" data-act="conceptset" data-c="${s.c.id}">Practise</button></td></tr>`).join("")}</tbody></table></div><p class="muted" style="font-size:var(--t-xs);margin:4px 0 0">Concepts are tagged so far for the Compensation & Project Delivery pilot. A concept's status describes that idea only; it doesn't change objective competency.</p>` : `<p class="muted" style="font-size:var(--t-sm)">No tagged concepts match these filters yet.</p>`}</div>
+${exams.length ? `<div><span class="eyebrow">Practice exam history</span><table class="tbl"><tbody>${exams.map(r => `<tr><td class="mono">${H.fmtDate(r.t)}</td><td>${esc(r.title)}</td><td class="mono">${r.correct}/${r.n}</td><td class="mono">${pc(r.correct, r.n)}</td></tr>`).join("")}</tbody></table></div>` : ""}</section>`;
+};
+document.addEventListener("change", (e) => {
+  const t = e.target, map = { afDiv: "div", afObj: "obj", afCn: "cn", afRange: "range", afMode: "mode", afFmt: "fmt", afLvl: "lvl" }; if (!map[t.id]) return;
+  const f = H.UI.af = H.UI.af || {}; f[map[t.id]] = t.value; if (t.id === "afDiv") f.obj = ""; H.rerender();
+});
+
+/* ---------- actions ---------- */
+Object.assign(ARE.ACTS, {
+  diagnostic: (t) => { const div = t.dataset.div; const ids = P4.diagnostic(div); if (!ids.length) return H.toast("No questions available."); H.startSession({ qids: ids, mode: "practice", title: `${ARE.DIV[div].code} diagnostic`, div, why: Object.fromEntries(ids.map(id => [id, "Diagnostic: sampling every section of " + ARE.DIV[div].code])) }); },
+  conceptset: (t) => { const cid = t.dataset.c; const recent = new Set(E.S.attempts.filter(a => Date.now() - a.t < 2 * DAY).map(a => a.q)); const ids = E.shuffle(P4.conceptQs(cid).filter(id => E.QMAP[id].type !== "order")).sort((a, b) => recent.has(a) - recent.has(b)).slice(0, 5); if (!ids.length) return H.toast("No questions on this concept yet."); H.startSession({ qids: ids, mode: "practice", title: "Concept · " + ARE.CONCEPTS[cid].name, why: Object.fromEntries(ids.map(id => [id, "Concept practice: " + ARE.CONCEPTS[cid].name])) }); },
+  retention: () => { const r = P4.retentionSet(6); if (!r.ids.length) return H.toast("No retention reviews are due."); H.startSession({ qids: r.ids, mode: "review", title: "Retention review", why: r.why }); }
+});
+
+/* ---------- event hooks into existing features ---------- */
+E.hooks.finish.push((x) => { if (x.mode === "check") P4.log("check", { key: x.title, n: x.n, ok: x.correct }, 0); else if (x.form || x.mode === "exam") P4.log("exam", { key: x.title, div: x.div, n: x.n, ok: x.correct }, 0); });
+const prevAfter = ARE.AFTER;
+ARE.AFTER = (h) => { if (prevAfter) prevAfter(h); if (h && h.startsWith("lesson-") && E.LMAP[h.slice(7)]) P4.log("lesson_open", { lesson: h.slice(7) }, 60); };
+document.addEventListener("click", (e) => {
+  const t = e.target.closest && e.target.closest("[data-act]"); if (!t) return;
+  const s = H.session && H.session(), id = s && s.qids ? s.qids[s.i] : null;
+  if (t.dataset.act === "qhint" && id) P4.log("hint", { q: id }, 30);
+  if (t.dataset.act === "qsteps" && id) P4.log("reveal", { q: id }, 30);
+}, true);
+document.addEventListener("click", (e) => {
+  const d = e.target.closest && e.target.closest(".ix [data-dx], .ix [data-sta]"); if (!d) return;
+  const box = d.closest(".ix"), lid = (location.hash.match(/^#lesson-(.+)$/) || [])[1];
+  if (box && lid) P4.log("ix", { key: box.dataset.key, lesson: lid, kind: box.dataset.ix }, 60);
+});
+document.addEventListener("change", (e) => { const n = e.target.closest && e.target.closest("textarea[data-note]"); if (n && n.value.trim().length > 20) P4.log("note", { key: n.dataset.note }, 60); });
 })();
 
 /* ============================================================
