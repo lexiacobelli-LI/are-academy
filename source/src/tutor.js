@@ -76,6 +76,7 @@ async function ask(text, mode) {
   ctx = AI.context(); key = AI.ctxKey(ctx);
   // help on a question that hasn't been answered yet makes the answer an assisted one
   { const S = ARE.H && ARE.H.session && ARE.H.session(); if (ctx.q && S && !S.done && S.mode !== "exam" && S.qids && S.qids.includes(ctx.q) && !(S.checked || {})[ctx.q]) { S.assist = S.assist || {}; S.assist[ctx.q] = S.assist[ctx.q] || "tutor"; ARE.E.saveSession(S); } }
+  const requestKey = key, requestCtx = ctx;
   const show = mode ? "▸ " + AI.MODES[mode].t : text;
   const content = mode ? AI.MODES[mode].p : text;
   AI.pushLog(key, { role: "user", content, show, t: Date.now() });
@@ -86,14 +87,15 @@ async function ask(text, mode) {
   panel.querySelector("#tuStop").hidden = false; panel.querySelector("#tuSend").disabled = true;
   const turns = AI.log(key).slice(-10).map(m => ({ role: m.role, content: m.content }));
   while (turns.length && turns[0].role !== "user") turns.shift();
-  const sources = AI.retrieve(content, ctx);
-  const rules = AI.RULES + "\n\n" + ctx.parts.join("\n\n") + "\n\nRETRIEVED COURSE EXCERPTS (not primary-source verification):\n" + sources.map(s => s.title + "\n" + s.excerpt + "\nReference pointers: " + s.refs.join("; ")).join("\n\n");
+  const sources = AI.retrieve(content, requestCtx);
+  const rules = AI.RULES + "\n\n" + requestCtx.parts.join("\n\n") + "\n\nRETRIEVED COURSE EXCERPTS (not primary-source verification):\n" + sources.map(s => s.title + "\n" + s.excerpt + "\nReference pointers: " + s.refs.join("; ")).join("\n\n");
   try {
     const r = await AI.call(rules, turns, { signal: ctl.signal, onText: (t) => { bubble.firstChild.innerHTML = AI.md(t); logEl.scrollTop = logEl.scrollHeight; } });
-    AI.pushLog(key, { role: "assistant", content: r.text, t: Date.now(), p: r.provider, sources: sources.map(s => ({id:s.id,title:s.title})) });
+    if (ctl.signal.aborted || T.blocked()) return;
+    AI.pushLog(requestKey, { role: "assistant", content: r.text, t: Date.now(), p: r.provider, sources: sources.map(s => ({id:s.id,title:s.title})) });
   } catch (e) {
     const partial = e && e.text ? e.text + "\n\n" : "";
-    AI.pushLog(key, { role: "assistant", content: partial + "_" + AI.errText(e) + "_", err: true, t: Date.now() });
+    if (!ctl.signal.aborted && !T.blocked()) AI.pushLog(requestKey, { role: "assistant", content: partial + "_" + AI.errText(e) + "_", err: true, t: Date.now() });
   } finally {
     T.busy = null; panel.querySelector("#tuStop").hidden = true; panel.querySelector("#tuSend").disabled = false; renderLog();
   }
@@ -120,8 +122,9 @@ async function onClick(e) {
   }
   else if (a === "genq") {
     if (!AI.active()) return renderLog();
+    const generationCtx = ctx;
     b.disabled = true; b.textContent = "Writing questions…";
-    try { const ids = await AI.generateQuestions(ctx, 4); if (T.blocked()) return; ARE.H.toast(ids.length + " new practice questions added"); if (window.innerWidth < 1000) T.toggle(false); ARE.H.startSession({ qids: ids, mode: "practice", title: "AI practice · " + ctx.label }); }
+    try { const ids = await AI.generateQuestions(generationCtx, 4); if (T.blocked()) return; ARE.H.toast(ids.length + " new practice questions added"); if (window.innerWidth < 1000) T.toggle(false); ARE.H.startSession({ qids: ids, mode: "practice", title: "AI practice · " + generationCtx.label }); }
     catch (x) { ARE.H.toast(AI.errText(x)); }
     finally { b.disabled = false; b.textContent = "Make practice questions"; }
   }
