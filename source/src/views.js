@@ -949,7 +949,7 @@ ${ARE.DIVISIONS.map(d => { const s = E.divStats(d.id); const objs = d.objectives
    ============================================================ */
 function vReference() {
   const t = UI.refTab;
-  const tabs = [["glossary", "Glossary"], ["formulas", "Calculations"], ["handbook", "Handbook cross-reference"], ["toc", "Handbook contents"], ["aia", "AIA documents"], ["ibc", "IBC 2021"], ["sources", "Sources & access"]];
+  const tabs = [["glossary", "Glossary"], ["abbr", "Abbreviations"], ["formulas", "Calculations"], ["handbook", "Handbook cross-reference"], ["toc", "Handbook contents"], ["aia", "AIA documents"], ["ibc", "IBC 2021"], ["sources", "Sources & access"]];
   let body = "";
   if (t === "glossary") {
     const cats = Array.from(new Set(E.glossary.map(g => g.cat))).sort();
@@ -957,6 +957,8 @@ function vReference() {
     const items = E.glossary.filter(g => (UI.gcat === "all" || g.cat === UI.gcat) && (!q || (g.term + " " + g.def).toLowerCase().includes(q))).sort((a, b) => a.term.localeCompare(b.term));
     body = `<div class="row"><input type="search" id="gq" placeholder="Search ${E.glossary.length} terms" value="${esc(UI.gq)}" aria-label="Search glossary" style="min-width:240px"><select id="gcat" aria-label="Category"><option value="all">All categories</option>${cats.map(c => `<option ${UI.gcat === c ? "selected" : ""}>${c}</option>`).join("")}</select></div>
 <div class="list">${items.map(g => `<div class="stack" style="gap:4px"><div class="row between"><b>${esc(g.term)}</b><span class="row" style="gap:6px"><span class="chip">${esc(g.cat)}</span>${bmBtn("term", g.term, g.term)}</span></div><span>${esc(g.def)}</span>${g.lesson && E.LMAP[g.lesson] ? `<a href="#lesson-${g.lesson}" style="font-size:.85rem">Lesson: ${esc(E.LMAP[g.lesson].title)}</a>` : ""}</div>`).join("") || '<div class="empty">No terms match.</div>'}</div>`;
+  } else if (t === "abbr" && ARE.abbrView) {
+    body = ARE.abbrView(UI.abq || "");
   } else if (t === "formulas") {
     const cats = Array.from(new Set(ARE.FORMULAS.map(f => f.cat)));
     body = (ARE.calcView ? ARE.calcView() + `<details class="panel"><summary><b>Quick formula list</b></summary><div style="margin-top:10px">` : "") + cats.map(c => `<div class="panel stack"><h3>${c}</h3>${ARE.FORMULAS.filter(f => f.cat === c).map(f => `<div class="formula"><b>${esc(f.name)}</b><span><code>${esc(f.f)}</code>${f.note ? `<br><span class="muted" style="font-size:.85rem">${esc(f.note)}</span>` : ""}${f.lesson && E.LMAP[f.lesson] ? `<br><a href="#lesson-${f.lesson}" style="font-size:.85rem">${esc(E.LMAP[f.lesson].title)}</a>` : ""}${f.calc ? calculator(f.calc) : ""}</span></div>`).join("")}</div>`).join("") + (ARE.calcView ? "</div></details>" : "");
@@ -1343,6 +1345,7 @@ document.addEventListener("input", (e) => {
   if (t.closest && t.closest(".calcbox")) { runCalc(t.closest(".calcbox")); return; }
   if (t.closest && t.closest(".trybox")) { runTry(t.closest(".trybox")); return; }
   if (t.id === "libQ") { UI.libQ = t.value; clearTimeout(window.__l); window.__l = setTimeout(() => { rerender(); const el = $("#libQ"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }, 250); }
+  if (t.id === "abq") { UI.abq = t.value; clearTimeout(window.__ab); window.__ab = setTimeout(() => { rerender(); const el = $("#abq"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 250); }
   if (t.id === "gq") { UI.gq = t.value; clearTimeout(window.__g); window.__g = setTimeout(() => { rerender(); const el = $("#gq"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }, 250); }
   if (t.id === "hbq") { UI.hbq = t.value; clearTimeout(window.__h); window.__h = setTimeout(() => { rerender(); const el = $("#hbq"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }, 250); }
   if (t.id === "notesQ") { UI.notesQ = t.value; clearTimeout(window.__n); window.__n = setTimeout(() => { rerender(); const el = $("#notesQ"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }, 250); }

@@ -592,3 +592,12 @@ body.tutor-docked .lesson{grid-template-columns:minmax(0,1fr)}
 .saved-p{border-left:3px solid var(--accent); padding:4px 0 4px 12px; margin:10px 0} .saved-p p{margin:4px 0}
 @media (pointer:coarse){ .savesec{min-height:32px; padding:6px 10px} }
 .savesec{min-height:30px}
+
+/* abbreviations */
+abbr[data-abbr]{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
+a abbr[data-abbr],button abbr[data-abbr],.chip abbr[data-abbr],nav abbr[data-abbr]{text-decoration:none;cursor:inherit}
+.abbr-pop{position:absolute;z-index:9999;background:var(--ink,#1b1b1b);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:.95rem;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.abbr-pop b{color:inherit}
+.abbr-list{font-size:.9rem;margin:6px 0 0;line-height:1.5}
+.abbr-table{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.abbr-row{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:12px;padding:6px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.08))}
