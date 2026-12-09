@@ -318,8 +318,8 @@ document.addEventListener("input", (e) => { if (e.target.id === "podQ") { podF.q
 document.addEventListener("change", (e) => { if (e.target.id === "podLeft") { podF.left = e.target.checked; rer(); } });
 ACTS.pref = (t) => { const k = t.dataset.k; ARE.prefs[k] = k === "text" ? +t.dataset.v : t.dataset.v; savePrefs(); rer(); };
 ACTS.aiprov = (t) => { AI.cfg.provider = t.dataset.v; AI.saveCfg(); rer(); };
-ACTS.gsave = () => { AI.cfg.gemini.key = $("#gKey").value.trim(); AI.cfg.gemini.model = $("#gModel").value.trim() || "gemini-flash-latest"; AI.saveCfg(); toast("Saved on this device"); rer(); };
-ACTS.osave = () => { AI.cfg.openai.base = $("#oBase").value.trim(); AI.cfg.openai.model = $("#oModel").value.trim(); AI.cfg.openai.key = $("#oKey").value.trim(); AI.cfg.openai.ok = false; AI.saveCfg(); toast("Saved. Press Test connection."); rer(); };
+ACTS.gsave = () => { AI.cfg.gemini.key = $("#gKey").value.trim(); AI.cfg.gemini.model = $("#gModel").value.trim() || "gemini-flash-latest"; AI.saveCfg(); toast("Settings saved; API key retained only until reload"); rer(); };
+ACTS.osave = () => { AI.cfg.openai.base = $("#oBase").value.trim(); AI.cfg.openai.model = $("#oModel").value.trim(); AI.cfg.openai.key = $("#oKey").value.trim(); AI.cfg.openai.ok = false; AI.saveCfg(); toast("Settings saved; API key retained only until reload. Press Test connection."); rer(); };
 ACTS.glist = async () => { ACTS.gsave(); try { const m = await AI.listGemini(); $("#gModels").innerHTML = m.map(x => `<option value="${esc(x)}">`).join(""); toast(m.length + " models available to your key"); } catch (e) { toast(AI.errText(e)); } };
 ACTS.aitest = async () => {
   const out = $("#aiTestOut"); out.textContent = "Testing…";
