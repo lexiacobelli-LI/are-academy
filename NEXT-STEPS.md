@@ -11,7 +11,8 @@ Baseline measured in the built app: 6 lessons (pa-zoning, pa-program, pa-site, p
 Done (batch 1): zoning capacity calculator, grading exercise, zoning-vs-code, FAR, capacity plan/section, contour plan and site section drawings; sections in pa-zoning and pa-site with 2 worked examples.
 Done (batch 2): programming calculator, adjacency exercise, site-analysis explorer, site comparison; net-to-gross, bubble, sun-path, shading and site-analysis drawings; 3 worked examples.
 Done (case): case-library expanded to 14 coordinated exhibits (EX-01..EX-14) and 10 multi-exhibit questions (cs-lib-6..15); cs-lib-1..5 ids and keys kept.
-Next: PA stand-alone bank audit (152 items), applied items for contours, slope, drainage, capacity, programming and site comparison; PA journey test; PA completion report.
+Done (bank): all 152 stand-alone PA items read and screened; 20 distractor sets rewritten, 2 stems clarified (F-009, F-010); 14 sibling groups; 14 new applied items (166 total); PA forms overlap 0/4/6 (F-011).
+Next: about 10 more section-3 (site analysis) items to make the PA forms fully separate; PA 16-step journey test; PA completion report.
 Earlier plan (done): programming calculator, adjacency exercise, site-analysis explorer, site comparison, sun/wind/drainage diagrams; case-library expanded to EX-01..EX-14; question audit and applied items; PA journey test; PA completion report.
 
 ## PjM completion sprint (history)

@@ -105,6 +105,32 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-pax="$
     assert.deepEqual(rc, { gross: 12361, tot: 7570695, base: 7158360, park: 19800, d: 31.6 }, 'case answers recomputed: study rooms, base budget, capacity, Alternative A clears the 30 ft root zone');
     await page.evaluate(() => { location.hash = '#case-library'; }); await page.waitForTimeout(700);
     assert.match(await page.locator('#main').textContent(), /EX-14/);
+    // ---------- bank audit: rewritten items, new items, sibling rule, forms ----------
+    const bk = await page.evaluate(() => { const P = ARE.PA, Q = (id) => ARE.E.QMAP[id]; const Z = (o) => P.zone({ ...P.ZDEF, ...o });
+      const s04 = Z({ w: 100, d: 140, front: 15, side: 8, rear: 20, cov: 45, far: 1.2, hft: 45, stories: 3, ftf: 15, park: 0 }), s05 = Z({ w: 100, d: 140, front: 15, side: 8, rear: 20, cov: 30, far: 1.2, hft: 45, stories: 3, ftf: 15, park: 0 });
+      const s14 = Z({ w: 100, d: 200, front: 0, side: 0, rear: 0, cov: 100, far: 10, hft: 30, stories: 2, ftf: 15, park: 250, psf: 300 });
+      const keyText = ['q-pa-13', 'q-pa-21', 'q-pa-27', 'q-pa-v14', 'q-pa-u12'].map(id => [Q(id).ans, Q(id).opts[Q(id).ans].slice(0, 20)]);
+      const cue = ['q-pa-13', 'q-pa-15', 'q-pa-17', 'q-pa-21', 'q-pa-24', 'q-pa-27', 'q-pa-x04', 'q-pa-x15', 'q-pa-x18', 'q-pa-x19', 'q-pa-x22', 'q-pa-x24', 'q-pa-y13', 'q-pa-y15', 'q-pa-z13', 'q-pa-v05', 'q-pa-v07', 'q-pa-v08', 'q-pa-v14', 'q-pa-u12'].filter(id => { const q = Q(id), L = q.opts.map(o => o.length), k = L[q.ans], o2 = L.filter((_, i) => i !== q.ans); return k > 1.3 * Math.max(...o2); });
+      const whyOk = Object.values(ARE.E.QMAP).filter(q => q.div === 'pa' && q.type === 'mc').every(q => q.why && q.why.length === q.opts.length);
+      const grp = {}; ARE.QSIB.forEach((g, i) => g.forEach(id => { grp[id] = i; }));
+      const forms = ['A', 'B', 'C'].map(f => ARE.E.buildForm('pa', f)); const clash = forms.map(F => { const seen = {}; return F.ids.filter(id => grp[id] != null && (seen[grp[id]] = (seen[grp[id]] || 0) + 1) > 1).length; });
+      const disc = forms.map(F => new Set(F.ids.slice(0, F.discrete).filter(id => !/^g-/.test(id)))); const ov = [[0, 1], [0, 2], [1, 2]].map(([a, b]) => [...disc[a]].filter(x => disc[b].has(x)).length);
+      return { s04: [s04.gfaMax, s04.gov], s05: [s05.gfaMax, s05.gov], s14: s14.gfaPark, s06: 16800 / 0.7, s07: 24000 * 380 * 1.12, s09: Math.round(P.overhang(5, 90 - 34 + 23.44) * 100) / 100,
+        keys: [Q('q-pa-s01').ans, Q('q-pa-s04').ans, Q('q-pa-s06').ans, Q('q-pa-s07').ans, Q('q-pa-s09').ans, Q('q-pa-s13').ans, Q('q-pa-s14').ans], keyText, cue, whyOk, n: Object.values(ARE.E.QMAP).filter(q => q.div === 'pa' && !q.case && !/^g-/.test(q.id)).length,
+        clash, ov, real: forms.map(F => F.ids.slice(0, F.discrete).filter(id => !/^g-/.test(id)).length), discrete: forms.map(F => F.discrete), swaps: forms.map(F => F.sibSwaps) }; });
+    assert.deepEqual(bk.s04, [16800, 'floor area ratio']); assert.deepEqual(bk.s05, [12600, 'lot coverage × stories']); assert.equal(bk.s14, 11750);
+    assert.equal(bk.s06, 24000); assert.equal(Math.round(bk.s07), 10214400); assert.equal(bk.s09, 0.93);
+    assert.deepEqual(bk.keys, [4, 16800, 24000, 10214400, 0.93, 1.5, 11750], 'new item keys match recomputation');
+    assert.deepEqual(bk.keyText, [[2, 'Keep them to shade t'], [1, 'Change of occupancy '], [2, 'Present options to t'], [1, 'No; at $320/sf const'], [3, 'Locating public, hig']], 'rewritten items keep key position and keyed text');
+    assert.deepEqual(bk.cue, [], 'no rewritten item keeps a key 30% longer than every distractor');
+    assert.ok(bk.whyOk, 'every PA multiple-choice item explains every option');
+    assert.equal(bk.n, 166, '152 reviewed + 14 new stand-alone PA items');
+    assert.deepEqual(bk.clash, [0, 0, 0], 'no form holds two items from one sibling group');
+    assert.ok(bk.ov.every(n => n <= 12), 'PA forms share at most 12 stand-alone items pairwise (was 13–18 before the audit): ' + bk.ov);
+    const mix = await page.evaluate(() => { const d = ARE.DIV.pa; return ['A', 'B', 'C'].map(f => { const F = ARE.E.buildForm('pa', f); return d.sections.map(sec => { const keys = sec.obj.map(([c]) => 'pa-' + c); return F.ids.slice(0, F.discrete).filter(id => keys.includes((ARE.E.QMAP[id] || {}).obj)).length; }); }); });
+    const want = await page.evaluate(() => { const d = ARE.DIV.pa, F = ARE.E.buildForm('pa', 'A'), m = d.sections.reduce((a, x) => a + x.mid, 0); return d.sections.map(sec => Math.round(F.discrete * sec.mid / m)); });
+    mix.forEach((row, i) => row.forEach((n, j) => assert.ok(Math.abs(n - want[j]) <= 3, `form ${'ABC'[i]} section ${j + 1}: ${n} items vs about ${want[j]}`)));
+    console.log('PA forms: stand-alone items per form', bk.real, 'pairwise overlap', bk.ov, 'sibling swaps', bk.swaps, 'section mix', JSON.stringify(mix), 'target', JSON.stringify(want));
     // ---------- accessibility and layouts ----------
     for (const r of ['#lesson-pa-zoning', '#lesson-pa-site', '#lesson-pa-program', '#lesson-pa-budget', '#case-library']) {
       await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(500);
