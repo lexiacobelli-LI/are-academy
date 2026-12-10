@@ -21,7 +21,7 @@ const { chromium } = require('playwright');
         const concepts = Object.values(ARE.CONCEPTS).filter(c => c.objs.includes(k));
         const vc = {}; qs.forEach(q => { const c = vclass(q); vc[c] = (vc[c] || 0) + 1; });
         return { k, code: o.code, title: o.title, sec: o.sec, lessons: lessons.map(l => ({ id: l.id, words: (LQ[l.id] || {}).words, diagram: !!l.diagram || /<svg/.test(l.body || ''), ix: (String(l.body || '').match(/data-ix=/g) || []).length, example: !!(l.example && l.example.html), formulas: (l.formulas || []).length, refs: (l.refs || []).length })),
-          concepts: concepts.map(c => c.id), questions: sq.length, caseQuestions: cq.length, levels: lv, code: qs.filter(q => ARE.QA.isCode(q)).length, vclass: vc,
+          concepts: concepts.map(c => c.id), questions: sq.length, caseQuestions: cq.length, levels: lv, codeQ: qs.filter(q => ARE.QA.isCode(q)).length, vclass: vc,
           formats: [...new Set(sq.map(q => q.type))] };
       });
       const cases = (ARE.CASES || []).filter(c => c.divs.includes(d.id)).map(c => ({ id: c.id, title: c.title, exhibits: c.resources.length, questions: c.questions.length, standard: !!c.meta }));
@@ -47,12 +47,12 @@ const { chromium } = require('playwright');
       const gaps = [];
       if (!o.lessons.length) gaps.push('no lesson');
       if (o.lessons.every(l => (l.words || 0) < 800)) gaps.push('lesson depth');
-      if (!o.lessons.some(l => l.diagram)) gaps.push('no diagram');
+      if (!o.lessons.some(l => l.diagram || l.ix)) gaps.push('no diagram');
       if (!o.lessons.some(l => l.example)) gaps.push('no worked example');
       if (o.questions < 10) gaps.push(`${o.questions} questions`);
       if (!o.levels[3]) gaps.push('no level-3 items');
-      if (!o.vclass['primary-source verified'] && o.code) gaps.push('code/contract items unverified');
-      L.push(`| ${o.code} | ${o.lessons.map(l => `${l.id} (${l.words}; ${[l.diagram ? 'D' : '', l.example ? 'E' : '', l.ix ? 'T' + l.ix : '', l.formulas ? 'F' + l.formulas : '', 'R' + l.refs].filter(Boolean).join(' ')})`).join('<br>') || '—'} | ${o.concepts.length} | ${o.questions} (${o.levels[1] || 0}/${o.levels[2] || 0}/${o.levels[3] || 0}) | ${o.caseQuestions} | ${o.code} | ${Object.entries(o.vclass).map(([k, v]) => k.split(' ')[0] + ' ' + v).join(', ')} | ${gaps.join('; ')} |`);
+      if (!o.vclass['primary-source verified'] && !o.vclass['checked against issuer publication'] && o.codeQ) gaps.push('code/contract items unverified');
+      L.push(`| ${o.code} | ${o.lessons.map(l => `${l.id} (${l.words}; ${[l.diagram ? 'D' : '', l.example ? 'E' : '', l.ix ? 'T' + l.ix : '', l.formulas ? 'F' + l.formulas : '', 'R' + l.refs].filter(Boolean).join(' ')})`).join('<br>') || '—'} | ${o.concepts.length} | ${o.questions} (${o.levels[1] || 0}/${o.levels[2] || 0}/${o.levels[3] || 0}) | ${o.caseQuestions} | ${o.codeQ} | ${Object.entries(o.vclass).map(([k, v]) => k.split(' ')[0] + ' ' + v).join(', ')} | ${gaps.join('; ')} |`);
     });
     L.push('', 'Case studies: ' + (d.cases.map(c => `${c.title} (${c.exhibits} exhibits, ${c.questions} questions${c.standard ? ', pilot standard' : ''})`).join('; ') || 'none'), '');
   });

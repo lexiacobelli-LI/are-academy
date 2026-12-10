@@ -249,7 +249,7 @@ ARE.LESSONS.push({
     "Explain the division of information between drawings and specifications and organize sheets per the US National CAD Standard."
   ],
   why: "Most construction disputes start where drawings and specs disagree or where a spec leaves a decision open. A well-organized manual tells the contractor exactly where to look.",
-  exam: "Drag-and-place items ask you to sort content into the correct MasterFormat division or SectionFormat part. A/E items ask which specifying method fits an owner's goals.",
+  exam: "Items ask you to place content in the correct MasterFormat division or SectionFormat part, as multiple-choice or check-all-that-apply items (NCARB retired drag-and-place in 2025). A/E items ask which specifying method fits an owner's goals.",
   body: `
 <h3>What is in the project manual</h3>
 <p>The project manual bound with the drawings typically holds: procurement requirements (invitation to bid, instructions to bidders, bid form), contracting requirements (agreement form, bonds, general and supplementary conditions) and the technical specifications. Under MasterFormat, procurement and contracting requirements fall in <strong>Division 00</strong>; <strong>Division 01 General Requirements</strong> holds project-wide administrative and procedural rules (submittal procedures, quality requirements, temporary facilities, closeout).</p>

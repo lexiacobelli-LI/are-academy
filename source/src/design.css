@@ -856,3 +856,11 @@ mark.xv-hit{background:#ffe58a; color:inherit; padding:0 1px} mark.xv-hit.cur{ba
 .r6-hits{display:grid; gap:10px; padding-left:1.2em} .r6-hits li p{margin:4px 0; font-size:var(--t-sm)} .r6-hits mark{background:#ffe58a; color:inherit}
 .tu-links{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px} .tu-links .chip{font-size:var(--t-xs); cursor:pointer}
 .tu-card{display:grid; gap:4px; padding:6px 0; border-top:1px solid var(--line)} .tu-card label{display:grid; gap:2px; font-size:var(--t-xs)} .tu-card input:not([type=checkbox]), .tu-card textarea{font:inherit; font-size:var(--t-sm)}
+/* ---------- Curriculum: structured worked examples ---------- */
+.wx{border:1px solid var(--line2); border-radius:var(--r); padding:12px 14px; margin:14px 0; background:var(--surface)}
+.wx-h{display:grid; gap:2px; margin-bottom:6px} .wx-h b{font-size:1.02rem}
+.wx-g{display:grid; grid-template-columns:max-content minmax(0,1fr); gap:4px 12px; margin:6px 0} .wx-g dt{font-weight:600; color:var(--muted); font-size:var(--t-sm)} .wx-g dd{margin:0}
+.wx-steps{margin:6px 0 6px 1.2em; display:grid; gap:4px}
+.cx-verdict{margin:6px 0 2px}
+@media (max-width:600px){ .wx-g{grid-template-columns:minmax(0,1fr)} .wx-g dd{margin-bottom:4px} }
+.savesec-row{margin:4px 0 8px; text-align:right}

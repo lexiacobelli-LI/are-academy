@@ -137,13 +137,13 @@ Q({ id: "q-pdd-03", div: "pdd", obj: "pdd-2.3", lesson: "pdd-envelope", type: "m
   explain: "Lower permeance means less vapor passes through. Polyethylene is Class I; kraft facing is Class II; latex paint is Class III.",
   ref: "2021 IBC §202 definitions; §1404.3" });
 
-Q({ id: "q-pdd-04", div: "pdd", obj: "pdd-3.1", lesson: "pdd-specs", type: "match", diff: 2, fmt: "Drag and place",
+Q({ id: "q-pdd-04", div: "pdd", obj: "pdd-3.1", lesson: "pdd-specs", type: "match", diff: 2, fmt: "Matching drill (supplemental, not an ARE format)",
   q: "Place each article in the correct part of a three-part specification section.",
   pairs: [["Submittals", "Part 1 — General"], ["Warranty", "Part 1 — General"], ["Manufacturers", "Part 2 — Products"], ["Installation", "Part 3 — Execution"], ["Field quality control", "Part 3 — Execution"]],
   explain: "Part 1 covers administrative requirements; Part 2 products and materials; Part 3 work at the site.",
   ref: "CSI SectionFormat" });
 
-Q({ id: "q-pdd-05", div: "pdd", obj: "pdd-3.1", lesson: "pdd-specs", type: "match", diff: 2, fmt: "Drag and place",
+Q({ id: "q-pdd-05", div: "pdd", obj: "pdd-3.1", lesson: "pdd-specs", type: "match", diff: 2, fmt: "Matching drill (supplemental, not an ARE format)",
   q: "Place each item in its MasterFormat division.",
   pairs: [["Gypsum board", "09 Finishes"], ["Hollow metal doors and frames", "08 Openings"], ["Modified bituminous roofing", "07 Thermal & Moisture Protection"], ["Toilet compartments", "10 Specialties"], ["Cast-in-place concrete", "03 Concrete"]],
   explain: "Curtain walls and storefronts also fall in Division 08; sealants and firestopping in Division 07.",
