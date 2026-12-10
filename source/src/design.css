@@ -13,7 +13,7 @@
   --line:#E2DED5; --line2:#CDC7BA;
   --accent:#1F5560; --accent-ink:#FFFFFF; --accent-soft:#E2EBEB; --accent-line:#9FBDC0;
   --terra:#A4553A; --terra-soft:#F4E4DC;
-  --ok:#2E6A47; --ok-soft:#E0EDE3; --bad:#A33E2E; --bad-soft:#F6E1DC; --warn:#8F6418; --warn-soft:#F5EAD3;
+  --ok:#2E6A47; --ok-soft:#E0EDE3; --bad:#A33E2E; --bad-soft:#F6E1DC; --warn:#7A5512; --warn-soft:#F5EAD3;
   --l0:#C3C5C0; --l1:#A9C3D9; --l2:#4F83AE; --l3:#4E9271; --l4:#2E6A47; --lr:#C08326;
   /* type scale (base 15px) */
   --t-xs:.8125rem; --t-sm:.875rem; --t-base:.9375rem; --t-md:1.0625rem; --t-lg:1.25rem; --t-xl:1.5rem; --t-2xl:1.875rem;
@@ -833,3 +833,10 @@ mark.xv-hit{background:#ffe58a; color:inherit; padding:0 1px} mark.xv-hit.cur{ba
 .p5-cov details{border-top:1px solid var(--line); padding:6px 0} .p5-cov summary{cursor:pointer}
 .p5-st{font-size:var(--t-xs); padding:2px 6px; border-radius:4px; white-space:nowrap}
 .p5-st.ok{background:color-mix(in srgb, var(--good, #2e7d32) 14%, transparent)} .p5-st.mid{background:color-mix(in srgb, #c99a00 18%, transparent)} .p5-st.low{background:color-mix(in srgb, var(--bad, #b3261e) 16%, transparent)}
+/* ---------- Phase 1: secondary dashboard measures ---------- */
+.pm-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin-top:8px}
+.pm-sub{display:grid; gap:1px; padding:8px 10px; border:1px solid var(--line); border-radius:var(--r); color:inherit; text-decoration:none; background:var(--bg)}
+.pm-sub:hover{border-color:var(--accent)} .pm-sub b{font:600 1.05rem/1.2 var(--f-mono)} .pm-sub span{font-size:var(--t-sm); font-weight:600} .pm-sub small{font-size:var(--t-xs)}
+.psearch{gap:8px; margin:8px 0 12px}
+/* text in the "needs review" colour uses the darker warn token everywhere (WCAG AA 4.5:1); the dot keeps --lr */
+.lvr, .lv.lvr{color:var(--warn)}

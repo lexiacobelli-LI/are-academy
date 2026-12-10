@@ -152,6 +152,7 @@ function route() {
   else if (h === "flashcards") html = vFlashcards();
   else if (h === "search") html = vSearch();
   else if (ARE.ROUTE && (html = ARE.ROUTE(h)) !== null) {}
+  else if (h === "progress") { location.replace("#readiness"); return; }
   else html = vDashboard();
   ARE.CTX = { page: h.split("-")[0], lesson: h.startsWith("lesson-") ? h.slice(7) : null, div: h.startsWith("div-") ? h.slice(4) : (h.startsWith("lesson-") && E.LMAP[h.slice(7)] ? E.LMAP[h.slice(7)].div : null), caseId: h.startsWith("case-") ? h : null, note: h.startsWith("note-") ? h.slice(5) : null };
   if (h === "quiz" && SESSION && !SESSION.done) { const q = E.QMAP[SESSION.qids[SESSION.i]]; ARE.CTX = { page: "quiz", qid: q.id, answered: !!SESSION.checked[q.id], chosen: typeof SESSION.resp[q.id] === "number" ? SESSION.resp[q.id] : null, div: q.div, caseId: q.case || null }; }
@@ -388,14 +389,15 @@ ${kpi(`${intro}<small>/${all.length}</small>`, "Objectives introduced", "What yo
 ${kpi(pct(comp), "Competency shown", "Objectives Proficient or Mastered", "#tracker")}
 ${kpi(pct(ov.readiness), "Evidence coverage", E.readyLabel(ov.readiness), "#readiness")}
 </div>
+${ARE.P1 ? ARE.P1.measures() : ""}
 <details class="mhelp"><summary>What these measure, and the five levels</summary><div class="prose" style="font-size:var(--t-sm)">
-<p>Reading a lesson is not the same as being able to answer exam questions, so these are kept apart. <b>Competency shown</b> counts only objectives your independent answers prove (Proficient or Mastered), weighted by NCARB's exam share. <b>Evidence coverage</b> also gives partial credit for lower levels; 0% means no evidence yet, not zero understanding. Neither is an NCARB score or a pass probability.</p>
+<p>Reading a lesson is not the same as being able to answer exam questions, so these are kept apart. <b>Competency shown</b> counts only objectives your independent answers prove (Proficient or Mastered), weighted by NCARB's exam share. <b>Evidence coverage</b> also gives partial credit for lower levels; 0% means no evidence yet, not zero understanding. <b>Accuracy</b> is the share of your independent answers that were correct in the last 30 days, on any question; it says nothing about which objectives you have covered. <b>Retention</b> counts concept reviews that are due: an overdue review means your memory of a concept isn't confirmed yet, not that your level dropped. <b>Exam practice</b> lists timed practice exams taken and the raw score of the most recent one. None of these is an NCARB score or a pass probability.</p>
 <ul>${(ARE.R ? ARE.R.LEVEL_HELP : []).map(([t, d], i) => `<li>${lvPill(i)} ${esc(d)}</li>`).join("")}</ul></div></details>
 <div class="seg" style="height:10px;margin:6px 0 4px" role="img" aria-label="Objectives by level: ${[4, 3, 2, 1, 0].map(i => dist[i] + " " + E.LV[i]).join(", ")}">${[4, 3, 2, 1, 0].map(i => dist[i] ? `<i style="flex:${dist[i]};background:${lvCol[i]}" title="${E.LV[i]}: ${dist[i]}"></i>` : "").join("")}</div>
 <div class="comp-legend">${[4, 3, 2, 1, 0].map(i => `<span class="cl-i">${lvPill(i)}<b class="mono">${dist[i]}</b></span>`).join("")}</div></section>
 
 <section class="panel d-div"><div class="sec-h"><h2>Six divisions</h2><a href="#tracker">By objective →</a></div>
-<div class="dv-head" aria-hidden="true"><span></span><span>Objectives by level</span><span>Readiness</span></div>
+<div class="dv-head" aria-hidden="true"><span></span><span>Objectives by level</span><span title="Evidence coverage for this division">Coverage</span></div>
 ${ARE.DIVISIONS.map(d => { const ds = E.divStats(d.id); const tot = ds.dist.reduce((x, y) => x + y, 0) || 1; const ex = exd.find(x => x.div === d.id); return `<a class="dv-row" href="#div-${d.id}"><span class="dv-code">${d.code}</span><span style="min-width:0"><span class="dv-n">${esc(d.name)}${ex ? ` <span class="dv-ex">${ex.days} d</span>` : ""}</span><span class="seg" aria-hidden="true">${[4, 3, 2, 1].map(i => ds.dist[i] ? `<i style="flex:${ds.dist[i] / tot};background:${lvCol[i]}"></i>` : "").join("")}<i style="flex:${ds.dist[0] / tot};background:transparent"></i></span></span><span class="dv-pct" title="Evidence coverage: ${E.readyLabel(ds.readiness)}">${pct(ds.readiness)}</span></a>`; }).join("")}</section>
 
 <div class="d-mini">
@@ -1203,13 +1205,14 @@ function bmLink(b) {
    ============================================================ */
 function vSearch() {
   const q = (UI.gs || "").toLowerCase().trim();
-  if (!q) return `<h1>Search</h1><div class="empty">Type in the search box.</div>`;
+  const box = `<form class="row psearch" role="search" onsubmit="return false"><input id="psearch" type="search" value="${esc(UI.gs || "")}" placeholder="Search lessons, terms, references and questions" aria-label="Search lessons, terms, references and questions" style="flex:1;min-width:0"><button class="btn primary" type="button" data-act="psearch">Search</button></form>`;
+  if (!q) return `<h1>Search</h1>${box}<p class="muted">Searches lesson text, glossary terms, Handbook topics, NCARB objectives and practice questions (case-study items excluded).</p>`;
   const ls = E.lessons.filter(l => (l.title + l.summary + l.body).toLowerCase().includes(q));
   const gl = E.glossary.filter(g => (g.term + g.def).toLowerCase().includes(q));
   const hb = ARE.HANDBOOK.topics.filter(t => (t.topic + t.summary + t.terms.join(" ")).toLowerCase().includes(q));
   const qs = E.questions.filter(x => !x.case && (x.q + " " + (x.explain || "")).toLowerCase().includes(q));
   const ob = Object.values(ARE.OBJ).filter(o => o.title.toLowerCase().includes(q));
-  return `<div class="stack" style="gap:6px"><span class="eyebrow">Results for “${esc(UI.gs)}”</span><h1>Search</h1></div>
+  return `<div class="stack" style="gap:6px"><span class="eyebrow">Results for “${esc(UI.gs)}”</span><h1>Search</h1></div>${box}
 ${ls.length ? `<section class="stack"><h2>Lessons (${ls.length})</h2><div class="grid g3">${ls.map(lessonCard).join("")}</div></section>` : ""}
 ${ob.length ? `<section class="panel stack"><h2>Objectives (${ob.length})</h2><div class="list">${ob.map(o => `<div><a class="chip code" href="#div-${o.div}">${objLabel(o.key)}</a> ${esc(o.title)}</div>`).join("")}</div></section>` : ""}
 ${gl.length ? `<section class="panel stack"><h2>Glossary (${gl.length})</h2><div class="list">${gl.map(g => `<div><b>${esc(g.term)}</b> · ${esc(g.def)}</div>`).join("")}</div></section>` : ""}
@@ -1487,6 +1490,7 @@ document.addEventListener("change", (e) => {
   });
 });
 document.addEventListener("keydown", (e) => {
+  if (e.target.id === "psearch" && e.key === "Enter") { e.preventDefault(); UI.gs = e.target.value; rerender(); setTimeout(() => { const i = document.getElementById("psearch"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 0); return; }
   if (e.target.id === "gsearch" && e.key === "Enter") { UI.gs = e.target.value; if (location.hash === "#search") rerender(); else location.hash = "#search"; }
   if (location.hash === "#flashcards" && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) {
     if (e.key === " ") { e.preventDefault(); const big = $("#fcBig"); if (big) big.click(); else { UI.fcFlip = !UI.fcFlip; rerender(); } }
