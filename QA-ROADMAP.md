@@ -233,3 +233,9 @@ Added: 14 applied items q-pa-s01..s14 (contour slope, contour V and drainage wit
 Forms: PA forms A, B, C each hold 54 stand-alone items. Pairwise overlap was 13–18; now 0 (A–B), 4 (A–C), 6 (B–C), with each section within one item of its blueprint share. About 10 more section-3 items would make them fully separate.
 Validator (QA.questions) on PA: 0 medium or high findings after adding references to 4 new items; remaining low findings are source wording (83), distractor notes (15), objective notes (3), wording (1), duplicate (1, now a sibling group).
 Tests: browser-pa.cjs extended (rewritten keys unchanged, no remaining length cue, all options explained, 166 items, no sibling clash, overlap ≤ 12 and section mix) passes; all other suites pass locally.
+
+## PA completion sprint, journey test and report (Claude, 2026-12-10)
+Added 10 section-3 items (q-pa-s15, s17–s25: developable area, high groundwater vs basement program, site section retaining wall, contour-interval slope, winter shadow length, wetland edge reconciliation, line-source noise, contour interpolation, title vs survey easements, rational-method runoff); keys recomputed in tests. PA forms now overlap 0 / 1 / 0 with every section within one item of target.
+tests/browser-pa-journey.cjs (new, in CI): all 16 journey steps pass, plus no page overflow on the case and program pages at 820 and 390 px.
+PA-COMPLETION-REPORT.md written from measured counts. Verdict: not complete. Outstanding: pa-building and pa-existing lessons; five drawing types from the brief; analysis-level items for 7 objectives; flashcards, prerequisites and tutor links for the new material; one shared form item; secondary source for IBC 1804.4; no expert review.
+All suites pass locally (unit, 12 browser suites).

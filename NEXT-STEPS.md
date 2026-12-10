@@ -12,7 +12,8 @@ Done (batch 1): zoning capacity calculator, grading exercise, zoning-vs-code, FA
 Done (batch 2): programming calculator, adjacency exercise, site-analysis explorer, site comparison; net-to-gross, bubble, sun-path, shading and site-analysis drawings; 3 worked examples.
 Done (case): case-library expanded to 14 coordinated exhibits (EX-01..EX-14) and 10 multi-exhibit questions (cs-lib-6..15); cs-lib-1..5 ids and keys kept.
 Done (bank): all 152 stand-alone PA items read and screened; 20 distractor sets rewritten, 2 stems clarified (F-009, F-010); 14 sibling groups; 14 new applied items (166 total); PA forms overlap 0/4/6 (F-011).
-Next: about 10 more section-3 (site analysis) items to make the PA forms fully separate; PA 16-step journey test; PA completion report.
+Done: 10 section-3 items (forms overlap 0/1/0); PA 16-step journey test (tests/browser-pa-journey.cjs, in CI); PA-COMPLETION-REPORT.md.
+PA status: NOT complete (see the report). Next, in order: (1) expand pa-building and pa-existing (existing conditions, adaptive reuse, structure and systems, accessibility deficiencies, hazardous materials, historic, feasibility) with worked examples; (2) floodplain, watershed, accessibility route, existing-building and comparative site drawings; (3) analysis/judgement items for pa-1.3, 2.1, 2.3, 4.2, 4.4, 4.6, 4.7 (4.7 to 9+ items); (4) flashcards, concept prerequisites and tutor-link checks for the new PA material. Then re-run the report and move to PPD.
 Earlier plan (done): programming calculator, adjacency exercise, site-analysis explorer, site comparison, sun/wind/drainage diagrams; case-library expanded to EX-01..EX-14; question audit and applied items; PA journey test; PA completion report.
 
 ## PjM completion sprint (history)
