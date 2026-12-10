@@ -23,15 +23,20 @@ Scale: missing, introduced, insufficient, adequate, comprehensive. Based on what
 
 | Objective | Class | Reasoning |
 |---|---|---|
-| 1.1 Assess resources within the practice | insufficient | Financial resources now taught in depth (ratios, cash, calculator); staffing capacity and workload planning get one paragraph; 9 stand-alone questions. |
-| 1.2 Regulations governing the work environment | introduced | One employment-law table and the contractor test; no worked scenario before batch 1's new level-3 item; no teaching on workplace safety programs or state law differences. |
+| 1.1 Assess resources within the practice | adequate (batch 2) | Financial resources taught in depth; staffing capacity now a concept with a calculation item (available hours, not paid hours) and the pipeline/backlog model; 10 stand-alone questions plus 2 case items. |
+| 1.2 Regulations governing the work environment | adequate (batch 2) | Employment-law table plus new teaching on firm registration, title and ownership rules, federal floors and stricter state law, site-visit safety versus the contractor's safety duty, and a structured overtime example; 10 questions including a level-3 scenario. |
 | 1.3 Ethical standards | adequate | Two lessons cover the three rule layers and common scenarios with a worked example; 12 questions, 5 at level 3. |
 | 1.4 Standard of care | adequate | Taught in two lessons with a contract-clause example; 11 questions including a new level-3 clause evaluation. |
 | 2.1 Financial well-being of the practice | adequate | Two expanded lessons with a revenue diagram, two calculators and two structured worked examples; 22 questions plus 5 Fieldstone case items. Level-3 stand-alone items are few (1). |
 | 2.2 Risk, legal exposure and resolution | adequate | Insurance, entities, time limits and dispute resolution taught; 20 questions, but 11 are recall. |
-| 2.3 Practice strategies for a business situation | insufficient | Strategic, business and marketing plans described in one paragraph each; no worked scenario. |
+| 2.3 Practice strategies for a business situation | adequate (batch 2) | Strategy now linked to the pipeline: backlog, win rate and average fee, with a diagram, a calculator and a structured example; 14 questions including a level-3 strategy item. |
 | 3.1 Response to client service requests | adequate | Fee building, billing rates and top-down checks taught with worked examples and a calculator; 14 questions. |
 | 3.2 Contract types and delivery methods | comprehensive | Pilot lesson with seven interactive tools, nine concepts and verified pilot questions; 22 questions. |
 | 3.3 Project risks and mitigation | adequate | Pilot lesson risk sections plus Fieldstone case items (survey risk, below-break-even project); 15 questions, 6 at level 3. |
 | 4.1 Practice and business structures | adequate | Entity table with liability and tax, ownership restrictions; 11 questions including a new level-3 item. |
-| 4.2 Processes for different project types | introduced | Only a go/no-go example; the lessons do not teach how processes, consultants and documentation differ by project type. |
+| 4.2 Processes for different project types | adequate (batch 2) | New section and table on how renovation, health care, public, design-build and preservation work change the process, consultants and documents; 13 questions including a level-3 go/no-go item. |
+
+## PcM batch 2 notes
+- No technical errors found in pcm-firm on re-read; the lesson was expanded, not corrected.
+- New concept staffing-capacity (pcm-1.1): objective 1.1 previously had only utilization.
+- Three distractor sets lengthened (q-pcm-b102, b106, b107) after the QA length-cue check; references added to b105–b107 as "reference identified, not inspected".

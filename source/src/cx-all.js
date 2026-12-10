@@ -16,6 +16,7 @@ const add = (id, name, objs, kw) => {
 };
 /* PcM (in addition to the 11 pilot concepts) */
 add("utilization", "Utilization and chargeable time", ["pcm-1.1", "pcm-2.1"], "utilization|billable|chargeable|non-billable");
+add("staffing-capacity", "Staffing capacity and workload planning", ["pcm-1.1"], "staff|team member|hours|capacity|workload|assign|hire|backlog");
 add("firm-finance-stmt", "Firm financial statements and ratios", ["pcm-2.1"], "net operating revenue|\\bNOR\\b|overhead rate|cash flow|accounts receivable|aging|profit|balance sheet|income statement|backlog");
 add("firm-structure", "Business structures for a practice", ["pcm-4.1"], "\\bLLC\\b|\\bLLP\\b|partnership|corporation|sole proprietor|S corp|C corp|professional corporation|ownership");
 add("ethics", "Professional ethics and conduct", ["pcm-1.3"], "ethic|conflict of interest|gift|code of (ethics|professional conduct)|disclos|misrepresent|credit for|NCARB.{0,20}rules");

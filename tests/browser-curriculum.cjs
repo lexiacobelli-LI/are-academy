@@ -39,11 +39,20 @@ const out = (page, key) => page.evaluate(k => document.querySelector(`.ix[data-k
     for (const s of ['$54.12/h', '$106.60/h', '$125.41/h', '3.06', '2.32', '$18.81']) assert.ok(o.includes(s), 'billing rate default shows ' + s + ' in: ' + o);
     await setSlider(page, 'pf-rate', 'p', 0); o = await out(page, 'pf-rate');
     assert.ok(o.includes('$106.60/h (× 2.60)') && /Billing rate\s*\$106\.60\/h/.test(o) && o.includes('$0.00'), 'zero profit gives break-even rate: ' + o);
+    // ---------- pcm-firm (batch 2) ----------
+    await page.evaluate(() => { location.hash = '#lesson-pcm-firm'; }); await page.waitForTimeout(600);
+    const firm = await page.evaluate(() => ({ t: document.getElementById('main').innerText, ids: ['pfirm-reg', 'pfirm-strategy', 'pfirm-types'].every(id => document.getElementById(id)), fig: !!document.querySelector('#pfirm-fig svg[role="img"]') }));
+    assert.ok(firm.ids && firm.fig, 'firm: new sections and diagram render');
+    assert.match(firm.t, /Overtime pay = 72 × 1\.5 × \$26\.00 = \$2,808/, 'firm: overtime example');
+    o = await out(page, 'pf-pipe');
+    assert.ok(o.includes('7.2 months') && o.includes('0.83') && /4\.2/.test(o), 'pipeline default: ' + o);
+    await setSlider(page, 'pf-pipe', 'w', 15); o = await out(page, 'pf-pipe'); assert.match(o, /5\.6/, 'pipeline at 15% win rate: ' + o);
+    await setSlider(page, 'pf-pipe', 'bl', 500000); o = await out(page, 'pf-pipe'); assert.match(o, /Less than three months/, 'pipeline short-backlog warning');
     // ---------- new questions ----------
-    const qs = await page.evaluate(() => ['q-pcm-b101', 'q-pcm-b102', 'q-pcm-b103', 'q-pcm-b104'].map(id => { const q = ARE.E.QMAP[id]; return q && { id, lv: ARE.A.lv(q), why: q.why.length === q.opts.length, ans: q.ans >= 0 && q.ans < q.opts.length, cn: ARE.P4.conceptsOf(q).length, qa: ARE.QA.questions().filter(f => f.id === id && f.sev !== 'low').length }; }));
-    qs.forEach(q => { assert.ok(q, 'question exists'); assert.equal(q.lv, 3, q.id + ' is level 3'); assert.ok(q.why && q.ans, q.id + ' has a valid key and a rationale per option'); assert.ok(q.cn >= 1, q.id + ' maps to a concept'); assert.equal(q.qa, 0, q.id + ' has no medium/high QA findings'); });
+    const qs = await page.evaluate(() => ['q-pcm-b101', 'q-pcm-b102', 'q-pcm-b103', 'q-pcm-b104', 'q-pcm-b105', 'q-pcm-b106', 'q-pcm-b107'].map(id => { const q = ARE.E.QMAP[id]; return q && { id, lv: ARE.A.lv(q), why: q.why.length === q.opts.length, ans: q.ans >= 0 && q.ans < q.opts.length, cn: ARE.P4.conceptsOf(q).length, qa: ARE.QA.questions().filter(f => f.id === id && f.sev !== 'low').length }; }));
+    qs.forEach(q => { assert.ok(q, 'question exists'); assert.equal(q.lv, ['q-pcm-b105', 'q-pcm-b107'].includes(q.id) ? 2 : 3, q.id + ' cognitive level'); assert.ok(q.why && q.ans, q.id + ' has a valid key and a rationale per option'); assert.ok(q.cn >= 1, q.id + ' maps to a concept'); assert.equal(q.qa, 0, q.id + ' has no medium/high QA findings'); });
     // ---------- accessibility of the expanded lessons ----------
-    for (const r of ['#lesson-pcm-finance', '#lesson-pcm-fees']) {
+    for (const r of ['#lesson-pcm-finance', '#lesson-pcm-fees', '#lesson-pcm-firm']) {
       await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(400);
       await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => null))));
       await page.addScriptTag({ content: AXE });
