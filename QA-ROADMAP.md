@@ -151,3 +151,9 @@ Phase 10 acceptance status: data integrity, ingestion limits, tutor privacy (Pha
 
 ## Phase 11 final evaluation (Claude, 2026-12-09)
 FINAL-REPORT.md written from fresh measurements at 509b1d6. Recommendation: Not ready for unconditional release (open high items D-01 lesson depth outside PcM, D-02 unreviewed content, D-03 overlapping exam forms, D-04 thin case studies). No open critical defects. Weighted evaluation 2.55 of 5 on the requested rubric. Feature development stopped; the remaining work is curriculum (division batches like PcM-1/2), technical review and case studies. Production deployment awaits explicit approval.
+
+
+### 2026-12-10 — PjM instructional correction batch
+- Baseline CI 48468961532 passed at ea83e1d. Commit 40441b5e expands scope-change instruction, qualifies fee-budget assumptions and additional-service statements, and contrasts earned-value forecasts under different remaining-work assumptions.
+- Arithmetic checked independently: 24×150 + 16×90 + 1200 = 6240; alternative EAC = 34000 + 60000 − 30000 = 64000. No primary contract source inspected; contractual content remains subject to edition/agreement verification.
+- New commit CI pending at time of entry; no local browser/build execution. Next: review remaining PjM agreement and scheduling content, associated questions, and case exhibits. Preserve IDs and historical evidence.
