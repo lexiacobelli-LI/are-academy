@@ -2,6 +2,17 @@
 
 Updated 2026-12-10 by Claude. See QA-ROADMAP.md for evidence and AUDIT-FINDINGS.md for corrections.
 
+## Six-division status (checked 2026-12-10, start of the final PcM sprint)
+| Division | Status | Built in the sprints | Main open items |
+|---|---|---|---|
+| PcM | NOT complete | Pilot content; finance/fee/firm sections (earlier); final-sprint batch 1: guarded formula module, firm and cash simulators, margin vs markup, FORMULA-AUDIT.md | Organization, ethics, HR, marketing, contracts, risk/insurance and quality lessons; billing-rate/fee/staffing/profitability tools; go/no-go, contract-review, ethics, insurance and management exercises; Fieldstone EX expansion; bank audit; journey test; report |
+| PjM | NOT complete | Tools, 6 lesson expansions, Harbourview 12 exhibits | Bank review (151), analysis items, separate forms, journey test, report |
+| PA | NOT complete | 6 tools, 13 drawings, library case 14 exhibits, bank audit, journey test, report | Existing-building lessons, 5 drawing types, analysis items for 7 objectives, flashcards/tutor links |
+| PPD | NOT complete | Batches 1–2 (structure; environment/envelope) | MEP, life safety, lighting/acoustics/LCC, case, bank, journey, report |
+| PDD | NOT complete | Batch 1 (detail library and viewer) | Thermal tools, assembly builder, flashing/coordination/takeoff/sequencing/spec exercises, more details, drawing-set case, bank, journey, report |
+| CE | NOT complete | Batch 1 (payment calculator, change tool, workflows, 3 documents) | Simulators, document library, case, progressive simulation, bank, journey, report |
+Concurrent contribution reconciled: ChatGPT commit 4e7098b corrected the PPD worked example's scaling statement (tributary dimensions and beam moment); accepted and synced into the working copy.
+
 ## Division status (checked 2026-12-10, start of the CE sprint)
 - PjM, PA, PPD and PDD are all NOT complete (open items listed in their sections below). PDD has batch 1 only (detail library and viewer).
 - CE baseline (built app): 6 lessons (ce-admin, -payment, -observation, -claims, -changes, -payapps), 3 diagrams, 0 interactive tools, 152 stand-alone questions over 12 objectives, case-firehall with 2 exhibits and 5 questions; forms need 70 stand-alone items each. No elementary-school case exists; case-firehall will be expanded.

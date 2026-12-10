@@ -974,3 +974,7 @@ body.exam-elsewhere #main{pointer-events:none; opacity:.45}
 .ce-doc{margin:12px 0} .ce-paper{background:var(--surface); border:1px solid var(--line2); border-radius:6px; padding:12px 14px; box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .ce-dochead{display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; border-bottom:2px solid currentColor; padding-bottom:6px; margin-bottom:6px} .ce-fic{font-size:var(--t-xs); color:var(--muted); font-style:italic} .ce-meta{font-size:var(--t-xs); color:var(--muted); margin-bottom:6px}
 .ce-pay td{min-width:200px}
+/* ---------- PcM finance tools ---------- */
+.pcx{display:grid; gap:10px} .pcx figure{margin:0}
+.pcm-rev{fill:var(--accent); fill-opacity:.75} .pcm-dl{fill:#6b8fa3} .pcm-ie{fill:#c9a16b} .pcm-be{stroke:var(--bad, #b3261e); stroke-dasharray:6 4; stroke-width:1.5}
+.pcm-pos{fill:var(--good, #2e7d32)} .pcm-neg{fill:var(--bad, #b3261e)} .pcm-negbar{fill:var(--bad, #b3261e); fill-opacity:.8} .pcm-shortrow td, .pcm-shortrow th{color:var(--bad, #b3261e); font-weight:700}

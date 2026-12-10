@@ -42,6 +42,7 @@ jobs:
           node tests/browser-ppd.cjs
           node tests/browser-pdd.cjs
           node tests/browser-ce.cjs
+          node tests/browser-pcm.cjs
           PWA_BASE=http://localhost:8765/ node tests/browser-pwa.cjs
       - uses: actions/upload-artifact@v4
         with:
