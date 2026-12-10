@@ -163,3 +163,8 @@ FINAL-REPORT.md written from fresh measurements at 509b1d6. Recommendation: Not 
 - `cd8994b`: added a four-activity CPM forward/backward-pass worked example to the existing pjm-schedule lesson; qualified float ownership and changing critical paths. Arithmetic checked: paths 3+5+2=10 and 3+4+2=9; survey total float 1 day. General scheduling principles, not primary-source verified contractual guidance.
 - Baseline d1384c9 CI run 48479060671 succeeded; new commit CI not yet verified. No local browser/build execution in this batch.
 - Outstanding: review related assessment keys, scheduling visuals, PjM case exhibits, remaining curriculum and primary sources. No IDs or persistence schema changed.
+
+### PjM scheduling assessment follow-up — 2026-12-10
+- Baseline 528a40b CI passed: https://github.com/lexiacobelli-LI/are-academy/actions/runs/48495037286 .
+- 742bd917: corrected two existing assessment explanations in qx-pjm.js: qualified zero/negative float and removed the absolute claim that contractors cannot participate during design. Stems, answer keys and ordering unchanged. Reviewed the qy-pjm.js network example: max(5+3,6)+2=10 days; float example 14−10=4 days. Internal arithmetic/reasoning review only; no primary sources inspected.
+- New CI pending; no local build or browser execution. Remaining: scheduling visual, case exhibits, wider question review and outstanding Phase 6 verification.
