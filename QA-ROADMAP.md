@@ -21,3 +21,8 @@ Updated 2026-12-09. Development branch only. Production merge c173720d was separ
 - Validate source editions and jurisdiction before marking claims verified.
 - Browser smoke tests and build required before next release.
 - Cloudflare deployment of prior approved merge not independently verified.
+
+## Browser CI follow-up
+- [Run 48419963213](https://github.com/lexiacobelli-LI/are-academy/actions/runs/48419963213): successful source regression and PWA build including private response lifecycle changes; not an end-to-end privacy test.
+- [Run 48423234039](https://github.com/lexiacobelli-LI/are-academy/actions/runs/48423234039): five unit tests passed, build and bundle syntax passed; browser installation failed because ubuntu-latest resolved to Ubuntu 26.04, unsupported by pinned Playwright 1.51.1. No browser assertions executed.
+- c114a0f: pin runner to Ubuntu 24.04; browser result pending. Do not mark browser acceptance complete until successful execution.
