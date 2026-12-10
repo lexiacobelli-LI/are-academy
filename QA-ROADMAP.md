@@ -127,3 +127,7 @@ Not yet done in Phase 9 (outstanding acceptance criteria):
 - Flashcards are linked to concepts by objective and terms only; no category field yet.
 - Prerequisite map covers 26 of 82 concepts.
 - Planner stages and division-level dashboard measures are unchanged from Phase 4 and Phase 1.
+
+## Reference import hardening (2026-12-09)
+- Baseline [CI 48462045366](https://github.com/lexiacobelli-LI/are-academy/actions/runs/48462045366) passed at 62a0b95 (Phase 9 correction and section-level plan).
+- 460d1ee: cap file size at 25 MiB and PDF extracted text at 2 million characters, release PDF loading task in finally, recheck document count after async extraction, invalidate pending imports when sources are cleared. Limits are implementation choices, not validated device capacity. Extraction may continue until completion after clear, but cannot repopulate the library. New CI and dedicated boundary/race tests outstanding.
