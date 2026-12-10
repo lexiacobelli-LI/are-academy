@@ -104,7 +104,7 @@ ACTS.planrep = (t) => {
 ACTS.planstep = (t) => {
   const p = L.todayPlan(), i = +t.dataset.i, s = p.steps[i];
   if (s.k === "recall") { UI.fcFilter = "due"; UI.fcLesson = null; UI.fcI = 0; UI.fcFlip = false; UI.fcPlanLeft = s.n; UI.fcPlanStep = i; location.hash = "#flashcards"; return; }
-  if (s.k === "learn") { location.hash = "#lesson-" + s.lesson; return; }
+  if (s.k === "learn") { if (s.sec) { const b = document.createElement("button"); b.hidden = true; b.dataset.act = "gosec"; b.dataset.lesson = s.lesson; b.dataset.sec = s.sec; document.body.appendChild(b); b.click(); b.remove(); return; } location.hash = "#lesson-" + s.lesson; return; }
   if (s.k === "deep") { location.hash = "#lesson-" + s.lesson; return; }
   let ids;
   if (s.k === "rec" && s.rec) { const r = s.rec; if (r.href) { location.hash = r.href; L.completeStep(i); return; } const b = document.createElement("button"); b.hidden = true; Object.entries(r.act).forEach(([k, val]) => b.dataset[k === "a" ? "act" : k] = val);

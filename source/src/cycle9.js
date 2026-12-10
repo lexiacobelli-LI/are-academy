@@ -203,3 +203,33 @@ ${ret.length ? `<p><b>Reviews scheduled:</b> ${ret.slice(0, 4).map(([c, r]) => `
 ${next ? `<div class="row"><span><b>Next:</b> ${esc(next.title)}</span>${P4.recBtn(next)}</div>` : ""}</section>`;
 };
 })();
+/* ---------- 8. Today's Plan uses the cycle: correction step, section-level learning ---------- */
+(function () {
+const E = ARE.E, H = ARE.H, L = ARE.L, P4 = ARE.P4, C9 = ARE.C9, A = ARE.A;
+/* a fix page opened from a link (no in-memory context) uses the learner's most recent miss on that concept */
+const baseView = C9.view;
+C9.view = (cid, mode) => { if (mode === "fix" && !(H.UI.fix && H.UI.fix.c === cid)) { const m = C9.recentMistakes(cid, 1)[0]; if (m) H.UI.fix = C9.fixFor(m.q.id); } return baseView(cid, mode); };
+if (!L || !L.buildToday) return;
+const base = L.buildToday;
+L.buildToday = (minutes) => {
+  const plan = base(minutes); if (!plan || !plan.steps) return plan;
+  const mi = plan.steps.findIndex(s => s.k === "missed");
+  if (mi >= 0) {
+    const ms = plan.steps[mi];
+    const first = (ms.qids || []).find(id => { const q = E.QMAP[id], a = A.last(id); return q && P4.conceptsOf(q).length && a && (a.c === 3 || ["concept", "repeat", "formula", "contract", "code", "exception"].includes(a.mk)); });
+    if (first) {
+      const cid = P4.conceptsOf(E.QMAP[first])[0], c = ARE.CONCEPTS[cid];
+      plan.steps.splice(mi, 0, { k: "rec", t: "Correct a misconception: " + c.name, d: "You were sure of a wrong answer here. Work through the principle, the diagram or section, then two different questions.", min: 8,
+        rec: { id: "fix-" + cid, href: "#concept-" + cid + "~fix" }, items: [{ t: "Concept review and correction", href: "#concept-" + cid + "~fix" }], cycle: "correct" });
+      ms.qids = ms.qids.filter(id => id !== first && !P4.conceptsOf(E.QMAP[id]).includes(cid)); ms.n = ms.qids.length;
+      if (!ms.n) plan.steps.splice(plan.steps.indexOf(ms), 1); else ms.d = ms.d.replace(/^\d+ question/, ms.n + " question");
+    }
+  }
+  /* learning step: the exact section of the weakest concept in that lesson, when the evidence shows one */
+  const ls = plan.steps.find(s => s.k === "learn");
+  if (ls) { const weak = Object.values(ARE.CONCEPTS).filter(c => (c.lessons || []).some(([lid, sec]) => lid === ls.lesson && sec)).map(c => [c, P4.concept(c.id)]).filter(([, s]) => s.status === "gap").sort((a, b) => (a[1].recentAcc || 0) - (b[1].recentAcc || 0))[0];
+    if (weak) { const [c] = weak, sec = c.lessons.find(([lid, s]) => lid === ls.lesson && s)[1], t = (C9.sections(c.id).find(x => x.sec === sec) || {}).title || c.name;
+      ls.sec = sec; ls.d = "Study: " + t + " (" + E.LMAP[ls.lesson].title + "), where your answers on " + c.name + " show a gap."; } }
+  return plan;
+};
+})();

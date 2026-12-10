@@ -78,6 +78,14 @@ const answerCurrent = async (page, correct, conf) => {
     // ---------- tutor recommends the real concept review ----------
     const links = await page.evaluate(id => ARE.R6.links({ q: id }).map(x => x.href || x.a), missed);
     assert.ok(links.includes('#concept-break-even'), 'tutor links to the concept review: ' + links);
+    // ---------- Today's Plan: correction step replaces re-asking the missed question ----------
+    const plan = await page.evaluate(id => { ARE.E.S.today = null; ARE.E.S.attempts.push({ q: id, ok: false, d: 2, t: Date.now(), m: 'practice', c: 3, ch: 0 }); ARE.E.save(); const p = ARE.L.buildToday(45); return { steps: p.steps.map(s => s.k + ':' + (s.cycle || '') + ':' + (s.rec && s.rec.href || '') + ':' + (s.sec || '')), missed: (p.steps.find(s => s.k === 'missed') || {}).qids || [] }; }, missed);
+    assert.ok(plan.steps.some(s => s.startsWith('rec:correct:#concept-')), 'plan includes a correction step: ' + plan.steps);
+    assert.ok(!plan.missed.includes(missed), 'the confident-wrong question is not simply re-asked');
+    await page.evaluate(() => { location.hash = '#concept-break-even~fix'; ARE.H.UI.fix = null; }); await page.waitForTimeout(300);
+    await page.evaluate(() => { location.hash = '#dashboard'; }); await page.waitForTimeout(200);
+    await page.evaluate(() => { ARE.H.UI.fix = null; location.hash = '#concept-break-even~fix'; }); await page.waitForTimeout(400);
+    assert.ok(await page.evaluate(() => !!document.querySelector('.c9-fix')), 'fix page opened from a link rebuilds the correction from history');
     // ---------- every division: a concept review page with lessons, practice and no errors ----------
     for (const div of ['pcm', 'pjm', 'pa', 'ppd', 'pdd', 'ce']) {
       const cid = await page.evaluate(d => Object.values(ARE.CONCEPTS).filter(c => c.objs[0].startsWith(d + '-')).sort((a, b) => ARE.P4.conceptQs(b.id).length - ARE.P4.conceptQs(a.id).length)[0].id, div);
