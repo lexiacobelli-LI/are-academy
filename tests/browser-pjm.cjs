@@ -42,7 +42,7 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-pjx="$
     await setv(page, '[data-pjsh="0"]', 0); t = await txt(page, 'budget'); assert.ok(t.includes('480 h'), 'hours update');
     await setv(page, '[data-pjb="share"]', 150); assert.equal(await page.evaluate(() => document.querySelector('[data-pjb="share"]').value), '100', 'phase share capped at 100%');
     // corrected cost-rate teaching (finding F-007)
-    const f7 = await page.evaluate(() => ({ lesson: /blended <strong>cost rate<\/strong>/.test(ARE.E.LMAP['pjm-schedule'].body), formula: ARE.E.LMAP['pjm-schedule'].formulas.some(f => /cost rate/.test(f.f)), caseLabel: /Blended labor cost rate/.test(ARE.CASES.find(c => c.id === 'case-clinic').resources[0].html) }));
+    const f7 = await page.evaluate(() => ({ lesson: /blended <strong>cost rate<\/strong>/.test(ARE.E.LMAP['pjm-schedule'].body), formula: ARE.E.LMAP['pjm-schedule'].formulas.some(f => /cost rate/.test(f.f)), caseLabel: /Blended labor cost rate/.test(ARE.CASES.find(c => c.id === 'case-clinic').resources.find(r => r.id === 'EX-07').html) }));
     assert.deepEqual(f7, { lesson: true, formula: true, caseLabel: true }, 'hours are computed with cost rates after profit');
     // ---------- batch 2: delivery comparison, contract map, QA/QC, change process ----------
     await page.evaluate(() => { location.hash = '#lesson-pjm-agreements'; }); await page.waitForTimeout(700);
@@ -56,6 +56,29 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-pjx="$
     }
     await page.evaluate(() => { location.hash = '#lesson-pjm-changes'; }); await page.waitForTimeout(500);
     assert.match(await page.locator('#main').innerText(), /Fee = \$16,941 \+ \$6,600 = \$23,541/, 'scope-change pricing example');
+    // ---------- Harbourview case: 12 coordinated exhibits ----------
+    const cs = await page.evaluate(() => { const c = ARE.CASES.find(x => x.id === 'case-clinic');
+      return { ids: c.resources.map(r => r.id), q: c.questions.map(q => q.id), ex: c.questions.map(q => q.ex || []), keys: c.questions.slice(0, 5).map(q => q.ans),
+        html: c.resources.map(r => r.html || '').join(' ') }; });
+    assert.deepStrictEqual(cs.ids, Array.from({ length: 12 }, (_, i) => 'EX-' + String(i + 1).padStart(2, '0')), 'exhibits EX-01..EX-12 in order');
+    assert.deepStrictEqual(cs.q.slice(0, 5), ['cs-cl-1', 'cs-cl-2', 'cs-cl-3', 'cs-cl-4', 'cs-cl-5'], 'existing question ids kept first');
+    assert.deepStrictEqual(cs.keys, [61200, 510, 0.75, 81600, 1], 'existing keys unchanged');
+    assert.strictEqual(cs.q.length, 12);
+    cs.ex.forEach((e, i) => { assert.ok(e.length >= 1 && e.every(x => cs.ids.includes(x)), cs.q[i] + ' cites real exhibits'); });
+    assert.ok(cs.ex.slice(5).filter(e => e.length >= 2).length >= 5, 'multi-document questions');
+    for (const v of ['$240,000', '$61,200', '$36,720', '$6,000', '$42,000', '$18,000']) assert.ok(cs.html.includes(v), 'exhibit figure ' + v);
+    // recompute the new answers from the same data the exhibits use
+    const chk = await page.evaluate(() => { const P = ARE.PJ; const n = P.NET.map(a => ({ ...a, d: a.id === 'B' ? 7 : a.d }));
+      const T = P.cpm(n).T;
+      return { finish: P.START_WEEK - 1 + T, staffH: P.STAFF.reduce((a, x) => a + x[1], 0), staffC: P.STAFF.reduce((a, x) => a + x[1] * x[2], 0) }; });
+    assert.strictEqual(chk.finish, 22, 'pharmacy delay finishes week 22 (cs-cl-6)');
+    assert.strictEqual(chk.staffH, 510); assert.strictEqual(chk.staffC, 61200);
+    assert.strictEqual(Math.round(120 * 120 / 0.85 + 6000 * 1.1), 23541, 'cs-cl-7');
+    assert.strictEqual(Math.round(27540 / (36720 - 60 * 120) * 100) / 100, 0.93, 'cs-cl-8');
+    assert.strictEqual(18 * 200 + 96 * 140 + 120 * 110 + 72 * 90, 36720, 'AC by role');
+    await page.evaluate(() => { location.hash = '#case-clinic'; }); await page.waitForTimeout(700);
+    const caseTxt = await page.locator('#main').textContent();
+    assert.match(caseTxt, /EX-12/); assert.match(caseTxt, /Quality documents/);
     // ---------- accessibility and phone layout ----------
     for (const r of ['#lesson-pjm-schedule', '#lesson-pjm-delivery-docs', '#lesson-pjm-contracts', '#lesson-pjm-quality', '#lesson-pjm-changes', '#lesson-pjm-agreements']) {
       await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(500);
