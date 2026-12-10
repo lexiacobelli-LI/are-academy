@@ -44,8 +44,20 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-pjx="$
     // corrected cost-rate teaching (finding F-007)
     const f7 = await page.evaluate(() => ({ lesson: /blended <strong>cost rate<\/strong>/.test(ARE.E.LMAP['pjm-schedule'].body), formula: ARE.E.LMAP['pjm-schedule'].formulas.some(f => /cost rate/.test(f.f)), caseLabel: /Blended labor cost rate/.test(ARE.CASES.find(c => c.id === 'case-clinic').resources[0].html) }));
     assert.deepEqual(f7, { lesson: true, formula: true, caseLabel: true }, 'hours are computed with cost rates after profit');
+    // ---------- batch 2: delivery comparison, contract map, QA/QC, change process ----------
+    await page.evaluate(() => { location.hash = '#lesson-pjm-agreements'; }); await page.waitForTimeout(700);
+    t = await txt(page, 'dm'); assert.match(t, /Design-bid-build/); assert.match(t, /CM at risk/); assert.match(t, /No method is best in general/);
+    await page.evaluate(() => { const s = document.querySelector('[data-pjdm="b"]'); s.value = 'db'; s.dispatchEvent(new Event('change', { bubbles: true })); }); await page.waitForTimeout(150);
+    t = await txt(page, 'dm'); assert.match(t, /architect's client is usually the design-builder/, 'comparison updates to design-build');
+    assert.match(await page.evaluate(() => document.querySelectorAll('[data-pjx="dm"] svg')[1].getAttribute('aria-label')), /Owner–Design-builder/, 'relationship diagram follows the selection');
+    for (const [l, ids] of [['pjm-contracts', ['pjc-map', 'pjc-fig']], ['pjm-quality', ['pjq-cycle', 'pjq-fig']], ['pjm-changes', ['pjch-flow', 'pjch-fig']], ['pjm-agreements', ['pjag-why']]]) {
+      await page.evaluate(h => { location.hash = '#lesson-' + h; }, l); await page.waitForTimeout(500);
+      assert.ok(await page.evaluate(ids => ids.every(id => document.getElementById(id)), ids), l + ' new sections render');
+    }
+    await page.evaluate(() => { location.hash = '#lesson-pjm-changes'; }); await page.waitForTimeout(500);
+    assert.match(await page.locator('#main').innerText(), /Fee = \$16,941 \+ \$6,600 = \$23,541/, 'scope-change pricing example');
     // ---------- accessibility and phone layout ----------
-    for (const r of ['#lesson-pjm-schedule', '#lesson-pjm-delivery-docs']) {
+    for (const r of ['#lesson-pjm-schedule', '#lesson-pjm-delivery-docs', '#lesson-pjm-contracts', '#lesson-pjm-quality', '#lesson-pjm-changes', '#lesson-pjm-agreements']) {
       await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(500);
       await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => null))));
       await page.addScriptTag({ content: AXE });

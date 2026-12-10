@@ -143,6 +143,7 @@ const mount = () => document.querySelectorAll("[data-pjx]").forEach(el => { cons
 const prevAfter = ARE.AFTER; ARE.AFTER = (h) => { if (prevAfter) prevAfter(h); mount(); };
 const refocus = (sel) => setTimeout(() => { const n = document.querySelector(sel); if (n) { n.focus(); if (n.select) n.select(); } }, 0);
 document.addEventListener("change", (e) => { const t = e.target; if (!t.closest) return;
+  if (!t.dataset || !(t.dataset.pjd || t.dataset.pjev || t.dataset.pjsh || t.dataset.pjsr || t.dataset.pjb)) return;
   const host = t.closest("[data-pjx]"); if (!host) return; const v = Number(t.value); if (!Number.isFinite(v) || v < 0) { t.value = 0; }
   const n = Math.max(0, Number(t.value) || 0);
   if (t.dataset.pjd) { cpmState.prev = PJ.cpm(PJ.NET.map(a => Object.assign({}, a, { d: cpmState.d[a.id] }))); cpmState.d[t.dataset.pjd] = Math.min(20, Math.round(n)); PJ.renderCpm(host); refocus(`[data-pjd="${t.dataset.pjd}"]`); }

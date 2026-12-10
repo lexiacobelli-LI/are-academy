@@ -890,3 +890,6 @@ body.exam-elsewhere #main{pointer-events:none; opacity:.45}
 .pj-bar{fill:var(--line2)} .pj-bar.crit{fill:var(--accent)} .pj-float{fill:none; stroke:var(--muted); stroke-width:1; stroke-dasharray:3 2}
 .pj-pv{fill:var(--surface); stroke:currentColor; stroke-width:2} .pj-ev{fill:var(--accent)} .pj-ac{fill:var(--bad, #b3261e)}
 .pj-net, .pj-gantt{min-width:560px}
+.pj-party{fill:var(--surface); stroke:var(--line2); stroke-width:1.2}
+.pj-k{stroke:currentColor; stroke-width:2} .pj-adv{stroke:currentColor; stroke-width:1.2; stroke-dasharray:5 4}
+.pjx select{height:34px; font:inherit}

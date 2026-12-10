@@ -9,7 +9,7 @@ ARE.ACTS.psearch = () => { const i = document.getElementById("psearch"); H.UI.gs
 const prevAfter = ARE.AFTER;
 ARE.AFTER = (h) => {
   if (prevAfter) prevAfter(h);
-  requestAnimationFrame(() => Array.from(document.querySelectorAll("#main .scroll, #main .xv-canvas, #main table, #main pre")).filter(el => el.matches(".scroll, .xv-canvas") || (/(auto|scroll)/.test(getComputedStyle(el).overflowX + getComputedStyle(el).overflowY) && (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2))).forEach(el => {
+  requestAnimationFrame(() => Array.from(document.querySelectorAll("#main .scroll, #main .xv-canvas, #main table, #main pre, #main figure, #main .figure")).filter(el => el.matches(".scroll, .xv-canvas") || (/(auto|scroll)/.test(getComputedStyle(el).overflowX + getComputedStyle(el).overflowY) && (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2))).forEach(el => {
     if (el.hasAttribute("tabindex")) return;
     {
       if (!el.querySelector("a[href],button,input,select,textarea,[tabindex]")) { el.tabIndex = 0; if (!el.getAttribute("role")) el.setAttribute("role", "region"); if (!el.getAttribute("aria-label")) { const t = el.closest("section,details,.panel"); const hh = t && t.querySelector("h2,h3,summary"); el.setAttribute("aria-label", (hh ? hh.textContent.trim().slice(0, 60) + ": " : "") + "scrollable content"); } }
