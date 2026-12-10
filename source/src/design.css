@@ -967,3 +967,10 @@ body.exam-elsewhere #main{pointer-events:none; opacity:.45}
 .pd-sw, .pd-key{display:inline-block; width:14px; height:10px; border-radius:2px} .pd-k-water .pd-sw, rect.pd-k-water{background:#1f6fd1; fill:#1f6fd1} .pd-k-air .pd-sw, rect.pd-k-air{background:#d12f2f; fill:#d12f2f} .pd-k-thermal .pd-sw, rect.pd-k-thermal{background:#f6e39a; fill:#f6e39a; stroke:#8a6d00} .pd-k-vapour .pd-sw, rect.pd-k-vapour{background:#7b3fb5; fill:#7b3fb5} .pd-k-struct .pd-sw, rect.pd-k-struct{background:#6b6b6b; fill:#6b6b6b} .pd-k-drain .pd-sw, rect.pd-k-drain{background:#0a9fb5; fill:#0a9fb5} .pd-k-fast .pd-sw, rect.pd-k-fast{background:#111; fill:#111} .pd-k-fire .pd-sw, rect.pd-k-fire{background:#e2660c; fill:#e2660c}
 .pd-expl{padding:8px 10px; border-left:3px solid var(--accent)} .pd-fails{flex-wrap:wrap}
 @media (max-width:1100px){ .pd-fig{overflow-x:auto} .pd-fig svg{min-width:760px} }
+/* ---------- CE tools and documents ---------- */
+.cex{display:grid; gap:10px} .cex figure{margin:0}
+.ce-step{stroke:currentColor; stroke-width:1} .ce-step.contractor{fill:#f3e2c0} .ce-step.architect{fill:#cfe3e6} .ce-step.owner{fill:#dfe8cf} .ce-step.consultant{fill:#e6dcef}
+.ce-scen{border-top:1px solid var(--line); padding-top:8px} .ce-scen .row{flex-wrap:wrap; gap:6px} .chip.ok{outline:2px solid var(--good, #2e7d32)} .chip.no{outline:2px solid var(--bad, #b3261e)}
+.ce-doc{margin:12px 0} .ce-paper{background:var(--surface); border:1px solid var(--line2); border-radius:6px; padding:12px 14px; box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.ce-dochead{display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; border-bottom:2px solid currentColor; padding-bottom:6px; margin-bottom:6px} .ce-fic{font-size:var(--t-xs); color:var(--muted); font-style:italic} .ce-meta{font-size:var(--t-xs); color:var(--muted); margin-bottom:6px}
+.ce-pay td{min-width:200px}

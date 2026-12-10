@@ -2,6 +2,12 @@
 
 Updated 2026-12-10 by Claude. See QA-ROADMAP.md for evidence and AUDIT-FINDINGS.md for corrections.
 
+## Division status (checked 2026-12-10, start of the CE sprint)
+- PjM, PA, PPD and PDD are all NOT complete (open items listed in their sections below). PDD has batch 1 only (detail library and viewer).
+- CE baseline (built app): 6 lessons (ce-admin, -payment, -observation, -claims, -changes, -payapps), 3 diagrams, 0 interactive tools, 152 stand-alone questions over 12 objectives, case-firehall with 2 exhibits and 5 questions; forms need 70 stand-alone items each. No elementary-school case exists; case-firehall will be expanded.
+- CE batch 1 done: payment application calculator (matches cs-fh-1), change-mechanism decision tool (7 scenarios), 5 workflow diagrams, 3 fictional documents (change order, directive, RFI with response).
+- CE next: RFI and submittal simulators, bid evaluation, observation simulator with PDD details, testing exercise, punch list and closeout simulator, document library (bid form, minutes, submittal log, field report, nonconforming work notice, test reports, punch list, closeout checklist, warranty log), procurement and contractual-relationship diagrams, case-firehall exhibits, progressive simulation, bank audit, 19-step journey, report.
+
 ## Division status (checked 2026-12-10, start of the PDD sprint)
 - PPD: NOT complete. Done: batches 1–2 (structure; environment and envelope). Open: batch 3 MEP (mechanical comparison, HVAC/electrical/plumbing diagrams), batch 4 life safety (egress exercise), batch 5 lighting/acoustics/life-cycle cost, case-cedar expansion, bank audit, 17-step journey test, completion report.
 - PDD batch 1 done: control-layer detail viewer with 4 coordinated details (floor line/shelf angle, base of wall, parapet, window sill), 8 toggleable categories, 18 failure scenarios; sections in pdd-envelope and pdd-roofing.
