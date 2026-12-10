@@ -30,6 +30,7 @@ jobs:
           node tests/browser-smoke.cjs
           node tests/browser-phase1.cjs
           node tests/browser-exam.cjs
+          node tests/browser-concepts.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: qa-preview

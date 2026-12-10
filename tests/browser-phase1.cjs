@@ -50,6 +50,8 @@ const SKIP = /delete|reset|wipe|clear|import|restore|endexam|submit|takebreak|di
       // WCAG 2 A/AA automated scan
       for (const r of ROUTES.slice(0, 14)) {
         await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(300);
+        // wait for route transitions to finish: a fading page is briefly semi-transparent
+        await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => null))));
         await page.addScriptTag({ content: AXE });
         const v = await page.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(x => x.id + ' (' + x.nodes.length + ')'));
         assert.deepEqual(v, [], 'axe violations on ' + r + ' at ' + viewport.width);

@@ -840,3 +840,12 @@ mark.xv-hit{background:#ffe58a; color:inherit; padding:0 1px} mark.xv-hit.cur{ba
 .psearch{gap:8px; margin:8px 0 12px}
 /* text in the "needs review" colour uses the darker warn token everywhere (WCAG AA 4.5:1); the dot keeps --lr */
 .lvr, .lv.lvr{color:var(--warn)}
+/* ---------- Phase 4: concept map on division pages ---------- */
+.cx-map details>summary{cursor:pointer}
+.cx-o{padding:10px 0; border-top:1px solid var(--line)} .cx-o:first-of-type{border-top:0}
+.cx-list{list-style:none; margin:6px 0 0; padding:0; display:grid; gap:4px}
+.cx-c{display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:8px; align-items:center; padding:4px 0 4px 12px; border-left:2px solid var(--line2)}
+.cx-st{font-size:var(--t-xs); padding:1px 6px; border-radius:4px; background:var(--surface2); white-space:nowrap}
+.cx-st.cx-secure{background:var(--ok-soft); color:var(--ok)} .cx-st.cx-gap{background:var(--bad-soft); color:var(--bad)} .cx-st.cx-mixed{background:var(--warn-soft); color:var(--warn)}
+.cx-q{font-size:var(--t-xs)} .cx-a{display:flex; gap:4px}
+@media (max-width:600px){ .cx-c{grid-template-columns:minmax(0,1fr) auto} .cx-q{display:none} .cx-a{grid-column:1/-1} }
