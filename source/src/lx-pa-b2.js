@@ -117,7 +117,7 @@ PA.OVL = [
   ["wind", "Prevailing winds", "Fictional site data: winter winds from the northwest, summer breezes from the southwest."],
   ["topo", "Topography", "1 ft contours; the ground rises about 7 ft from the southwest corner to the northeast."],
   ["drain", "Drainage", "Runoff flows to the southwest corner and the street catch basin at Maple and Elm."],
-  ["veg", "Vegetation", "Two mature oaks near the northeast corner, with a 40 ft root protection zone."],
+  ["veg", "Vegetation", "Two mature oaks at the northeast corner, with a 30 ft root protection zone around their centre."],
   ["noise", "Noise", "Maple Street (south) is a busy arterial with buses; Elm Avenue (west) is quiet; houses to the north."],
   ["views", "Views", "Best view is west across Elm Avenue to Riverside Park."],
   ["access", "Access", "Vehicle entry only from Elm Avenue (no new driveways on the arterial); bus stop and main pedestrian approach on Maple."],
@@ -147,7 +147,7 @@ PA.siteSvg = (on) => { const sc = 1.3, x0 = 60, y0 = 36, W = 150 * sc, D = 220 *
 ${cont.join("")}
 ${has("setback") ? `<rect x="${X(15)}" y="${Y(195)}" width="${120 * sc}" height="${165 * sc}" class="pa-env"/><text x="${X(75)}" y="${Y(190)}" text-anchor="middle" font-size="10">buildable envelope</text>` : ""}
 ${has("ease") ? `<rect x="${X(0)}" y="${Y(220)}" width="${W}" height="${20 * sc}" class="dg-hatch"/><text x="${X(75)}" y="${Y(207)}" text-anchor="middle" font-size="10" class="pa-lbl">storm sewer easement 20 ft</text>` : ""}
-${has("veg") ? `<circle cx="${X(128)}" cy="${Y(188)}" r="${40 * sc}" class="pa-root"/><circle cx="${X(122)}" cy="${Y(196)}" r="9" class="pa-tree"/><circle cx="${X(138)}" cy="${Y(178)}" r="8" class="pa-tree"/><text x="${X(128)}" y="${Y(150)}" text-anchor="middle" font-size="10" class="pa-lbl">oaks, root zone</text>` : ""}
+${has("veg") ? `<circle cx="${X(135)}" cy="${Y(200)}" r="${30 * sc}" class="pa-root"/><circle cx="${X(130)}" cy="${Y(206)}" r="9" class="pa-tree"/><circle cx="${X(141)}" cy="${Y(194)}" r="8" class="pa-tree"/><text x="${X(120)}" y="${Y(160)}" text-anchor="middle" font-size="10" class="pa-lbl">oaks, root zone</text>` : ""}
 ${has("drain") ? `<path d="M${X(110)},${Y(160)} L${X(40)},${Y(30)}" class="dg-leader" marker-end="url(#paF2)"/><path d="M${X(140)},${Y(80)} L${X(20)},${Y(8)}" class="dg-leader" marker-end="url(#paF2)"/><circle cx="${X(-4)}" cy="${Y(-4)}" r="5" class="pa-cb"/><text x="${X(4)}" y="${Y(10)}" font-size="10" class="pa-lbl">low point 98.0</text>` : ""}
 ${has("sun") ? `<path d="M${X(-10)},${Y(-40)} Q${X(75)},${Y(-75)} ${X(160)},${Y(-40)}" class="pa-sunarc"/><text x="${X(160)}" y="${Y(-50)}" font-size="10">winter sun (south)</text><rect x="${X(120)}" y="${Y(220)}" width="${30 * sc}" height="${D}" class="pa-shade"/><text x="${X(135)}" y="${Y(100)}" text-anchor="middle" font-size="9" transform="rotate(-90 ${X(135)} ${Y(100)})">morning shade (winter)</text>` : ""}
 ${has("wind") ? `<path d="M${X(-20)},${Y(232)} l40,30" class="pa-wind" marker-end="url(#paF2)"/><text x="${X(-20) + 44}" y="${Y(232) + 40}" font-size="10" class="pa-lbl">winter wind NW</text><path d="M${X(-30)},${Y(-30)} l34,-26" class="pa-wind" marker-end="url(#paF2)"/><text x="${X(-38)}" y="${Y(-40)}" font-size="10">summer SW</text>` : ""}

@@ -88,8 +88,25 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-pax="$
     for (const k of ['cost', 'transit']) await page.evaluate(k => { const c = document.querySelector(`[data-pacmp="${k}"]`); c.checked = false; c.dispatchEvent(new Event('change', { bubbles: true })); }, k);
     await page.evaluate(() => { const c = document.querySelector('[data-pacmp="risk"]'); c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); }); await page.waitForTimeout(100);
     t = await txt(page, 'cmp'); assert.match(t, /point to one site, but check what it gives up/);
+    // ---------- library case: 14 coordinated exhibits ----------
+    const lc = await page.evaluate(() => { const c = ARE.CASES.find(x => x.id === 'case-library');
+      return { ids: c.resources.map(r => r.id), q: c.questions.map(q => q.id), ex: c.questions.map(q => q.ex || []), keys: c.questions.slice(0, 5).map(q => q.ans), html: c.resources.map(r => r.html || '').join(' '),
+        lessons: c.questions.slice(5).map(q => q.lesson).filter(l => ARE.E.LMAP[l]).length, keysNew: c.questions.slice(5).map(q => q.ans) }; });
+    assert.deepEqual(lc.ids, Array.from({ length: 14 }, (_, i) => 'EX-' + String(i + 1).padStart(2, '0')), 'exhibits EX-01..EX-14 in order');
+    assert.deepEqual(lc.q.slice(0, 5), ['cs-lib-1', 'cs-lib-2', 'cs-lib-3', 'cs-lib-4', 'cs-lib-5'], 'existing ids first');
+    assert.deepEqual(lc.keys, [11528, 24750, 39, 200, 1], 'existing keys unchanged');
+    assert.equal(lc.q.length, 15); assert.equal(lc.lessons, 10, 'every new question links to a lesson for remediation');
+    lc.ex.forEach((e, i) => assert.ok(e.length >= 1 && e.every(x => lc.ids.includes(x)), lc.q[i] + ' cites real exhibits'));
+    assert.ok(lc.ex.slice(5).every(e => e.length >= 2), 'new questions all draw on two or more exhibits');
+    for (const v of ['$7,158,360', '$41,640', '$5,187,600', '$560,760', '99.50', '103.50', '105.00', '98.75', '100.13', '68 dBA', '75 ft', '350 sf per space']) assert.ok(lc.html.includes(v), 'exhibit figure ' + v);
+    const rc = await page.evaluate(() => { const P = ARE.PA; const gross = Math.round(8900 / 0.72), con = gross * 450 + 420000, tot = Math.round(con * 1.1) + 990000;
+      const base = Math.round((11528 * 450 + 420000) * 1.1) + 990000; const z = P.zone(P.ZDEF);
+      return { gross, tot, base, park: z.gfaPark, d: Math.round(Math.hypot(125 - 135, 170 - 200) * 10) / 10 }; });
+    assert.deepEqual(rc, { gross: 12361, tot: 7570695, base: 7158360, park: 19800, d: 31.6 }, 'case answers recomputed: study rooms, base budget, capacity, Alternative A clears the 30 ft root zone');
+    await page.evaluate(() => { location.hash = '#case-library'; }); await page.waitForTimeout(700);
+    assert.match(await page.locator('#main').textContent(), /EX-14/);
     // ---------- accessibility and layouts ----------
-    for (const r of ['#lesson-pa-zoning', '#lesson-pa-site', '#lesson-pa-program', '#lesson-pa-budget']) {
+    for (const r of ['#lesson-pa-zoning', '#lesson-pa-site', '#lesson-pa-program', '#lesson-pa-budget', '#case-library']) {
       await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(500);
       await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => null))));
       await page.addScriptTag({ content: AXE });

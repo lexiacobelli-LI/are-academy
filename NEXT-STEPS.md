@@ -10,7 +10,9 @@ Outstanding, in priority order: (a) item-by-item review of the 151 stand-alone P
 Baseline measured in the built app: 6 lessons (pa-zoning, pa-program, pa-site, pa-building, pa-existing, pa-budget), 532–799 words each plus 1,431 words of deeper sections in deep-pa.js; 4 diagrams; 0 interactive tools; 0 structured worked examples; 152 stand-alone questions across 16 objectives (6–12 each); 2 cases (case-library, case-cedar) with 2 exhibits each.
 Done (batch 1): zoning capacity calculator, grading exercise, zoning-vs-code, FAR, capacity plan/section, contour plan and site section drawings; sections in pa-zoning and pa-site with 2 worked examples.
 Done (batch 2): programming calculator, adjacency exercise, site-analysis explorer, site comparison; net-to-gross, bubble, sun-path, shading and site-analysis drawings; 3 worked examples.
-Next (was batch 2 plan): programming calculator, adjacency exercise, site-analysis explorer, site comparison, sun/wind/drainage diagrams; case-library expanded to EX-01..EX-14; question audit and applied items; PA journey test; PA completion report.
+Done (case): case-library expanded to 14 coordinated exhibits (EX-01..EX-14) and 10 multi-exhibit questions (cs-lib-6..15); cs-lib-1..5 ids and keys kept.
+Next: PA stand-alone bank audit (152 items), applied items for contours, slope, drainage, capacity, programming and site comparison; PA journey test; PA completion report.
+Earlier plan (done): programming calculator, adjacency exercise, site-analysis explorer, site comparison, sun/wind/drainage diagrams; case-library expanded to EX-01..EX-14; question audit and applied items; PA journey test; PA completion report.
 
 ## PjM completion sprint (history)
 1. Done: scheduling, earned value, budget/staffing tools and lesson sections (batch 1).

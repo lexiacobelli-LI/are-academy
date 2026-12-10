@@ -114,13 +114,13 @@ PA.contourSvg = (st) => { const T = PA.TERRAIN, sc = 1.3, x0 = 40, y0 = 30, H = 
     const k = c - T.z0; [[0, (k) / T.gy], [T.w, (k - T.gx * T.w) / T.gy]].forEach(([x, y]) => { if (y >= 0 && y <= T.d) pts.push([x, y]); });
     [[(k) / T.gx, 0], [(k - T.gy * T.d) / T.gx, T.d]].forEach(([x, y]) => { if (x > 0 && x < T.w) pts.push([x, y]); });
     if (pts.length >= 2) lines.push(`<line x1="${X(pts[0][0])}" y1="${Y(pts[0][1])}" x2="${X(pts[1][0])}" y2="${Y(pts[1][1])}" class="${c % 5 === 0 ? "pa-ci" : "pa-c"}"/><text x="${X(pts[1][0]) + 3}" y="${Y(pts[1][1]) - 2}" font-size="11">${c}</text>`); }
-  const P = PA.PAD, sel = [st.a, st.b];
+  const P = PA.PAD, sel = st.pad != null ? [st.a, st.b] : [];
   return `<svg viewBox="0 0 320 365" class="pa-fit" role="img" aria-label="Contour plan of the library lot: contours at 1 foot intervals from 98 at the southwest corner of the street edge to 105 at the northeast corner; the ground falls about ${n2(PA.grade().pct)} percent toward the street and slightly west; building pad ${P.w} by ${P.d} feet; points A to F with spot elevations."><g class="dg-text" font-size="12">${SCHEM}
 <rect x="${X(0)}" y="${Y(T.d)}" width="${T.w * sc}" height="${H}" class="dg-soft"/>${lines.join("")}
-<rect x="${X(P.x)}" y="${Y(P.y + P.d)}" width="${P.w * sc}" height="${P.d * sc}" class="pa-pad"/><text x="${X(P.x + P.w / 2)}" y="${Y(P.y + P.d / 2)}" text-anchor="middle" font-size="12">pad ${n2(st.pad)}</text>
-${[[30, 120], [120, 150], [75, 25]].map(([x, y]) => `<path d="M${X(x)},${Y(y)} l${-0.37 * 26},${0.93 * 26}" class="dg-leader" marker-end="url(#paFlow)"/>`).join("")}
+${st.pad != null ? `<rect x="${X(P.x)}" y="${Y(P.y + P.d)}" width="${P.w * sc}" height="${P.d * sc}" class="pa-pad"/><text x="${X(P.x + P.w / 2)}" y="${Y(P.y + P.d / 2)}" text-anchor="middle" font-size="12">pad ${n2(st.pad)}</text>` : ""}
+${(st.pad != null ? [[30, 120], [120, 150], [75, 25]] : [[30, 120], [120, 150], [75, 25], [60, 80]]).map(([x, y]) => `<path d="M${X(x)},${Y(y)} l${-0.37 * 26},${0.93 * 26}" class="dg-leader" marker-end="url(#paFlow)"/>`).join("")}
 ${Object.entries(PA.POINTS).map(([k, [x, y]]) => { const left = x > 100 || k === "A"; return `<circle cx="${X(x)}" cy="${Y(y)}" r="${sel.includes(k) ? 4.5 : 3}" class="${sel.includes(k) ? "pa-pt on" : "pa-pt"}"/><text x="${X(x) + (left ? -6 : 6)}" y="${Y(y) - 5}" text-anchor="${left ? "end" : "start"}" font-size="12" font-weight="700" class="pa-lbl">${k} ${n2(PA.z(x, y))}</text>`; }).join("")}
-<line x1="${X(PA.POINTS[st.a][0])}" y1="${Y(PA.POINTS[st.a][1])}" x2="${X(PA.POINTS[st.b][0])}" y2="${Y(PA.POINTS[st.b][1])}" class="pa-path"/>
+${st.pad != null ? `<line x1="${X(PA.POINTS[st.a][0])}" y1="${Y(PA.POINTS[st.a][1])}" x2="${X(PA.POINTS[st.b][0])}" y2="${Y(PA.POINTS[st.b][1])}" class="pa-path"/>` : ""}
 <defs><marker id="paFlow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
 <text x="${X(T.w / 2) + 30}" y="${Y(0) + 14}" text-anchor="middle">Street</text>${north(X(T.w) + 22, Y(T.d) + 14)}
 <text x="${X(0)}" y="${Y(0) + 28}" font-size="11">1 ft contours · arrows show runoff</text></g></svg>`; };
