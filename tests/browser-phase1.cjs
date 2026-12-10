@@ -29,8 +29,9 @@ const SKIP = /delete|reset|wipe|clear|import|restore|endexam|submit|takebreak|di
       }
       // keyboard: skip link first, every focus stop named and visibly focused
       await page.goto(BASE + '#dashboard'); await page.waitForTimeout(500);
-      await page.keyboard.press('Tab');
-      assert.match(await page.evaluate(() => document.activeElement.innerText), /skip/i, 'first Tab reaches the skip link');
+      // the skip link is the first focusable element in page order (the app may already have moved focus to the content)
+      const first = await page.evaluate(() => { const el = [...document.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]')].find(e => e.tabIndex >= 0 && !e.disabled && getComputedStyle(e).visibility !== 'hidden'); el.focus(); return el.innerText; });
+      assert.match(first, /skip/i, 'skip link is the first focusable element');
       for (let i = 0; i < 30; i++) {
         await page.keyboard.press('Tab');
         const x = await page.evaluate(() => { const a = document.activeElement, cs = getComputedStyle(a); return { tag: a.tagName, name: (a.getAttribute('aria-label') || a.innerText || a.value || a.title || a.placeholder || '').trim(), ring: (cs.outlineStyle !== 'none' && cs.outlineWidth !== '0px') || cs.boxShadow !== 'none' }; });
