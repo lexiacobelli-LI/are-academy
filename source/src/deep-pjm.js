@@ -24,13 +24,24 @@ ARE.DEEP["pjm-schedule"] = {
 <tr><td>Estimate at completion (EAC)</td><td>BAC ÷ CPI = 60,000 ÷ 0.882</td><td>$68,000</td></tr>
 </tbody></table>
 <p>An index below 1.0 is unfavorable. This forecast assumes the cumulative cost efficiency continues for the remaining work. If the remaining work instead proceeds at its original budgeted efficiency, EAC = AC + (BAC − EV) = $64,000. Neither forecast is a guarantee; investigate the cause and remaining scope before revising the plan.</p>` },
+    { h: "Critical path and float — worked network", html: `
+<p>Critical path method (CPM) models activities and their dependencies. In this simplified finish-to-start network, all durations are working days, there are no lags or resource constraints, and day zero is the start. A is programming (3 days); B is design (5 days) and C is survey (4 days), both following A; D is coordination (2 days) and requires both B and C.</p>
+<p><b>Forward pass:</b> earliest start (ES) is the maximum earliest finish of predecessors; earliest finish (EF) = ES + duration. <b>Backward pass:</b> latest finish (LF) is the minimum latest start of successors; latest start (LS) = LF − duration. Set the final latest finish to the earliest project finish for this example.</p>
+<table class="tbl"><thead><tr><th>Activity</th><th>Duration</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Total float</th></tr></thead><tbody>
+<tr><td>A</td><td>3</td><td>0</td><td>3</td><td>0</td><td>3</td><td>0</td></tr>
+<tr><td>B</td><td>5</td><td>3</td><td>8</td><td>3</td><td>8</td><td>0</td></tr>
+<tr><td>C</td><td>4</td><td>3</td><td>7</td><td>4</td><td>8</td><td>1</td></tr>
+<tr><td>D</td><td>2</td><td>8</td><td>10</td><td>8</td><td>10</td><td>0</td></tr>
+</tbody></table>
+<p>A–B–D is the critical path (10 days); A–C–D takes 9 days. Total float = LS − ES (or LF − EF). A two-day survey delay consumes its one day of float and delays completion by one day if nothing else changes. A one-day delay to B delays completion by one day under the same assumptions.</p>
+<p>In practice, update dependencies, actual progress, calendars and staffing before forecasting. Multiple critical paths can exist, and imposed deadlines can produce negative float. Free float is the time an activity can slip without delaying the earliest start of a successor; it is not always equal to total float. Do not assume contractual ownership of float without reviewing the agreement.</p>` },
     { h: "Responding when the project slips", html: `
-<p>Find the cause before choosing the fix. If the owner requests work outside the agreed scope, evaluate the executed agreement, notify the owner and obtain authorization where required before proceeding. If the team underestimated, options are re-sequencing, adding experienced staff to critical tasks, cutting non-essential internal effort, or accepting a lower profit; reducing quality control or construction administration is not an acceptable fix. On a CPM schedule, only delays to critical-path activities move the end date; activities with float can slip up to their float without delaying completion.</p>` }
+<p>Find the cause before choosing the fix. If the owner requests work outside the agreed scope, evaluate the executed agreement, notify the owner and obtain authorization where required before proceeding. If the team underestimated, options are re-sequencing, adding experienced staff to critical tasks, cutting non-essential internal effort, or accepting a lower profit; reducing quality control or construction administration is not an acceptable fix. On a CPM schedule, delays beyond available total float can move the end date if other conditions remain unchanged; the critical path can shift as progress and dependencies change.</p>` }
   ],
   tips: [
     "CPI uses actual cost; SPI uses planned value. Both put earned value on top.",
     "If the stem asks \"what should the PM do first\", choose the step that finds the cause or notifies the owner, not one that silently absorbs the overrun.",
-    "Float belongs to the project; using it on one activity reduces what remains for others on the same path."
+    "Float can be shared by activities on a path; consuming it can reduce flexibility elsewhere. Contractual allocation depends on the agreement."
   ]
 };
 ARE.DEEP_TERMS.push(
