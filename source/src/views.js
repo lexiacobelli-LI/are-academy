@@ -924,6 +924,7 @@ function endBreak() {
   s.i = Math.max(s.i, s.lockBefore); s.view = "item"; E.saveSession(s); rerender();
 }
 function finishSession() {
+  if (ARE.PWA && ARE.PWA.notOwner && ARE.PWA.notOwner()) return; // another tab owns this exam; it submits once there
   const s = SESSION; if (!s || s.done) return;
   let correct = 0; const byObj = {}; durTick(s, null);
   s.qids.forEach(id => {

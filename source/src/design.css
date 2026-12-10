@@ -873,3 +873,9 @@ mark.xv-hit{background:#ffe58a; color:inherit; padding:0 1px} mark.xv-hit.cur{ba
 .c9-cards{display:grid; grid-template-columns:minmax(0,14em) minmax(0,1fr); gap:4px 12px; margin:0} .c9-cards dt{font-weight:600} .c9-cards dd{margin:0}
 @media (max-width:600px){ .c9-cards{grid-template-columns:minmax(0,1fr)} .c9-cards dd{margin-bottom:6px} }
 a.cx-n{color:inherit}
+/* ---------- Phase 10: status bars (offline, update, exam in another tab) ---------- */
+.pwa-bar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:300; max-width:min(640px, calc(100vw - 24px)); background:var(--surface); color:var(--ink); border:1px solid var(--line2); border-left:4px solid var(--accent); border-radius:var(--r); padding:10px 12px; box-shadow:0 6px 24px rgba(0,0,0,.18); font-size:var(--t-sm); display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.pwa-bar.warn{border-left-color:var(--warn)} .pwa-bar.block{border-left-color:var(--bad); top:16px; bottom:auto}
+#pwaNet{bottom:auto; top:8px}
+body.exam-elsewhere #main{pointer-events:none; opacity:.45}
+@media (max-width:760px){ .pwa-bar{bottom:calc(var(--bn-h, 60px) + 12px + env(safe-area-inset-bottom,0px))} }
