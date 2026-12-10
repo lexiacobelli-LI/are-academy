@@ -2,6 +2,12 @@
 
 Updated 2026-12-10 by Claude. See QA-ROADMAP.md for evidence and AUDIT-FINDINGS.md for corrections.
 
+## Division status (checked 2026-12-10, start of the PDD sprint)
+- PPD: NOT complete. Done: batches 1–2 (structure; environment and envelope). Open: batch 3 MEP (mechanical comparison, HVAC/electrical/plumbing diagrams), batch 4 life safety (egress exercise), batch 5 lighting/acoustics/life-cycle cost, case-cedar expansion, bank audit, 17-step journey test, completion report.
+- PDD batch 1 done: control-layer detail viewer with 4 coordinated details (floor line/shelf angle, base of wall, parapet, window sill), 8 toggleable categories, 18 failure scenarios; sections in pdd-envelope and pdd-roofing.
+- PDD next: temperature-profile and parallel-path thermal calculator, thermal bridge explorer, assembly builder, flashing exercise, drawing coordination exercise, takeoff calculator, sequencing and specification exercises; more details (curtain wall, metal panel, roof drain, foundation waterproofing, interior rated/acoustic partitions, firestopping); case-rec drawing set; bank audit; journey test; report.
+- PDD baseline (built app): 7 lessons (pdd-envelope, -specs, -sizing, -docs, -firerated, -roofing, -mepsizing), 6 diagrams, 0 interactive tools, 153 stand-alone questions over 17 objectives, case-rec with 2 exhibits and 4 questions; forms need 97 stand-alone items each.
+
 ## Division status (checked 2026-12-10, start of the PPD sprint)
 - PcM: final PcM review not yet done (scheduled after CE).
 - PjM: NOT complete (see below).

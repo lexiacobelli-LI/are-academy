@@ -948,3 +948,22 @@ body.exam-elsewhere #main{pointer-events:none; opacity:.45}
 .pp-shadow{fill:currentColor; fill-opacity:.35} .pp-ins{fill:var(--warn); fill-opacity:.25; stroke:currentColor; stroke-width:.6}
 .pp-heat{stroke:var(--bad, #b3261e); stroke-width:2.4; fill:none} .pp-heat.low{stroke-width:1; stroke-dasharray:3 3}
 .pp-dz1{fill:var(--accent); fill-opacity:.5} .pp-dz2{fill:var(--accent); fill-opacity:.2}
+/* ---------- PDD detail library (fixed colours used in every detail) ---------- */
+.pdx{display:grid; gap:10px} .pdx figure{margin:0}
+.pd-ill{font-size:9px; font-style:italic; fill:var(--muted)}
+.pd-hl{stroke:currentColor; stroke-width:.6; opacity:.55} .pd-dot{fill:currentColor; opacity:.5} .pd-wave{fill:none; stroke:#8a6d00; stroke-width:.8}
+.pd-mat{stroke:currentColor; stroke-width:1.4} .pd-gyp{fill:var(--surface); stroke:currentColor; stroke-width:1} .pd-stud{fill:none; stroke:#6b6b6b; stroke-width:1.2; stroke-dasharray:6 3}
+.pd-steel{fill:#6b6b6b; stroke:#3d3d3d; stroke-width:1} .pd-wood{fill:#c9a16b; stroke:currentColor; stroke-width:.8} .pd-frame{fill:#9aa3ab; stroke:currentColor} .pd-glass{fill:#bfe3ef; stroke:currentColor; stroke-width:.6} .pd-tb{fill:#f3d25b}
+.pd-ins{stroke:#8a6d00; stroke-width:1}
+.pd-air{fill:none; stroke:#d12f2f; stroke-width:3} .pd-water{fill:none; stroke:#1f6fd1; stroke-width:3} .pd-water.thin{stroke-width:2} .pd-cope{fill:none; stroke:#1f6fd1; stroke-width:3.5}
+.pd-vap{stroke:#7b3fb5; stroke-width:2.4; stroke-dasharray:6 4} .pd-drain{stroke:#0a9fb5; stroke-width:2; fill:none; stroke-dasharray:5 3; color:#0a9fb5}
+.pd-fire{fill:#e2660c; stroke:#a4430a} .pd-bolt{stroke:#111; stroke-width:2.2} .pd-tie{stroke:#111; stroke-width:1.3} .pd-sealant{fill:#1f6fd1; fill-opacity:.35; stroke:#1f6fd1} .pd-backer{fill:#fff; stroke:#111}
+.pd-weep{fill:var(--surface); stroke:#0a9fb5; stroke-width:1.2} .pd-mortar{stroke:currentColor; fill-opacity:1} .pd-crack{stroke:var(--bad, #b3261e); stroke-width:2; fill:none}
+.pd-leak{stroke:#d12f2f; stroke-width:2.4; stroke-dasharray:4 3; fill:none; color:#d12f2f} .pd-leak.smoke{stroke:#e2660c; color:#e2660c}
+.pd-wet{stroke:#1f6fd1; stroke-width:2.4; fill:none; color:#1f6fd1} .pd-heat{stroke:var(--bad, #b3261e); stroke-width:2.4; color:var(--bad, #b3261e)}
+.pd-warn{fill:var(--bad, #b3261e); font-weight:700; font-size:11px} .pd-lead{stroke:currentColor; stroke-width:.7} .pd-lbl text{paint-order:stroke; stroke:var(--surface); stroke-width:3px}
+.pd-grade{stroke:currentColor; stroke-width:2} .pd-pipe{fill:var(--surface); stroke:currentColor; stroke-width:1.5}
+.pd-toggles{display:flex; flex-wrap:wrap; gap:6px 14px; border:1px solid var(--line); border-radius:var(--r); padding:8px 12px; font-size:var(--t-sm)} .pd-tg{display:flex; align-items:center; gap:6px; min-height:32px}
+.pd-sw, .pd-key{display:inline-block; width:14px; height:10px; border-radius:2px} .pd-k-water .pd-sw, rect.pd-k-water{background:#1f6fd1; fill:#1f6fd1} .pd-k-air .pd-sw, rect.pd-k-air{background:#d12f2f; fill:#d12f2f} .pd-k-thermal .pd-sw, rect.pd-k-thermal{background:#f6e39a; fill:#f6e39a; stroke:#8a6d00} .pd-k-vapour .pd-sw, rect.pd-k-vapour{background:#7b3fb5; fill:#7b3fb5} .pd-k-struct .pd-sw, rect.pd-k-struct{background:#6b6b6b; fill:#6b6b6b} .pd-k-drain .pd-sw, rect.pd-k-drain{background:#0a9fb5; fill:#0a9fb5} .pd-k-fast .pd-sw, rect.pd-k-fast{background:#111; fill:#111} .pd-k-fire .pd-sw, rect.pd-k-fire{background:#e2660c; fill:#e2660c}
+.pd-expl{padding:8px 10px; border-left:3px solid var(--accent)} .pd-fails{flex-wrap:wrap}
+@media (max-width:1100px){ .pd-fig{overflow-x:auto} .pd-fig svg{min-width:760px} }
