@@ -168,3 +168,9 @@ FINAL-REPORT.md written from fresh measurements at 509b1d6. Recommendation: Not 
 - Baseline 528a40b CI passed: https://github.com/lexiacobelli-LI/are-academy/actions/runs/48495037286 .
 - 742bd917: corrected two existing assessment explanations in qx-pjm.js: qualified zero/negative float and removed the absolute claim that contractors cannot participate during design. Stems, answer keys and ordering unchanged. Reviewed the qy-pjm.js network example: max(5+3,6)+2=10 days; float example 14−10=4 days. Internal arithmetic/reasoning review only; no primary sources inspected.
 - New CI pending; no local build or browser execution. Remaining: scheduling visual, case exhibits, wider question review and outstanding Phase 6 verification.
+
+
+### 2026-12-10 — PjM reference consistency
+- Updated scheduling glossary and formula assumptions in `source/src/reference.js` (commit `0a1762ac0606ea346994e1cf42e13a0afd916f2c`): critical path, total/free float, included reimbursables and EAC forecast conditions. Existing lesson links and formula names preserved.
+- Baseline CI: [48503952534](https://github.com/lexiacobelli-LI/are-academy/actions/runs/48503952534), success on `36fcae5`. New commit CI not yet verified; no local build/browser tests executed. Internal consistency review only; primary-source verification outstanding.
+- Existing ingestion browser suite already covers file limits, concurrent imports, cancellation and clearing pending imports; further privacy/tutor integration and curriculum-wide verification remain outstanding. Next: verify new CI, then strengthen deterministic privacy regression coverage or coordinated PjM case-study exhibits.
