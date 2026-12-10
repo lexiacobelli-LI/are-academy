@@ -917,3 +917,20 @@ body.exam-elsewhere #main{pointer-events:none; opacity:.45}
 .pa-lbl{paint-order:stroke; stroke:var(--surface); stroke-width:3px}
 @media (max-width:760px){ .figure:has(svg.pa-fit){padding:6px} }
 .pax figure{margin:0}
+.pa-ovl{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:var(--t-sm)} .pa-ovl label{display:flex; gap:6px; align-items:center; min-height:32px}
+.pa-meth{border:1px solid var(--line); border-radius:var(--r); padding:8px 12px; display:grid; gap:4px; font-size:var(--t-sm)} .pa-meth label{display:flex; gap:8px; align-items:center; min-height:32px}
+.pa-tbl input{font:inherit; height:32px; width:6.5em}
+.pa-slots{display:grid; gap:6px} .pa-slots > div{display:grid; grid-template-columns:auto repeat(4,minmax(0,1fr)); gap:6px; align-items:center} .pa-slots select{font:inherit; height:34px; min-width:0; width:100%}
+@media (max-width:760px){ .pa-slots > div{grid-template-columns:repeat(2,minmax(0,1fr))} .pa-slots .eyebrow{grid-column:1/-1} }
+.pa-blk{fill:var(--surface); stroke:var(--line2); stroke-width:1.2}
+.pa-rel{stroke-width:2.2; fill:none} .pa-rel.req.ok{stroke:var(--good, #2e7d32)} .pa-rel.pref.ok{stroke:var(--good, #2e7d32); stroke-dasharray:2 3} .pa-rel.no{stroke:var(--bad, #b3261e); stroke-dasharray:6 4} .pa-rel.req.no, .pa-rel.pref.no{stroke-dasharray:8 4}
+.pa-road{fill:var(--line); opacity:.6} .pa-root{fill:var(--good, #2e7d32); fill-opacity:.08; stroke:var(--good, #2e7d32); stroke-dasharray:4 3} .pa-tree{fill:var(--good, #2e7d32); fill-opacity:.5}
+.pa-cb{fill:var(--surface); stroke:currentColor; stroke-width:1.5} .pa-sunarc{fill:none; stroke:var(--warn); stroke-width:2} .pa-shade{fill:currentColor; opacity:.08}
+.pa-wind{stroke:var(--accent); stroke-width:2.2} .pa-noise{fill:none; stroke:var(--bad, #b3261e); stroke-width:1.6} .pa-view{fill:none; stroke:var(--accent); stroke-width:1.6}
+.pa-car{stroke:currentColor; stroke-width:2.4} .pa-ped{stroke:var(--accent); stroke-width:2; stroke-dasharray:3 3} .pa-bus{fill:var(--warn)}
+.pa-util{stroke:var(--accent); stroke-width:1.6; stroke-dasharray:10 3 2 3} .pa-pow{stroke:var(--warn); stroke-width:1.6; stroke-dasharray:2 3}
+.pa-glass{fill:var(--accent); fill-opacity:.25; stroke:var(--accent)} .pa-ray-s{stroke:var(--warn); stroke-width:1.6} .pa-ray-w{stroke:var(--accent); stroke-width:1.6; stroke-dasharray:6 3}
+.pa-zone-p{fill:var(--accent); fill-opacity:.06} .pa-zone-s{fill:currentColor; fill-opacity:.04} .pa-bub{fill:var(--surface); stroke:currentColor; stroke-width:1.2}
+.pa-ins li{margin-bottom:6px}
+.pa-mk circle, .pa-mk-l{stroke:var(--surface); stroke-width:2} .pa-mk.req circle, .pa-mk-l.req{fill:var(--good, #2e7d32)} .pa-mk.pref circle, .pa-mk-l.pref{fill:var(--good, #2e7d32); fill-opacity:.55} .pa-mk.no circle, .pa-mk-l.no{fill:var(--bad, #b3261e)} .pa-mk.no path{stroke:#fff; stroke-width:2}
+.pa-miss{fill:none; stroke-width:2; stroke-dasharray:6 4} .pa-miss.req{stroke:var(--bad, #b3261e)} .pa-miss.pref{stroke:var(--muted)}

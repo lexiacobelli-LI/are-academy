@@ -49,8 +49,47 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-pax="$
     await setv(page, '[data-pag="rise"]', 39); t = await txt(page, 'grade'); assert.match(t, /2 runs/);
     assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.dataset.pag), 'rise', 'focus kept after re-render');
     assert.match(await page.locator('#main').innerText(), /33 ÷ 660 = 5\.0% \(1:20\)/);
+    // ---------- batch 2 engines ----------
+    const b2 = await page.evaluate(() => { const P = ARE.PA; const pr = P.program(P.PDEF), pa = P.program({ ...P.PDEF, method: 'allow' });
+      const good = P.adj(P.ADJ_GOOD), start = P.adj(['E', 'D', 'A', 'C', 'M', 'S', 'L', 'W']), dup = P.adj(['E', 'E', 'A', 'C', 'M', 'S', 'L', 'W']);
+      const sun = P.sun(42); const r1 = (v) => Math.round(v * 10) / 10;
+      return { prog: [pr.net, pr.gross, pr.cost, pa.gross, Math.round(pa.effOut * 1000) / 1000],
+        good: [good.workable, good.reqMet, good.avMet, good.prMet], start: [start.workable, start.reqMet], dup: [dup.valid, dup.dup, dup.miss],
+        sun: [r1(sun.summer), r1(sun.equinox), r1(sun.winter), r1(sun.riseSummer), r1(sun.riseWinter)], oh: Math.round(P.overhang(6, sun.summer) * 100) / 100,
+        cost: P.SITES.map(P.siteCost) }; });
+    assert.deepEqual(b2.prog, [8300, 11528, 5187600, 11454, 0.725], 'programming: net, gross, cost, allowance method');
+    assert.deepEqual(b2.good, [true, 5, 4, 1], 'reference layout is workable and meets one preference');
+    assert.deepEqual(b2.start, [false, 4], 'starting layout misses desk–children');
+    assert.deepEqual(b2.dup, [false, ['E'], ['D']], 'duplicate and missing spaces reported');
+    assert.deepEqual(b2.sun, [71.4, 48, 24.6, 57.6, 122.4], 'sun angles at 42° N');
+    assert.equal(b2.oh, 2.01, 'overhang depth');
+    assert.deepEqual(b2.cost, [5607600, 6317600, 5820000], 'site totals');
+    // exhaustive check: exactly four workable layouts exist, none meets more than one preference
+    const ex = await page.evaluate(() => { const P = ARE.PA, keys = Object.keys(P.SP), res = []; const perm = (a, n = a.length) => { if (n === 1) { const e = P.adj(a); if (e.workable) res.push(e.prMet); return; } for (let i = 0; i < n; i++) { perm(a, n - 1); const j = n % 2 ? 0 : i; [a[j], a[n - 1]] = [a[n - 1], a[j]]; } }; perm(keys.slice()); return res.sort(); });
+    assert.deepEqual(ex, [0, 0, 1, 1], 'workable layouts counted by brute force');
+    await page.evaluate(() => { location.hash = '#lesson-pa-program'; }); await page.waitForTimeout(700);
+    assert.ok(await page.evaluate(() => ['pap-ntg', 'pap-ntg-fig', 'pap-adj', 'pap-bub'].every(id => document.getElementById(id))), 'program lesson sections render');
+    t = await txt(page, 'prog'); assert.match(t, /11,528 gsf/); assert.match(t, /\$5,187,600/); assert.match(t, /Yes on one storey/);
+    await setv(page, '[data-pap="q4"]', 4); t = await txt(page, 'prog'); assert.match(t, /8,900/, 'adding 4 study rooms adds 600 net sf'); assert.match(t, /12,361 gsf/);
+    await setv(page, '[data-pap="a0"]', 9000); t = await txt(page, 'prog'); assert.match(t, /Not on one storey/);
+    t = await txt(page, 'adj'); assert.match(t, /Not yet workable/); assert.match(t, /Required: Circulation desk and Children's area — not next to each other/);
+    await page.evaluate(() => document.querySelector('[data-paareset="good"]').click()); await page.waitForTimeout(150);
+    t = await txt(page, 'adj'); assert.match(t, /Workable\./); assert.match(t, /No arrangement of these blocks meets every preferred relationship/);
+    await setv(page, '[data-paa="0"]', 'E'); t = await txt(page, 'adj'); assert.match(t, /Used twice: Entry and lobby/);
+    assert.match(await page.locator('#main').innerText(), /8,300 × 1\.28 = 10,624 gsf/);
+    await page.evaluate(() => { location.hash = '#lesson-pa-site'; }); await page.waitForTimeout(700);
+    assert.ok(await page.evaluate(() => ['pas-sun', 'pas-sunpath', 'pas-shade', 'pas-explore'].every(id => document.getElementById(id))), 'climate sections render');
+    t = await txt(page, 'site'); assert.match(t, /Turn on two related overlays/);
+    for (const k of ['sun', 'noise']) await page.evaluate(k => { const c = document.querySelector(`[data-pax2="${k}"]`); c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); }, k); await page.waitForTimeout(100);
+    t = await txt(page, 'site'); assert.match(t, /south face gets the best winter sun but faces the noisy arterial/);
+    assert.match(await page.locator('#main').innerText(), /Depth = 6 ÷ tan 71\.44° = 6 ÷ 2\.98 = 2\.01 ft/);
+    await page.evaluate(() => { location.hash = '#lesson-pa-budget'; }); await page.waitForTimeout(700);
+    t = await txt(page, 'cmp'); assert.match(t, /\$5,607,600/); assert.match(t, /\$6,317,600/); assert.match(t, /\$5,820,000/); assert.match(t, /favour different sites/);
+    for (const k of ['cost', 'transit']) await page.evaluate(k => { const c = document.querySelector(`[data-pacmp="${k}"]`); c.checked = false; c.dispatchEvent(new Event('change', { bubbles: true })); }, k);
+    await page.evaluate(() => { const c = document.querySelector('[data-pacmp="risk"]'); c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); }); await page.waitForTimeout(100);
+    t = await txt(page, 'cmp'); assert.match(t, /point to one site, but check what it gives up/);
     // ---------- accessibility and layouts ----------
-    for (const r of ['#lesson-pa-zoning', '#lesson-pa-site']) {
+    for (const r of ['#lesson-pa-zoning', '#lesson-pa-site', '#lesson-pa-program', '#lesson-pa-budget']) {
       await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(500);
       await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => null))));
       await page.addScriptTag({ content: AXE });
@@ -59,7 +98,7 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-pax="$
     }
     for (const [w, h] of [[820, 1180], [390, 844]]) {
       await page.setViewportSize({ width: w, height: h });
-      for (const r of ['#lesson-pa-zoning', '#lesson-pa-site']) { await page.evaluate(x => { location.hash = x; }, r); await page.waitForTimeout(500);
+      for (const r of ['#lesson-pa-zoning', '#lesson-pa-site', '#lesson-pa-program', '#lesson-pa-budget']) { await page.evaluate(x => { location.hash = x; }, r); await page.waitForTimeout(500);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 4), false, `no sideways page overflow at ${w}px on ${r}`);
         const small = await page.evaluate(() => [...document.querySelectorAll("[data-pax] svg")].map(s => s.getBoundingClientRect().width).filter(x => x < 280));
         assert.deepEqual(small, [], `drawings at least 280 px wide at ${w}px`); }
