@@ -16,7 +16,8 @@
 const E = ARE.E, H = ARE.H, AI = ARE.AI, esc = H.esc;
 const R6 = ARE.R6 = { docs: [] };
 const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
-const MAX_DOCS = 12, MAX_CHARS = 2_000_000, PASSAGE = 1200;
+const MAX_DOCS = 12, MAX_CHARS = 2_000_000, MAX_BYTES = 25 * 1024 * 1024, PASSAGE = 1200;
+let generation = 0;
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, n || 200);
 
 /* ---------- splitting into passages with page and section ---------- */
@@ -55,19 +56,28 @@ R6.loadPdfJs = () => pdfReady = pdfReady || new Promise((res, rej) => {
 });
 R6.pdfPages = async (buf) => {
   const lib = await R6.loadPdfJs();
-  const doc = await lib.getDocument({ data: buf, isEvalSupported: false }).promise, pages = [];
+  const task = lib.getDocument({ data: buf, isEvalSupported: false });
+  const pages = [];
+  let chars = 0;
+  try {
+  const doc = await task.promise;
   for (let i = 1; i <= Math.min(doc.numPages, 1500); i++) {
     const p = await doc.getPage(i), tc = await p.getTextContent();
     let lastY = null, txt = "";
     tc.items.forEach(it => { const y = it.transform ? it.transform[5] : null; if (lastY !== null && y !== null && Math.abs(y - lastY) > 2) txt += "\n"; txt += it.str; if (it.hasEOL) txt += "\n"; lastY = y; });
+    chars += txt.length;
+    if (chars > MAX_CHARS) throw new Error("PDF text exceeds the 2 million character import limit.");
     pages.push({ page: i, text: txt });
   }
   return { pages, total: doc.numPages };
+  } finally { if (typeof task.destroy === "function") await task.destroy(); }
 };
 /* add a document; returns { ok, msg, doc } */
 R6.add = async (file, meta) => {
   if (!meta || !meta.authorized) return { ok: false, msg: "Confirm that you are authorized to use this document for your own study." };
   if (R6.docs.length >= MAX_DOCS) return { ok: false, msg: `Up to ${MAX_DOCS} documents per session. Clear one first.` };
+  const epoch = generation;
+  if (file.size > MAX_BYTES) return { ok: false, msg: "File exceeds the 25 MiB session import limit." };
   const name = file.name || "document", ext = (name.match(/\.([a-z0-9]+)$/i) || [])[1] || "";
   let pages, note = "";
   if (/^pdf$/i.test(ext) || file.type === "application/pdf") {
@@ -83,11 +93,13 @@ R6.add = async (file, meta) => {
     kind: /^pdf$/i.test(ext) ? "PDF" : /^(md|markdown)$/i.test(ext) ? "Markdown" : "Text", type: "user-supplied", added: Date.now(), note };
   doc.passages = R6.split(pages).map((p, i) => Object.assign(p, { i, doc: doc.id }));
   if (!doc.passages.length) return { ok: false, msg: "No readable text was found in this file." };
+  if (epoch !== generation) return { ok: false, msg: "Import cancelled because sources were cleared." };
+  if (R6.docs.length >= MAX_DOCS) return { ok: false, msg: "Session document limit reached." };
   R6.docs.push(doc);
   return { ok: true, doc, msg: `${doc.title}: ${doc.passages.length} passages${note ? ". " + note : ""}` };
 };
 R6.remove = (id) => { R6.docs = R6.docs.filter(d => d.id !== id); };
-R6.clear = () => { R6.docs = []; R6.q = ""; };
+R6.clear = () => { generation++; R6.docs = []; R6.q = ""; };
 /* ---------- search: term scoring with phrase and heading bonus ---------- */
 const STOP = new Set("the and for with what how this that are was were from into shall must may can not any all each its per".split(" "));
 R6.search = (q, n) => {
