@@ -36,3 +36,9 @@ ${box(ed ? ed.days + " d" : "—", "Next exam", ed ? `${ARE.DIV[ed.div].code} on
 </div>`;
 };
 })();
+/* WCAG 4.1.2: an <svg role="img"> hides its children from assistive technology, so a diagram with
+   focusable steps inside must be a labelled group instead (found on the PjM approvals timeline). */
+(function () {
+const prev = ARE.AFTER;
+ARE.AFTER = (h) => { if (prev) prev(h); requestAnimationFrame(() => document.querySelectorAll('#main svg[role="img"]').forEach(svg => { if (svg.querySelector('a[href], button, [tabindex]:not([tabindex="-1"])')) svg.setAttribute("role", "group"); })); };
+})();

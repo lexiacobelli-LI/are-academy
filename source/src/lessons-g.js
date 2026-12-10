@@ -91,7 +91,7 @@ ARE.LESSONS.push({
   diagram: "",
   formulas: [
     { name: "Fee consumed", f: "% consumed = Hours spent × rate ÷ phase fee" },
-    { name: "Change impact", f: "Added fee = Added hours × blended rate" }
+    { name: "Change impact", f: "Added fee = Added hours × blended billing rate (rates that include overhead and profit)" }
   ],
   example: { title: "Applying it", html: `<p>After DD approval, the owner adds a second-floor training room. The architect sends a short notice: the change, why it is outside the approved design, an estimate of 60 added hours ($7,800 at $130/h), a two-week schedule effect, and a request for written authorization. Work on the change starts once the owner signs. The change log shows the owner the running total of approved changes at each meeting.</p>` },
   mistakes: [

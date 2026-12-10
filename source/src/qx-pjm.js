@@ -7,7 +7,7 @@ ARE.QX("pjm", [
  ["Only in meeting minutes", "In the owner–architect agreement and reflected in the architect–consultant agreements", "In the specifications", "Nowhere; it is informal"], 1,
  ["Minutes record discussion, not contract terms.", "Correct. Contract requirements must flow down to consultants.", "Specifications govern construction, not design team selection.", "Owner requirements should be documented."],
  "Requirements in the prime agreement should flow down to consultant agreements (for example AIA C401).", "AIA B101–2017; AIA C401–2017"],
-["pjm-1.2", 2, "Calculation", "The CD phase budget is $90,000 of labor. The blended rate is $125/h. How many hours are available for CDs?",
+["pjm-1.2", 2, "Calculation", "The CD phase budget is $90,000 of labor after profit. The blended labor cost rate (salary plus overhead) is $125/h. How many hours are available for CDs?",
  ["580", "640", "720", "800"], 2,
  ["Check: 90,000 ÷ 125.", "Check the division.", "Correct. 90,000 ÷ 125 = 720 hours.", "Too high."],
  "Converting fee to hours lets the PM plan staffing by phase.", "Architect's Handbook of Professional Practice — work planning"],

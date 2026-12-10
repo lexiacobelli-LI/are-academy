@@ -1,0 +1,60 @@
+// PjM division checks: CPM simulator, earned value, budget simulator (against hand-computed values),
+// lesson sections, accessibility and phone layout. Later PjM batches extend this file.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+const BASE = 'http://127.0.0.1:8765/';
+const setv = (page, sel, v) => page.evaluate(([sel, v]) => { const el = document.querySelector(sel); el.value = String(v); el.dispatchEvent(new Event('change', { bubbles: true })); }, [sel, v]);
+const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-pjx="${k}"]`).innerText, k);
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.goto(BASE + '#dashboard');
+    await page.waitForFunction(() => window.ARE && ARE.E && ARE.E.lessons && ARE.PJ);
+    // ---------- CPM engine ----------
+    const c = await page.evaluate(() => { const r = ARE.PJ.cpm(ARE.PJ.NET); return { T: r.T, crit: r.critical, f: Object.fromEntries(Object.entries(r.r).map(([k, v]) => [k, [v.es, v.ef, v.ls, v.lf, v.tf, v.ff]])) }; });
+    assert.equal(c.T, 12); assert.deepEqual(c.crit, ['A–B–F–G']);
+    assert.deepEqual(c.f, { A: [0, 2, 0, 2, 0, 0], B: [2, 7, 2, 7, 0, 0], C: [2, 6, 3, 7, 1, 1], E: [2, 4, 5, 7, 3, 3], F: [7, 8, 7, 8, 0, 0], G: [8, 12, 8, 12, 0, 0], H: [8, 9, 9, 10, 1, 0], I: [9, 11, 10, 12, 1, 1] }, 'forward/backward pass, total and free float');
+    // ---------- CPM simulator in the lesson ----------
+    await page.evaluate(() => { location.hash = '#lesson-pjm-schedule'; }); await page.waitForTimeout(700);
+    assert.ok(await page.evaluate(() => ['pjs-network', 'pjs-change', 'pjs-ev'].every(id => document.getElementById(id)) && document.querySelector('[data-pjx="cpm"] svg.pj-net') && document.querySelector('[data-pjx="cpm"] svg.pj-gantt')), 'schedule lesson: sections, network and Gantt render');
+    await setv(page, '[data-pjd="B"]', 7); await setv(page, '[data-pjd="C"]', 5);
+    let t = await txt(page, 'cpm'); assert.match(t, /14 weeks/); assert.match(t, /grew by 2 weeks|shrank|did not change/, 'explains the change: ' + t.slice(0, 300));
+    await page.evaluate(() => document.querySelector('[data-pjreset="cpm"]').click()); await page.waitForTimeout(100);
+    await setv(page, '[data-pjd="E"]', 6); t = await txt(page, 'cpm');
+    assert.match(t, /A–E–F–G/, 'E becomes critical when it outgrows its 3 weeks of float'); assert.match(t, /13 weeks/); assert.match(t, /grew by 1 week/);
+    await setv(page, '[data-pjd="E"]', -4); t = await txt(page, 'cpm'); assert.match(t, /12 weeks/, 'negative duration treated as zero');
+    await setv(page, '[data-pjd="H"]', 2); t = await txt(page, 'cpm'); assert.match(t, /A–B–F–G and A–B–F–H–I/, 'two critical paths reported'); assert.match(t, /More than one path is critical/);
+    // ---------- earned value ----------
+    t = await txt(page, 'ev');
+    for (const s of ['$33,660', '$27,540', '−$9,180', '−$6,120', '0.75', '0.82', '$81,600', '$70,380', '$91,573']) assert.ok(t.includes(s), 'EV shows ' + s);
+    await setv(page, '[data-pjev="ac"]', 0); t = await txt(page, 'ev'); assert.match(t, /Enter a cost to date/, 'zero actual cost handled');
+    await setv(page, '[data-pjev="pp"]', 150); assert.equal(await page.evaluate(() => document.querySelector('[data-pjev="pp"]').value), '100', 'percent capped at 100');
+    // ---------- budget simulator ----------
+    await page.evaluate(() => { location.hash = '#lesson-pjm-delivery-docs'; }); await page.waitForTimeout(700);
+    t = await txt(page, 'budget');
+    assert.ok(t.includes('510 h') && t.includes('$120 blended') && t.includes('$180,000') && t.includes('$153,000') && /labor budget\s*\$61,200/.test(t) && /Difference\s*\$0/.test(t), 'budget defaults: ' + t.slice(0, 900));
+    await setv(page, '[data-pjb="cont"]', 10); t = await txt(page, 'budget');
+    assert.ok(t.includes('$6,120') && /−\$6,120/.test(t) && /does not fit/.test(t), 'contingency 10% of labor shows a shortfall: ' + t.slice(0, 500));
+    await setv(page, '[data-pjsh="0"]', 0); t = await txt(page, 'budget'); assert.ok(t.includes('480 h'), 'hours update');
+    await setv(page, '[data-pjb="share"]', 150); assert.equal(await page.evaluate(() => document.querySelector('[data-pjb="share"]').value), '100', 'phase share capped at 100%');
+    // corrected cost-rate teaching (finding F-007)
+    const f7 = await page.evaluate(() => ({ lesson: /blended <strong>cost rate<\/strong>/.test(ARE.E.LMAP['pjm-schedule'].body), formula: ARE.E.LMAP['pjm-schedule'].formulas.some(f => /cost rate/.test(f.f)), caseLabel: /Blended labor cost rate/.test(ARE.CASES.find(c => c.id === 'case-clinic').resources[0].html) }));
+    assert.deepEqual(f7, { lesson: true, formula: true, caseLabel: true }, 'hours are computed with cost rates after profit');
+    // ---------- accessibility and phone layout ----------
+    for (const r of ['#lesson-pjm-schedule', '#lesson-pjm-delivery-docs']) {
+      await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(500);
+      await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => null))));
+      await page.addScriptTag({ content: AXE });
+      const v = await page.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(x => x.id + ': ' + x.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' ; ')));
+      assert.deepEqual(v, [], 'axe on ' + r);
+    }
+    await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => { location.hash = '#lesson-pjm-schedule'; }); await page.waitForTimeout(600);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 4), false, 'no sideways page overflow on a phone');
+    assert.deepEqual(errors, [], 'uncaught browser errors');
+    console.log('pjm division checks passed');
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });

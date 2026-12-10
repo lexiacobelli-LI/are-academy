@@ -879,3 +879,14 @@ a.cx-n{color:inherit}
 #pwaNet{bottom:auto; top:8px}
 body.exam-elsewhere #main{pointer-events:none; opacity:.45}
 @media (max-width:760px){ .pwa-bar{bottom:calc(var(--bn-h, 60px) + 12px + env(safe-area-inset-bottom,0px))} }
+/* ---------- PjM tools: CPM, earned value, budget ---------- */
+.pjx{display:grid; gap:10px}
+.pj-tbl input{font:inherit; height:30px}
+.pj-tbl tr.crit th{font-weight:700}
+.pj-node rect{fill:var(--surface); stroke:var(--line2); stroke-width:1.2}
+.pj-node.crit rect{stroke:var(--accent); stroke-width:2.4}
+.pj-crit-e{stroke:var(--accent); stroke-width:2.4} .pj-crit-f{fill:var(--accent)}
+.pj-grid{stroke:var(--line); stroke-width:.8}
+.pj-bar{fill:var(--line2)} .pj-bar.crit{fill:var(--accent)} .pj-float{fill:none; stroke:var(--muted); stroke-width:1; stroke-dasharray:3 2}
+.pj-pv{fill:var(--surface); stroke:currentColor; stroke-width:2} .pj-ev{fill:var(--accent)} .pj-ac{fill:var(--bad, #b3261e)}
+.pj-net, .pj-gantt{min-width:560px}

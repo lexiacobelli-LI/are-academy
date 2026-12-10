@@ -241,7 +241,7 @@ ARE.LESSONS.push({
   body: `
 <h3>From fee to hours</h3>
 <p>Start with the total fee, remove consultant fees and reimbursables, then remove target profit. What remains is the labor budget. A common traditional split for basic services is <strong>Schematic Design 15%, Design Development 20%, Construction Documents 40%, Bidding/Negotiation 5%, Construction Administration 20%</strong>. Firms adjust this to the project; renovation work, for example, often shifts effort earlier into existing-condition investigation.</p>
-<p>Divide each phase's labor dollars by a blended <strong>billing rate</strong> to get hours, then assign those hours to staff by role and week.</p>
+<p>Divide each phase's labor dollars by a blended <strong>cost rate</strong> (direct salary plus overhead, with no profit, because profit was already removed) to get hours, then assign those hours to staff by role and week. Dividing by a billing rate, which already includes profit, would count profit twice and understate the hours available.</p>
 
 <h3>The critical path method (CPM)</h3>
 <p>List activities, durations and dependencies. The <strong>forward pass</strong> finds each activity's early start (ES) and early finish (EF = ES + duration); an activity's ES is the latest EF of its predecessors. The <strong>backward pass</strong> finds late finish (LF) and late start (LS = LF − duration); an activity's LF is the earliest LS of its successors. <strong>Total float</strong> = LS − ES. Activities with zero float form the <strong>critical path</strong>, the longest path through the network, which sets the project duration.</p>
@@ -263,7 +263,7 @@ ARE.LESSONS.push({
 </g></svg>`,
   formulas: [
     { name: "Phase labor budget", f: "Labor budget = (Fee − Consultants − Reimbursables) × (1 − target profit %)" },
-    { name: "Hours available", f: "Hours = Phase labor budget ÷ blended billing rate" },
+    { name: "Hours available", f: "Hours = Phase labor budget (after profit) ÷ blended cost rate (salary × (1 + overhead rate))" },
     { name: "Total float", f: "TF = LS − ES = LF − EF" },
     { name: "Cost performance index", f: "CPI = EV ÷ AC" },
     { name: "Schedule performance index", f: "SPI = EV ÷ PV" },
