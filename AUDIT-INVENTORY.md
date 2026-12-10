@@ -4,9 +4,9 @@ Generated 2026-12-10 by tools/inventory.cjs from the built app. Counts are measu
 
 ## Totals
 
-Lessons 38 · validated stand-alone questions 933 · case-study questions 35 · concepts 81 · case studies 6 · lessons with a diagram 27 · lessons with a worked example 38 · lesson formulas 85 · interactive tools in lessons 9 · glossary terms 200
+Lessons 38 · validated stand-alone questions 936 · case-study questions 35 · concepts 82 · case studies 6 · lessons with a diagram 27 · lessons with a worked example 38 · lesson formulas 85 · interactive tools in lessons 10 · glossary terms 200
 
-Verification classes (all validated questions): calculation recomputed 26 · automated checks only 899 · technical review (AI) 34 · checked against issuer publication 9
+Verification classes (all validated questions): calculation recomputed 26 · automated checks only 899 · technical review (AI) 37 · checked against issuer publication 9
 
 Questions that name a code or contract document: 139
 
@@ -16,18 +16,18 @@ Verification classes: **automated checks only** (structure, key validity, distra
 
 | Obj | Lessons (words; diagram/example/tools/formulas/refs) | Concepts | Questions (L1/L2/L3) | Case q | Code/contract q | Verification | Gaps |
 |---|---|---|---|---|---|---|---|
-| 1.1 | pcm-finance (1320; D E T1 F6 R3)<br>pcm-firm (556; D E F2 R3) | 1 | 9 (1/6/2) | 2 | 0 | automated 9, technical 2 | 9 questions |
-| 1.2 | pcm-firm (556; D E F2 R3)<br>pcm-ethics (588; E R3) | 1 | 10 (4/5/1) | 0 | 0 | automated 9, technical 1 | lesson depth |
+| 1.1 | pcm-finance (1320; D E T1 F6 R3)<br>pcm-firm (1666; D E T1 F2 R3) | 2 | 10 (1/7/2) | 2 | 0 | automated 9, technical 3 |  |
+| 1.2 | pcm-firm (1666; D E T1 F2 R3)<br>pcm-ethics (588; E R3) | 1 | 10 (4/5/1) | 0 | 0 | automated 9, technical 1 |  |
 | 1.3 | pcm-risk (1134; D E R4)<br>pcm-ethics (588; E R3) | 1 | 12 (2/5/5) | 0 | 0 | automated 12 |  |
 | 1.4 | pcm-risk (1134; D E R4)<br>pcm-ethics (588; E R3) | 1 | 11 (3/7/1) | 0 | 0 | automated 10, technical 1 |  |
 | 2.1 | pcm-finance (1320; D E T1 F6 R3)<br>pcm-fees (1053; D E T1 F3 R2) | 3 | 22 (5/16/1) | 5 | 0 | calculation 2, automated 20, technical 5 |  |
 | 2.2 | pcm-risk (1134; D E R4) | 1 | 20 (11/6/3) | 0 | 0 | automated 20 |  |
-| 2.3 | pcm-firm (556; D E F2 R3) | 1 | 13 (3/7/3) | 0 | 0 | automated 13 | lesson depth |
+| 2.3 | pcm-firm (1666; D E T1 F2 R3) | 1 | 14 (3/7/4) | 0 | 0 | automated 13, technical 1 |  |
 | 3.1 | pcm-delivery (1947; E T7 F5 R3)<br>pcm-fees (1053; D E T1 F3 R2) | 5 | 14 (4/7/3) | 1 | 0 | automated 11, technical 4 |  |
 | 3.2 | pcm-delivery (1947; E T7 F5 R3)<br>pcm-fees (1053; D E T1 F3 R2) | 9 | 22 (8/12/2) | 0 | 0 | automated 10, technical 12 |  |
 | 3.3 | pcm-delivery (1947; E T7 F5 R3) | 4 | 15 (3/6/6) | 2 | 0 | automated 10, technical 7 |  |
 | 4.1 | pcm-risk (1134; D E R4) | 1 | 11 (4/6/1) | 0 | 0 | automated 10, technical 1 |  |
-| 4.2 | pcm-firm (556; D E F2 R3) | 1 | 12 (3/8/1) | 0 | 0 | automated 11, technical 1 | lesson depth |
+| 4.2 | pcm-firm (1666; D E T1 F2 R3) | 1 | 13 (3/9/1) | 0 | 0 | automated 11, technical 2 |  |
 
 Case studies: Harbourview Clinic Fit-Out — Project Ledger (2 exhibits, 5 questions); Fieldstone Studio: a growing practice (8 exhibits, 10 questions, pilot standard)
 
