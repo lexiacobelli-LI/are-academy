@@ -864,3 +864,12 @@ mark.xv-hit{background:#ffe58a; color:inherit; padding:0 1px} mark.xv-hit.cur{ba
 .cx-verdict{margin:6px 0 2px}
 @media (max-width:600px){ .wx-g{grid-template-columns:minmax(0,1fr)} .wx-g dd{margin-bottom:4px} }
 .savesec-row{margin:4px 0 8px; text-align:right}
+/* ---------- Phase 9: concept review, correction pathway, diagram cards ---------- */
+.c9-list{margin:0; padding-left:1.1em; display:grid; gap:6px}
+.c9-steps{margin:0; padding-left:1.2em; display:grid; gap:8px}
+.c9-fix{border-left:4px solid var(--accent)}
+.dg-card{display:grid; gap:8px} .dg-card-h{display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center}
+.dg-card .figure svg{max-width:100%; height:auto}
+.c9-cards{display:grid; grid-template-columns:minmax(0,14em) minmax(0,1fr); gap:4px 12px; margin:0} .c9-cards dt{font-weight:600} .c9-cards dd{margin:0}
+@media (max-width:600px){ .c9-cards{grid-template-columns:minmax(0,1fr)} .c9-cards dd{margin-bottom:6px} }
+a.cx-n{color:inherit}

@@ -119,7 +119,7 @@ const P4 = ARE.P4, E = ARE.E, H = ARE.H, esc = H.esc;
 P4.conceptMap = (div) => {
   const d = ARE.DIV[div], CONC = ARE.CONCEPTS;
   const row = (c) => { const s = P4.concept(c.id), st = P4.CSTATUS[s.status] || [s.status, ""], n = P4.conceptQs(c.id).length, l = (c.lessons || [])[0];
-    return `<li class="cx-c"><span class="cx-n">${esc(c.name)}</span><span class="cx-st cx-${s.status}" title="${esc(st[1])}">${esc(st[0])}</span><span class="muted mono cx-q">${n} q</span>
+    return `<li class="cx-c"><a class="cx-n" href="#concept-${c.id}">${esc(c.name)}</a><span class="cx-st cx-${s.status}" title="${esc(st[1])}">${esc(st[0])}</span><span class="muted mono cx-q">${n} q</span>
 <span class="cx-a">${l && E.LMAP[l[0]] ? `<a class="btn small ghost" href="#lesson-${l[0]}">Lesson</a>` : ""}${n ? `<button class="btn small" data-act="conceptset" data-c="${c.id}">Practise</button>` : ""}</span></li>`; };
   return `<section class="stack cx-map"><h2>Concepts by objective</h2><p class="muted" style="max-width:75ch;margin:0">Each objective is broken into the concepts it tests. A concept's status comes from your independent answers on questions about it. It is shown for study planning only and never changes an objective's competency level.</p>
 ${d.sections.map(sec => `<details class="panel"><summary><b>Section ${sec.n}: ${esc(sec.name)}</b></summary>${sec.obj.map(([code]) => { const k = div + "-" + code, cs = Object.values(CONC).filter(c => c.objs.includes(k));
