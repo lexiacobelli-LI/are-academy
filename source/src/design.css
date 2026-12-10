@@ -893,3 +893,27 @@ body.exam-elsewhere #main{pointer-events:none; opacity:.45}
 .pj-party{fill:var(--surface); stroke:var(--line2); stroke-width:1.2}
 .pj-k{stroke:currentColor; stroke-width:2} .pj-adv{stroke:currentColor; stroke-width:1.2; stroke-dasharray:5 4}
 .pjx select{height:34px; font:inherit}
+/* ---------- PA tools: capacity, grading ---------- */
+.pax{display:grid; gap:10px}
+.ix-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:8px}
+.ix-f{display:grid; gap:2px; font-size:var(--t-sm)} .ix-f span{color:var(--muted)} .ix-f input,.ix-f select{font:inherit; height:34px; min-width:0} .ix-f em{font-style:normal; font-size:var(--t-xs); color:var(--muted)}
+.pa-schem{font-size:9px; font-style:italic; fill:var(--muted)}
+.pa-na{fill:var(--surface); stroke:currentColor; stroke-width:1}
+.pa-env{fill:none; stroke:currentColor; stroke-width:1.2; stroke-dasharray:6 4}
+.pa-limit{stroke:var(--bad, #b3261e); stroke-width:1.4; stroke-dasharray:6 3}
+.pa-c{stroke:var(--muted); stroke-width:.8} .pa-ci{stroke:currentColor; stroke-width:1.4}
+.pa-pad{fill:var(--accent); fill-opacity:.18; stroke:var(--accent); stroke-width:1.4}
+.pa-pt{fill:var(--surface); stroke:currentColor; stroke-width:1.2} .pa-pt.on{fill:var(--accent)}
+.pa-path{stroke:var(--accent); stroke-width:2; stroke-dasharray:4 3}
+.pa-exist{stroke:currentColor; stroke-width:1.2; stroke-dasharray:6 3}
+.pa-fill{stroke:var(--accent); stroke-width:2} .pa-cut{stroke:var(--bad, #b3261e); stroke-width:2}
+.pa-checks{list-style:none; padding:0; display:grid; gap:4px} .pa-checks li{padding:6px 8px; border-left:3px solid var(--line2)} .pa-checks li.ok{border-color:var(--good, #2e7d32)} .pa-checks li.no{border-color:var(--bad, #b3261e)}
+.pa-route{padding:8px 10px; border-left:3px solid var(--line2)} .pa-route.walk{border-color:var(--good, #2e7d32)} .pa-route.ramp{border-color:var(--warn)} .pa-route.steep{border-color:var(--bad, #b3261e)}
+.figure svg.pa-fit{width:100%; height:auto; max-width:460px; display:block; margin:0 auto}
+@media (max-width:760px){ .figure svg.pa-fit{min-width:0} .figure:has(svg.pa-fit)::before{content:none} }
+.figure svg.pa-fit{min-width:0 !important}
+.pa-split{display:grid; grid-template-columns:minmax(0,1fr); gap:var(--s3); align-items:start}
+@media (max-width:760px){ .pa-split{grid-template-columns:minmax(0,1fr)} }
+.pa-lbl{paint-order:stroke; stroke:var(--surface); stroke-width:3px}
+@media (max-width:760px){ .figure:has(svg.pa-fit){padding:6px} }
+.pax figure{margin:0}

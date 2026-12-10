@@ -2,7 +2,16 @@
 
 Updated 2026-12-10 by Claude. See QA-ROADMAP.md for evidence and AUDIT-FINDINGS.md for corrections.
 
-## PjM completion sprint
+## PjM status (checked 2026-12-10, start of the PA sprint): NOT complete
+Done and tested: tools (CPM, earned value, budget/staffing, delivery comparison), 6 lesson expansions, 5 diagrams, Harbourview case with 12 exhibits and 12 questions. CI green at a147d40.
+Outstanding, in priority order: (a) item-by-item review of the 151 stand-alone PjM questions, with findings recorded; (b) level-3 items for the 5 objectives without one; (c) three non-overlapping forms (current forms share 24–34 items); (d) PjM 16-step journey test; (e) PjM completion report. PjM must not be reported complete until these are closed.
+
+## PA completion sprint (started 2026-12-10)
+Baseline measured in the built app: 6 lessons (pa-zoning, pa-program, pa-site, pa-building, pa-existing, pa-budget), 532–799 words each plus 1,431 words of deeper sections in deep-pa.js; 4 diagrams; 0 interactive tools; 0 structured worked examples; 152 stand-alone questions across 16 objectives (6–12 each); 2 cases (case-library, case-cedar) with 2 exhibits each.
+Done (batch 1): zoning capacity calculator, grading exercise, zoning-vs-code, FAR, capacity plan/section, contour plan and site section drawings; sections in pa-zoning and pa-site with 2 worked examples.
+Next: batch 2 programming calculator, adjacency exercise, site-analysis explorer, site comparison, sun/wind/drainage diagrams; case-library expanded to EX-01..EX-14; question audit and applied items; PA journey test; PA completion report.
+
+## PjM completion sprint (history)
 1. Done: scheduling, earned value, budget/staffing tools and lesson sections (batch 1).
 2. Done: delivery-method comparison tool; contract map, QA/QC and change-management diagrams; new sections in pjm-contracts, pjm-quality, pjm-changes, pjm-agreements (batch 2).
 3. Done: Harbourview Clinic case has 12 coordinated exhibits (EX-01 to EX-12) and 7 new multi-document questions (cs-cl-6 to 12); cs-cl-1 to 5, their IDs and keys kept.
