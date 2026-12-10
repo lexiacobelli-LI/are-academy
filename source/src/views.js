@@ -1234,6 +1234,7 @@ function vData() {
   return `<div class="stack" style="gap:6px"><span class="eyebrow">Your data stays yours</span><h1>Backup &amp; data</h1></div>
 <section class="panel stack"><h2>Where your progress is stored</h2><p>${E.sync.status === "synced" ? "Your progress is saved privately to your Claude account (only you can read it), so it follows you to other devices, and a copy is kept in this browser." : "Your progress is saved in this browser. When you open the app while signed in to Claude, it also syncs privately to your account."} Export a backup regularly; it is the one copy you fully control.</p>
 <div class="row"><button class="btn primary" data-act="export">Export backup (.json)</button><label class="btn">Import backup<input type="file" id="importFile" accept=".json,application/json" hidden></label></div>
+<details class="muted" style="font-size:var(--t-sm)"><summary>What a backup includes</summary><p><b>Included:</b> answers and confidence, lesson progress, competency and concept evidence, review schedules, notes, learning notes, bookmarks, flashcards, practice exam results, planner settings and exam dates, tutor conversations, imported content packs and preferences.</p><p><b>Not included:</b> ${ARE.D10 ? ARE.D10.EXCLUDES.map(esc).join("; ") : "AI keys"}.</p></details>
 <div class="row"><button class="btn" data-act="sharebackup">Share backup to another device…</button></div>
 <p class="muted" style="font-size:.88rem">Last exported: ${E.S.ui.lastExport ? new Date(E.S.ui.lastExport).toLocaleString() : "never"} · Device storage: ${ARE.Store && ARE.Store.status.idb ? "IndexedDB ✓" : "browser storage"}${ARE.Store && ARE.Store.status.persisted ? " · protected from automatic clearing ✓" : ""}</p>
 <div id="exportArea"></div><div id="importArea"></div></section>
@@ -1250,7 +1251,7 @@ function vData() {
    EVENTS
    ============================================================ */
 async function exportData() {
-  const data = JSON.stringify({ app: "are-academy", exported: new Date().toISOString(), state: E.S }, null, 1);
+  const data = JSON.stringify(ARE.D10 ? ARE.D10.build() : { app: "are-academy", exported: new Date().toISOString(), state: E.S }, null, 1);
   const name = "are-academy-backup-" + E.dayKey(Date.now()) + ".json";
   try {
     const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
@@ -1278,7 +1279,9 @@ function celebrate(ev) {
 function readJSONFile(input, cb) {
   const f = input.files && input.files[0]; if (!f) return;
   const r = new FileReader();
-  r.onload = () => { try { cb(JSON.parse(r.result)); } catch (e) { toast("That file is not valid JSON."); } input.value = ""; };
+  if (ARE.D10 && f.size > ARE.D10.MAX_BYTES) { toast("That file is larger than 50 MB, which is too large for a backup."); input.value = ""; return; }
+  r.onload = () => { let j; try { j = JSON.parse(r.result); } catch (e) { toast("That file is not valid JSON, so it can't be a backup. Your progress was not changed."); input.value = ""; return; } cb(j); input.value = ""; };
+  r.onerror = () => { toast("That file could not be read. Your progress was not changed."); input.value = ""; };
   r.readAsText(f);
 }
 let pendingImport = null;
@@ -1445,7 +1448,7 @@ document.addEventListener("click", (e) => {
     // data
     case "export": exportData(); break;
     case "copyexport": { const ta = $("#exportTxt"); navigator.clipboard.writeText(ta.value).then(() => toast("Copied"), () => { ta.select(); toast("Press Ctrl/Cmd+C to copy"); }); break; }
-    case "doimport": if (pendingImport) { const cur = JSON.stringify(E.S); const go = () => { E.S = E.sanitize(pendingImport); E.S.updatedAt = Date.now(); E.rebuild(); E.save(true); E.flush(); pendingImport = null; toast("Backup restored. Your previous data was kept as a snapshot."); rerender(); }; (ARE.Store ? ARE.Store.addSnapshot(cur, "Before import " + new Date().toLocaleString()).catch(() => {}) : Promise.resolve()).then(go); } break;
+    case "doimport": if (pendingImport && ARE.D10) { const st = pendingImport; pendingImport = null; ARE.D10.restore(st).then(r => { $("#importArea").innerHTML = ""; toast(r.ok ? "Backup restored. Your previous data was kept as a snapshot." : r.msg); rerender(); }); break; } if (pendingImport) { const cur = JSON.stringify(E.S); const go = () => { E.S = E.sanitize(pendingImport); E.S.updatedAt = Date.now(); E.rebuild(); E.save(true); E.flush(); pendingImport = null; toast("Backup restored. Your previous data was kept as a snapshot."); rerender(); }; (ARE.Store ? ARE.Store.addSnapshot(cur, "Before import " + new Date().toLocaleString()).catch(() => {}) : Promise.resolve()).then(go); } break;
     case "sharebackup": window.__shareBackup = true; exportData(); break;
     case "cancelimport": pendingImport = null; $("#importArea").innerHTML = ""; break;
     case "clearpacks": E.S.packs = { lessons: [], questions: [], glossary: [] }; E.rebuild(); E.save(true); rerender(); toast("Content packs removed"); break;
@@ -1480,6 +1483,7 @@ document.addEventListener("change", (e) => {
   if (t.id === "plHours") { E.S.planner.hours = Math.max(1, Math.min(60, +t.value || 8)); E.save(); rerender(); }
   if (t.dataset.goal) { const g = E.S.planner.goals.find(x => x.id === t.dataset.goal); if (g) { g.done = t.checked; E.save(); rerender(); } }
   if (t.id === "importFile") readJSONFile(t, (j) => {
+    if (ARE.D10) { pendingImport = ARE.D10.preview(j, $("#importArea")); return; }
     const st = j && j.state ? j.state : j;
     if (!st || typeof st !== "object" || !("attempts" in st)) { toast("That file is not an ARE Academy backup."); return; }
     pendingImport = st;

@@ -126,3 +126,18 @@ ${d.sections.map(sec => `<details class="panel"><summary><b>Section ${sec.n}: ${
   return `<div class="cx-o"><div><span class="chip code">${code}</span> ${esc(ARE.OBJ[k].title)}</div>${cs.length ? `<ul class="cx-list">${cs.map(row).join("")}</ul>` : `<p class="muted" style="margin:4px 0 0">No concepts defined yet.</p>`}</div>`; }).join("")}</details>`).join("")}</section>`;
 };
 })();
+/* ---------- performance: concept ↔ question index (Phase 10) ----------
+   conceptsOf and conceptQs were recomputed by scanning the bank on every call (about 0.5 s per
+   dashboard render with 82 concepts). Results are now cached per question and indexed per concept,
+   rebuilt whenever the bank changes size (content packs, generated practice). Same results. */
+(function () {
+const P4 = ARE.P4, E = ARE.E; if (!P4) return;
+const baseOf = P4.conceptsOf, baseQs = P4.conceptQs;
+let stamp = -1, idx = null; const memo = new WeakMap();
+const fresh = () => { const n = (E.questions || []).length; if (n !== stamp) { stamp = n; idx = null; } };
+P4.conceptsOf = (q) => { if (!q) return []; fresh(); const m = memo.get(q); if (m && m.s === stamp && m.cn === q.cn) return m.v; const v = baseOf(q); memo.set(q, { s: stamp, cn: q.cn, v }); return v; };
+P4.conceptQs = (cid) => { fresh();
+  if (!idx) { idx = {}; E.questions.forEach(q => { if (q.case || q.ai || String(q.id).startsWith("ai-")) return; P4.conceptsOf(q).forEach(c => (idx[c] = idx[c] || []).push(q.id)); }); }
+  return (idx[cid] || []).slice(); };
+P4._conceptIndexCheck = (cid) => JSON.stringify(baseQs(cid)) === JSON.stringify(P4.conceptQs(cid));
+})();
