@@ -30,7 +30,7 @@ Updated 2026-12-09. Development branch only. Production merge c173720d was separ
 ## Comprehensive program audit (Claude, 2026-12-09, branch phases-1-6-qa at 4c41208)
 Measured from the built app in a browser, not from earlier reports. Validated bank = excludes AI items.
 
-| Division | Lessons | Lesson words (min/median/max) | Objectives | Objectives < 10 questions | Questions | With verify record | Concepts | Cases (exhibits/questions) |
+| Division | Lessons | Lesson words (min/median/max; corrected below) | Objectives | Objectives < 10 questions | Questions | With verify record | Concepts | Cases (exhibits/questions) |
 |---|---|---|---|---|---|---|---|---|
 | PcM | 6 | 229 / 436 / 1,947 | 12 | 2 | 167 | 20 | 11 | Fieldstone 8/10 (pilot standard); Clinic 2/5 |
 | PjM | 6 | 237 / 318 / 360 | 17 | 12 | 152 | 0 | 1 | Clinic 2/5; Firehall 2/5 |
@@ -40,7 +40,7 @@ Measured from the built app in a browser, not from earlier reports. Validated ba
 | CE | 6 | 219 / 377 / 487 | 12 | 2 | 152 | 0 | 0 | Firehall 2/5 |
 
 Findings
-- Lessons outside the PcM pilot are summaries (about 300 words), well below the pilot (about 1,950 words with diagrams, interactive tools and worked examples). Phase 2 is the largest outstanding body of work.
+- Correction (same day): the word counts above missed worked examples, mistakes and "go deeper" sections, and wrongly reported no diagrams. Using the quality report's own lesson measure: median words per division PcM 688, PjM 464, PA 489, PPD 504, PDD 441, CE 443 (pilot 1,947); 26 of 38 lessons have a diagram. Lessons are short of the pilot standard but not summaries. Phase 2 remains the largest outstanding body of work.
 - Three non-overlapping forms per division (internal target) need roughly 3 × form length of reviewed, non-case items: about 195 (PcM), 225 (PjM, PA, CE) and 300 (PPD, PDD). Every division is short; the Blueprint coverage panel (Practice Exams) reports this per section.
 - Only the 20 PcM pilot questions carry a verification record; all other items are unreviewed for Phase 3 purposes.
 - Concept taxonomy exists only for the PcM pilot (11 concepts).
@@ -55,3 +55,8 @@ Planned batches (development branch only; each batch tested before the next)
 4. Phase 5: case studies to the Fieldstone standard, one division per batch.
 5. Phase 2: lesson depth, one division per batch (largest effort; spans several sessions).
 6. Phases 6/7: tutor end-to-end tests, source-type labelling; curriculum verification against NCARB with edition and date.
+
+## Batch evidence (Claude)
+- Phase 1 (0c819bb, test fix f2c… see log): page search box for phones; dashboard adds accuracy (30 days), retention reviews due, practice exams and next exam, defined separately; keyboard access to scrollable regions; warn colour to AA contrast; #progress alias. tests/browser-phase1.cjs (routes and safe buttons, focus order and indicators, search, dashboard measures, axe WCAG 2 A/AA on 14 routes, desktop and phone) passed in CI run 48443542644.
+- Phases 3/5 bank and exam integrity: answer-key revision policy implemented (bank.js; earlier answers kept as recorded, excluded from evidence, noted in question history; ARE.KEYREV is empty: no key has been changed). All 28 calculation items recomputed and marked calc-checked; five rely on code values (occupant load factors, egress-width factors, fixture ratios, 1:20 threshold) not checked against code text. Near-duplicate check added to the quality report: one pair (q-ce-x17 / q-ce-z10, retainage with different figures; acceptable as variants). Existing structural checks: every validated question has an explanation, per-option rationale, lesson link and reference. tests/browser-exam.cjs: 65-item PcM form, tutor blocked and cannot be opened, no feedback before submission, stable order/position/clock after reload, confirmation and single result, tutor restored afterwards.
+- Not done in this batch: item-by-item expert review of the 929 validated questions (keys, defensibility, outdated requirements). That review needs to be recorded question by question and is scheduled division by division alongside the Phase 2 lesson work.
