@@ -157,3 +157,9 @@ FINAL-REPORT.md written from fresh measurements at 509b1d6. Recommendation: Not 
 - Baseline CI 48468961532 passed at ea83e1d. Commit 40441b5e expands scope-change instruction, qualifies fee-budget assumptions and additional-service statements, and contrasts earned-value forecasts under different remaining-work assumptions.
 - Arithmetic checked independently: 24×150 + 16×90 + 1200 = 6240; alternative EAC = 34000 + 60000 − 30000 = 64000. No primary contract source inspected; contractual content remains subject to edition/agreement verification.
 - New commit CI pending at time of entry; no local browser/build execution. Next: review remaining PjM agreement and scheduling content, associated questions, and case exhibits. Preserve IDs and historical evidence.
+
+
+### PjM scheduling batch — 2026-12-10
+- `cd8994b`: added a four-activity CPM forward/backward-pass worked example to the existing pjm-schedule lesson; qualified float ownership and changing critical paths. Arithmetic checked: paths 3+5+2=10 and 3+4+2=9; survey total float 1 day. General scheduling principles, not primary-source verified contractual guidance.
+- Baseline d1384c9 CI run 48479060671 succeeded; new commit CI not yet verified. No local browser/build execution in this batch.
+- Outstanding: review related assessment keys, scheduling visuals, PjM case exhibits, remaining curriculum and primary sources. No IDs or persistence schema changed.
