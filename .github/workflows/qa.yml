@@ -32,6 +32,7 @@ jobs:
           node tests/browser-exam.cjs
           node tests/browser-concepts.cjs
           node tests/browser-tutor.cjs
+          node tests/browser-ingest.cjs
           node tests/browser-curriculum.cjs
           node tests/browser-journey.cjs
       - uses: actions/upload-artifact@v4

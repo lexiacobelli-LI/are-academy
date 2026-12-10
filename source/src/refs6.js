@@ -54,7 +54,7 @@ R6.loadPdfJs = () => pdfReady = pdfReady || new Promise((res, rej) => {
   s.onerror = () => { pdfReady = null; rej(new Error("The PDF reader could not be loaded (needs an internet connection the first time).")); };
   document.head.appendChild(s);
 });
-R6.pdfPages = async (buf) => {
+R6.pdfPages = async (buf, epoch) => {
   const lib = await R6.loadPdfJs();
   const task = lib.getDocument({ data: buf, isEvalSupported: false });
   const pages = [];
@@ -62,6 +62,7 @@ R6.pdfPages = async (buf) => {
   try {
   const doc = await task.promise;
   for (let i = 1; i <= Math.min(doc.numPages, 1500); i++) {
+    if (epoch !== undefined && epoch !== generation) throw Object.assign(new Error("Import cancelled."), { cancelled: true });
     const p = await doc.getPage(i), tc = await p.getTextContent();
     let lastY = null, txt = "";
     tc.items.forEach(it => { const y = it.transform ? it.transform[5] : null; if (lastY !== null && y !== null && Math.abs(y - lastY) > 2) txt += "\n"; txt += it.str; if (it.hasEOL) txt += "\n"; lastY = y; });
@@ -72,34 +73,57 @@ R6.pdfPages = async (buf) => {
   return { pages, total: doc.numPages };
   } finally { if (typeof task.destroy === "function") await task.destroy(); }
 };
-/* add a document; returns { ok, msg, doc } */
+/* add a document; returns { ok, msg, doc }. One import at a time; cancel or clear stops it. */
+R6.busy = null;
+const pdfError = (e) => { const n = (e && e.name) || "";
+  if (e && e.cancelled) return "Import cancelled.";
+  if (n === "PasswordException") return "This PDF is password-protected. Remove the password in a PDF reader you are licensed to use, then load it again.";
+  if (n === "InvalidPDFException" || n === "FormatError") return "This file is not a readable PDF (it may be damaged or not really a PDF).";
+  return (e && e.message) || "That PDF could not be read."; };
+const fingerprint = async (file) => { const head = await file.slice(0, 4096).text().catch(() => ""); let h = 0; for (let i = 0; i < head.length; i++) h = (h * 31 + head.charCodeAt(i)) | 0; return file.size + ":" + h; };
+R6.cancel = () => { if (!R6.busy) return false; generation++; R6.busy = null; return true; };
 R6.add = async (file, meta) => {
+  if (R6.busy) return { ok: false, msg: "Another document is still being read. Wait for it to finish or cancel it." };
+  if (!file) return { ok: false, msg: "Choose a file first." };
+  if (!file.size) return { ok: false, msg: "This file is empty." };
+  R6.busy = { name: file.name || "document", started: Date.now() };
+  const mine = R6.busy;
+  try { return await addOne(file, meta); }
+  catch (e) { return { ok: false, msg: pdfError(e) }; }
+  finally { if (R6.busy === mine) R6.busy = null; }
+};
+const addOne = async (file, meta) => {
   if (!meta || !meta.authorized) return { ok: false, msg: "Confirm that you are authorized to use this document for your own study." };
   if (R6.docs.length >= MAX_DOCS) return { ok: false, msg: `Up to ${MAX_DOCS} documents per session. Clear one first.` };
   const epoch = generation;
   if (file.size > MAX_BYTES) return { ok: false, msg: "File exceeds the 25 MiB session import limit." };
   const name = file.name || "document", ext = (name.match(/\.([a-z0-9]+)$/i) || [])[1] || "";
   let pages, note = "";
-  if (/^pdf$/i.test(ext) || file.type === "application/pdf") {
-    const r = await R6.pdfPages(await file.arrayBuffer()); pages = r.pages;
+  if (ext && !/^(pdf|txt|md|markdown|text)$/i.test(ext)) return { ok: false, msg: "Supported files: PDF with a text layer, plain text (.txt) and Markdown (.md)." };
+  if (/^pdf$/i.test(ext) || (!ext && file.type === "application/pdf")) {
+    const r = await R6.pdfPages(await file.arrayBuffer(), epoch); pages = r.pages;
     if (r.total > 1500) note = `Only the first 1,500 of ${r.total} pages were read.`;
     if (!pages.some(p => p.text.trim())) return { ok: false, msg: "This PDF has no text layer (it may be scanned images). Use a PDF with selectable text, or paste the excerpt instead." };
   } else if (/^(txt|md|markdown|text)$/i.test(ext) || /^text\//.test(file.type)) {
     const t = await file.text(); if (t.length > MAX_CHARS) return { ok: false, msg: "This file is too large (over 2 million characters)." };
     pages = R6.textPages(t);
   } else return { ok: false, msg: "Supported files: PDF with a text layer, plain text (.txt) and Markdown (.md)." };
+  const fp = await fingerprint(file);
+  if (R6.docs.some(d => d.fp === fp)) return { ok: false, msg: "This document is already loaded." };
+  if (epoch !== generation) return { ok: false, msg: "Import cancelled." };
   const doc = { id: "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), file: clean(name, 160),
     title: clean(meta.title, 200) || clean(name.replace(/\.[^.]+$/, ""), 200), org: clean(meta.org, 150), edition: clean(meta.edition, 100), date: clean(meta.date, 40), jurisdiction: clean(meta.jurisdiction, 100),
-    kind: /^pdf$/i.test(ext) ? "PDF" : /^(md|markdown)$/i.test(ext) ? "Markdown" : "Text", type: "user-supplied", added: Date.now(), note };
+    kind: /^pdf$/i.test(ext) ? "PDF" : /^(md|markdown)$/i.test(ext) ? "Markdown" : "Text", type: "user-supplied", added: Date.now(), note, fp,
+    missing: [meta.edition ? "" : "edition", meta.jurisdiction ? "" : "jurisdiction"].filter(Boolean) };
   doc.passages = R6.split(pages).map((p, i) => Object.assign(p, { i, doc: doc.id }));
   if (!doc.passages.length) return { ok: false, msg: "No readable text was found in this file." };
-  if (epoch !== generation) return { ok: false, msg: "Import cancelled because sources were cleared." };
+  if (epoch !== generation) return { ok: false, msg: "Import cancelled." };
   if (R6.docs.length >= MAX_DOCS) return { ok: false, msg: "Session document limit reached." };
   R6.docs.push(doc);
-  return { ok: true, doc, msg: `${doc.title}: ${doc.passages.length} passages${note ? ". " + note : ""}` };
+  return { ok: true, doc, msg: `${doc.title}: ${doc.passages.length} passages${note ? ". " + note : ""}${doc.missing.length ? ". No " + doc.missing.join(" or ") + " given: results will show it as unknown" : ""}` };
 };
 R6.remove = (id) => { R6.docs = R6.docs.filter(d => d.id !== id); };
-R6.clear = () => { generation++; R6.docs = []; R6.q = ""; };
+R6.clear = () => { generation++; R6.busy = null; R6.docs = []; R6.q = ""; };
 /* ---------- search: term scoring with phrase and heading bonus ---------- */
 const STOP = new Set("the and for with what how this that are was were from into shall must may can not any all each its per".split(" "));
 R6.search = (q, n) => {
@@ -130,7 +154,8 @@ R6.view = () => {
 <label>Publication date<input id="r6Date" maxlength="40"></label>
 <label>Jurisdiction<input id="r6Jur" maxlength="100" placeholder="e.g. Model code (US), Ontario"></label>
 <label class="r6-auth"><input type="checkbox" id="r6Auth"> I am authorized to use this document for my own study</label>
-<div class="row"><button class="btn primary" data-act="r6add">Load document</button><span class="muted" id="r6Msg" role="status" aria-live="polite"></span></div></div>
+<div class="row"><button class="btn primary" data-act="r6add">Load document</button><button class="btn ghost" data-act="r6cancel" id="r6Cancel" ${R6.busy ? "" : "hidden"}>Cancel</button><span class="muted" id="r6Msg" role="status" aria-live="polite"></span></div>
+<p class="muted" style="font-size:var(--t-xs);margin:0">Limits: 25 MiB per file, 2 million characters of text, 1,500 PDF pages, ${MAX_DOCS} documents, one import at a time. Scanned or image-only PDFs have no text to read and are refused (no OCR).</p></div>
 ${R6.docs.length ? `<div class="r6-docs"><table class="tbl"><thead><tr><th>Document</th><th>Edition</th><th>Jurisdiction</th><th>Passages</th><th></th></tr></thead><tbody>${R6.docs.map(d => `<tr><td><b>${esc(d.title)}</b><br><small class="muted">${esc(d.kind)} · ${esc(d.file)}${d.org ? " · " + esc(d.org) : ""}${d.note ? " · " + esc(d.note) : ""}</small></td><td>${esc(d.edition || "—")}</td><td>${esc(d.jurisdiction || "—")}</td><td class="mono">${d.passages.length}</td><td><button class="btn small ghost" data-act="r6rm" data-id="${d.id}">Remove</button></td></tr>`).join("")}</tbody></table></div>
 <div class="row"><input type="search" id="r6q" value="${esc(q)}" placeholder="Search your sources" aria-label="Search your sources" style="flex:1;min-width:0"><button class="btn" data-act="r6find">Search</button><button class="btn ghost" data-act="r6clear">Clear all</button></div>
 ${q ? (hits.length ? `<ol class="r6-hits">${hits.map(h => `<li><div><b>${esc(h.d.title)}</b>${h.d.edition ? " · " + esc(h.d.edition) : ""}${h.d.jurisdiction ? " · " + esc(h.d.jurisdiction) : ""} · <span class="mono">${esc(R6.loc(h.d, h.p))}</span> <span class="chip">user-supplied</span></div><p>${snippet(h.p.text, q)}</p><button class="btn small" data-act="r6ask" data-d="${h.d.id}" data-i="${h.p.i}">Ask the tutor about this passage</button></li>`).join("")}</ol>` : `<p class="muted">No passages match “${esc(q)}”.</p>`) : ""}` : ""}</section>`;
@@ -140,11 +165,13 @@ Object.assign(ARE.ACTS, {
   r6add: async () => {
     const f = document.getElementById("r6File"), file = f && f.files && f.files[0]; if (!file) return msg("Choose a file first.");
     const v = (id) => (document.getElementById(id) || {}).value || "";
-    msg("Reading…");
+    msg("Reading…"); const cb = document.getElementById("r6Cancel"); if (cb) cb.hidden = false;
     try { const r = await R6.add(file, { title: v("r6Title"), org: v("r6Org"), edition: v("r6Ed"), date: v("r6Date"), jurisdiction: v("r6Jur"), authorized: document.getElementById("r6Auth").checked });
       if (!r.ok) return msg(r.msg); H.toast(r.msg); H.rerender(); }
     catch (e) { msg((e && e.message) || "That file could not be read."); }
+    finally { const cb = document.getElementById("r6Cancel"); if (cb) cb.hidden = true; }
   },
+  r6cancel: () => { if (R6.cancel()) msg("Import cancelled."); const cb = document.getElementById("r6Cancel"); if (cb) cb.hidden = true; },
   r6rm: (t) => { R6.remove(t.dataset.id); H.rerender(); },
   r6clear: () => { R6.clear(); if (AI.privateRefs) AI.privateRefs.length = 0; H.rerender(); H.toast("Your sources were cleared from this session."); },
   r6find: () => { R6.q = (document.getElementById("r6q") || {}).value || ""; H.rerender(); },
