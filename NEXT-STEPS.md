@@ -2,6 +2,17 @@
 
 Updated 2026-12-10 by Claude. See QA-ROADMAP.md for evidence and AUDIT-FINDINGS.md for corrections.
 
+## Assessment validation sprint (started 2026-12-10)
+Details in ASSESSMENT-VALIDATION.md; per-item and capacity data in QUESTION-REGISTRY.json (regenerate with `BASE=… node tools/qregistry.cjs`).
+Done in batch 1:
+- Timed forms now use only official ARE 5.0 item types (MC, check-all-that-apply, hotspot), with no generated top-up and an explicit shortage.
+- Quarantine mechanism, with quarantined items excluded from forms and from evidence.
+- Form metadata stored on each attempt.
+- Cross-route, history and cross-tab exam lock, with an interruption log and report note.
+- New assessment test suite.
+Measured: 1–3 non-overlapping forms per division; shortfall for the internal 18-form target is 731–1,602 eligible items per division; all six divisions are not assessment-ready.
+Next: (1) verify unrecorded items, PDD and CE first; (2) hand-convert strong numeric items to MC; (3) author items for objectives under 8; (4) a real cognitive-level classification; (5) PDD and CE case content.
+
 ## Curriculum verification sprint (started 2026-12-10)
 Baseline and method in CURRICULUM-VERIFICATION.md; per-objective data in CURRICULUM-REGISTRY.json (regenerate with `BASE=… node tools/registry.cjs`).
 Verified: ARE 5.0 structure against NCARB's Guidelines (effective Oct 1, 2026). Fixed: case-study counts for PA, PPD, PDD, CE; PcM practice forms now separate (overlap 0/1/0, was 9/11/9).

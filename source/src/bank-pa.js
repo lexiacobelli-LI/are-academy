@@ -50,12 +50,12 @@ const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c
 const prevBuild = E.buildForm;
 E.buildForm = (divId, form) => { const F = prevBuild(divId, form); const grp = {}; ARE.QSIB.forEach((g, i) => g.forEach(id => { grp[id] = i; }));
   const disc = F.ids.slice(0, F.discrete), rest = F.ids.slice(F.discrete), seen = new Set(), used = new Set(F.ids), out = [];
-  const drill = (q) => q.ai || String(q.id).startsWith("ai-") || q.type === "order" || q.type === "match";
+  const drill = (q) => !E.examEligible(q);
   const spare = (E.questions || []).filter(q => q.div === divId && !q.case && !drill(q) && !used.has(q.id)).sort((a, b) => hash(a.id + form) - hash(b.id + form));
   disc.forEach(id => { const g = grp[id]; if (g == null || !seen.has(g)) { if (g != null) seen.add(g); out.push(id); return; }
     const o = (E.QMAP[id] || {}).obj; const pick = (pref) => spare.findIndex(q => (!pref || q.obj === o) && (grp[q.id] == null || !seen.has(grp[q.id])));
     let k = pick(true); if (k < 0) k = pick(false); if (k < 0) return; const q = spare.splice(k, 1)[0]; if (grp[q.id] != null) seen.add(grp[q.id]); out.push(q.id); });
-  return Object.assign({}, F, { ids: out.concat(rest), discrete: out.length, sibSwaps: disc.length - disc.filter(id => out.includes(id)).length }); };
+  return Object.assign({}, F, { ids: out.concat(rest), discrete: out.length, shortage: Math.max(0, ARE.DIV[divId].items - out.length - rest.length), sibSwaps: disc.length - disc.filter(id => out.includes(id)).length }); };
 
 /* 3b. disjoint full-length forms for divisions that opt in: form B avoids form A's stand-alone items,
    form C avoids A's and B's, replacing within the same exam section so the section mix is kept.
@@ -68,7 +68,7 @@ E.buildForm = (divId, form) => { const F = sibBuild(divId, form); const k = ORDE
   const prior = new Set(); ORDER.slice(0, k).forEach(f => { const P = E.buildForm(divId, f); P.ids.slice(0, P.discrete).forEach(id => prior.add(id)); });
   const grp = {}; ARE.QSIB.forEach((g, i) => g.forEach(id => { grp[id] = i; }));
   const disc = F.ids.slice(0, F.discrete), rest = F.ids.slice(F.discrete), used = new Set(F.ids), seen = new Set(disc.filter(id => grp[id] != null).map(id => grp[id])); // every original item's group is reserved, so a kept item cannot clash with a replacement
-  const drill = (q) => q.ai || String(q.id).startsWith("ai-") || q.type === "order" || q.type === "match";
+  const drill = (q) => !E.examEligible(q);
   const spare = E.questions.filter(q => q.div === divId && !q.case && !drill(q) && !used.has(q.id) && !prior.has(q.id)).sort((a, b) => hash(a.id + form) - hash(b.id + form));
   const secOf = {}; (ARE.DIV[divId].sections || []).forEach((sec, i) => sec.obj.forEach(([c]) => { secOf[divId + "-" + c] = i; }));
   let kept = 0; const out = disc.map(id => { if (!prior.has(id) || /^g-/.test(id)) return id; const o = (E.QMAP[id] || {}).obj;

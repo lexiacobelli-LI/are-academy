@@ -204,11 +204,20 @@ E.REINFORCE_TARGET = 12;
 function seeded(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function sshuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 E.FORMS = { A: 1101, B: 2202, C: 3303 };
+/* Exam eligibility (assessment validation, 2026-12-10). NCARB's ARE 5.0 uses three item types:
+   multiple choice, check-all-that-apply and hotspot (quantitative fill-in-the-blank retired
+   February 27, 2024; drag-and-place retired April 28, 2025). Timed forms use only those types,
+   never generated or AI items, and never quarantined items. Other items stay available for practice. */
+E.OFFICIAL_TYPES = new Set(["mc", "ms", "hot"]);
+ARE.QUARANTINE = ARE.QUARANTINE || {}; // id -> { reason, d }
+E.quarantined = (id) => !!ARE.QUARANTINE[id];
+E.generated = (q) => !!q && (q.ai || /^(g-|ai-)/.test(String(q.id)));
+E.examEligible = (q) => !!q && E.OFFICIAL_TYPES.has(q.type) && !E.generated(q) && !E.quarantined(q.id);
 E.buildForm = (divId, form) => {
   const d = ARE.DIV[divId];
   const seed = form === "R" ? (Date.now() % 1e9) : (E.FORMS[form] + d.n * 17);
   const r = seeded(seed);
-  const drill = (q) => q.ai || String(q.id).startsWith("ai-") || q.type === "order" || q.type === "match";
+  const drill = (q) => !E.examEligible(q);
   const cases = ARE.CASES.filter(c => c.divs.includes(divId));
   const caseList = form === "R" ? sshuffle(cases, r) : cases.filter((c, i) => i % 3 === ("ABC".indexOf(form) % 3) || cases.length <= 2);
   const caseIds = []; caseList.slice(0, 2).forEach(c => c.questions.filter(q => !drill(q)).forEach(q => caseIds.push(q.id)));
@@ -219,17 +228,7 @@ E.buildForm = (divId, form) => {
     const want = Math.round(target * sec.mid / msum);
     const keys = sec.obj.map(([c]) => divId + "-" + c);
     const bank = sshuffle(E.questions.filter(q => !q.case && !drill(q) && keys.includes(q.obj)).map(q => q.id), r);
-    let take = bank.slice(0, want);
-    if (take.length < want) {
-      const perObj = {};
-      const gens = Object.keys(ARE.GEN).filter(k => keys.includes(ARE.GEN[k].obj));
-      let i = 0;
-      while (take.length < want && gens.length && i < want * 3) {
-        const g = gens[i % gens.length]; const o = ARE.GEN[g].obj;
-        if ((perObj[o] || 0) < 4) { const id = "g-" + g + "-" + Math.floor(r() * 2147483646); E.ensureQ(id); take.push(id); perObj[o] = (perObj[o] || 0) + 1; }
-        i++;
-      }
-    }
+    let take = bank.slice(0, want); // no generated top-up: a shortage is reported, not filled
     ids = ids.concat(take);
   });
   // Match the real exam length exactly: trim rounding excess, or top up from unused real items in the division.
@@ -240,8 +239,13 @@ E.buildForm = (divId, form) => {
     ids = ids.concat(spare.slice(0, need - ids.length));
   }
   ids = sshuffle(ids, r);
-  return { ids: ids.concat(caseIds), discrete: ids.length, cases: caseList.slice(0, 2).map(c => c.id), real: d.items };
+  const shortage = Math.max(0, d.items - ids.length - caseIds.length);
+  return { ids: ids.concat(caseIds), discrete: ids.length, cases: caseList.slice(0, 2).map(c => c.id), real: d.items, shortage, seed, eligiblePool: E.questions.filter(q => q.div === divId && !q.case && E.examEligible(q)).length };
 };
+/* the least total pairwise overlap three forms must have, given the eligible pool in each section */
+E.forcedOverlap = (divId) => { const d = ARE.DIV[divId], F = E.buildForm(divId, "A"), msum = d.sections.reduce((a, x) => a + x.mid, 0);
+  return d.sections.reduce((t, sec) => { const keys = sec.obj.map(([c]) => divId + "-" + c), want = Math.round(F.discrete * sec.mid / msum);
+    const pool = E.questions.filter(q => !q.case && keys.includes(q.obj) && E.examEligible(q)).length; return t + Math.max(0, 3 * want - pool); }, 0); };
 E.dayKey = (t) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 E.startOfDay = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
 
@@ -252,7 +256,7 @@ function memo() {
   // evidence counts only independent answers: not assisted (hint, worked solution, tutor, retry),
   // and not the same question answered again within 24 hours of the previous try
   const byObj = {}, prevQ = {};
-  S.attempts.forEach(a => { const q = E.QMAP[a.q]; if (!q || q.ai || String(q.id).startsWith("ai-")) return; if (a.dup) return; if (E.keyRevised && E.keyRevised(a)) return; const p = prevQ[a.q]; prevQ[a.q] = a; if (a.as) return; if (p && a.t - p.t < ((ARE.R && ARE.R.CFG.repeatWindowH) || 24) * 3600000) return; (byObj[q.obj] = byObj[q.obj] || []).push(a); });
+  S.attempts.forEach(a => { const q = E.QMAP[a.q]; if (!q || q.ai || String(q.id).startsWith("ai-")) return; if (a.dup) return; if (E.keyRevised && E.keyRevised(a)) return; if (E.quarantined(a.q)) return; const p = prevQ[a.q]; prevQ[a.q] = a; if (a.as) return; if (p && a.t - p.t < ((ARE.R && ARE.R.CFG.repeatWindowH) || 24) * 3600000) return; (byObj[q.obj] = byObj[q.obj] || []).push(a); });
   const comp = {};
   Object.keys(ARE.OBJ).forEach(k => comp[k] = computeObj(k, byObj[k] || []));
   E._memo = { key, byObj, comp };

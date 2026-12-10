@@ -280,3 +280,10 @@ Verified the ARE 5.0 structure against NCARB's *ARE 5.0 Guidelines* (effective O
 Added tools/registry.cjs → CURRICULUM-REGISTRY.json (per-objective lessons, concepts, drawings, worked examples, tools, stand-alone/case/generated items, cognitive levels, verification status, deficiencies) and CURRICULUM-VERIFICATION.md (method, division reports, technical verification, assessment quality, functional quality, scorecard, risks, readiness: all divisions not ready).
 Corrective: PcM practice forms made separate (FORM_DISJOINT): overlap 0/1/0, section mix within one item of target (was 9/11/9).
 Tests: tests/browser-registry.cjs (new, in CI): official structure, 91 objectives, every question/lesson/case reference maps to an official objective or existing exhibit, every objective has a lesson and a concept, unique ids, PcM and PA form separation. All 17 browser suites and unit tests pass locally.
+
+## Assessment validation sprint, batch 1 (Claude, 2026-12-10)
+- Verified against NCARB's *ARE 5.0 Guidelines* (Oct 1, 2026) and NCARB's April 28, 2025 update: there are three item types, one point per item, no partial credit.
+- Timed forms had been including retired numeric-entry items and generated top-ups. Fixed with `E.examEligible`. The fix is tested in browser-assessment.cjs.
+- Added `ARE.QUARANTINE`, form metadata, the exam lock (`assess-guard.js`), interruption logging, `tools/qregistry.cjs` and QUESTION-REGISTRY.json.
+- Capacity and classification are in ASSESSMENT-VALIDATION.md. All divisions are not assessment-ready.
+

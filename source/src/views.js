@@ -689,7 +689,7 @@ function startSession(o) {
   o.qids = (o.qids || []).filter(id => E.ensureQ(id));
   if (!o.qids.length) { toast("No questions available for that selection yet."); return; }
   const s = { id: Date.now(), v2: true, title: o.title, mode: o.mode, why: o.why || null, qids: o.qids, i: 0, resp: {}, checked: {}, start: Date.now(), limit: o.limit || 0, div: o.div || null, caseId: o.caseId || null, lessonId: o.lessonId || null, back: o.back || "#exams", done: false, meta: {}, form: o.form || null, planStep: o.planStep, conf: {}, strike: {}, hl: {}, view: "item", maxSeen: 0, lockBefore: 0, breakUsed: false, onBreak: null, breakMin: o.breakMin || 0 };
-  if (o.correction) s.correction = o.correction;
+  if (o.correction) s.correction = o.correction; if (o.formMeta) s.formMeta = o.formMeta;
   if (ARE.UI) ARE.UI.resetTools();
   s.qids.forEach(id => {
     const q = E.QMAP[id];
@@ -711,7 +711,9 @@ function startQuiz({ div, obj, n = 10, adaptive = true, timed = false, title }) 
 function startForm(div, form) {
   const d = ARE.DIV[div], F = E.buildForm(div, form);
   const name = form === "R" ? "Randomized form" : "Form " + form;
-  startSession({ qids: F.ids, mode: "exam", div, form, title: `${d.code} practice exam · ${name}`, limit: Math.round(parseMin(d.time) / d.items * F.ids.length * 60000), breakMin: parseInt(d.brk) || 30 });
+  const meta = { div, form, seed: F.seed, items: F.ids.length, official: d.items, shortage: F.shortage || 0, pool: F.eligiblePool, at: Date.now(), rule: "MC, check-all-that-apply and hotspot only; no generated or quarantined items" };
+  startSession({ qids: F.ids, mode: "exam", div, form, formMeta: meta, title: `${d.code} practice exam · ${name}${meta.shortage ? ` · ${F.ids.length} of ${d.items} items` : ""}`, limit: Math.round(parseMin(d.time) / d.items * F.ids.length * 60000), breakMin: parseInt(d.brk) || 30 });
+  if (meta.shortage) toast(`This form has ${F.ids.length} of the ${d.items} items on the real exam: the bank has too few eligible items in some sections. Time is scaled to match.`);
 }
 function startExam(div) {
   return startForm(div, "R");
@@ -743,7 +745,7 @@ function vQuiz() {
 <div class="quiz ${c ? "case" : ""}">
 ${c ? (ARE.XV ? ARE.XV.render(c, s) : `<aside class="panel case-res stack" aria-label="Case resources"><span class="eyebrow">Case study</span><h3>${esc(c.title)}</h3><p class="muted" style="font-size:.9rem">${esc(c.brief)}</p><div class="tabs" role="tablist">${c.resources.map((r, i) => `<button role="tab" class="${(s.resTab || 0) === i ? "on" : ""}" data-act="restab" data-i="${i}">${esc(r.name)}</button>`).join("")}</div><div class="scroll">${c.resources[s.resTab || 0].html}</div></aside>`) : ""}
 <div class="stack" style="min-width:0">
-<div class="qcard"><div class="qmeta"><span class="chip code">${objLabel(q.obj)}</span><span class="chip">${esc(isDrill(q) ? typeLabel(q) + " · not an ARE item type" : (q.fmt || typeLabel(q)))}</span>${ARE.A ? `<span class="chip" title="Cognitive demand: what the question asks you to do">L${ARE.A.lv(q)} · ${["", "Recall", "Application", "Analysis & judgment"][ARE.A.lv(q)]}</span><span class="chip ghost-chip" title="Estimated difficulty, set by the author; not measured from candidate data">Est. difficulty ${"●".repeat(q.diff || 1)}${"○".repeat(3 - (q.diff || 1))}</span>` : `<span class="chip">${["", "Foundational", "Applied", "Analytical"][q.diff || 1]}</span>`}
+<div class="qcard"><div class="qmeta"><span class="chip code">${objLabel(q.obj)}</span><span class="chip">${esc(isDrill(q) || q.type === "calc" ? typeLabel(q) + " · not a current ARE item type" : (q.fmt || typeLabel(q)))}</span>${ARE.A ? `<span class="chip" title="Cognitive demand: what the question asks you to do">L${ARE.A.lv(q)} · ${["", "Recall", "Application", "Analysis & judgment"][ARE.A.lv(q)]}</span><span class="chip ghost-chip" title="Estimated difficulty, set by the author; not measured from candidate data">Est. difficulty ${"●".repeat(q.diff || 1)}${"○".repeat(3 - (q.diff || 1))}</span>` : `<span class="chip">${["", "Foundational", "Applied", "Analytical"][q.diff || 1]}</span>`}
 ${s.why && s.why[id] ? `<span class="chip why-chip" title="Why this question is in your session">↳ ${esc(s.why[id])}</span>` : ""}<button class="btn small ghost" data-act="flag" style="margin-left:auto" aria-pressed="${!!E.S.flags[id]}">${E.S.flags[id] ? "⚑ Flagged" : "⚐ Flag"}</button></div>
 <div class="qstem">${q.q}</div>${c && q.ex && q.ex.length ? `<div class="ex-uses"><span class="muted">Exhibits:</span>${q.ex.map(id => { const j = c.resources.findIndex(r => r.id === id); return j < 0 ? "" : `<button data-act="xvopen" data-i="${j}" title="${esc(c.resources[j].name)}">${esc(id)}</button>`; }).join("")}</div>` : ""}
 <div id="qbody">${renderInput(q, s, checked)}</div>
@@ -807,7 +809,7 @@ function applyHighlights() {
     let n; while ((n = walker.nextNode())) { const i = n.nodeValue.indexOf(phrase); if (i >= 0 && !(n.parentNode && n.parentNode.tagName === "MARK")) { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + phrase.length); const m = document.createElement("mark"); r.surroundContents(m); break; } }
   });
 }
-function typeLabel(q) { return { mc: "Multiple choice", ms: "Check all that apply", calc: "Calculation", order: "Sequencing drill", match: "Matching drill", hot: "Hotspot" }[q.type]; }
+function typeLabel(q) { return { mc: "Multiple choice", ms: "Check all that apply", calc: "Numeric entry (practice format)", order: "Sequencing drill", match: "Matching drill", hot: "Hotspot" }[q.type]; }
 const isDrill = (q) => q.type === "order" || q.type === "match";
 function calcChoices(q) {
   const dec = (String(q.ans).split(".")[1] || "").length;
@@ -934,7 +936,7 @@ function finishSession() {
     byObj[q.obj] = byObj[q.obj] || [0, 0]; byObj[q.obj][0]++; if (ok) byObj[q.obj][1]++;
   });
   s.done = true; s.end = Date.now(); s.correct = correct; s.byObj = byObj;
-  E.S.results.push({ t: s.end, title: s.title, mode: s.caseId && s.mode === "case" ? "case" : s.mode, n: s.qids.length, correct, div: s.div, dur: s.end - s.start, form: s.form || null, un: s.qids.filter(id => !E.answered(E.QMAP[id], s.resp[id])).length, fl: s.qids.filter(id => E.S.flags[id]).length });
+  E.S.results.push({ t: s.end, title: s.title, mode: s.caseId && s.mode === "case" ? "case" : s.mode, n: s.qids.length, correct, div: s.div, dur: s.end - s.start, form: s.form || null, meta: s.formMeta || null, integ: s.integ || null, un: s.qids.filter(id => !E.answered(E.QMAP[id], s.resp[id])).length, fl: s.qids.filter(id => E.S.flags[id]).length });
   if (ARE.UI) ARE.UI.hideTools();
   if (E.S.results.length > 300) E.S.results = E.S.results.slice(-300);
   if (s.mode === "check" && s.lessonId) {

@@ -29,7 +29,9 @@ const OFFICIAL = { pcm: [65, '2 h 40 min', 4, 12, [23, 32, 25, 20], 6], pjm: [75
     assert.deepEqual(r.noLesson, [], 'every objective has at least one lesson');
     assert.deepEqual(r.noConcept, [], 'every objective has at least one concept (retention scheduling)');
     assert.deepEqual(r.dup, [], 'question ids are unique');
-    assert.ok(r.ovPcm.every(n => n <= 1) && r.ovPa.every(n => n <= 1), 'PcM and PA practice forms share at most one stand-alone item: ' + r.ovPcm + ' / ' + r.ovPa);
+    const forced = await page.evaluate(() => [ARE.E.forcedOverlap('pcm'), ARE.E.forcedOverlap('pa')]);
+    const sum = (a) => a.reduce((x, y) => x + y, 0);
+    assert.ok(sum(r.ovPcm) <= forced[0] + 3 && sum(r.ovPa) <= forced[1] + 3, 'PcM and PA form overlap stays within 3 of the minimum the eligible pool forces (' + forced + '): ' + r.ovPcm + ' / ' + r.ovPa);
     console.log('curriculum registry checks passed');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

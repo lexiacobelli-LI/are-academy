@@ -129,7 +129,10 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-pax="$
       return [[Q('q-pa-s15'), 2.5 * 43560 - 0.6 * 43560], [Q('q-pa-s19'), 5 * 2 / 200 * 100], [Q('q-pa-s20'), Math.round(40 / Math.tan((90 - 42 - 23.44) * r))], [Q('q-pa-s22'), 68 - 3 * Math.log2(200 / 50)], [Q('q-pa-s23'), 102 + 0.75], [Q('q-pa-s25'), Math.round(0.9 * 4 * 0.5 * 100) / 100]]; });
     s3.forEach(([k, v]) => assert.equal(k, v, 'section-3 item key recomputed'));
     assert.deepEqual(bk.clash, [0, 0, 0], 'no form holds two items from one sibling group');
-    assert.ok(bk.ov.every(n => n <= 1), 'PA forms share at most 1 stand-alone item pairwise (was 13–18 before the audit): ' + bk.ov);
+    // Since the assessment validation sprint, timed forms use only official item types (MC, check-all-that-apply,
+    // hotspot). PA then has 155 eligible stand-alone items for 3 x 61 slots, so some overlap is forced by the pool.
+    const forcedPa = await page.evaluate(() => ARE.E.forcedOverlap('pa'));
+    assert.ok(bk.ov.reduce((a, b) => a + b, 0) <= forcedPa + 3, 'PA form overlap stays within 3 of the minimum the eligible pool forces (' + forcedPa + '): ' + bk.ov);
     const mix = await page.evaluate(() => { const d = ARE.DIV.pa; return ['A', 'B', 'C'].map(f => { const F = ARE.E.buildForm('pa', f); return d.sections.map(sec => { const keys = sec.obj.map(([c]) => 'pa-' + c); return F.ids.slice(0, F.discrete).filter(id => keys.includes((ARE.E.QMAP[id] || {}).obj)).length; }); }); });
     const want = await page.evaluate(() => { const d = ARE.DIV.pa, F = ARE.E.buildForm('pa', 'A'), m = d.sections.reduce((a, x) => a + x.mid, 0); return d.sections.map(sec => Math.round(F.discrete * sec.mid / m)); });
     mix.forEach((row, i) => row.forEach((n, j) => assert.ok(Math.abs(n - want[j]) <= 3, `form ${'ABC'[i]} section ${j + 1}: ${n} items vs about ${want[j]}`)));
