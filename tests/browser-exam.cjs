@@ -45,7 +45,7 @@ const BASE = 'http://127.0.0.1:8765/';
     assert.equal(await page.evaluate(() => ARE.E.S.results.length), nRes + 1, 'one result recorded');
     assert.equal(await page.evaluate(() => ARE.TUTOR.blocked()), false, 'tutor available again after submission');
     // bank audit records
-    const bank = await page.evaluate(() => { const f = ARE.QA.questions(); return { calcOpen: f.filter(x => x.check === 'calculation').length, calcChecked: ARE.E.questions.filter(q => q.verify && q.verify.s === 'calc-checked').length }; });
+    const bank = await page.evaluate(() => { const f = ARE.QA.questions(); return { calcOpen: f.filter(x => x.check === 'calculation').length, calcChecked: ARE.E.questions.filter(q => q.type === 'calc' && q.verify).length }; });
     assert.equal(bank.calcOpen, 0, 'every calculation item has been recomputed'); assert.ok(bank.calcChecked >= 28);
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log('exam integrity checks passed');

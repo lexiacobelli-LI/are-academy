@@ -81,3 +81,17 @@ Limitations (documented, not solved):
 - Loaded sources are lost on reload by design; there is no persistent private library.
 - The Claude-in-Claude provider path cannot be exercised in CI; tests use a mock.
 Phase 6 status: major workflows tested end to end with a mocked provider; live-provider behaviour not tested in CI.
+
+## Stage 3 technical curriculum audit (started 2026-12-09)
+- Inventory: tools/inventory.cjs writes AUDIT-INVENTORY.md (by division and objective: lessons with words/diagram/example/tools/formulas/refs, concepts, questions by cognitive level, case questions, code/contract questions, verification class, gaps). Rerun after each batch.
+- Measured (this commit): 38 lessons; 929 validated stand-alone questions; 35 case questions; 81 concepts (the earlier "82" double-counted one shared concept); 6 cases; 26 lessons with a diagram; 38 with a worked example; 85 lesson formulas; 7 interactive tools; 200 glossary terms. Gaps across 91 objectives: lesson depth under 800 words 84; no level-3 question 30; no diagram 3; objectives whose code/contract questions are unverified 33. 139 questions name a model code or standard (QA.isCode; AIA-only questions are not yet counted by that check).
+- Verification classes now in use: automated checks only; calculation recomputed; coordinated fictional exhibit; technical review (AI); checked against issuer publication (new: ICC/AIA/NCARB publication that states or reproduces the provision, location recorded); primary-source verified (code or contract text itself; none yet).
+- Checked against issuer publications (bank.js ARE.VREG): 9 questions (q-ppd-01, -03, -10, -n01, -w11, -w12, -w13, -x09, -y09) against ICC's 2021 IBC Means of Egress training document and ICC's 2021 public comment agenda reproducing Table 1004.5. No discrepancies found.
+- Not checkable from the ICC egress document (values not shown there): Table 1017.2 travel distance, Table 1020.3 corridor width, §1011 riser/tread/headroom, §1014 handrail height, Table 1006.2.1 Group B one-exit limit, Table 1006.3.3 exits per story. A reasoned review found no errors in these items, but they remain "automated checks only" until a source is inspected.
+- Discrepancy register: none found so far. ARE.KEYREV remains empty.
+
+### Continuation point
+1. Continue issuer/primary checks on the remaining 130 code questions, grouped by provision (occupancy classification §303–§312, egress tables, stairs §1011, accessibility ICC A117.1/ADA, energy IECC, plumbing Table 2902.1), then AIA questions (A201/B101/A101 time limits and roles; identify them with a contract-document check added to QA).
+2. Add level-3 questions for the 30 objectives with none (listed as "no level-3 items" in AUDIT-INVENTORY.md).
+3. Stage 4 lesson expansion, starting with the objectives flagged "lesson depth" in the division with the most exam weight per gap (PPD/PDD first), using the PcM delivery lesson structure.
+4. Stage 6 cases: PjM case to the Fieldstone standard.
