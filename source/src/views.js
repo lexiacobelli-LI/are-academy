@@ -1054,7 +1054,7 @@ ${ARE.DIVISIONS.map(d => { const s = E.divStats(d.id); const objs = d.objectives
    ============================================================ */
 function vReference() {
   const t = UI.refTab;
-  const tabs = [["glossary", "Glossary"], ["abbr", "Abbreviations"], ["formulas", "Calculations"], ["handbook", "Handbook cross-reference"], ["toc", "Handbook contents"], ["aia", "AIA documents"], ["ibc", "IBC 2021"], ["sources", "Sources & access"]];
+  const tabs = [["glossary", "Glossary"], ["abbr", "Abbreviations"], ["formulas", "Calculations"], ["handbook", "Handbook cross-reference"], ["toc", "Handbook contents"], ["aia", "AIA documents"], ["ibc", "IBC 2021"], ["sources", "Sources & access"], ["mine", "My sources"]];
   let body = "";
   if (t === "glossary") {
     const cats = Array.from(new Set(E.glossary.map(g => g.cat))).sort();
@@ -1089,6 +1089,8 @@ ${ARE.HANDBOOK.toc.map(pt => `<details class="qrev"><summary><span style="flex:1
   } else if (t === "aia") {
     body = `<p class="muted" style="max-width:75ch">The AIA sample documents in your ARE Prep folder. Sections marked as verified were checked against your samples, and the lessons and questions cite them. Samples carry AIA's copyright notice; read them in Drive rather than copying them.</p>
 ${ARE.AIADOCS.map(d => `<div class="panel stack"><div class="row between"><span><span class="chip code">${esc(d.doc)}</span> <b>${esc(d.title)}</b></span><a class="btn small" href="${d.url}" target="_blank" rel="noopener">Open in Drive ↗</a></div><p class="muted" style="font-size:.9rem">${esc(d.use)}</p><div class="row" style="gap:6px"><span class="eyebrow">Objectives</span>${d.objs.map(k => `<a class="chip code" href="#div-${k.split("-")[0]}" title="${esc(ARE.OBJ[k].title)}">${objLabel(k)}</a>`).join("")}</div>${d.verified ? `<details><summary class="btn small" style="width:max-content">${d.verified.length} verified sections</summary><div class="list" style="margin-top:8px">${d.verified.map(([sec, txt]) => `<div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="mono" style="min-width:80px">${esc(sec)}</span><span>${esc(txt)}</span></div>`).join("")}</div></details>` : ""}</div>`).join("")}`;
+  } else if (t === "mine") {
+    body = ARE.R6 ? ARE.R6.view() : "";
   } else {
     body = `<div class="panel stack"><h3>Your ARE Prep folder (Google Drive)</h3><p style="font-size:.92rem">NCARB ARE 5.0 Guidelines (October 2026), the Handbook (15th ed.), six Wiley Handbook-to-ARE crosswalks and ${ARE.AIADOCS.length} AIA document samples. <a href="${ARE.DRIVE.folder}" target="_blank" rel="noopener">Open the folder ↗</a></p></div>
 <div class="scroll"><table class="tbl"><thead><tr><th>Source</th><th>Use for</th><th>Access</th><th>Where</th></tr></thead><tbody>${ARE.SOURCES.map(s => `<tr><td>${/International Building Code/.test(s.name) ? `<a href="${ARE.IBC.home}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>` : esc(s.name)}</td><td>${esc(s.use)}</td><td>${esc(s.access)}</td><td class="mono">${esc(s.where)}</td></tr>`).join("")}</tbody></table></div>

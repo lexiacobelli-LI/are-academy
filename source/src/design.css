@@ -849,3 +849,10 @@ mark.xv-hit{background:#ffe58a; color:inherit; padding:0 1px} mark.xv-hit.cur{ba
 .cx-st.cx-secure{background:var(--ok-soft); color:var(--ok)} .cx-st.cx-gap{background:var(--bad-soft); color:var(--bad)} .cx-st.cx-mixed{background:var(--warn-soft); color:var(--warn)}
 .cx-q{font-size:var(--t-xs)} .cx-a{display:flex; gap:4px}
 @media (max-width:600px){ .cx-c{grid-template-columns:minmax(0,1fr) auto} .cx-q{display:none} .cx-a{grid-column:1/-1} }
+/* ---------- Phase 6: my sources, tutor links ---------- */
+.r6-form{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; align-items:end}
+.r6-form label{display:grid; gap:4px; font-size:var(--t-sm); font-weight:600} .r6-form input:not([type=checkbox]){height:36px; font:inherit; font-weight:400}
+.r6-form .r6-auth{display:flex; gap:8px; align-items:center; font-weight:400; grid-column:1/-1}
+.r6-hits{display:grid; gap:10px; padding-left:1.2em} .r6-hits li p{margin:4px 0; font-size:var(--t-sm)} .r6-hits mark{background:#ffe58a; color:inherit}
+.tu-links{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px} .tu-links .chip{font-size:var(--t-xs); cursor:pointer}
+.tu-card{display:grid; gap:4px; padding:6px 0; border-top:1px solid var(--line)} .tu-card label{display:grid; gap:2px; font-size:var(--t-xs)} .tu-card input:not([type=checkbox]), .tu-card textarea{font:inherit; font-size:var(--t-sm)}
