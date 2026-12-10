@@ -934,3 +934,14 @@ body.exam-elsewhere #main{pointer-events:none; opacity:.45}
 .pa-ins li{margin-bottom:6px}
 .pa-mk circle, .pa-mk-l{stroke:var(--surface); stroke-width:2} .pa-mk.req circle, .pa-mk-l.req{fill:var(--good, #2e7d32)} .pa-mk.pref circle, .pa-mk-l.pref{fill:var(--good, #2e7d32); fill-opacity:.55} .pa-mk.no circle, .pa-mk-l.no{fill:var(--bad, #b3261e)} .pa-mk.no path{stroke:#fff; stroke-width:2}
 .pa-miss{fill:none; stroke-width:2; stroke-dasharray:6 4} .pa-miss.req{stroke:var(--bad, #b3261e)} .pa-miss.pref{stroke:var(--muted)}
+/* ---------- PPD tools ---------- */
+.ppx{display:grid; gap:10px} .ppx figure{margin:0}
+.pp-c{stroke:var(--line2); stroke-width:2; fill:var(--line2)} line.pp-c{fill:none} .pp-c.deck{stroke-width:3} .pp-c.beam{stroke-width:4} .pp-c.col{stroke-width:5} .pp-c.brace, .pp-c.wall{fill:none; stroke-width:2.5}
+.pp-c.on{stroke:var(--accent); fill:var(--accent)} line.pp-c.on, path.pp-c.on{fill:none} .pp-c.sel{stroke:var(--warn); fill:var(--warn)} line.pp-c.sel, path.pp-c.sel{fill:none; stroke-width:5}
+.pp-arrow{stroke:currentColor; stroke-width:1.6; fill:none}
+.pp-seq{display:flex; flex-wrap:wrap; gap:6px; padding-left:1.2em} .pp-seq li{margin-right:10px}
+.pp-role{padding:8px 10px; border-left:3px solid var(--accent)}
+.pp-grid{stroke:var(--line); stroke-width:1} .pp-trib{fill:var(--accent); fill-opacity:.25; stroke:var(--accent); stroke-width:1.5; stroke-dasharray:5 3}
+.pp-colmark{fill:var(--surface); stroke:currentColor} .pp-colmark.sel{fill:var(--warn)}
+.pp-mem{stroke:currentColor; stroke-width:3} .pp-mem.thin{stroke-width:1.6; fill:none}
+.pp-sel tr.fit th{font-weight:700} .pp-sel td, .pp-sel th{min-width:110px; vertical-align:top}

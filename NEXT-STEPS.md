@@ -2,6 +2,17 @@
 
 Updated 2026-12-10 by Claude. See QA-ROADMAP.md for evidence and AUDIT-FINDINGS.md for corrections.
 
+## Division status (checked 2026-12-10, start of the PPD sprint)
+- PcM: final PcM review not yet done (scheduled after CE).
+- PjM: NOT complete (see below).
+- PA: NOT complete (see PA-COMPLETION-REPORT.md: existing-building lessons, 5 drawing types, analysis items for 7 objectives, flashcards/prerequisites/tutor links).
+- CI green at 2b65da3; no ChatGPT commits since.
+
+## PPD completion sprint (started 2026-12-10)
+Baseline measured in the built app: 7 lessons (ppd-egress, -envelope, -siting, -systems, -integration, -heightarea, -access), 4 diagrams, 0 interactive tools, 153 stand-alone questions over 17 objectives (6–22 each), case-cedar with 2 exhibits and 6 questions; full forms need 85–97 stand-alone items each.
+Done (batch 1): load path explorer, tributary area calculator, structural system selector; lateral systems, diaphragm and span diagrams; ppd-systems sections with a worked example.
+Next: batch 2 environment and envelope (shading simulator, envelope calculator, ventilation/daylight/bridging diagrams); batch 3 MEP (mechanical comparison, HVAC, electrical, plumbing diagrams); batch 4 life safety (egress exercise, separation and travel-distance diagrams); batch 5 lighting, acoustics, life-cycle cost; case-cedar expansion; bank audit; journey test; report.
+
 ## PjM status (checked 2026-12-10, start of the PA sprint): NOT complete
 Done and tested: tools (CPM, earned value, budget/staffing, delivery comparison), 6 lesson expansions, 5 diagrams, Harbourview case with 12 exhibits and 12 questions. CI green at a147d40.
 Outstanding, in priority order: (a) item-by-item review of the 151 stand-alone PjM questions, with findings recorded; (b) level-3 items for the 5 objectives without one; (c) three non-overlapping forms (current forms share 24–34 items); (d) PjM 16-step journey test; (e) PjM completion report. PjM must not be reported complete until these are closed.

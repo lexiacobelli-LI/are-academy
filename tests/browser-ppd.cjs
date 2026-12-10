@@ -1,0 +1,60 @@
+// PPD division checks: structural, environmental, MEP, life-safety, lighting, acoustic and cost tools
+// against hand-computed values, lesson sections, accessibility and layouts. Later PPD batches extend this file.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+const BASE = 'http://127.0.0.1:8765/';
+const setv = (page, sel, v) => page.evaluate(([sel, v]) => { const el = document.querySelector(sel); el.value = String(v); el.dispatchEvent(new Event('change', { bubbles: true })); }, [sel, v]);
+const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-ppx="${k}"]`).innerText, k);
+const LESSONS = ['#lesson-ppd-systems'];
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.goto(BASE + '#dashboard');
+    await page.waitForFunction(() => window.ARE && ARE.E && ARE.E.lessons && ARE.PPD);
+    // ---------- tributary engine ----------
+    const tr = await page.evaluate(() => { const P = ARE.PPD, r = (v) => Math.round(v * 100) / 100; const a = P.trib(P.TDEF), e = P.trib({ ...P.TDEF, pos: 'edge' }), c = P.trib({ ...P.TDEF, pos: 'corner', bx: 24, by: 32 });
+      return [a.A, r(a.svc), r(a.svcT), r(a.fac), r(a.facT), r(a.w), r(a.R), r(a.M), r(a.wu), e.A, r(e.svcT), c.A]; });
+    assert.deepEqual(tr, [900, 117, 234, 158.4, 316.8, 1.3, 19.5, 146.25, 1.76, 450, 117, 192], 'tributary areas and loads');
+    // ---------- system selector ----------
+    const sel = await page.evaluate(() => { const r = ARE.PPD.selectSys(30, ['flex', 'thin']); const g = (id) => r.find(x => x.id === id);
+      return [r.filter(x => x.fits).map(x => x.id), Math.round(g('steel').depthIn), Math.round(g('pt').depthIn), g('steel').meets, g('pt').meets, ARE.PPD.selectSys(90, []).filter(x => x.fits).length]; });
+    assert.deepEqual(sel, [['mt', 'steel', 'owsj', 'pt', 'precast', 'masonry'], 15, 9, ['flex'], ['thin'], 0], 'selector rules');
+    // ---------- lesson UI ----------
+    await page.evaluate(() => { location.hash = '#lesson-ppd-systems'; }); await page.waitForTimeout(800);
+    assert.ok(await page.evaluate(() => ['pps-paths', 'pps-lat', 'pps-dia', 'pps-trib', 'pps-select', 'pps-spans'].every(id => document.getElementById(id))), 'structure sections render');
+    let t = await txt(page, 'lp'); assert.match(t, /Floor and roof deck\./);
+    await page.evaluate(() => document.querySelector('[data-pplp="mode"][data-v="l"]').click()); await page.waitForTimeout(100);
+    t = await txt(page, 'lp'); assert.match(t, /Exterior wall\./, 'lateral mode starts at the wall');
+    await page.evaluate(() => document.querySelector('[data-pplp="sel"][data-v="diaph"]').click()); await page.waitForTimeout(100);
+    t = await txt(page, 'lp'); assert.match(t, /deep horizontal beams/);
+    assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.dataset.v), 'diaph', 'focus kept');
+    assert.match(await page.evaluate(() => document.querySelector('[data-ppx="lp"] svg').getAttribute('aria-label')), /lateral load path/);
+    t = await txt(page, 'trib'); assert.match(t, /900 (sf|square feet)/); assert.match(t, /234\.0 kips/); assert.match(t, /316\.8 kips/); assert.match(t, /146\.3 kip-ft/);
+    await setv(page, '[data-ppt="pos"]', 'corner'); t = await txt(page, 'trib'); assert.match(t, /225 (sf|square feet)/);
+    await setv(page, '[data-ppt="floors"]', 4); t = await txt(page, 'trib'); assert.match(t, /4 floors/);
+    t = await txt(page, 'sel'); assert.match(t, /6 systems span 30 ft/); assert.match(t, /Steel frame with composite deck/);
+    await setv(page, '[data-pps="span"]', 120); t = await txt(page, 'sel'); assert.match(t, /No system here spans this economically/);
+    assert.match(await page.locator('#main').innerText(), /Factored per floor = 900 × \(1\.2 × 80 \+ 1\.6 × 50\) = 900 × 176 = 158\.4 kips/);
+    // ---------- accessibility and layouts ----------
+    for (const r of LESSONS) {
+      await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(500);
+      await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => null))));
+      await page.addScriptTag({ content: AXE });
+      const v = await page.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(x => x.id + ': ' + x.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' ; ')));
+      assert.deepEqual(v, [], 'axe on ' + r);
+    }
+    for (const [w, h] of [[820, 1180], [390, 844]]) {
+      await page.setViewportSize({ width: w, height: h });
+      for (const r of LESSONS) { await page.evaluate(x => { location.hash = x; }, r); await page.waitForTimeout(500);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 4), false, `no sideways page overflow at ${w}px on ${r}`);
+        const small = await page.evaluate(() => [...document.querySelectorAll('[data-ppx] svg')].map(s => Math.round(s.getBoundingClientRect().width)).filter(x => x < 280));
+        assert.deepEqual(small, [], `drawings at least 280 px wide at ${w}px on ${r}`); }
+    }
+    assert.deepEqual(errors, [], 'uncaught browser errors');
+    console.log('ppd division checks passed');
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exit(1); });
