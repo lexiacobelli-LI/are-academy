@@ -945,3 +945,6 @@ body.exam-elsewhere #main{pointer-events:none; opacity:.45}
 .pp-colmark{fill:var(--surface); stroke:currentColor} .pp-colmark.sel{fill:var(--warn)}
 .pp-mem{stroke:currentColor; stroke-width:3} .pp-mem.thin{stroke-width:1.6; fill:none}
 .pp-sel tr.fit th{font-weight:700} .pp-sel td, .pp-sel th{min-width:110px; vertical-align:top}
+.pp-shadow{fill:currentColor; fill-opacity:.35} .pp-ins{fill:var(--warn); fill-opacity:.25; stroke:currentColor; stroke-width:.6}
+.pp-heat{stroke:var(--bad, #b3261e); stroke-width:2.4; fill:none} .pp-heat.low{stroke-width:1; stroke-dasharray:3 3}
+.pp-dz1{fill:var(--accent); fill-opacity:.5} .pp-dz2{fill:var(--accent); fill-opacity:.2}

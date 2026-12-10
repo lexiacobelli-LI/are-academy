@@ -7,7 +7,7 @@ const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const BASE = 'http://127.0.0.1:8765/';
 const setv = (page, sel, v) => page.evaluate(([sel, v]) => { const el = document.querySelector(sel); el.value = String(v); el.dispatchEvent(new Event('change', { bubbles: true })); }, [sel, v]);
 const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-ppx="${k}"]`).innerText, k);
-const LESSONS = ['#lesson-ppd-systems'];
+const LESSONS = ['#lesson-ppd-systems', '#lesson-ppd-envelope', '#lesson-ppd-siting'];
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
@@ -39,6 +39,33 @@ const LESSONS = ['#lesson-ppd-systems'];
     t = await txt(page, 'sel'); assert.match(t, /6 systems span 30 ft/); assert.match(t, /Steel frame with composite deck/);
     await setv(page, '[data-pps="span"]', 120); t = await txt(page, 'sel'); assert.match(t, /No system here spans this economically/);
     assert.match(await page.locator('#main').innerText(), /Factored per floor = 900 × \(1\.2 × 80 \+ 1\.6 × 50\) = 900 × 176 = 158\.4 kips/);
+    // ---------- batch 2: solar geometry, shading, envelope, compactness ----------
+    const b2 = await page.evaluate(() => { const P = ARE.PPD, r2 = (v) => Math.round(v * 100) / 100;
+      const a = P.solar(42, 172, 12), b = P.solar(42, 355, 12), c = P.solar(42, 264, 14), sh = P.shade({ ...P.SHDEF, day: 'Sep 21', hour: 14, oh: 2 }), e = P.env(P.EDEF);
+      const am = P.solar(42, 172, 9), pm = P.solar(42, 172, 15);
+      return { jun: [r2(a.decl), r2(a.alt), r2(a.azS)], dec: r2(b.alt), sep: [r2(c.alt), r2(c.az)], sh: [r2(sh.g), r2(sh.prof), r2(sh.hSh), r2(sh.frac)], junFrac: P.shade(P.SHDEF).frac,
+        env: [r2(e.Rt), Math.round(e.Uw * 10000) / 10000, Math.round(e.Qwall), Math.round(e.Uavg * 10000) / 10000, Math.round(e.Qmix), Math.round(e.Qwin)], east: P.shade({ ...P.SHDEF, orient: 90, hour: 16 }).state, night: P.shade({ ...P.SHDEF, day: 'Dec 21', hour: 6 }).state,
+        sym: [r2(am.alt) === r2(pm.alt), r2(am.az + pm.az)], sv: [P.sv(100, 100, 13, 2).S, P.sv(200, 50, 13, 2).S, P.sv(200, 100, 13, 1).S] }; });
+    assert.deepEqual(b2.jun, [23.45, 71.45, 0], 'June noon at 42° N'); assert.equal(b2.dec, 24.55); assert.deepEqual(b2.sep, [39.88, 220.66], 'Sep 21, 2 pm');
+    assert.deepEqual(b2.sh, [40.66, 47.77, 2.2, 0.37], 'profile angle and overhang shading'); assert.ok(b2.junFrac >= 0.99, '2.01 ft overhang shades (to rounding) a 6 ft window at June noon: ' + b2.junFrac);
+    assert.deepEqual(b2.env, [18.02, 0.0555, 3885, 0.1533, 10731, 8400], 'envelope R, U and heat loss');
+    assert.equal(b2.east, 'behind', 'east window in afternoon is self-shaded'); assert.equal(b2.night, 'night');
+    assert.deepEqual(b2.sym, [true, 360], 'morning and afternoon positions mirror about south');
+    assert.deepEqual(b2.sv, [30400, 33000, 47800], 'envelope areas of the three massings');
+    await page.evaluate(() => { location.hash = '#lesson-ppd-envelope'; }); await page.waitForTimeout(800);
+    assert.ok(await page.evaluate(() => ['ppe-calc', 'ppe-bridge', 'ppe-shade'].every(id => document.getElementById(id))), 'envelope sections render');
+    t = await txt(page, 'env'); assert.match(t, /3,885 Btu\/h/); assert.match(t, /10,731 Btu\/h/);
+    await setv(page, '[data-ppe="wwr"]', 20); t = await txt(page, 'env'); assert.match(t, /0\.104/, 'U falls with less glazing');
+    t = await txt(page, 'shade'); assert.match(t, /100% of the window shaded/);
+    await setv(page, '[data-ppsh="day"]', 'Sep 21'); await setv(page, '[data-ppsh="hour"]', 14); await setv(page, '[data-ppsh="oh"]', 2);
+    t = await txt(page, 'shade'); assert.match(t, /37%/); assert.match(t, /Profile angle 47\.8°/);
+    await setv(page, '[data-ppsh="fin"]', 1); t = await txt(page, 'shade'); assert.match(t, /Each fin shades 0\.86 ft/);
+    assert.match(await page.locator('#main').innerText(), /p ≈ 47\.8°/);
+    await page.evaluate(() => { location.hash = '#lesson-ppd-siting'; }); await page.waitForTimeout(700);
+    assert.ok(await page.evaluate(() => ['ppsi-climate', 'ppsi-comp', 'ppsi-pass', 'ppsi-cross', 'ppsi-stack', 'ppsi-day'].every(id => document.getElementById(id))), 'climate sections render');
+    assert.match(await page.locator('#main').innerText(), /about 57% more/);
+    assert.equal(await page.evaluate(() => document.querySelectorAll('#main svg .term, #main svg span').length), 0, 'F-012: no glossary links inside drawings');
+    assert.ok(await page.evaluate(() => document.querySelector('#ppsi-day svg').getBBox().width > 300), 'daylight drawing renders');
     // ---------- accessibility and layouts ----------
     for (const r of LESSONS) {
       await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(500);

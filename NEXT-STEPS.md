@@ -11,7 +11,8 @@ Updated 2026-12-10 by Claude. See QA-ROADMAP.md for evidence and AUDIT-FINDINGS.
 ## PPD completion sprint (started 2026-12-10)
 Baseline measured in the built app: 7 lessons (ppd-egress, -envelope, -siting, -systems, -integration, -heightarea, -access), 4 diagrams, 0 interactive tools, 153 stand-alone questions over 17 objectives (6–22 each), case-cedar with 2 exhibits and 6 questions; full forms need 85–97 stand-alone items each.
 Done (batch 1): load path explorer, tributary area calculator, structural system selector; lateral systems, diaphragm and span diagrams; ppd-systems sections with a worked example.
-Next: batch 2 environment and envelope (shading simulator, envelope calculator, ventilation/daylight/bridging diagrams); batch 3 MEP (mechanical comparison, HVAC, electrical, plumbing diagrams); batch 4 life safety (egress exercise, separation and travel-distance diagrams); batch 5 lighting, acoustics, life-cycle cost; case-cedar expansion; bank audit; journey test; report.
+Done (batch 2): solar shading simulator, envelope calculator; thermal bridging, compactness, passive solar, cross and stack ventilation, daylight drawings; ppd-envelope and ppd-siting sections with 2 worked examples; F-012 fixed.
+Next: batch 3 MEP (mechanical comparison, HVAC, electrical, plumbing diagrams); batch 4 life safety (egress exercise, separation and travel-distance diagrams); batch 5 lighting, acoustics, life-cycle cost; case-cedar expansion; bank audit; journey test; report.
 
 ## PjM status (checked 2026-12-10, start of the PA sprint): NOT complete
 Done and tested: tools (CPM, earned value, budget/staffing, delivery comparison), 6 lesson expansions, 5 diagrams, Harbourview case with 12 exhibits and 12 questions. CI green at a147d40.

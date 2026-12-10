@@ -489,9 +489,9 @@ function richBody(l) {
   // number the h3 sections and mark glossary terms (first use only) for hover/tap definitions
   let n = 0; let html = String(l.body).replace(/<h3([^>]*)>/g, (m, at) => `<h3${at}><span class="hn">${String(++n).padStart(2, "0")}</span>`);
   const terms = E.glossary.filter(g => g.term.length > 3).sort((a, b) => b.term.length - a.term.length).slice(0, 400);
-  const used = new Set();
+  const used = new Set(); let inSvg = false; // never link terms inside drawings: an HTML span inside <svg> text breaks the drawing
   html = html.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, text) => {
-    if (tag) return tag; let t = text;
+    if (tag) { if (/^<svg\b/i.test(tag)) inSvg = true; else if (/^<\/svg>/i.test(tag)) inSvg = false; return tag; } if (inSvg) return text; let t = text;
     for (const g of terms) {
       if (used.has(g.term)) continue;
       const re = new RegExp("(^|[^A-Za-z-])(" + g.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![A-Za-z-])", "i");
