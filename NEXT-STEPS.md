@@ -2,6 +2,12 @@
 
 Updated 2026-12-10 by Claude. See QA-ROADMAP.md for evidence and AUDIT-FINDINGS.md for corrections.
 
+## Curriculum verification sprint (started 2026-12-10)
+Baseline and method in CURRICULUM-VERIFICATION.md; per-objective data in CURRICULUM-REGISTRY.json (regenerate with `BASE=… node tools/registry.cjs`).
+Verified: ARE 5.0 structure against NCARB's Guidelines (effective Oct 1, 2026). Fixed: case-study counts for PA, PPD, PDD, CE; PcM practice forms now separate (overlap 0/1/0, was 9/11/9).
+Measured: 30/91 objectives meet the minimum coverage rule; 869/1,012 questions without a recorded verification status; PjM/PPD/PDD/CE forms overlap 24–67 items per pair.
+Next, in priority order: (1) item-by-item review of unrecorded items, PDD and CE first; (2) analysis-level items for 51 objectives and items for 15 objectives under 8; (3) reviewed items to separate PjM/PPD/PDD/CE forms; (4) visuals for 28 objectives; (5) compare the 91 objective statements with the Guidelines.
+
 ## Six-division status (checked 2026-12-10, start of the final PcM sprint)
 | Division | Status | Built in the sprints | Main open items |
 |---|---|---|---|

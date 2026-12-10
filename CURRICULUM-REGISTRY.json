@@ -1,0 +1,3342 @@
+{
+ "generated": "2026-12-10T19:05:58.164Z",
+ "divisions": {
+  "pcm": {
+   "code": "PcM",
+   "name": "Practice Management",
+   "items": 65,
+   "scored": 59,
+   "pretest": 6,
+   "time": "2 h 40 min",
+   "cases": "Up to 6 case studies, up to 14 items",
+   "sections": [
+    {
+     "n": 1,
+     "name": "Business Operations",
+     "mid": 23,
+     "objectives": [
+      "pcm-1.1",
+      "pcm-1.2",
+      "pcm-1.3",
+      "pcm-1.4"
+     ]
+    },
+    {
+     "n": 2,
+     "name": "Finances, Risk & Development of Practice",
+     "mid": 32,
+     "objectives": [
+      "pcm-2.1",
+      "pcm-2.2",
+      "pcm-2.3"
+     ]
+    },
+    {
+     "n": 3,
+     "name": "Practice-Wide Delivery of Services",
+     "mid": 25,
+     "objectives": [
+      "pcm-3.1",
+      "pcm-3.2",
+      "pcm-3.3"
+     ]
+    },
+    {
+     "n": 4,
+     "name": "Practice Methodologies",
+     "mid": 20,
+     "objectives": [
+      "pcm-4.1",
+      "pcm-4.2"
+     ]
+    }
+   ],
+   "formsDiscrete": [
+    43,
+    43,
+    43
+   ]
+  },
+  "pjm": {
+   "code": "PjM",
+   "name": "Project Management",
+   "items": 75,
+   "scored": 68,
+   "pretest": 7,
+   "time": "3 h 00 min",
+   "cases": "Up to 7 case studies, up to 16 items",
+   "sections": [
+    {
+     "n": 1,
+     "name": "Resource Management",
+     "mid": 10,
+     "objectives": [
+      "pjm-1.1",
+      "pjm-1.2"
+     ]
+    },
+    {
+     "n": 2,
+     "name": "Project Work Planning",
+     "mid": 20,
+     "objectives": [
+      "pjm-2.1",
+      "pjm-2.2",
+      "pjm-2.3"
+     ]
+    },
+    {
+     "n": 3,
+     "name": "Contracts",
+     "mid": 28,
+     "objectives": [
+      "pjm-3.1",
+      "pjm-3.2",
+      "pjm-3.3",
+      "pjm-3.4"
+     ]
+    },
+    {
+     "n": 4,
+     "name": "Project Execution",
+     "mid": 20,
+     "objectives": [
+      "pjm-4.1",
+      "pjm-4.2",
+      "pjm-4.3",
+      "pjm-4.4"
+     ]
+    },
+    {
+     "n": 5,
+     "name": "Project Quality Control",
+     "mid": 22,
+     "objectives": [
+      "pjm-5.1",
+      "pjm-5.2",
+      "pjm-5.3",
+      "pjm-5.4"
+     ]
+    }
+   ],
+   "formsDiscrete": [
+    63,
+    70,
+    65
+   ]
+  },
+  "pa": {
+   "code": "PA",
+   "name": "Programming & Analysis",
+   "items": 75,
+   "scored": 68,
+   "pretest": 7,
+   "time": "3 h 00 min",
+   "cases": "Up to 7 case studies",
+   "sections": [
+    {
+     "n": 1,
+     "name": "Environmental & Contextual Conditions",
+     "mid": 17.5,
+     "objectives": [
+      "pa-1.1",
+      "pa-1.2",
+      "pa-1.3"
+     ]
+    },
+    {
+     "n": 2,
+     "name": "Codes & Regulations",
+     "mid": 19,
+     "objectives": [
+      "pa-2.1",
+      "pa-2.2",
+      "pa-2.3"
+     ]
+    },
+    {
+     "n": 3,
+     "name": "Site Analysis & Programming",
+     "mid": 24,
+     "objectives": [
+      "pa-3.1",
+      "pa-3.2",
+      "pa-3.3"
+     ]
+    },
+    {
+     "n": 4,
+     "name": "Building Analysis & Programming",
+     "mid": 40,
+     "objectives": [
+      "pa-4.1",
+      "pa-4.2",
+      "pa-4.3",
+      "pa-4.4",
+      "pa-4.5",
+      "pa-4.6",
+      "pa-4.7"
+     ]
+    }
+   ],
+   "formsDiscrete": [
+    54,
+    54,
+    54
+   ]
+  },
+  "ppd": {
+   "code": "PPD",
+   "name": "Project Planning & Design",
+   "items": 100,
+   "scored": 91,
+   "pretest": 9,
+   "time": "4 h 05 min",
+   "cases": "Up to 9 case studies",
+   "sections": [
+    {
+     "n": 1,
+     "name": "Environmental Conditions & Context",
+     "mid": 13,
+     "objectives": [
+      "ppd-1.1",
+      "ppd-1.2",
+      "ppd-1.3"
+     ]
+    },
+    {
+     "n": 2,
+     "name": "Codes & Regulations",
+     "mid": 19,
+     "objectives": [
+      "ppd-2.1",
+      "ppd-2.2",
+      "ppd-2.3"
+     ]
+    },
+    {
+     "n": 3,
+     "name": "Building Systems, Materials & Assemblies",
+     "mid": 22,
+     "objectives": [
+      "ppd-3.1",
+      "ppd-3.2",
+      "ppd-3.3",
+      "ppd-3.4"
+     ]
+    },
+    {
+     "n": 4,
+     "name": "Project Integration of Program & Systems",
+     "mid": 35,
+     "objectives": [
+      "ppd-4.1",
+      "ppd-4.2",
+      "ppd-4.3",
+      "ppd-4.4"
+     ]
+    },
+    {
+     "n": 5,
+     "name": "Project Costs & Budgeting",
+     "mid": 11,
+     "objectives": [
+      "ppd-5.1",
+      "ppd-5.2",
+      "ppd-5.3"
+     ]
+    }
+   ],
+   "formsDiscrete": [
+    85,
+    97,
+    94
+   ]
+  },
+  "pdd": {
+   "code": "PDD",
+   "name": "Project Development & Documentation",
+   "items": 100,
+   "scored": 91,
+   "pretest": 9,
+   "time": "4 h 05 min",
+   "cases": "Up to 9 case studies",
+   "sections": [
+    {
+     "n": 1,
+     "name": "Integration of Building Materials & Systems",
+     "mid": 34,
+     "objectives": [
+      "pdd-1.1",
+      "pdd-1.2",
+      "pdd-1.3",
+      "pdd-1.4",
+      "pdd-1.5",
+      "pdd-1.6"
+     ]
+    },
+    {
+     "n": 2,
+     "name": "Construction Documentation",
+     "mid": 35,
+     "objectives": [
+      "pdd-2.1",
+      "pdd-2.2",
+      "pdd-2.3",
+      "pdd-2.4",
+      "pdd-2.5"
+     ]
+    },
+    {
+     "n": 3,
+     "name": "Project Manual & Specifications",
+     "mid": 15,
+     "objectives": [
+      "pdd-3.1",
+      "pdd-3.2",
+      "pdd-3.3"
+     ]
+    },
+    {
+     "n": 4,
+     "name": "Codes & Regulations",
+     "mid": 11,
+     "objectives": [
+      "pdd-4.1",
+      "pdd-4.2"
+     ]
+    },
+    {
+     "n": 5,
+     "name": "Construction Cost Estimates",
+     "mid": 5,
+     "objectives": [
+      "pdd-5.1"
+     ]
+    }
+   ],
+   "formsDiscrete": [
+    97,
+    97,
+    97
+   ]
+  },
+  "ce": {
+   "code": "CE",
+   "name": "Construction & Evaluation",
+   "items": 75,
+   "scored": 68,
+   "pretest": 7,
+   "time": "3 h 00 min",
+   "cases": "Up to 7 case studies",
+   "sections": [
+    {
+     "n": 1,
+     "name": "Preconstruction Activities",
+     "mid": 20,
+     "objectives": [
+      "ce-1.1",
+      "ce-1.2",
+      "ce-1.3"
+     ]
+    },
+    {
+     "n": 2,
+     "name": "Construction Observation",
+     "mid": 35,
+     "objectives": [
+      "ce-2.1",
+      "ce-2.2",
+      "ce-2.3"
+     ]
+    },
+    {
+     "n": 3,
+     "name": "Administrative Procedures & Protocols",
+     "mid": 35,
+     "objectives": [
+      "ce-3.1",
+      "ce-3.2",
+      "ce-3.3",
+      "ce-3.4"
+     ]
+    },
+    {
+     "n": 4,
+     "name": "Project Closeout & Evaluation",
+     "mid": 10,
+     "objectives": [
+      "ce-4.1",
+      "ce-4.2"
+     ]
+    }
+   ],
+   "formsDiscrete": [
+    70,
+    70,
+    70
+   ]
+  }
+ },
+ "objectives": [
+  {
+   "id": "ce-1.1",
+   "division": "ce",
+   "section": 1,
+   "title": "Understand the architect's role and responsibilities in advising the client during the bidding process based on project delivery method",
+   "lessons": [
+    "ce-observation"
+   ],
+   "lessonWords": 439,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "bidding"
+   ],
+   "standalone": 8,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 7,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 8
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ce-1.2",
+   "division": "ce",
+   "section": 1,
+   "title": "Analyze criteria for selecting contractors",
+   "lessons": [
+    "ce-payment"
+   ],
+   "lessonWords": 691,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "bidding"
+   ],
+   "standalone": 9,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 9,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 9
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ce-1.3",
+   "division": "ce",
+   "section": 1,
+   "title": "Analyze aspects of the contract or design to adjust project costs",
+   "lessons": [
+    "ce-payment",
+    "ce-changes"
+   ],
+   "lessonWords": 1443,
+   "diagrams": 1,
+   "workedExamples": 1,
+   "tools": 1,
+   "concepts": [
+    "cost-adjustment",
+    "changes-in-work"
+   ],
+   "standalone": 11,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 10,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 11
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "ce-2.1",
+   "division": "ce",
+   "section": 2,
+   "title": "Evaluate the architect's role during construction activities",
+   "lessons": [
+    "ce-admin",
+    "ce-claims"
+   ],
+   "lessonWords": 1294,
+   "diagrams": 3,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "ca-role",
+    "claims-disputes"
+   ],
+   "standalone": 15,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 14,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 15
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ce-2.2",
+   "division": "ce",
+   "section": 2,
+   "title": "Evaluate construction conformance with contract documents, codes, regulations, and sustainability requirements",
+   "lessons": [
+    "ce-admin",
+    "ce-observation"
+   ],
+   "lessonWords": 1341,
+   "diagrams": 3,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "conformance"
+   ],
+   "standalone": 11,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 11,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 11
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ce-2.3",
+   "division": "ce",
+   "section": 2,
+   "title": "Determine construction progress",
+   "lessons": [
+    "ce-observation",
+    "ce-payapps"
+   ],
+   "lessonWords": 1269,
+   "diagrams": 1,
+   "workedExamples": 2,
+   "tools": 1,
+   "concepts": [
+    "progress"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 9,
+    "analysis": 0
+   },
+   "verification": {
+    "calc-checked": 1,
+    "unrecorded": 9
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ce-3.1",
+   "division": "ce",
+   "section": 3,
+   "title": "Determine appropriate additional information to supplement contract documents",
+   "lessons": [
+    "ce-admin",
+    "ce-changes"
+   ],
+   "lessonWords": 1654,
+   "diagrams": 4,
+   "workedExamples": 1,
+   "tools": 1,
+   "concepts": [
+    "rfi-asi",
+    "changes-in-work"
+   ],
+   "standalone": 12,
+   "generatedPractice": 0,
+   "caseQuestions": 2,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 12,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 14
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "ce-3.2",
+   "division": "ce",
+   "section": 3,
+   "title": "Evaluate submittals including shop drawings, samples, mock-ups, product data, and test results",
+   "lessons": [
+    "ce-admin"
+   ],
+   "lessonWords": 902,
+   "diagrams": 3,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "submittals"
+   ],
+   "standalone": 15,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 15,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 15
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ce-3.3",
+   "division": "ce",
+   "section": 3,
+   "title": "Evaluate the contractor's application for payment",
+   "lessons": [
+    "ce-payment",
+    "ce-changes",
+    "ce-payapps"
+   ],
+   "lessonWords": 2273,
+   "diagrams": 2,
+   "workedExamples": 3,
+   "tools": 2,
+   "concepts": [
+    "payment",
+    "changes-in-work"
+   ],
+   "standalone": 22,
+   "generatedPractice": 0,
+   "caseQuestions": 2,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 21,
+    "analysis": 3
+   },
+   "verification": {
+    "calc-checked": 1,
+    "unrecorded": 23
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "ce-3.4",
+   "division": "ce",
+   "section": 3,
+   "title": "Evaluate responses to non-conformance with contract documents",
+   "lessons": [
+    "ce-admin",
+    "ce-claims"
+   ],
+   "lessonWords": 1294,
+   "diagrams": 3,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "conformance",
+    "claims-disputes"
+   ],
+   "standalone": 15,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 15,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 16
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "ce-4.1",
+   "division": "ce",
+   "section": 4,
+   "title": "Apply procedural concepts to complete close-out activities",
+   "lessons": [
+    "ce-payment",
+    "ce-payapps"
+   ],
+   "lessonWords": 1521,
+   "diagrams": 1,
+   "workedExamples": 2,
+   "tools": 1,
+   "concepts": [
+    "closeout"
+   ],
+   "standalone": 14,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 13,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 14
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ce-4.2",
+   "division": "ce",
+   "section": 4,
+   "title": "Evaluate building design and performance",
+   "lessons": [
+    "ce-payment",
+    "ce-observation"
+   ],
+   "lessonWords": 1130,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "performance-eval"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 9,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 10
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pa-1.1",
+   "division": "pa",
+   "section": 1,
+   "title": "Evaluate site-specific environmental and socio-cultural opportunities",
+   "lessons": [
+    "pa-program"
+   ],
+   "lessonWords": 991,
+   "diagrams": 2,
+   "workedExamples": 2,
+   "tools": 2,
+   "concepts": [
+    "site-climate",
+    "site-ecology"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 10,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 9,
+    "internal": 2
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pa-1.2",
+   "division": "pa",
+   "section": 1,
+   "title": "Evaluate site-specific environmental constraints",
+   "lessons": [
+    "pa-program"
+   ],
+   "lessonWords": 991,
+   "diagrams": 2,
+   "workedExamples": 2,
+   "tools": 2,
+   "concepts": [
+    "site-climate",
+    "topography-drainage",
+    "soils-geotech"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 8,
+    "analysis": 1
+   },
+   "verification": {
+    "calc-checked": 1,
+    "unrecorded": 7,
+    "internal": 2
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pa-1.3",
+   "division": "pa",
+   "section": 1,
+   "title": "Determine optimal use of onsite resources by incorporating sustainability principles",
+   "lessons": [
+    "pa-site"
+   ],
+   "lessonWords": 1608,
+   "diagrams": 3,
+   "workedExamples": 4,
+   "tools": 2,
+   "concepts": [
+    "site-ecology"
+   ],
+   "standalone": 8,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 7,
+    "analysis": 1
+   },
+   "verification": {
+    "internal": 2,
+    "unrecorded": 7
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pa-2.1",
+   "division": "pa",
+   "section": 2,
+   "title": "Identify relevant code requirements for building and site types",
+   "lessons": [
+    "pa-zoning"
+   ],
+   "lessonWords": 1261,
+   "diagrams": 2,
+   "workedExamples": 2,
+   "tools": 1,
+   "concepts": [
+    "zoning-envelope",
+    "site-access"
+   ],
+   "standalone": 9,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 9,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 8,
+    "internal": 1
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pa-2.2",
+   "division": "pa",
+   "section": 2,
+   "title": "Identify relevant zoning and land use requirements",
+   "lessons": [
+    "pa-zoning"
+   ],
+   "lessonWords": 1261,
+   "diagrams": 2,
+   "workedExamples": 2,
+   "tools": 1,
+   "concepts": [
+    "zoning-envelope"
+   ],
+   "standalone": 14,
+   "generatedPractice": 0,
+   "caseQuestions": 4,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 12,
+    "analysis": 6
+   },
+   "verification": {
+    "calc-checked": 2,
+    "unrecorded": 8,
+    "internal": 8
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pa-2.3",
+   "division": "pa",
+   "section": 2,
+   "title": "Identify relevant local and site-specific requirements",
+   "lessons": [
+    "pa-zoning",
+    "pa-existing"
+   ],
+   "lessonWords": 1826,
+   "diagrams": 2,
+   "workedExamples": 2,
+   "tools": 1,
+   "concepts": [
+    "local-requirements"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 2,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 12,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 9,
+    "internal": 3
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pa-3.1",
+   "division": "pa",
+   "section": 3,
+   "title": "Evaluate relevant qualitative and quantitative attributes of a site as they relate to a program",
+   "lessons": [
+    "pa-zoning",
+    "pa-site"
+   ],
+   "lessonWords": 2869,
+   "diagrams": 5,
+   "workedExamples": 6,
+   "tools": 3,
+   "concepts": [
+    "site-climate",
+    "topography-drainage",
+    "site-access"
+   ],
+   "standalone": 15,
+   "generatedPractice": 0,
+   "caseQuestions": 2,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 17,
+    "analysis": 0
+   },
+   "verification": {
+    "calc-checked": 1,
+    "internal": 7,
+    "unrecorded": 6,
+    "issuer-pub": 3
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pa-3.2",
+   "division": "pa",
+   "section": 3,
+   "title": "Synthesize site reports with other documentation and analysis",
+   "lessons": [
+    "pa-program",
+    "pa-site"
+   ],
+   "lessonWords": 2599,
+   "diagrams": 5,
+   "workedExamples": 6,
+   "tools": 4,
+   "concepts": [
+    "soils-geotech",
+    "site-reports"
+   ],
+   "standalone": 13,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 9,
+    "analysis": 5
+   },
+   "verification": {
+    "unrecorded": 6,
+    "internal": 8
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pa-3.3",
+   "division": "pa",
+   "section": 3,
+   "title": "Analyze graphical representations regarding site analysis and site programming",
+   "lessons": [
+    "pa-site"
+   ],
+   "lessonWords": 1608,
+   "diagrams": 3,
+   "workedExamples": 4,
+   "tools": 2,
+   "concepts": [
+    "topography-drainage",
+    "site-access",
+    "site-reports"
+   ],
+   "standalone": 15,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 11,
+    "analysis": 3
+   },
+   "verification": {
+    "unrecorded": 8,
+    "internal": 7
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pa-4.1",
+   "division": "pa",
+   "section": 4,
+   "title": "Evaluate relevant qualitative and quantitative attributes of a new or existing building as they relate to the program",
+   "lessons": [
+    "pa-program",
+    "pa-building",
+    "pa-existing"
+   ],
+   "lessonWords": 1952,
+   "diagrams": 2,
+   "workedExamples": 2,
+   "tools": 2,
+   "concepts": [
+    "program-areas",
+    "existing-buildings"
+   ],
+   "standalone": 12,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 12,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 10,
+    "internal": 3
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pa-4.2",
+   "division": "pa",
+   "section": 4,
+   "title": "Evaluate documentation, reports, assessments, and analyses to inform the building program",
+   "lessons": [
+    "pa-building",
+    "pa-existing"
+   ],
+   "lessonWords": 961,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "soils-geotech",
+    "existing-buildings"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 10,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 9,
+    "internal": 1
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pa-4.3",
+   "division": "pa",
+   "section": 4,
+   "title": "Identify and prioritize components of the building program",
+   "lessons": [
+    "pa-program",
+    "pa-budget"
+   ],
+   "lessonWords": 1671,
+   "diagrams": 2,
+   "workedExamples": 4,
+   "tools": 3,
+   "concepts": [
+    "program-areas"
+   ],
+   "standalone": 12,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 12,
+    "analysis": 1
+   },
+   "verification": {
+    "calc-checked": 1,
+    "unrecorded": 8,
+    "internal": 4
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pa-4.4",
+   "division": "pa",
+   "section": 4,
+   "title": "Assess spatial and functional relationships for the building program",
+   "lessons": [
+    "pa-program",
+    "pa-building"
+   ],
+   "lessonWords": 1387,
+   "diagrams": 2,
+   "workedExamples": 2,
+   "tools": 2,
+   "concepts": [
+    "adjacency"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 10,
+    "analysis": 0
+   },
+   "verification": {
+    "internal": 2,
+    "unrecorded": 8
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pa-4.5",
+   "division": "pa",
+   "section": 4,
+   "title": "Review and assess the feasibility of the project budget and schedule to meet the project scope",
+   "lessons": [
+    "pa-building",
+    "pa-budget"
+   ],
+   "lessonWords": 1076,
+   "diagrams": 0,
+   "workedExamples": 2,
+   "tools": 1,
+   "concepts": [
+    "budget-feasibility"
+   ],
+   "standalone": 12,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 11,
+    "analysis": 2
+   },
+   "verification": {
+    "calc-checked": 1,
+    "internal": 4,
+    "unrecorded": 8
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pa-4.6",
+   "division": "pa",
+   "section": 4,
+   "title": "Identify alternatives for building and structural systems for given programmatic requirements, preliminary budget, and schedule",
+   "lessons": [
+    "pa-building"
+   ],
+   "lessonWords": 396,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "system-alternatives"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 10,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 10
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pa-4.7",
+   "division": "pa",
+   "section": 4,
+   "title": "Analyze graphical representations regarding building analysis and building programming",
+   "lessons": [
+    "pa-building"
+   ],
+   "lessonWords": 396,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "adjacency",
+    "site-reports"
+   ],
+   "standalone": 6,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 5,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 5,
+    "internal": 1
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "only 6 stand-alone items",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pcm-1.1",
+   "division": "pcm",
+   "section": 1,
+   "title": "Assess resources within the practice",
+   "lessons": [
+    "pcm-finance",
+    "pcm-firm"
+   ],
+   "lessonWords": 3621,
+   "diagrams": 2,
+   "workedExamples": 8,
+   "tools": 4,
+   "concepts": [
+    "utilization",
+    "staffing-capacity"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 2,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 11,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 9,
+    "internal": 3
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pcm-1.2",
+   "division": "pcm",
+   "section": 1,
+   "title": "Apply the regulations and requirements governing the work environment",
+   "lessons": [
+    "pcm-firm",
+    "pcm-ethics"
+   ],
+   "lessonWords": 2345,
+   "diagrams": 1,
+   "workedExamples": 4,
+   "tools": 1,
+   "concepts": [
+    "employment"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 9,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 9,
+    "internal": 1
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pcm-1.3",
+   "division": "pcm",
+   "section": 1,
+   "title": "Apply ethical standards to comply with accepted principles within a given situation",
+   "lessons": [
+    "pcm-risk",
+    "pcm-ethics"
+   ],
+   "lessonWords": 1919,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "ethics"
+   ],
+   "standalone": 12,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 11,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 12
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pcm-1.4",
+   "division": "pcm",
+   "section": 1,
+   "title": "Apply appropriate Standard of Care within a given situation",
+   "lessons": [
+    "pcm-risk",
+    "pcm-ethics"
+   ],
+   "lessonWords": 1919,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "standard-of-care"
+   ],
+   "standalone": 11,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 7,
+    "analysis": 4
+   },
+   "verification": {
+    "unrecorded": 10,
+    "internal": 1
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pcm-2.1",
+   "division": "pcm",
+   "section": 2,
+   "title": "Evaluate the financial well-being of the practice",
+   "lessons": [
+    "pcm-finance",
+    "pcm-fees"
+   ],
+   "lessonWords": 3034,
+   "diagrams": 2,
+   "workedExamples": 6,
+   "tools": 4,
+   "concepts": [
+    "break-even",
+    "utilization",
+    "firm-finance-stmt"
+   ],
+   "standalone": 22,
+   "generatedPractice": 0,
+   "caseQuestions": 5,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 22,
+    "analysis": 5
+   },
+   "verification": {
+    "calc-checked": 2,
+    "unrecorded": 20,
+    "internal": 5
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pcm-2.2",
+   "division": "pcm",
+   "section": 2,
+   "title": "Identify practice policies and methodologies for risk, legal exposures, and resolutions",
+   "lessons": [
+    "pcm-risk"
+   ],
+   "lessonWords": 1265,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "insurance-liability"
+   ],
+   "standalone": 20,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 19,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 20
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pcm-2.3",
+   "division": "pcm",
+   "section": 2,
+   "title": "Select and apply practice strategies for a given business situation and policy",
+   "lessons": [
+    "pcm-firm"
+   ],
+   "lessonWords": 1691,
+   "diagrams": 1,
+   "workedExamples": 4,
+   "tools": 1,
+   "concepts": [
+    "practice-strategy"
+   ],
+   "standalone": 14,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 12,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 13,
+    "internal": 1
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pcm-3.1",
+   "division": "pcm",
+   "section": 3,
+   "title": "Analyze and determine response for client services requests",
+   "lessons": [
+    "pcm-delivery",
+    "pcm-fees"
+   ],
+   "lessonWords": 3154,
+   "diagrams": 1,
+   "workedExamples": 2,
+   "tools": 8,
+   "concepts": [
+    "percentage-fee",
+    "unit-fee",
+    "billing-rate",
+    "break-even",
+    "client-services"
+   ],
+   "standalone": 14,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 15,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 11,
+    "internal": 4
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pcm-3.2",
+   "division": "pcm",
+   "section": 3,
+   "title": "Analyze applicability of contract types and delivery methods",
+   "lessons": [
+    "pcm-delivery",
+    "pcm-fees"
+   ],
+   "lessonWords": 3154,
+   "diagrams": 1,
+   "workedExamples": 2,
+   "tools": 8,
+   "concepts": [
+    "stipulated-sum",
+    "hourly-cap",
+    "percentage-fee",
+    "billing-rate",
+    "cm-types",
+    "gmp",
+    "design-build",
+    "ipd",
+    "delivery-choice"
+   ],
+   "standalone": 22,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 21,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 10,
+    "internal": 12
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pcm-3.3",
+   "division": "pcm",
+   "section": 3,
+   "title": "Understand potential project risks and how a practice can mitigate those risks",
+   "lessons": [
+    "pcm-delivery"
+   ],
+   "lessonWords": 2050,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 7,
+   "concepts": [
+    "stipulated-sum",
+    "hourly-cap",
+    "gmp",
+    "insurance-liability"
+   ],
+   "standalone": 15,
+   "generatedPractice": 0,
+   "caseQuestions": 2,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 10,
+    "analysis": 7
+   },
+   "verification": {
+    "unrecorded": 10,
+    "internal": 7
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pcm-4.1",
+   "division": "pcm",
+   "section": 4,
+   "title": "Identify and compare practice and business structures relevant to an architectural practice",
+   "lessons": [
+    "pcm-risk"
+   ],
+   "lessonWords": 1265,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "firm-structure"
+   ],
+   "standalone": 11,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 2,
+    "application": 8,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 10,
+    "internal": 1
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pcm-4.2",
+   "division": "pcm",
+   "section": 4,
+   "title": "Identify and compare processes, policies, and resources used in the design, coordination, and documentation of different project types",
+   "lessons": [
+    "pcm-firm"
+   ],
+   "lessonWords": 1691,
+   "diagrams": 1,
+   "workedExamples": 4,
+   "tools": 1,
+   "concepts": [
+    "practice-strategy"
+   ],
+   "standalone": 13,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 12,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 11,
+    "internal": 2
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pdd-1.1",
+   "division": "pdd",
+   "section": 1,
+   "title": "Analyze the integration of architectural systems and technologies to meet project goals",
+   "lessons": [
+    "pdd-sizing",
+    "pdd-roofing"
+   ],
+   "lessonWords": 1080,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 1,
+   "concepts": [
+    "control-layers",
+    "systems-coordination"
+   ],
+   "standalone": 9,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 9,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 9
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pdd-1.2",
+   "division": "pdd",
+   "section": 1,
+   "title": "Determine the size of mechanical, electrical, and plumbing systems and components to meet project goals",
+   "lessons": [
+    "pdd-sizing",
+    "pdd-mepsizing"
+   ],
+   "lessonWords": 943,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "mep-sizing"
+   ],
+   "standalone": 11,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 11,
+    "analysis": 1
+   },
+   "verification": {
+    "calc-checked": 2,
+    "unrecorded": 10
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pdd-1.3",
+   "division": "pdd",
+   "section": 1,
+   "title": "Determine the size of structural systems to meet project goals",
+   "lessons": [
+    "pdd-sizing"
+   ],
+   "lessonWords": 483,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "structural-sizing"
+   ],
+   "standalone": 11,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 9,
+    "analysis": 2
+   },
+   "verification": {
+    "calc-checked": 2,
+    "unrecorded": 9
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pdd-1.4",
+   "division": "pdd",
+   "section": 1,
+   "title": "Integrate specialty systems such as acoustics, lighting, fire suppression, conveying, security, and communications to meet project goals",
+   "lessons": [
+    "pdd-sizing",
+    "pdd-mepsizing"
+   ],
+   "lessonWords": 943,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "specialty-integration"
+   ],
+   "standalone": 9,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 9,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 9
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pdd-1.5",
+   "division": "pdd",
+   "section": 1,
+   "title": "Determine how to detail the integration of multiple building systems and technologies",
+   "lessons": [
+    "pdd-envelope",
+    "pdd-firerated",
+    "pdd-roofing"
+   ],
+   "lessonWords": 2003,
+   "diagrams": 1,
+   "workedExamples": 0,
+   "tools": 2,
+   "concepts": [
+    "control-layers",
+    "roofing-waterproofing",
+    "fire-rated-detailing"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 9,
+    "analysis": 2
+   },
+   "verification": {
+    "unrecorded": 11
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pdd-1.6",
+   "division": "pdd",
+   "section": 1,
+   "title": "Coordinate mechanical, electrical, plumbing, structural, and specialty systems and technologies",
+   "lessons": [
+    "pdd-sizing",
+    "pdd-mepsizing"
+   ],
+   "lessonWords": 943,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "mep-sizing",
+    "systems-coordination"
+   ],
+   "standalone": 9,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 8,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 9
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pdd-2.1",
+   "division": "pdd",
+   "section": 2,
+   "title": "Determine appropriate documentation of building design",
+   "lessons": [
+    "pdd-docs"
+   ],
+   "lessonWords": 513,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "drawing-set"
+   ],
+   "standalone": 9,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 8,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 9
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pdd-2.2",
+   "division": "pdd",
+   "section": 2,
+   "title": "Determine appropriate documentation of site features",
+   "lessons": [
+    "pdd-docs"
+   ],
+   "lessonWords": 513,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "drawing-set"
+   ],
+   "standalone": 7,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 6,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 6,
+    "calc-checked": 1
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "only 7 stand-alone items",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pdd-2.3",
+   "division": "pdd",
+   "section": 2,
+   "title": "Determine appropriate documentation of detailed building drawings within individual architectural systems",
+   "lessons": [
+    "pdd-envelope",
+    "pdd-firerated",
+    "pdd-roofing"
+   ],
+   "lessonWords": 2003,
+   "diagrams": 1,
+   "workedExamples": 0,
+   "tools": 2,
+   "concepts": [
+    "control-layers",
+    "roofing-waterproofing"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 10,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 11
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pdd-2.4",
+   "division": "pdd",
+   "section": 2,
+   "title": "Apply standards required to assemble a set of clear and coordinated construction documentation",
+   "lessons": [
+    "pdd-specs"
+   ],
+   "lessonWords": 729,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "drawing-set"
+   ],
+   "standalone": 7,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 6,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 7
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "only 7 stand-alone items",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pdd-2.5",
+   "division": "pdd",
+   "section": 2,
+   "title": "Determine impact of project changes on documentation requirements and methods to communicate those changes to owner and design team",
+   "lessons": [
+    "pdd-docs"
+   ],
+   "lessonWords": 513,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "change-documentation"
+   ],
+   "standalone": 8,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 8,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 8
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pdd-3.1",
+   "division": "pdd",
+   "section": 3,
+   "title": "Identify and prioritize components required to write, maintain, and refine project manual",
+   "lessons": [
+    "pdd-specs"
+   ],
+   "lessonWords": 729,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "project-manual"
+   ],
+   "standalone": 8,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 8,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 9
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pdd-3.2",
+   "division": "pdd",
+   "section": 3,
+   "title": "Identify and prioritize components required to write, maintain, and refine project specifications",
+   "lessons": [
+    "pdd-specs"
+   ],
+   "lessonWords": 729,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "project-manual"
+   ],
+   "standalone": 8,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 8,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 8
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pdd-3.3",
+   "division": "pdd",
+   "section": 3,
+   "title": "Coordinate specifications with construction documentation",
+   "lessons": [
+    "pdd-specs"
+   ],
+   "lessonWords": 729,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "project-manual"
+   ],
+   "standalone": 6,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 6,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 7
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "only 6 stand-alone items",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pdd-4.1",
+   "division": "pdd",
+   "section": 4,
+   "title": "Determine adherence to building regulatory requirements (IBC) at detail level",
+   "lessons": [
+    "pdd-envelope",
+    "pdd-firerated"
+   ],
+   "lessonWords": 1406,
+   "diagrams": 1,
+   "workedExamples": 0,
+   "tools": 1,
+   "concepts": [
+    "fire-rated-detailing",
+    "regulatory-detailing"
+   ],
+   "standalone": 13,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 12,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 13
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pdd-4.2",
+   "division": "pdd",
+   "section": 4,
+   "title": "Determine adherence with specialty regulatory requirements at the detail level",
+   "lessons": [
+    "pdd-docs"
+   ],
+   "lessonWords": 513,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "regulatory-detailing"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 10,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 10
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pdd-5.1",
+   "division": "pdd",
+   "section": 5,
+   "title": "Analyze construction cost estimates to confirm alignment with project design",
+   "lessons": [
+    "pdd-docs"
+   ],
+   "lessonWords": 513,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "cost-alignment"
+   ],
+   "standalone": 8,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 8,
+    "analysis": 0
+   },
+   "verification": {
+    "calc-checked": 1,
+    "unrecorded": 7
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pjm-1.1",
+   "division": "pjm",
+   "section": 1,
+   "title": "Determine criteria required to assemble team",
+   "lessons": [
+    "pjm-quality"
+   ],
+   "lessonWords": 873,
+   "diagrams": 1,
+   "workedExamples": 2,
+   "tools": 0,
+   "concepts": [
+    "team-communication"
+   ],
+   "standalone": 6,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 2,
+    "application": 4,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 6
+   },
+   "deficiencies": [
+    "only 6 stand-alone items",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pjm-1.2",
+   "division": "pjm",
+   "section": 1,
+   "title": "Assess criteria required to allocate and manage project resources",
+   "lessons": [
+    "pjm-delivery-docs"
+   ],
+   "lessonWords": 867,
+   "diagrams": 0,
+   "workedExamples": 2,
+   "tools": 1,
+   "concepts": [
+    "work-plan"
+   ],
+   "standalone": 6,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 6,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 5,
+    "calc-checked": 1
+   },
+   "deficiencies": [
+    "only 6 stand-alone items",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pjm-2.1",
+   "division": "pjm",
+   "section": 2,
+   "title": "Develop and maintain project work plan",
+   "lessons": [
+    "pjm-schedule"
+   ],
+   "lessonWords": 2054,
+   "diagrams": 0,
+   "workedExamples": 4,
+   "tools": 2,
+   "concepts": [
+    "work-plan",
+    "earned-value"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 2,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 11,
+    "analysis": 1
+   },
+   "verification": {
+    "calc-checked": 1,
+    "unrecorded": 9,
+    "internal": 2
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pjm-2.2",
+   "division": "pjm",
+   "section": 2,
+   "title": "Determine criteria required to develop and maintain project schedule",
+   "lessons": [
+    "pjm-schedule"
+   ],
+   "lessonWords": 2054,
+   "diagrams": 0,
+   "workedExamples": 4,
+   "tools": 2,
+   "concepts": [
+    "critical-path"
+   ],
+   "standalone": 12,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 10,
+    "analysis": 3
+   },
+   "verification": {
+    "calc-checked": 2,
+    "unrecorded": 10,
+    "internal": 1
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pjm-2.3",
+   "division": "pjm",
+   "section": 2,
+   "title": "Determine appropriate communication to project team – owner, contractor, consultants and internal staff",
+   "lessons": [
+    "pjm-quality"
+   ],
+   "lessonWords": 873,
+   "diagrams": 1,
+   "workedExamples": 2,
+   "tools": 0,
+   "concepts": [
+    "team-communication"
+   ],
+   "standalone": 9,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 8,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 9
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pjm-3.1",
+   "division": "pjm",
+   "section": 3,
+   "title": "Evaluate and verify adherence to owner/architect agreement",
+   "lessons": [
+    "pjm-contracts",
+    "pjm-changes",
+    "pjm-agreements"
+   ],
+   "lessonWords": 2506,
+   "diagrams": 2,
+   "workedExamples": 3,
+   "tools": 2,
+   "concepts": [
+    "scope-change",
+    "oa-agreement"
+   ],
+   "standalone": 14,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 13,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 14,
+    "internal": 1
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pjm-3.2",
+   "division": "pjm",
+   "section": 3,
+   "title": "Interpret key elements of, and verify adherence to architect/consultant agreement",
+   "lessons": [
+    "pjm-contracts",
+    "pjm-agreements"
+   ],
+   "lessonWords": 1421,
+   "diagrams": 1,
+   "workedExamples": 0,
+   "tools": 2,
+   "concepts": [
+    "consultant-agreement"
+   ],
+   "standalone": 9,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 8,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 9
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pjm-3.3",
+   "division": "pjm",
+   "section": 3,
+   "title": "Interpret key elements of the owner/contractor agreement",
+   "lessons": [
+    "pjm-contracts",
+    "pjm-agreements"
+   ],
+   "lessonWords": 1421,
+   "diagrams": 1,
+   "workedExamples": 0,
+   "tools": 2,
+   "concepts": [
+    "gmp",
+    "oc-agreement"
+   ],
+   "standalone": 13,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 12,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 13
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pjm-3.4",
+   "division": "pjm",
+   "section": 3,
+   "title": "Interpret key elements of the owner/architect agreement to integrate an owner's consultant's work into the project",
+   "lessons": [
+    "pjm-delivery-docs"
+   ],
+   "lessonWords": 867,
+   "diagrams": 0,
+   "workedExamples": 2,
+   "tools": 1,
+   "concepts": [
+    "oa-agreement"
+   ],
+   "standalone": 9,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 9,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 9,
+    "internal": 1
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pjm-4.1",
+   "division": "pjm",
+   "section": 4,
+   "title": "Monitor the project throughout its design and documentation for compliance with the construction budget",
+   "lessons": [
+    "pjm-schedule"
+   ],
+   "lessonWords": 2054,
+   "diagrams": 0,
+   "workedExamples": 4,
+   "tools": 2,
+   "concepts": [
+    "earned-value",
+    "cost-control"
+   ],
+   "standalone": 8,
+   "generatedPractice": 0,
+   "caseQuestions": 3,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 7,
+    "analysis": 3
+   },
+   "verification": {
+    "calc-checked": 1,
+    "unrecorded": 7,
+    "internal": 3
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pjm-4.2",
+   "division": "pjm",
+   "section": 4,
+   "title": "Evaluate and address changes in scope of work and scope creep",
+   "lessons": [
+    "pjm-contracts",
+    "pjm-changes"
+   ],
+   "lessonWords": 1904,
+   "diagrams": 2,
+   "workedExamples": 3,
+   "tools": 1,
+   "concepts": [
+    "scope-change"
+   ],
+   "standalone": 7,
+   "generatedPractice": 0,
+   "caseQuestions": 2,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 8,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 7,
+    "internal": 2
+   },
+   "deficiencies": [
+    "only 7 stand-alone items"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pjm-4.3",
+   "division": "pjm",
+   "section": 4,
+   "title": "Implement appropriate policies and procedures to document a project for a specified delivery method",
+   "lessons": [
+    "pjm-delivery-docs"
+   ],
+   "lessonWords": 867,
+   "diagrams": 0,
+   "workedExamples": 2,
+   "tools": 1,
+   "concepts": [
+    "delivery-docs"
+   ],
+   "standalone": 8,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 6,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 8
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pjm-4.4",
+   "division": "pjm",
+   "section": 4,
+   "title": "Identify and conform with the requirements set forth by authorities having jurisdiction in order to obtain approvals for the project",
+   "lessons": [
+    "pjm-delivery-docs",
+    "pjm-changes"
+   ],
+   "lessonWords": 1952,
+   "diagrams": 1,
+   "workedExamples": 5,
+   "tools": 1,
+   "concepts": [
+    "approvals"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 9,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 10
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pjm-5.1",
+   "division": "pjm",
+   "section": 5,
+   "title": "Apply procedures required for adherence to laws and regulations relating to the project",
+   "lessons": [
+    "pjm-delivery-docs"
+   ],
+   "lessonWords": 867,
+   "diagrams": 0,
+   "workedExamples": 2,
+   "tools": 1,
+   "concepts": [
+    "approvals"
+   ],
+   "standalone": 8,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 8,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 8
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pjm-5.2",
+   "division": "pjm",
+   "section": 5,
+   "title": "Identify processes, policies, and resources for quality control and risk reduction in the project",
+   "lessons": [
+    "pjm-quality"
+   ],
+   "lessonWords": 873,
+   "diagrams": 1,
+   "workedExamples": 2,
+   "tools": 0,
+   "concepts": [
+    "quality-control"
+   ],
+   "standalone": 8,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 9,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 8,
+    "internal": 1
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "pjm-5.3",
+   "division": "pjm",
+   "section": 5,
+   "title": "Implement quality control processes to ensure project coordination and constructability",
+   "lessons": [
+    "pjm-quality"
+   ],
+   "lessonWords": 873,
+   "diagrams": 1,
+   "workedExamples": 2,
+   "tools": 0,
+   "concepts": [
+    "quality-control"
+   ],
+   "standalone": 8,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 7,
+    "analysis": 2
+   },
+   "verification": {
+    "unrecorded": 8,
+    "internal": 1
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "pjm-5.4",
+   "division": "pjm",
+   "section": 5,
+   "title": "Implement quality control processes to maintain integrity of design objectives",
+   "lessons": [
+    "pjm-quality"
+   ],
+   "lessonWords": 873,
+   "diagrams": 1,
+   "workedExamples": 2,
+   "tools": 0,
+   "concepts": [
+    "quality-control"
+   ],
+   "standalone": 7,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 5,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 7
+   },
+   "deficiencies": [
+    "only 7 stand-alone items"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-1.1",
+   "division": "ppd",
+   "section": 1,
+   "title": "Determine location of building and site improvements based on site analysis",
+   "lessons": [
+    "ppd-siting"
+   ],
+   "lessonWords": 708,
+   "diagrams": 5,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "passive-strategies",
+    "site-planning"
+   ],
+   "standalone": 6,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 6,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 6
+   },
+   "deficiencies": [
+    "only 6 stand-alone items",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-1.2",
+   "division": "ppd",
+   "section": 1,
+   "title": "Determine sustainable principles to apply to design",
+   "lessons": [
+    "ppd-envelope",
+    "ppd-integration"
+   ],
+   "lessonWords": 1815,
+   "diagrams": 1,
+   "workedExamples": 4,
+   "tools": 2,
+   "concepts": [
+    "envelope-thermal",
+    "passive-strategies"
+   ],
+   "standalone": 7,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 7,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 7
+   },
+   "deficiencies": [
+    "only 7 stand-alone items",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-1.3",
+   "division": "ppd",
+   "section": 1,
+   "title": "Determine impact of neighborhood context on the project design",
+   "lessons": [
+    "ppd-siting"
+   ],
+   "lessonWords": 708,
+   "diagrams": 5,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "site-planning"
+   ],
+   "standalone": 7,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 6,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 7
+   },
+   "deficiencies": [
+    "only 7 stand-alone items",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-2.1",
+   "division": "ppd",
+   "section": 2,
+   "title": "Apply zoning and environmental regulations to site and building design",
+   "lessons": [
+    "ppd-siting"
+   ],
+   "lessonWords": 708,
+   "diagrams": 5,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "site-planning"
+   ],
+   "standalone": 7,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 7,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 7
+   },
+   "deficiencies": [
+    "only 7 stand-alone items",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-2.2",
+   "division": "ppd",
+   "section": 2,
+   "title": "Apply building codes to building design",
+   "lessons": [
+    "ppd-egress",
+    "ppd-heightarea",
+    "ppd-access"
+   ],
+   "lessonWords": 2027,
+   "diagrams": 0,
+   "workedExamples": 1,
+   "tools": 0,
+   "concepts": [
+    "occupant-load",
+    "egress",
+    "construction-type",
+    "accessibility-design"
+   ],
+   "standalone": 22,
+   "generatedPractice": 0,
+   "caseQuestions": 3,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 20,
+    "analysis": 5
+   },
+   "verification": {
+    "issuer-pub": 9,
+    "calc-checked": 1,
+    "unrecorded": 14,
+    "internal": 1
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-2.3",
+   "division": "ppd",
+   "section": 2,
+   "title": "Integrate multiple codes to a project design",
+   "lessons": [
+    "ppd-egress",
+    "ppd-integration",
+    "ppd-heightarea",
+    "ppd-access"
+   ],
+   "lessonWords": 2588,
+   "diagrams": 0,
+   "workedExamples": 1,
+   "tools": 0,
+   "concepts": [
+    "occupant-load",
+    "egress",
+    "construction-type",
+    "accessibility-design"
+   ],
+   "standalone": 13,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 2,
+    "application": 9,
+    "analysis": 3
+   },
+   "verification": {
+    "unrecorded": 14
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-3.1",
+   "division": "ppd",
+   "section": 3,
+   "title": "Determine mechanical, electrical, and plumbing systems",
+   "lessons": [
+    "ppd-systems"
+   ],
+   "lessonWords": 1253,
+   "diagrams": 3,
+   "workedExamples": 2,
+   "tools": 3,
+   "concepts": [
+    "mep-selection"
+   ],
+   "standalone": 8,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 8,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 9
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-3.2",
+   "division": "ppd",
+   "section": 3,
+   "title": "Determine structural systems",
+   "lessons": [
+    "ppd-envelope",
+    "ppd-systems"
+   ],
+   "lessonWords": 2507,
+   "diagrams": 4,
+   "workedExamples": 6,
+   "tools": 5,
+   "concepts": [
+    "structural-selection"
+   ],
+   "standalone": 8,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 7,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 7,
+    "calc-checked": 1
+   },
+   "deficiencies": [],
+   "sufficient": true
+  },
+  {
+   "id": "ppd-3.3",
+   "division": "ppd",
+   "section": 3,
+   "title": "Determine special systems such as acoustics, communications, lighting, security, conveying, and fire suppression",
+   "lessons": [
+    "ppd-systems"
+   ],
+   "lessonWords": 1253,
+   "diagrams": 3,
+   "workedExamples": 2,
+   "tools": 3,
+   "concepts": [
+    "special-systems"
+   ],
+   "standalone": 9,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 8,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 9
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-3.4",
+   "division": "ppd",
+   "section": 3,
+   "title": "Determine materials and assemblies to meet programmatic, budgetary, and regulatory requirements",
+   "lessons": [
+    "ppd-envelope",
+    "ppd-heightarea"
+   ],
+   "lessonWords": 1952,
+   "diagrams": 1,
+   "workedExamples": 4,
+   "tools": 2,
+   "concepts": [
+    "construction-type",
+    "envelope-thermal"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 10,
+    "analysis": 0
+   },
+   "verification": {
+    "calc-checked": 2,
+    "unrecorded": 8
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-4.1",
+   "division": "ppd",
+   "section": 4,
+   "title": "Determine building configuration",
+   "lessons": [
+    "ppd-siting"
+   ],
+   "lessonWords": 708,
+   "diagrams": 5,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "site-planning"
+   ],
+   "standalone": 10,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 10,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 10
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-4.2",
+   "division": "ppd",
+   "section": 4,
+   "title": "Integrate building systems in the project design",
+   "lessons": [
+    "ppd-systems"
+   ],
+   "lessonWords": 1253,
+   "diagrams": 3,
+   "workedExamples": 2,
+   "tools": 3,
+   "concepts": [
+    "structural-selection",
+    "mep-selection"
+   ],
+   "standalone": 8,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 8,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 8
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-4.3",
+   "division": "ppd",
+   "section": 4,
+   "title": "Integrate program requirements into a project design",
+   "lessons": [
+    "ppd-integration",
+    "ppd-access"
+   ],
+   "lessonWords": 1092,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "accessibility-design",
+    "program-integration"
+   ],
+   "standalone": 9,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 1,
+    "application": 8,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 9
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-4.4",
+   "division": "ppd",
+   "section": 4,
+   "title": "Integrate environmental and contextual conditions in the project design",
+   "lessons": [
+    "ppd-siting"
+   ],
+   "lessonWords": 708,
+   "diagrams": 5,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "passive-strategies"
+   ],
+   "standalone": 9,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 9,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 9
+   },
+   "deficiencies": [
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-5.1",
+   "division": "ppd",
+   "section": 5,
+   "title": "Evaluate design alternatives based on the program",
+   "lessons": [
+    "ppd-integration"
+   ],
+   "lessonWords": 561,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "program-integration",
+    "cost-evaluation"
+   ],
+   "standalone": 6,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 6,
+    "analysis": 0
+   },
+   "verification": {
+    "unrecorded": 6
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "only 6 stand-alone items",
+    "no analysis-level item"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-5.2",
+   "division": "ppd",
+   "section": 5,
+   "title": "Evaluate cost estimates based on the project design",
+   "lessons": [
+    "ppd-integration"
+   ],
+   "lessonWords": 561,
+   "diagrams": 0,
+   "workedExamples": 0,
+   "tools": 0,
+   "concepts": [
+    "cost-evaluation"
+   ],
+   "standalone": 7,
+   "generatedPractice": 0,
+   "caseQuestions": 1,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 7,
+    "analysis": 1
+   },
+   "verification": {
+    "unrecorded": 8
+   },
+   "deficiencies": [
+    "no diagram or interactive visual in mapped lessons",
+    "only 7 stand-alone items"
+   ],
+   "sufficient": false
+  },
+  {
+   "id": "ppd-5.3",
+   "division": "ppd",
+   "section": 5,
+   "title": "Evaluate the project design based on cost considerations",
+   "lessons": [
+    "ppd-envelope",
+    "ppd-integration"
+   ],
+   "lessonWords": 1815,
+   "diagrams": 1,
+   "workedExamples": 4,
+   "tools": 2,
+   "concepts": [
+    "envelope-thermal",
+    "cost-evaluation"
+   ],
+   "standalone": 7,
+   "generatedPractice": 0,
+   "caseQuestions": 0,
+   "cognitive": {
+    "knowledge": 0,
+    "application": 6,
+    "analysis": 1
+   },
+   "verification": {
+    "calc-checked": 1,
+    "unrecorded": 6
+   },
+   "deficiencies": [
+    "only 7 stand-alone items"
+   ],
+   "sufficient": false
+  }
+ ]
+}
