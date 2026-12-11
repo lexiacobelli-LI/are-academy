@@ -25,9 +25,9 @@ Edit this file in place. When you finish an item, mark it `[x]` with the commit 
 - [ ] Remaining items from ChatGPT's Assessment & Examination Validation brief (shared chat, 2026-12-10) not yet done:
   - audit of competency and readiness calculations, with uncalibrated assumptions written up (brief §18);
   - assessment analytics from real attempts only, with no psychometrics on small samples (§19);
-  - deterministic test profiles for six student types;
+  - [x] deterministic test profiles (ten, A–J, tests/browser-profiles.cjs);
   - more graphical and document-based items, and question families beyond PA's 31 grouped items;
-  - a post-exam remediation pathway linked to the report;
+  - [x] a post-exam remediation pathway linked to the report (journey.js);
   - break-lock behaviour (viewed items locked after a break) checked against the Guidelines.
 - [ ] Release gates in ASSESSMENT-VALIDATION.md §6. None are met; all six divisions are not assessment-ready.
 
@@ -54,3 +54,10 @@ Edit this file in place. When you finish an item, mark it `[x]` with the commit 
 
 ## 5. Release (needs Lexy)
 - [ ] Decide when `phases-1-6-qa` is reviewed and merged to `main`, and approve deployment.
+
+## 6. Student journey (LEARNING-EXPERIENCE-VALIDATION.md)
+- [ ] Guided six-division pathway (PcM opportunity → PjM scope and fee → PA site → PPD systems → PDD documents → CE administration), reusing existing cases.
+- [ ] Interactive tool or exercise for the 24 concepts without one.
+- [ ] Keyboard and screen-reader walkthrough; axe scans cover only the journey screens.
+- [ ] Real-user acceptance testing (all current profiles are fictional).
+

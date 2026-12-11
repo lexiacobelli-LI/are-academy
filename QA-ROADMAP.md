@@ -287,3 +287,16 @@ Tests: tests/browser-registry.cjs (new, in CI): official structure, 91 objective
 - Added `ARE.QUARANTINE`, form metadata, the exam lock (`assess-guard.js`), interruption logging, `tools/qregistry.cjs` and QUESTION-REGISTRY.json.
 - Capacity and classification are in ASSESSMENT-VALIDATION.md. All divisions are not assessment-ready.
 
+## Integrated student journey sprint, batch 1 (Claude, 2026-12-11)
+- Baseline: branch even with origin at cd2d6ca, CI green, no new ChatGPT commits.
+- Defects found by driving fictional profiles through the built app, all fixed in journey.js (details in LEARNING-EXPERIENCE-VALIDATION.md):
+  - the diagnostic skipped sections and had no report;
+  - a new student's plan was mostly empty;
+  - there was no first-run setup;
+  - a returning student was not offered review;
+  - no exam-preparation recommendations;
+  - no remediation after timed forms;
+  - concept pages did not link their tools;
+  - correction plan steps showed "undefined" as their icon.
+- New suites: browser-profiles (A–J) and browser-navigation (148 routes, 151 link targets, axe on journey screens). All suites pass locally except browser-pwa, which is CI only.
+

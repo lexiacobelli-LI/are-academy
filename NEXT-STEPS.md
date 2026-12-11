@@ -2,6 +2,23 @@
 
 Updated 2026-12-10 by Claude. See QA-ROADMAP.md for evidence and AUDIT-FINDINGS.md for corrections.
 
+## Integrated student journey sprint (started 2026-12-11)
+Report: LEARNING-EXPERIENCE-VALIDATION.md. Tests: tests/browser-profiles.cjs (10 fictional profiles), tests/browser-navigation.cjs.
+Done in batch 1 (source/src/journey.js):
+- diagnostic covers every section, with a report;
+- a new student's plan starts with a diagnostic, and every step states its outcome;
+- optional first-run setup;
+- spaced review recommended after time away;
+- case study and timed form recommended near the exam;
+- remediation plan after timed forms;
+- concept pages link their interactive tools.
+Verdict: not ready for user acceptance testing (unverified items; Phase 6 privacy items).
+Next:
+1. Guided six-division pathway reusing existing cases.
+2. Tools or exercises for the 24 concepts without one.
+3. Keyboard and screen-reader walkthrough.
+4. Items from OUTSTANDING.md §1–2.
+
 ## Assessment validation sprint (started 2026-12-10)
 Details in ASSESSMENT-VALIDATION.md; per-item and capacity data in QUESTION-REGISTRY.json (regenerate with `BASE=… node tools/qregistry.cjs`).
 Done in batch 1:
