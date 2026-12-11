@@ -61,3 +61,8 @@ Edit this file in place. When you finish an item, mark it `[x]` with the commit 
 - [ ] Keyboard and screen-reader walkthrough; axe scans cover only the journey screens.
 - [ ] Real-user acceptance testing (all current profiles are fictional).
 
+## 7. Release (RELEASE-READINESS.md)
+- [ ] Lexy: manual UAT (USER-ACCEPTANCE-TESTING.md).
+- [ ] Lexy: decide on P1-1 to P1-4. These need either verification and authoring work or an approved provisional release.
+- [ ] Lexy: approve or decline merge and deploy.
+

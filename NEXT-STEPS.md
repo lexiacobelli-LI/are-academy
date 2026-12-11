@@ -2,6 +2,14 @@
 
 Updated 2026-12-10 by Claude. See QA-ROADMAP.md for evidence and AUDIT-FINDINGS.md for corrections.
 
+## Final acceptance and release readiness sprint (2026-12-11)
+Report: RELEASE-READINESS.md. Manual guide: USER-ACCEPTANCE-TESTING.md (39 tests, for Lexy). New suite: tests/browser-release.cjs.
+Determination: conditionally ready for manual UAT; not ready for production. No P0; four P1 content blockers (unverified questions, unverified lesson text, coverage, thin PDD and CE cases) need verification work or Lexy's explicit approval to release as labelled provisional content.
+Waiting on Lexy:
+1. Run the UAT.
+2. Decide P1-1 to P1-4 and the tutor credential model.
+3. Approve the merge and deploy, or don't.
+
 ## Integrated student journey sprint (started 2026-12-11)
 Report: LEARNING-EXPERIENCE-VALIDATION.md. Tests: tests/browser-profiles.cjs (10 fictional profiles), tests/browser-navigation.cjs.
 Done in batch 1 (source/src/journey.js):

@@ -158,3 +158,15 @@ Every division's forms remain usable as labelled practice: official formats, ful
 3. New authored items for objectives under 8 (listed above).
 4. A real cognitive-level classification to replace the heuristic.
 5. PDD and CE case content.
+
+## Update 2026-12-11 (release sprint)
+- The least-overlap form rule now applies to all six divisions. Pairwise shared stand-alone items:
+  - PcM 0/1/4;
+  - PjM 3/31/28;
+  - PA 0/17/16;
+  - PPD 45/61/70;
+  - PDD 51/69/67;
+  - CE 15/31/30.
+- The Practice Exams page now shows these figures for each division.
+- After-answer feedback now labels items with no recorded verification. Regenerated registry: 909 eligible stand-alone items.
+

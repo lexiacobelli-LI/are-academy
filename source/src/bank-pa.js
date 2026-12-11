@@ -60,7 +60,7 @@ E.buildForm = (divId, form) => { const F = prevBuild(divId, form); const grp = {
 /* 3b. disjoint full-length forms for divisions that opt in: form B avoids form A's stand-alone items,
    form C avoids A's and B's, replacing within the same exam section so the section mix is kept.
    Case studies are not affected. Where a section has no unused item left, the shared item stays. */
-ARE.FORM_DISJOINT = ARE.FORM_DISJOINT || new Set(); ARE.FORM_DISJOINT.add("pa"); ARE.FORM_DISJOINT.add("pcm"); // pcm added in curriculum verification: pool 171 ≥ 3 × 43
+ARE.FORM_DISJOINT = ARE.FORM_DISJOINT || new Set(); ["pa", "pcm", "pjm", "ppd", "pdd", "ce"].forEach(d => ARE.FORM_DISJOINT.add(d)); // all divisions since 2026-12-11: least overlap the eligible pool allows // pcm added in curriculum verification: pool 171 ≥ 3 × 43
 const sibBuild = E.buildForm, ORDER = ["A", "B", "C"], memo = {};
 E.buildForm = (divId, form) => { const F = sibBuild(divId, form); const k = ORDER.indexOf(form);
   if (!ARE.FORM_DISJOINT.has(divId) || k <= 0) return F;

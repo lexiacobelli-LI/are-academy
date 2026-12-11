@@ -17,6 +17,8 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory source/pwa &
 node tests/browser-smoke.cjs; node tests/browser-phase1.cjs; node tests/browser-exam.cjs; node tests/browser-concepts.cjs
 node tests/browser-tutor.cjs; node tests/browser-ingest.cjs; node tests/browser-curriculum.cjs; node tests/browser-journey.cjs
 node tests/browser-data.cjs; PWA_BASE=http://localhost:8765/ node tests/browser-pwa.cjs
+# added since: pjm, pa, pa-journey, ppd, pdd, ce, pcm, registry, assessment, profiles, navigation, release
+# (the full, current list is in .github/workflows/qa.yml)
 ```
 All AI calls in tests are mocked; no paid requests are made.
 
@@ -38,3 +40,8 @@ A commit on `phases-1-6-qa` is a release candidate when: CI is green for that co
 | Performance regression | Roll back the Worker, then compare `tests/browser-data.cjs` timings between the two builds | None |
 
 Schema compatibility: the saved state has kept the same top-level shape (format 1 keys) since the last production release; new data lives in nested fields that older versions ignore when they sanitize the state. Backups use format 2; the production version (c173720) imports them because it reads `state` and ignores the extra fields. Reverting code does not undo the one data migration (option-order remap), which is marked per answer and is safe for both versions.
+
+## Release candidate (2026-12-11)
+- See RELEASE-READINESS.md for the determination, blockers, scorecard and rollback evidence, and USER-ACCEPTANCE-TESTING.md for the manual test guide.
+- Rollback compatibility is tested: production c173720 loads data saved by the candidate with identical competency levels. The only loss is the optional-setup flag, so the card shows once more.
+
