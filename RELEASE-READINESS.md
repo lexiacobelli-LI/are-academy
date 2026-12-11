@@ -171,7 +171,7 @@ Lexy's decision (12-11): no provisional release and no scope exclusion. All four
 | P1-1 Items unverified | 869 automated-only of 1,012 | **382** automated-only. Reviewed: 175 source, 62 calc, 381 internal, 12 issuer (counts from the built app; includes ChatGPT PPD batch 1) | All 157 CE, 158 PDD and 164 PjM items read and judged. 57 PjM keys checked against B101, A201, A101, C401 and the Architect’s Handbook 15e; 4 PjM explanations corrected. 101 CE keys checked against A201, B101 and A701 text; 17 PDD against the ADA Standards, A201, B101 and A701. 4 CE explanations corrected; 39 duplicate families registered; 0 quarantined (no wrong key found) | PPD and PA (ChatGPT lane), then PcM: 382 items | review-ce.js, review-pdd.js, tools/review/*_spec.py | Code items wait for IBC and others (SOURCE-REQUIREMENTS.md) | **Open** |
 | P1-2 Lessons unverified | Most lesson text internal only | Unchanged | Source register created | Expand and verify lessons, PDD and CE first | — | IBC, building-science texts | **Open** |
 | P1-3 Coverage | 30 of 91 objectives | 30 of 91 | — | Deficiency matrix; items for objectives under 8 | — | — | **Open** |
-| P1-4 PDD and CE cases | PDD 3 eligible items, CE 4 | Unchanged | — | Full document packages | — | — | **Open** |
+| P1-4 PDD and CE cases | PDD 3 eligible items, CE 4 | **PDD case-rec: 15 eligible items** (16 authored, cs-rec-4 retired), 12 exhibits; CE unchanged (4) | case-rec rebuilt as a coordinated 90% CD check: G-001 data, plan, section, wall W3, parapet and base details, schedules with sill detail, specs 07 54 23 / 08 51 13 / 07 21 00 / 07 27 00, structural framing, mechanical rev 2, ceiling memo, roof drainage and grading. 12 new items (mc, ms, hotspot), 10 of them multi-exhibit; 5 intentional discrepancies documented in the source file | CE case-firehall package | browser-pdd (structure, arithmetic recomputed, keyboard hotspot in a live case run); QUESTION-REGISTRY.json | New items are `internal` (9) and `calc-checked` (3); IBC not on hand, so door 104 names no rating; the items need independent review | **PDD part done; CE open** |
 
 ### P1 (block a production release unless you approve labelled provisional content)
 
@@ -180,7 +180,7 @@ Lexy's decision (12-11): no provisional release and no scope exclusion. All four
 | P1-1 | 869 of 1,012 questions have no review beyond automated checks; answer keys are provisional | Verify (PDD and CE first), or release with the new in-app label as an approved limitation |
 | P1-2 | Most lesson text is not checked against primary sources (codes, AIA documents) | Verify progressively, or release with the lesson review label |
 | P1-3 | Coverage: 61 of 91 objectives miss the coverage rule; PDD has five and PPD six objectives under 8 eligible items | Author content, or approve release with coverage gaps disclosed |
-| P1-4 | PDD (one case, 3 eligible items) and CE (4) case studies are too thin to prepare for the exam's case section | Author case content, or exclude PDD and CE case preparation from the claimed scope |
+| P1-4 | CE case study (4 eligible items) is too thin to prepare for the exam's case section. PDD case-rec now has 15 eligible items across 12 exhibits (12-11) | Author case content, or exclude PDD and CE case preparation from the claimed scope |
 
 Any of these options reduces scope or standards and needs your explicit approval. None has been applied silently.
 

@@ -4,6 +4,14 @@ Claude’s record of how each ChatGPT finding was processed. ChatGPT’s reports
 
 Classes: `source` = checked against an inspected document; `internal` = professional review with no source read; `calc-checked` = arithmetic recomputed; `issuer-pub` = compared with an issuer publication. A ChatGPT "OK" never becomes `source` unless a source was actually read.
 
+## Sync record
+| Date | Branch head at sync | REVIEW-CHATGPT-PPD.md | REVIEW-CHATGPT-PA.md | Action |
+|---|---|---|---|---|
+| 2026-12-11 (pm) | fb75ee6 | No change since 0d16531 (batch 1, processed) | Not yet created | None; Claude continued with P1-4 |
+
+## Items awaiting independent review (Claude-authored, not yet reviewed by ChatGPT)
+- **case-rec cs-rec-5…16** (12 items, case header PDD / PPD). Classes: 9 `internal`, 3 `calc-checked`. The five intentional discrepancies are listed at the top of source/src/lx-case-rec.js so a reviewer does not treat them as errors.
+
 ## PPD batch 1: q-ppd-x01…x34
 - **Review report commit:** 0d16531.
 - **Implementation commits:** 7ca8a73 (changes) and e96bc3d (never downgrade a stronger record).

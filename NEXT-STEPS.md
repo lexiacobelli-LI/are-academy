@@ -3,11 +3,11 @@
 Updated 2026-12-10 by Claude. See QA-ROADMAP.md for evidence and AUDIT-FINDINGS.md for corrections.
 
 ## CHECKPOINT: release-blocker program (resume here)
-Last batch: 2026-12-11. CE and PDD items reviewed item by item. Records are in source/src/review-ce.js and review-pdd.js; specs are in tools/review/.
+Last batch: 2026-12-11. CE, PDD and PjM items reviewed item by item; PDD case-rec expanded. Records are in source/src/review-ce.js and review-pdd.js; specs are in tools/review/.
 **Next tasks, in order:**
-1. ~~PjM item review~~ **Done 12-11** (review-pjm.js). Next for P1-1: **PcM** (Claude), using the Handbook (text at /home/claude/sources/ahpp/ahpp15.txt; re-download from Drive if the workspace was reset; PDF page = printed page + 20 around chapter 10) plus B101 and C401. PPD and PA are ChatGPT's lane: fold in REVIEW-CHATGPT-*.md when they arrive.
+1. ~~PjM item review~~ **Done 12-11** (review-pjm.js). Next for P1-1: **PcM** (Claude), using the Handbook (text at /home/claude/sources/ahpp/ahpp15.txt; re-download from Drive if the workspace was reset; PDF page = printed page + 20 around chapter 10) plus B101 and C401. PPD and PA are ChatGPT's lane: at each sync, process new rows in REVIEW-CHATGPT-*.md into REVIEW-INTEGRATION-LOG.md before other work.
 1a. **Contract relationship library** (new sprint §5): an original diagram of owner, architect, contractor, consultants, CM and design-builder under DBB, CMAR and DB, linked to B101, A101/A201, C401, A133 and A141 (text on hand); scenario questions; put it in the PjM delivery lesson.
-2. **PDD case expansion**, P1-4: grow case-rec, keeping its ids. Add a coordinated set of original exhibits (plan, building section, wall section W3, details 8/A-521 and others, door and window schedules, a Section 07 27 00 excerpt, a consultant memo) and at least 10 multi-exhibit items. Then CE case-firehall (contract information, RFI and submittal log, field report, test report, G702/G703-style application, change proposal, CO log, punch list, closeout).
+2. ~~PDD case expansion~~ **Done 12-11** (src/lx-case-rec.js: 12 exhibits, cs-rec-5..16, 15 eligible; tested in browser-pdd). **Next: CE case-firehall**, P1-4, same pattern (new file lx-case-fh.js, keep cs-fh ids) (contract information, RFI and submittal log, field report, test report, G702/G703-style application, change proposal, CO log, punch list, closeout).
 3. **Coverage**, P1-3: build the deficiency matrix and author items for objectives under 8 eligible items: pdd-2.2, 2.4, 3.1, 3.3, 5.1; ppd-1.1, 1.2, 1.3, 3.2, 5.1, 5.3; pjm-1.1, 1.2, 4.1, 4.2; pa-4.7.
 4. **Lessons**, P1-2: expand the PDD envelope and detailing lessons and the CE construction administration lessons, and record each lesson's review state.
 5. ~~Exam breaks~~ **Done 12-11**: split breaks per the NCARB Guidelines (Oct 2026). A break after the allotment is used keeps the clock running; viewed items lock after every break. Tested in browser-release.

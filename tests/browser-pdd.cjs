@@ -58,6 +58,33 @@ const txt = (page) => page.evaluate(() => document.querySelector('[data-pdx="vie
         const wd = await page.evaluate(() => Math.round(document.querySelector('[data-pdx] svg').getBoundingClientRect().width));
         assert.ok(wd >= 600, `detail drawn at least 600 px wide (scrolls sideways on phones) at ${w}px: ${wd}`); }
     }
+    // ---------- case-rec coordinated package (P1-4) ----------
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const cr = await page.evaluate(() => { const c = ARE.CASES.find(x => x.id === 'case-rec'), E = ARE.E, ids = new Set(c.resources.map(r => r.id));
+      const qs = c.questions.filter(q => q.id !== 'cs-rec-4');
+      return { ex: c.resources.length, uniqueEx: ids.size === c.resources.length, q: c.questions.length, elig: c.questions.filter(q => E.examEligible(E.QMAP[q.id] || q)).length,
+        multi: qs.filter(q => (q.ex || []).length > 1).length, refsOk: qs.every(q => (q.ex || []).every(e => ids.has(e))),
+        whyOk: qs.filter(q => q.type === 'mc' || q.type === 'ms').every(q => Array.isArray(q.why) && q.why.length === q.opts.length),
+        types: [...new Set(qs.map(q => q.type))].sort(), verified: qs.filter(q => +q.id.split('-').pop() > 4 && q.verify && q.verify.s).length,
+        hotKey: (c.questions.find(q => q.id === 'cs-rec-5') || {}).ans,
+        k7: (c.questions.find(q => q.id === 'cs-rec-7') || {}).opts[2], k9: (c.questions.find(q => q.id === 'cs-rec-9') || {}).opts[2] }; });
+    assert.ok(cr.ex >= 12 && cr.uniqueEx, 'case-rec has at least 12 uniquely numbered exhibits');
+    assert.ok(cr.q >= 16 && cr.elig >= 15, 'case-rec has at least 15 eligible items: ' + JSON.stringify(cr));
+    assert.ok(cr.multi >= 10, 'at least 10 multi-exhibit items'); assert.ok(cr.refsOk, 'every exhibit reference resolves');
+    assert.ok(cr.whyOk, 'every choice explained'); assert.deepEqual(cr.types, ['hot', 'mc', 'ms'], 'official item types only');
+    assert.equal(cr.verified, 12, 'every new item carries a verification record');
+    // arithmetic recomputed independently of the item text
+    assert.equal(Math.ceil((14 * 2 * (6 + 5) + 4 * 2 * (3 + 5)) * 1.10 - 1e-9), 410); assert.equal(cr.k7, '410 lf');
+    const ceil = 14 * 12 - (24 + 4 + 6); assert.equal(ceil, 134); assert.equal(`${Math.floor(ceil / 12)} ft ${ceil % 12} in`, cr.k9);
+    assert.equal(Math.round((100.00 - 99.20) / 18 * 1000) / 10, 4.4);
+    await page.evaluate(() => { location.hash = '#case-rec'; }); await page.waitForTimeout(600);
+    t = await page.locator('#main').innerText(); assert.match(t, /Exhibits \(12\)/); assert.match(t, /Construction documents, 90% check before issue/);
+    await page.click('[data-act="casestart"][data-id="case-rec"][data-timed="0"]'); await page.waitForTimeout(600);
+    for (let i = 0; i < 20; i++) { if (await page.evaluate(() => /parapet detail 4\/A-501/i.test(document.getElementById('main').innerText))) break;
+      const nx = await page.$('[data-act="next"]'); if (!nx) break; await nx.click(); await page.waitForTimeout(150); }
+    const hs = await page.$('#main .hs[data-hs="gap"]'); assert.ok(hs, 'hotspot item cs-rec-5 reachable in the case run');
+    await hs.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
+    assert.ok(await page.evaluate(() => { const g = document.querySelector('#main .hs[data-hs="gap"]'); return g.classList.contains('sel') || g.getAttribute('aria-pressed') === 'true' || g.classList.contains('on'); }), 'hotspot selectable by keyboard');
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log('pdd division checks passed');
   } finally { await browser.close(); }

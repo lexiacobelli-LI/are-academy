@@ -21,7 +21,7 @@ Edit this file in place. When you finish an item, mark it `[x]` with the commit 
 - [ ] Hand-convert strong numeric-entry items (57, retired QFIB format) to four-option MC with documented-error distractors. Never auto-generate distractors.
 - [ ] New items for objectives with fewer than 8 eligible: pjm-1.1, 1.2, 4.1, 4.2; pa-4.7; ppd-1.1, 1.2, 1.3, 3.2, 5.1, 5.3; pdd-2.2, 2.4, 3.1, 3.3, 5.1.
 - [ ] Analysis-level items for 51 objectives.
-- [ ] Case content: PDD has one case with 3 eligible items; CE case-firehall has 4; case-cedar has 3 eligible of 6.
+- [ ] Case content: CE case-firehall has 4 eligible items; case-cedar has 3 of 6. (PDD case-rec expanded 12-11: 12 exhibits, 15 eligible items.)
 - [ ] Remaining items from ChatGPT's Assessment & Examination Validation brief (shared chat, 2026-12-10) not yet done:
   - audit of competency and readiness calculations, with uncalibrated assumptions written up (brief §18);
   - assessment analytics from real attempts only, with no psychometrics on small samples (§19);
