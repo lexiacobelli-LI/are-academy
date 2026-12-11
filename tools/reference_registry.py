@@ -48,11 +48,41 @@ for it in reg_items:
 items = {}
 for f in glob.glob(os.path.join(ITEMS, '*-items.json')):
     for i in json.load(open(f)): items[i['id']] = i
+# case-package modules (lx-case-*.js) record verification with SRC/CALC/INT/REV helpers; read them from the source text
+STR = r'"((?:[^"\\]|\\.)*)"'
+for f in sorted(glob.glob(os.path.join(ROOT, 'source/src/lx-case-*.js'))):
+    t = open(f).read()
+    if 'verify:' not in t: continue
+    rev_note = re.search(r'const REV = \{[^}]*note: ' + STR, t)
+    blocks = re.split(r'(?=\{ id: "cs-[a-z]+-\d+")', t)
+    for b in blocks:
+        m = re.match(r'\{ id: "(cs-[a-z]+-\d+)"', b)
+        if not m or 'verify:' not in b: continue
+        k = m.group(1)
+        q = re.search(r'\bq: ' + STR, b); qt = q.group(1) if q else None
+        opts = re.search(r'opts: \[(.*?)\],\s*\n?\s*ans: (\[[\d, ]+\]|\d+)', b, re.S)
+        key = None
+        if opts:
+            o = re.findall(STR, opts.group(1)); a = json.loads(opts.group(2))
+            key = ' | '.join(o[i] for i in a) if isinstance(a, list) else o[a]
+        else:
+            h = re.search(r'ans: "([^"]+)"', b); key = 'hotspot: ' + h.group(1) if h else None
+        obj = re.search(r'obj: "([^"]+)"', b)
+        v = re.search(r'verify: (SRC|CALC|INT|REV)\b(?:\(' + STR + r'(?:, ' + STR + r')?\))?', b)
+        if not v: continue
+        kind, a1, a2 = v.group(1), v.group(2), v.group(3)
+        if kind == 'SRC': rec = {'s': 'source', 'src': 'AIA A201–2017', 'loc': 'A201 ' + a1, 'note': 'Key checked against the document text. ' + (a2 or '')}
+        elif kind == 'CALC': rec = {'s': 'calc-checked', 'src': None, 'loc': None, 'note': 'Arithmetic recomputed from the case exhibits: ' + (a1 or '')}
+        elif kind == 'INT': rec = {'s': 'internal', 'src': None, 'loc': None, 'note': a1}
+        else: rec = {'s': 'internal', 'src': None, 'loc': None, 'note': rev_note.group(1) if rev_note else None}
+        rec.update({'d': '2026-12-11', 'corrected': False, 'corrected_text': None})
+        recs[k] = rec; items.setdefault(k, {'obj': obj.group(1) if obj else None, 'q': qt, 'o': [], 'a': key})
 def key_text(i):
     if not i: return None
     a = i.get('a'); o = i.get('o') or []
     if isinstance(a, list): return ' | '.join(o[k] for k in a if k < len(o))
     if isinstance(a, int) and a < len(o): return o[a]
+    if isinstance(a, str): return a
     return str(a)
 reg = []
 for sid, title, issuer, ed, date, loc, divs, access, match in S:
@@ -67,7 +97,7 @@ for k, v in sorted(recs.items()):
                    'class': v['s'], 'source': v.get('src'), 'section': v.get('loc'), 'method': {'source': 'Key compared with the document text; section located by phrase match or reading', 'calc-checked': 'Arithmetic and method recomputed', 'internal': 'Item read and judged without a primary source'}.get(v['s'], v['s']),
                    'correction': 'Explanation corrected' if v['corrected'] else None, 'corrected_text': v['corrected_text'], 'limitations': v.get('note'), 'reviewed': v['d']})
 json.dump({'generated': 'by tools/reference_registry.py', 'note': 'Bibliographic metadata only. Licensed texts stay in the owner’s private folder.', 'sources': reg}, open(os.path.join(ROOT, 'REFERENCE-REGISTRY.json'), 'w'), indent=1, ensure_ascii=False)
-json.dump({'generated': 'by tools/reference_registry.py from source/src/review-*.js', 'claims': claims}, open(os.path.join(ROOT, 'CLAIM-VERIFICATION.json'), 'w'), indent=1, ensure_ascii=False)
+json.dump({'generated': 'by tools/reference_registry.py from source/src/review-*.js and the case packages lx-case-*.js', 'claims': claims}, open(os.path.join(ROOT, 'CLAIM-VERIFICATION.json'), 'w'), indent=1, ensure_ascii=False)
 from collections import Counter
 print('sources', len(reg), 'claims', len(claims), Counter(c['class'] for c in claims))
 for r in reg: print(f"{r['id']:28} {r['access'][:30]:30} {r['verification_use']}")

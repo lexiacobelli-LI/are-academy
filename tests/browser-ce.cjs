@@ -59,6 +59,44 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-cex="$
       for (const r of LESSONS) { await page.evaluate(x => { location.hash = x; }, r); await page.waitForTimeout(500);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 4), false, `no sideways page overflow at ${w}px on ${r}`); }
     }
+    // ---------- case-firehall construction-phase package (P1-4) ----------
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const fh = await page.evaluate(() => { const c = ARE.CASES.find(x => x.id === 'case-firehall'), E = ARE.E, ids = new Set(c.resources.map(r => r.id));
+      const nw = c.questions.filter(q => +q.id.split('-').pop() > 5), get = id => c.questions.find(q => q.id === id);
+      return { ex: c.resources.length, uniqueEx: ids.size === c.resources.length, elig: c.questions.filter(q => E.examEligible(E.QMAP[q.id] || q)).length,
+        multi: nw.filter(q => (q.ex || []).length > 1).length, refsOk: c.questions.every(q => (q.ex || []).every(e => ids.has(e))),
+        whyOk: nw.filter(q => q.type === 'mc' || q.type === 'ms').every(q => Array.isArray(q.why) && q.why.length === q.opts.length),
+        types: [...new Set(nw.map(q => q.type))].sort(), recorded: nw.filter(q => q.verify && q.verify.s).length, n: nw.length,
+        srcLoc: nw.filter(q => q.verify.s === 'source').every(q => /^A201 §/.test(q.verify.loc)),
+        k10: get('cs-fh-10').opts[get('cs-fh-10').ans], k14: get('cs-fh-14').opts[get('cs-fh-14').ans], k18: get('cs-fh-18').opts[get('cs-fh-18').ans], k19: get('cs-fh-19').opts[get('cs-fh-19').ans] }; });
+    assert.ok(fh.ex >= 11 && fh.uniqueEx, 'firehall has at least 11 uniquely numbered exhibits');
+    assert.ok(fh.elig >= 20, 'firehall has at least 20 eligible items: ' + fh.elig);
+    assert.ok(fh.multi >= 10, 'at least 10 new multi-exhibit items'); assert.ok(fh.refsOk, 'every exhibit reference resolves');
+    assert.ok(fh.whyOk, 'every choice explained'); assert.deepEqual(fh.types, ['hot', 'mc', 'ms'], 'official item types only');
+    assert.equal(fh.recorded, fh.n, 'every new item carries a verification record'); assert.ok(fh.srcLoc, 'source records name an A201 section');
+    // arithmetic recomputed independently of the item text
+    const money = v => '$' + Math.round(v).toLocaleString('en-US');
+    assert.equal(fh.k10, money((204000 - 0.40 * 240000) * 0.90));
+    assert.equal(fh.k14, money(16000 * 1.05 * 1.01));
+    assert.equal(fh.k18, money(0.10 * 4720000 - 1.5 * 24000));
+    assert.equal(fh.k19, 'May 14; ' + money(14 * 1200));
+    assert.ok((4120 + 3880 + 3410) / 3 < 4000 && (3880 + 3410 + 4050) / 3 < 4000 && 4000 - 3410 > 500, 'concrete acceptance fails both ways');
+    await page.evaluate(() => { location.hash = '#case-firehall'; }); await page.waitForTimeout(600);
+    assert.match(await page.locator('#main').innerText(), /Exhibits \(11\)/);
+    await page.click('[data-act="casestart"][data-id="case-firehall"][data-timed="0"]'); await page.waitForTimeout(600);
+    for (let i = 0; i < 25; i++) { if (await page.$('#main .hs[data-hs="roof"]')) break;
+      const nx = await page.$('[data-act="next"]'); if (!nx) break; await nx.click(); await page.waitForTimeout(150); }
+    const roof = await page.$('#main .hs[data-hs="roof"]'); assert.ok(roof, 'continuation-sheet hotspot reachable in the case run');
+    await roof.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
+    assert.ok(await page.evaluate(() => document.querySelector('#main .hs[data-hs="roof"]').classList.contains('sel')), 'hotspot row selectable by keyboard');
+    await page.addScriptTag({ content: require('node:fs').readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8') });
+    assert.deepEqual(await page.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(x => x.id)), [], 'axe on a case run with the exhibit viewer and resize handle');
+    // phones: the exhibit panel must not stick over the question and its buttons
+    await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('aside.case-res')).position), 'static', 'exhibit panel scrolls with the page on phones');
+    await page.evaluate(() => document.querySelector('[data-act="next"]').scrollIntoView({ block: 'center' })); await page.waitForTimeout(150);
+    assert.ok(await page.evaluate(() => { const n = document.querySelector('[data-act="next"]'), r = n.getBoundingClientRect(); return n.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }), 'Next button is not covered on phones');
+    await page.setViewportSize({ width: 1280, height: 900 });
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log('ce division checks passed');
   } finally { await browser.close(); }

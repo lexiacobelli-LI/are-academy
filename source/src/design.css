@@ -978,3 +978,10 @@ body.exam-elsewhere #main{pointer-events:none; opacity:.45}
 .pcx{display:grid; gap:10px} .pcx figure{margin:0}
 .pcm-rev{fill:var(--accent); fill-opacity:.75} .pcm-dl{fill:#6b8fa3} .pcm-ie{fill:#c9a16b} .pcm-be{stroke:var(--bad, #b3261e); stroke-dasharray:6 4; stroke-width:1.5}
 .pcm-pos{fill:var(--good, #2e7d32)} .pcm-neg{fill:var(--bad, #b3261e)} .pcm-negbar{fill:var(--bad, #b3261e); fill-opacity:.8} .pcm-shortrow td, .pcm-shortrow th{color:var(--bad, #b3261e); font-weight:700}
+/* Phones and tablets (2026-12-11): the exhibit panel scrolls with the page instead of sticking over the question,
+   and the exhibit list is a single scrollable row, so the exhibit itself stays in view. */
+@media (max-width:980px){
+  .case-res, .case-res.xv{position:static; max-height:none; overflow:visible}
+  .xv-tabs{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; padding-bottom:2px}
+  .xv-tabs button{flex:0 0 auto; max-width:16rem}
+}

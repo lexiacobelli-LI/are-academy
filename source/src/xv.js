@@ -51,13 +51,14 @@ XV.bind = (root) => {
   // resizable divider between exhibit and question (desktop)
   const quiz = box.closest(".quiz, .ex-split"); if (quiz && !quiz.querySelector(".xv-split") && window.innerWidth > 980) {
     const w = (E.S.ui && E.S.ui.xvW) || 46; quiz.style.setProperty("--xv-w", w + "%");
-    const hnd = document.createElement("div"); hnd.className = "xv-split"; hnd.setAttribute("role", "separator"); hnd.setAttribute("aria-orientation", "vertical"); hnd.setAttribute("aria-label", "Resize exhibit panel"); hnd.tabIndex = 0;
+    const hnd = document.createElement("div"); hnd.className = "xv-split"; hnd.setAttribute("role", "separator"); hnd.setAttribute("aria-orientation", "vertical"); hnd.setAttribute("aria-label", "Resize exhibit panel"); hnd.setAttribute("aria-valuemin", "25"); hnd.setAttribute("aria-valuemax", "70"); hnd.setAttribute("aria-valuenow", String(Math.round(w))); hnd.setAttribute("aria-valuetext", "Exhibit panel " + Math.round(w) + "% of width"); hnd.tabIndex = 0;
+    const setV = (v) => { hnd.setAttribute("aria-valuenow", String(Math.round(v))); hnd.setAttribute("aria-valuetext", "Exhibit panel " + Math.round(v) + "% of width"); };
     box.after(hnd);
     let d0 = null;
     hnd.addEventListener("pointerdown", (e) => { d0 = { x: e.clientX, w: box.getBoundingClientRect().width, W: quiz.getBoundingClientRect().width }; hnd.setPointerCapture(e.pointerId); });
-    hnd.addEventListener("pointermove", (e) => { if (!d0) return; const nw = Math.max(25, Math.min(70, (d0.w + e.clientX - d0.x) / d0.W * 100)); quiz.style.setProperty("--xv-w", nw + "%"); });
+    hnd.addEventListener("pointermove", (e) => { if (!d0) return; const nw = Math.max(25, Math.min(70, (d0.w + e.clientX - d0.x) / d0.W * 100)); quiz.style.setProperty("--xv-w", nw + "%"); setV(nw); });
     hnd.addEventListener("pointerup", () => { if (!d0) return; d0 = null; E.S.ui = E.S.ui || {}; E.S.ui.xvW = parseFloat(quiz.style.getPropertyValue("--xv-w")); E.save(); });
-    hnd.addEventListener("keydown", (e) => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; const cur = parseFloat(quiz.style.getPropertyValue("--xv-w")) || 46; const nw = Math.max(25, Math.min(70, cur + (e.key === "ArrowRight" ? 3 : -3))); quiz.style.setProperty("--xv-w", nw + "%"); E.S.ui = E.S.ui || {}; E.S.ui.xvW = nw; E.save(); });
+    hnd.addEventListener("keydown", (e) => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; const cur = parseFloat(quiz.style.getPropertyValue("--xv-w")) || 46; const nw = Math.max(25, Math.min(70, cur + (e.key === "ArrowRight" ? 3 : -3))); quiz.style.setProperty("--xv-w", nw + "%"); setV(nw); E.S.ui = E.S.ui || {}; E.S.ui.xvW = nw; E.save(); });
   }
 };
 /* search: highlight matches in text nodes of the current exhibit */
