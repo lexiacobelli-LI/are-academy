@@ -166,11 +166,11 @@ A.explainPlus = (q) => {
   if (q.principle) out.push(`<div class="fb-prin"><span class="eyebrow">Underlying principle</span><p>${q.principle}</p></div>`);
   if ((q.misc || []).length) out.push(`<div class="fb-misc"><span class="eyebrow">Common misconception${q.misc.length > 1 ? "s" : ""} this targets</span><ul>${q.misc.map(m => `<li>${m}</li>`).join("")}</ul></div>`);
   if ((q.obj2 || []).length) out.push(`<p class="muted" style="font-size:var(--t-sm);margin:0">Also relates to: ${q.obj2.filter(k => ARE.OBJ[k]).map(k => `<span class="chip code">${H.objLabel(k)}</span>`).join(" ")} <span class="muted">(evidence is recorded on the primary objective)</span></p>`);
-  if (q.verify) out.push(`<p class="muted" style="font-size:var(--t-xs);margin:0">Content status: ${esc(A.VS[q.verify.s] || q.verify.s)}${q.verify.d ? " · " + esc(q.verify.d) : ""}${q.verify.note ? " · " + esc(q.verify.note) : ""}</p>`);
+  if (q.verify) out.push(`<p class="muted" style="font-size:var(--t-xs);margin:0">Content status: ${esc(A.VS[q.verify.s] || q.verify.s)}${q.verify.src ? " · " + esc(q.verify.src) + (q.verify.loc ? " " + esc(q.verify.loc) : "") : ""}${q.verify.d ? " · " + esc(q.verify.d) : ""}${q.verify.note ? " · " + esc(q.verify.note) : ""}</p>`);
   else out.push(`<p class="muted" style="font-size:var(--t-xs);margin:0">Content status: not yet reviewed against a source. Automated checks only (key, options, duplicates); treat the key as provisional and report anything that looks wrong.</p>`);
   return out.join("");
 };
-A.VS = { source: "Verified against the cited source", internal: "Internally reviewed (logic, arithmetic, objective fit); references not checked against the source documents", unreviewed: "Not yet reviewed", flagged: "Flagged for technical review",
+A.VS = { source: "Answer key checked against the source document text", internal: "Internally reviewed (key, wording, distractors, arithmetic, objective fit); not checked against a primary source", unreviewed: "Not yet reviewed", flagged: "Flagged for technical review",
   "calc-checked": "Calculation recomputed from the stated data and method; inputs not checked against a source", "issuer-pub": "Compared with a publication of the issuing body, not the code book or contract itself" };
 /* ---------- question bank report (content administration; Settings → Content quality) ---------- */
 A.lv = (q) => q.lvl || (R ? ({ recall: 1, apply: 2, analyze: 3, judge: 3 })[R.level(q)] : 1);
