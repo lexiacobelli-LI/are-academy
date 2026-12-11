@@ -301,3 +301,19 @@ Tests: tests/browser-registry.cjs (new, in CI): official structure, 91 objective
 - New suites: browser-profiles (A–J) and browser-navigation (148 routes, 151 link targets, axe on journey screens). All suites pass locally except browser-pwa, which is CI only.
 
 - CI run 48810467476 passed on 999fadf (all suites, including browser-pwa).
+
+## Final acceptance and release readiness sprint (Claude, 2026-12-11)
+- Baseline: no ChatGPT commits since 2026-12-10, no open issues, CI green.
+- Fixes:
+  - the Practice Exams page now discloses form overlap (it had said "retake any form as often as you like");
+  - the least-overlap rule now covers all divisions;
+  - unreviewed questions and lessons are labelled in the app;
+  - raw verification codes now read as plain sentences.
+- New tests/browser-release.cjs (exam state, break lock, earlier-opened tabs, XSS, 7 widths, focus, axe on 13 page types, timings).
+- Rollback compatibility tested against production c173720.
+- Housekeeping: 39bf329 had committed generated build output by mistake. a107e33 removes it, and .gitignore now excludes it.
+
+## Release candidate
+- **Commit a107e33** on `phases-1-6-qa`. CI run 48855225585 passed (all suites, including browser-pwa and browser-release).
+- Determination in RELEASE-READINESS.md: conditionally ready for manual UAT; not ready for production. Awaiting Lexy's UAT and decisions on P1-1 to P1-4. No merge or deploy has been done.
+

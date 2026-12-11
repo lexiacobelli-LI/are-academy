@@ -93,7 +93,7 @@ Command per suite: `node tests/<suite>.cjs` against `python3 -m http.server` ser
 |---|---|
 | Passed locally | unit tests (5 of 5) and 22 browser suites: smoke, phase1, exam, concepts, tutor, ingest, curriculum, journey, data, pjm, pa, pa-journey, ppd, pdd, ce, pcm, registry, assessment, profiles, navigation, release (first run of each fix) |
 | Not run locally | browser-pwa: needs a service worker on localhost, which hangs in this workspace. It runs in CI |
-| CI | Recorded in QA-ROADMAP.md for the release-candidate commit |
+| CI | Run 48855225585 on a107e33: passed, all suites including browser-pwa |
 | Skipped | None |
 | Not executed anywhere | Live AI providers (no authorized credentials), screen readers, real devices, real-user testing |
 
@@ -207,7 +207,7 @@ The score does not override the P1 blockers.
 
 ## Release candidate
 - **Branch:** `phases-1-6-qa`.
-- **Commit:** see QA-ROADMAP.md "Release candidate", which records the commit that holds this report's code, with its CI run. Later documentation-only commits do not change the build.
+- **Commit:** a107e33. CI run 48855225585 passed every suite, including browser-pwa and browser-release. Later documentation-only commits do not change the build.
 - **Build:** `python3 source/build.py`. The service-worker cache name comes from the build hash.
 - **Version:** builds are identified by build hash (pwa line printed by the build) and commit; there is no separate semantic version.
 - **Changes since production** (`main` at c173720, 2026-12-09): 54 commits, including this sprint. Covered:
