@@ -1,0 +1,49 @@
+# Outstanding work: shared list for Claude and ChatGPT
+
+Compiled 2026-12-11 by Claude from NEXT-STEPS.md, QA-ROADMAP.md (including ChatGPT's recorded items), ASSESSMENT-VALIDATION.md, CURRICULUM-VERIFICATION.md and PA-COMPLETION-REPORT.md.
+Branch `phases-1-6-qa` at dbd2f53, CI green. `main` is 49 commits behind and has not changed since PR #1 (2026-12-09). No open issues or PRs.
+Edit this file in place. When you finish an item, mark it `[x]` with the commit hash. Claim an item by putting your name on it before you start.
+
+## Coordination rules
+- Pull before every commit. Never overwrite the other contributor's change. If you disagree with it, record the disagreement here.
+- **ChatGPT lane:** review existing text, meaning lesson prose, explanations, glossary and references (lessons-*.js, deep-*.js, qx-/qy-*.js, reference.js). Record each check as "internal consistency" or "primary source (edition, section)".
+- **Claude lane:** new files (lx-*.js, cases, tools, tests), engine/exam code, registries and reports. Claude edits shared files only for recorded corrections.
+- Both: no main merge, deployment, paid service, credential or AI video without Lexy's approval. No fabricated citations, results or verification.
+
+## 1. Correctness and verification (highest priority)
+- [ ] **Item verification.** 869 of 1,012 items have no recorded verification. Do PDD and CE first, then PjM; for each, record `verify` status and history, and quarantine any failure in `ARE.QUARANTINE`. *Suggested split: ChatGPT reviews keys and rationales against sources; Claude records status, runs the registry and quarantines.*
+- [ ] **Primary-source verification** of lesson claims (ChatGPT's PjM scheduling, glossary and formula batches are internal-consistency only so far). Also IBC 1804.4 secondary source for PA.
+- [ ] Compare the 91 objective statements with the NCARB Guidelines wording.
+- [ ] Short rationales: 94 items have an explanation under 40 characters; list in `QUESTION-REGISTRY.json` (`rationaleChars`). *ChatGPT lane.*
+- [ ] Real cognitive-level classification. The current one is a heuristic: 894 items fall in "application" by default.
+
+## 2. Assessment capacity (ASSESSMENT-VALIDATION.md)
+- [ ] Hand-convert strong numeric-entry items (57, retired QFIB format) to four-option MC with documented-error distractors. Never auto-generate distractors.
+- [ ] New items for objectives with fewer than 8 eligible: pjm-1.1, 1.2, 4.1, 4.2; pa-4.7; ppd-1.1, 1.2, 1.3, 3.2, 5.1, 5.3; pdd-2.2, 2.4, 3.1, 3.3, 5.1.
+- [ ] Analysis-level items for 51 objectives.
+- [ ] Case content: PDD has one case with 3 eligible items; CE case-firehall has 4; case-cedar has 3 eligible of 6.
+- [ ] Release gates in ASSESSMENT-VALIDATION.md §6. None are met; all six divisions are not assessment-ready.
+
+## 3. Division content (all six NOT complete)
+- [ ] **PcM:** organization, ethics, HR, marketing, contracts, risk/insurance and quality lessons; billing-rate, fee, staffing and profitability tools; go/no-go, contract-review, ethics and insurance exercises; Fieldstone exhibit expansion; journey test; report.
+- [ ] **PjM:** review of 151 stand-alone items; level-3 items for 5 objectives; scheduling visual and case exhibit review (ChatGPT's open items); journey test; report.
+- [ ] **PA:** pa-building and pa-existing lessons; floodplain, watershed, accessible-route, existing-building and site-comparison drawings; analysis items for 7 objectives; flashcards, prerequisites and tutor links.
+- [ ] **PPD:** MEP batch; life safety (egress); lighting, acoustics and life-cycle cost; case-cedar expansion; bank audit; journey test; report.
+- [ ] **PDD:** thermal tools, assembly builder, flashing, coordination, takeoff, sequencing and spec exercises; more details; drawing-set case; bank audit; journey test; report.
+- [ ] **CE:** RFI and submittal simulators, bid evaluation, observation and punch-list simulators, document library, progressive case simulation, bank audit, journey test, report.
+
+## 4. Platform, tutor and privacy (from QA-ROADMAP)
+- [ ] Phase 6: live-provider tutor behaviour is untested; CI uses a mock. Deterministic privacy regression coverage is to be strengthened (ChatGPT's recorded next step).
+- [ ] Documented limitations, not solved:
+  - no server-side key handling (a Worker proxy needs approval);
+  - no OCR for scanned PDFs;
+  - no persistent private library.
+- [ ] Phase 9:
+  - concept prerequisites cover only 26 concepts;
+  - 27 diagrams are not individually reviewed;
+  - flashcards have no category field.
+- [ ] Phase 1: responsive layout and accessibility audit beyond the smoke tests.
+- [ ] The Cloudflare deployment of the previous merge has not been verified independently.
+
+## 5. Release (needs Lexy)
+- [ ] Decide when `phases-1-6-qa` is reviewed and merged to `main`, and approve deployment.
