@@ -44,6 +44,21 @@ const ready = (p) => p.waitForFunction(() => window.ARE && ARE.E && ARE.E.questi
       const lk = await p.evaluate(() => { const s = ARE.H.session(); return { lock: s.lockBefore || 0, i: s.i, used: s.breakUsed }; });
       assert.ok(lk.used && lk.lock >= 4, 'items viewed before the break are locked: ' + JSON.stringify(lk));
       await p.evaluate(() => { const s = ARE.H.session(); s.i = s.lockBefore; ARE.E.saveSession(s); ARE.H.rerender(); document.querySelector('[data-act="prev"]') && document.querySelector('[data-act="prev"]').click(); });
+      // split breaks (NCARB Guidelines): a 10-minute first break leaves 20 of 30 minutes; a second break uses the rest; a third is allowed but the clock keeps running
+      const br = await p.evaluate(async () => { const s = ARE.H.session(), wait = (ms) => new Promise(r => setTimeout(r, ms)), out = {};
+        s.breakSpent = 0; s.view = 'summary'; ARE.E.saveSession(s); ARE.H.rerender(); await wait(50);
+        document.querySelector('[data-act="takebreak"]').click(); await wait(50);
+        const s1 = ARE.H.session(); s1.onBreak -= 600000; const start0 = s1.start; document.querySelector('[data-act="resumebreak"]').click(); await wait(50);
+        const s2 = ARE.H.session(); out.spent1 = Math.round(s2.breakSpent / 60000); out.shift1 = Math.round((s2.start - start0) / 60000);
+        s2.view = 'summary'; ARE.H.rerender(); await wait(50); out.label = document.querySelector('[data-act="takebreak"]').textContent;
+        document.querySelector('[data-act="takebreak"]').click(); await wait(50); const s3 = ARE.H.session(); s3.onBreak -= 25 * 60000; await wait(1200);
+        const s4 = ARE.H.session(); out.autoEnded = !s4.onBreak; out.spent2 = Math.round(s4.breakSpent / 60000);
+        s4.view = 'summary'; ARE.H.rerender(); await wait(50); out.label2 = document.querySelector('[data-act="takebreak"]').textContent;
+        document.querySelector('[data-act="takebreak"]').click(); await wait(50); const s5 = ARE.H.session(); out.over = s5.breakOver; const st5 = s5.start; s5.onBreak -= 120000;
+        document.querySelector('[data-act="resumebreak"]').click(); await wait(50); out.clockRan = ARE.H.session().start === st5; out.breaks = ARE.H.session().breaks; return out; });
+      assert.equal(br.spent1, 10); assert.equal(br.shift1, 10, 'clock paused for the first break'); assert.match(br.label, /20 of \d+ min left/);
+      assert.ok(br.autoEnded, 'break ends when the allotment is used'); assert.equal(br.spent2, await p.evaluate(() => ARE.H.session().breakMin));
+      assert.match(br.label2, /exam clock keeps running/); assert.equal(br.over, true); assert.equal(br.clockRan, true, 'clock not paused after the allotment'); assert.ok(br.breaks >= 3);
       assert.ok(await p.evaluate(() => ARE.H.session().i >= ARE.H.session().lockBefore), 'cannot go back into locked items');
       // submit, one result, report
       await p.evaluate(() => { const s = ARE.H.session(); s.view = 'summary'; ARE.H.rerender(); }); await p.waitForTimeout(100);

@@ -9,7 +9,7 @@ Last batch: 2026-12-11. CE and PDD items reviewed item by item. Records are in s
 2. **PDD case expansion**, P1-4: grow case-rec, keeping its ids. Add a coordinated set of original exhibits (plan, building section, wall section W3, details 8/A-521 and others, door and window schedules, a Section 07 27 00 excerpt, a consultant memo) and at least 10 multi-exhibit items. Then CE case-firehall (contract information, RFI and submittal log, field report, test report, G702/G703-style application, change proposal, CO log, punch list, closeout).
 3. **Coverage**, P1-3: build the deficiency matrix and author items for objectives under 8 eligible items: pdd-2.2, 2.4, 3.1, 3.3, 5.1; ppd-1.1, 1.2, 1.3, 3.2, 5.1, 5.3; pjm-1.1, 1.2, 4.1, 4.2; pa-4.7.
 4. **Lessons**, P1-2: expand the PDD envelope and detailing lessons and the CE construction administration lessons, and record each lesson's review state.
-5. **Exam breaks**: NCARB says break time can be split, but the app allows a single break. Verify in the Guidelines and correct.
+5. ~~Exam breaks~~ **Done 12-11**: split breaks per the NCARB Guidelines (Oct 2026). A break after the allotment is used keeps the clock running; viewed items lock after every break. Tested in browser-release.
 
 Do not repeat the audits. Measured state is in SOURCE-REQUIREMENTS.md and the RELEASE-READINESS.md blocker table.
 

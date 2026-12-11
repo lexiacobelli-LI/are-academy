@@ -55,7 +55,7 @@ For Lexy, the application owner. No technical knowledge is needed. Fill in the *
 | U-21 | Start Form A of any division. Answer a few, flag one, go forward and back. | A testing screen with timer, calculator, whiteboard, flag and review screen. | | |
 | U-22 | Try to open a lesson from the address bar, and try the AI Tutor button. | You are returned to the exam, and the tutor is unavailable. | | |
 | U-23 | Refresh the browser. | Same question, same answers and flag, and the clock did not restart. | | |
-| U-24 | From the review screen, take the optional break, then resume. | Items you viewed before the break are locked. | | |
+| U-24 | From the review screen, take a break, resume, and look at the break button again. | Items you viewed before the break are locked. The button shows the break minutes left; when they run out, a further break keeps the exam clock running. | | |
 | U-25 | Choose **End exam & score**. | A confirmation first, then one result. The report gives results by objective, notes on timing and a **Remediation plan** with practice buttons. | | |
 | U-26 | Choose a **Practise this objective** button. | A short practice set, mostly questions you haven't seen. | | |
 

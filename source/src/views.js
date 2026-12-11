@@ -775,7 +775,7 @@ function vExamUI() {
 <div class="ebar-c"><span class="etimer mono" id="timer" ${s.hideTimer ? "data-hidden=1" : ""}>--:--</span><button class="ebtn" data-act="hidetimer">${s.hideTimer ? "Show time" : "Hide time"}</button></div>
 <div class="ebar-r"><button class="ebtn" data-act="tool-calc" title="Calculator">▦ Calculator</button><button class="ebtn" data-act="tool-board" title="Whiteboard">✎ Whiteboard</button>${s.view === "item" ? `<button class="ebtn" data-act="hl" title="Select text in the question, then press">▌ Highlight</button>${(s.hl[s.qids[s.i]] || []).length ? `<button class="ebtn" data-act="hlclear">Clear highlights</button>` : ""}<button class="ebtn ${E.S.flags[s.qids[s.i]] ? "on" : ""}" data-act="flag">⚑ ${E.S.flags[s.qids[s.i]] ? "Flagged" : "Flag for review"}</button>` : ""}<button class="ebtn" data-act="summary">☰ Exam summary</button></div></div>`;
   if (s.onBreak) {
-    return `${bar}<div class="panel stack" style="max-width:640px;margin:40px auto;text-align:center"><h2>Optional break</h2><p class="muted">The exam clock is paused. Items you viewed before the break are now locked, as on the real ARE.</p><p class="etimer mono" id="breakTimer" style="font-size:2rem">--:--</p><div><button class="btn primary" data-act="resumebreak">Resume exam</button></div></div>`;
+    return `${bar}<div class="panel stack" style="max-width:640px;margin:40px auto;text-align:center"><h2>Break</h2><p class="muted">${s.breakOver ? "Your break time is used up, so the exam clock keeps running, as on the real ARE. Time left on the exam:" : "The exam clock is paused. Break time left (you can split it into several breaks):"} Items you viewed before this break are now locked.</p><p class="etimer mono" id="breakTimer" style="font-size:2rem">--:--</p><div><button class="btn primary" data-act="resumebreak">Resume exam</button></div></div>`;
   }
   if (s.view === "summary") {
     const f = s.sumFilter || "all";
@@ -783,7 +783,7 @@ function vExamUI() {
     const unanswered = s.qids.filter(qid => examItemStatus(s, qid) !== "Answered").length, flagged = s.qids.filter(qid => E.S.flags[qid]).length;
     return `${bar}<div class="stack" style="gap:16px">
 <div class="row between"><div class="row"><button class="chip ${f === "all" ? "on" : ""}" data-act="sumf" data-f="all">All (${s.qids.length})</button><button class="chip ${f === "un" ? "on" : ""}" data-act="sumf" data-f="un">Not answered (${unanswered})</button><button class="chip ${f === "flag" ? "on" : ""}" data-act="sumf" data-f="flag">Flagged (${flagged})</button></div>
-<div class="row"><button class="btn" data-act="backitem">Return to item ${s.i + 1}</button>${!s.breakUsed && s.breakMin ? `<button class="btn" data-act="takebreak">Take optional break (${s.breakMin} min)</button>` : ""}<button class="btn primary" data-act="endexam">End exam &amp; score</button></div></div>
+<div class="row"><button class="btn" data-act="backitem">Return to item ${s.i + 1}</button>${s.breakMin ? `<button class="btn" data-act="takebreak">${breakLeft(s) > 0 ? `Take a break (${Math.ceil(breakLeft(s) / 60000)} of ${s.breakMin} min left)` : "Take a break (break time used; exam clock keeps running)"}</button>` : ""}<button class="btn primary" data-act="endexam">End exam &amp; score</button></div></div>
 <div class="scroll"><table class="tbl esum"><thead><tr><th>Item</th><th>Status</th><th>Flagged</th><th>Section</th><th></th></tr></thead><tbody>${rows.map(x => `<tr class="${x.lk ? "locked" : ""}"><td class="mono">${x.i + 1}${x.q.case ? " · case" : ""}</td><td>${x.st === "Answered" ? x.st : `<b style="color:var(--bad)">${x.st}</b>`}</td><td>${x.fl ? "⚑" : ""}</td><td class="muted">${esc(ARE.OBJ[x.q.obj].secName)}</td><td>${x.lk ? `<span class="muted">Locked after break</span>` : `<button class="btn small" data-act="goto" data-i="${x.i}">Go to item</button>`}</td></tr>`).join("") || `<tr><td colspan="5" class="muted">No items in this view.</td></tr>`}</tbody></table></div>
 <p class="muted" style="font-size:.85rem">Tools: the calculator accepts keyboard input; the whiteboard keeps your work for the whole exam. Right-click (or use the S̶ button) to strike out an answer option.</p></div>`;
   }
@@ -877,9 +877,12 @@ ${!ok && s && (s.mode === "practice" || s.mode === "review") && !s.done && s.qid
 }
 function tick() {
   if (SESSION && SESSION.onBreak) {
-    const left = SESSION.breakMin * 60000 - (Date.now() - SESSION.onBreak);
-    const bt = $("#breakTimer"); if (bt) bt.textContent = fmtClock(left);
-    const tt = $("#timer"); if (tt) tt.textContent = "Paused";
+    const bt = $("#breakTimer"), tt = $("#timer");
+    if (SESSION.breakOver) { const examLeft = SESSION.limit ? Math.max(0, SESSION.limit - (Date.now() - SESSION.start)) : 0; if (bt) bt.textContent = fmtClock(examLeft); if (tt) tt.textContent = fmtClock(examLeft);
+      if (SESSION.limit && examLeft <= 0 && !SESSION.done) { SESSION.onBreak = null; toast("Time is up. Your exam was submitted."); finishSession(); } return; }
+    const left = breakLeft(SESSION) - (Date.now() - SESSION.onBreak);
+    if (bt) bt.textContent = fmtClock(left);
+    if (tt) tt.textContent = "Paused";
     if (left <= 0) endBreak();
     return;
   }
@@ -924,9 +927,13 @@ function bindQuizDom() {
     });
   }
 }
+/* NCARB ARE 5.0 Guidelines (Oct 2026): break time may be used at once or split into several breaks until the
+   allotment is used; later breaks are allowed but the exam clock keeps running; viewed items lock after every break. */
+function breakLeft(s) { const spent = s.breakSpent != null ? s.breakSpent : (s.breakUsed ? (s.breakMin || 0) * 60000 : 0); return Math.max(0, (s.breakMin || 0) * 60000 - spent); }
 function endBreak() {
   const s = SESSION; if (!s || !s.onBreak) return;
-  s.start += Date.now() - s.onBreak; s.onBreak = null; s.breakUsed = true;
+  if (!s.breakOver) { const used = Math.min(Date.now() - s.onBreak, breakLeft(s)); s.start += used; s.breakSpent = (s.breakSpent != null ? s.breakSpent : 0) + used; }
+  s.onBreak = null; s.breakOver = false; s.breakUsed = true; s.breaks = (s.breaks || 0) + 1;
   s.lockBefore = Math.min(s.qids.length - 1, (s.maxSeen || 0) + 1);
   s.i = Math.max(s.i, s.lockBefore); s.view = "item"; E.saveSession(s); rerender();
 }
@@ -1376,7 +1383,7 @@ document.addEventListener("click", (e) => {
     case "summary": s.view = "summary"; E.saveSession(s); route(); break;
     case "sumf": s.sumFilter = t.dataset.f; E.saveSession(s); rerender(); break;
     case "backitem": s.view = "item"; E.saveSession(s); route(); break;
-    case "takebreak": if (!s.breakUsed) { s.onBreak = Date.now(); s.view = "item"; E.saveSession(s); ARE.UI.hideTools(); route(); } break;
+    case "takebreak": if (s.breakMin && !s.onBreak) { s.onBreak = Date.now(); s.breakOver = breakLeft(s) <= 0; s.view = "item"; E.saveSession(s); ARE.UI.hideTools(); route(); } break;
     case "resumebreak": endBreak(); break;
     case "endexam": {
       const un = s.qids.filter(id => !E.answered(E.QMAP[id], s.resp[id])).length;
