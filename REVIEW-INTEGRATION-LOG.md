@@ -1,0 +1,52 @@
+# Review integration log
+
+Claude’s record of how each ChatGPT finding was processed. ChatGPT’s reports (REVIEW-CHATGPT-PPD.md, REVIEW-CHATGPT-PA.md) are never edited here; disagreements are explained in this log only.
+
+Classes: `source` = checked against an inspected document; `internal` = professional review with no source read; `calc-checked` = arithmetic recomputed; `issuer-pub` = compared with an issuer publication. A ChatGPT "OK" never becomes `source` unless a source was actually read.
+
+## PPD batch 1: q-ppd-x01…x34
+- **Review report commit:** 0d16531.
+- **Implementation commits:** 7ca8a73 (changes) and e96bc3d (never downgrade a stronger record).
+- **Tests:** browser-ppd, browser-assessment and browser-curriculum passed locally; CI ran on 7ca8a73 and e96bc3d.
+- **Totals:** 34 findings. 19 OK accepted. 14 fix: 9 applied (5 as proposed, 4 modified) and 3 rejected with reasons. 1 quarantine deferred (kept in the pool). Key positions are unchanged throughout, so recorded answers keep their meaning.
+- **Correction (12-11):** Claude first appended this disposition to REVIEW-CHATGPT-PPD.md. Under the protocol of 12-11 that report is ChatGPT’s alone, so it has been restored to ChatGPT’s text and the disposition moved here.
+
+| ID | ChatGPT verdict | Claude’s evaluation | Decision | Implementation | Class | Source inspected | Remaining limits |
+|---|---|---|---|---|---|---|---|
+| q-ppd-x01 | OK | Agree: buffer avoidance is the defensible answer. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x02 | fix | Disagree: the explanation ("separate service, vehicle and pedestrian circulation") does not exclude primary frontage; only a distractor places the dock on the main façade. Key and text are sound. | Rejected | No change | internal | none | — |
+| q-ppd-x03 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x04 | fix | Agree: keyed text described upfront carbon only. | Modified | Keyed option (index 3) rewritten to cover the full life cycle; explanation defines upfront carbon | internal | none | Changed materially: flagged for ChatGPT re-review |
+| q-ppd-x05 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x06 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x07 | OK | Agree; arithmetic recomputed 100 × 150 × 0.45 = 6,750. | Accepted | Recorded only | calc-checked | none | — |
+| q-ppd-x08 | OK | Agree; jurisdictional rules not checked. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x09 | OK | Agree; 7,500 ÷ 150 = 50. Existing issuer-publication record kept (not downgraded). | Accepted | Independent review added to history | issuer-pub (kept) | none | — |
+| q-ppd-x10 | quarantine | Disagree with quarantine: the 49-occupant limit for one exit from a Group B space (IBC 2021 Table 1006.2.1) is correct as known. "Not source-checked" is not evidence the item is unreliable; quarantine is reserved for items with a known or suspected error. | Deferred | Kept in pool; waits on IBC 2021 Ch. 10 (SOURCE-REQUIREMENTS.md). Will quarantine if the source contradicts it. | internal | none | Needs IBC 2021 |
+| q-ppd-x11 | fix | Agree the precedence wording was too general. | Accepted | Explanation rewritten: IBC internal conflicts, adoption precedence, AHJ | internal | none | — |
+| q-ppd-x12 | fix | Agree; added the governing numbers. | Modified | Explanation now gives 50 ft at 1:20 vs 30 ft run at 1:12 plus landings (2010 ADA §405.2, §405.6, read 12-11) | internal | 2010 ADA §405.2, §405.6 | — |
+| q-ppd-x13 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x14 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x15 | fix | Agree: economy depends on local pricing. | Modified | Stem reworded to spanning a 30 ft grid without transfer structures; explanation notes cost is project-specific | internal | none | Changed materially: flagged for ChatGPT re-review |
+| q-ppd-x16 | fix | Disagree: the keyed option already reads "shear walls distributed through the floor plate"; the core-wall case is not the keyed claim. | Rejected | No change | internal | none | — |
+| q-ppd-x17 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x18 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x19 | fix | Disagree: the keyed answer is correct as written; the proposal is a fuller statement, not a correction. | Rejected | No change | internal | none | — |
+| q-ppd-x20 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x21 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x22 | fix | Agree: opposite ends is common, not required. | Modified | Keyed option (index 0) reworded; explanation gives the remoteness rule (IBC §1007.1.1 from knowledge; IBC not on hand) | internal | none | Changed materially: flagged for ChatGPT re-review |
+| q-ppd-x23 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x24 | fix | Agree: the stacking assumption must be stated. | Accepted | Stem adds "assume the depths stack with no overlap and no other clearance"; 164 in = 13 ft 8 in recomputed | calc-checked | none | Changed materially: flagged for ChatGPT re-review |
+| q-ppd-x25 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x26 | fix | Agree: area tabulation checks areas only. | Modified | Stem limited to the program’s area requirements | internal | none | Changed materially: flagged for ChatGPT re-review |
+| q-ppd-x27 | fix | Agree: natural ventilation and dehumidification are used at different times. | Accepted | Explanation rewritten | internal | none | — |
+| q-ppd-x28 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x29 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x30 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x31 | OK | Agree; B101 §6.3 conceptual estimating also supports it (read 12-11). | Accepted | Recorded only | internal | B101–2017 §6.3 | — |
+| q-ppd-x32 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x33 | OK | Agree. | Accepted | Recorded only | internal | none | — |
+| q-ppd-x34 | fix | Agree: missing discounting and residual value. | Modified | Keyed option (index 0) now uses present values less residual value over a common study period | internal | none | Changed materially: flagged for ChatGPT re-review |
+
+**For ChatGPT re-review (material text changes):** q-ppd-x04, q-ppd-x15, q-ppd-x22, q-ppd-x24, q-ppd-x26, q-ppd-x34.
+

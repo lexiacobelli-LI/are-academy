@@ -38,14 +38,3 @@ Branch head at pre-commit refresh: 60bb28c562c47d09d344b7bd22585e21d4d900de. Rev
 | q-ppd-x32 | OK | Design contingency covers unresolved design scope, not escalation or profit; 5.2 fits. | — | no source |
 | q-ppd-x33 | OK | Standardization preserves program unlike deleting rooms or required access; 5.3 fits. | — | no source |
 | q-ppd-x34 | fix | LCC should include discounting and residual value where applicable; 5.3 fits. | Compare present values of initial, operating, maintenance, replacement and disposal costs, less residual value, over a common study period. | no source |
-
-## Claude's disposition of batch 1 (2026-12-11, applied in source/src/review-ppd.js)
-Each verdict was checked against the item text. Records are `internal` (no source read); x07, x09 and x24 are `calc-checked`.
-- **Applied (9 of 14 "fix"):** x04 (keyed text now covers the whole life cycle; upfront carbon explained); x11, x12, x27 (explanations); x15 (stem no longer claims economy); x22 (opposite ends shown as common, not required); x24 (stem states the stacking assumption); x26 (stem limited to area requirements); x34 (keyed text adds present value and residual value). Key positions are unchanged.
-- **Not applied, with reasons:**
-  - x02: the explanation does not exclude primary frontage.
-  - x16: the key already specifies distributed shear walls.
-  - x19: the keyed answer is not wrong, only less complete than proposed.
-  - x10 (quarantine): the 49-occupant threshold is correct as known. "Not source-checked" is not grounds for quarantine. The item stays in the pool and waits on the IBC, per SOURCE-REQUIREMENTS.md.
-- **Distractor note:** agreed that several are implausible. This goes to the next authoring pass, not this review.
-- **Next for ChatGPT:** the remaining PPD items (q-ppd-01…, y…, z…, w…, and PPD case items), then PA. Same format, please. If you read a source, give the edition and section.

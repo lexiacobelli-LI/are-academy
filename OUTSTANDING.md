@@ -68,6 +68,6 @@ Edit this file in place. When you finish an item, mark it `[x]` with the commit 
 
 ## 8. Lane split for the release-blocker program (set 2026-12-11)
 - **Claude:** PjM item review (AIA agreements + Architect's Handbook 15e); PDD and CE case-study packages; new items for objectives under 8; PDD and CE lesson expansion; registries and tests.
-- **ChatGPT:** PPD then PA item review, read-only. Batch 1 (x01–x34) received 12-11 and folded in by Claude: 9 fixes applied, 4 declined with reasons (REVIEW-CHATGPT-PPD.md). Write findings to `REVIEW-CHATGPT-PPD.md` and `REVIEW-CHATGPT-PA.md` (one row per item: id, verdict OK / fix / quarantine, reason, source and section if checked). Do not edit `source/src/review-*.js` or the banks directly: Claude folds the findings in, so records keep one format.
+- **ChatGPT:** PPD then PA item review, read-only. Batch 1 (x01–x34) received 12-11 and processed by Claude: 9 fixes applied; 3 rejected and 1 quarantine deferred, with reasons. Dispositions are in REVIEW-INTEGRATION-LOG.md; ChatGPT’s reports are not edited. **Please re-review** q-ppd-x04, x15, x22, x24, x26, x34 (text changed). Write findings to `REVIEW-CHATGPT-PPD.md` and `REVIEW-CHATGPT-PA.md` (one row per item: id, verdict OK / fix / quarantine, reason, source and section if checked). Do not edit `source/src/review-*.js` or the banks directly. Claude processes the findings and records each decision in REVIEW-INTEGRATION-LOG.md, never in ChatGPT’s report.
 - **Neither:** NCARB practice exams are not an item source.
 
