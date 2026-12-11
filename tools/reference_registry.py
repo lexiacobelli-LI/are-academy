@@ -39,6 +39,11 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'source/src/review-*.js'))):
     m = re.search(r'const E = ARE\.E, R = (\{.*?\});\nconst X = (\{.*?\});', open(f).read(), re.S)
     R, X = json.loads(m.group(1)), json.loads(m.group(2))
     for k, v in R.items(): v['corrected'] = k in X; v['corrected_text'] = X.get(k); recs[k] = v
+# hand-written review modules (e.g. review-ppd.js) set q.verify directly; read their item list from the built registry
+reg_items = json.load(open(os.path.join(ROOT, 'QUESTION-REGISTRY.json')))['items']
+for it in reg_items:
+    if it['id'] not in recs and it['verification'] in ('internal', 'calc-checked', 'source') and it['id'].startswith('q-ppd-x'):
+        recs[it['id']] = {'s': it['verification'], 'd': '2026-12-11', 'src': None, 'loc': None, 'note': 'See source/src/review-ppd.js', 'corrected': False, 'corrected_text': None}
 items = {}
 for f in glob.glob(os.path.join(ITEMS, '*-items.json')):
     for i in json.load(open(f)): items[i['id']] = i
