@@ -2,6 +2,17 @@
 
 Updated 2026-12-10 by Claude. See QA-ROADMAP.md for evidence and AUDIT-FINDINGS.md for corrections.
 
+## CHECKPOINT: release-blocker program (resume here)
+Last batch: 2026-12-11. CE and PDD items reviewed item by item. Records are in source/src/review-ce.js and review-pdd.js; specs are in tools/review/.
+**Next tasks, in order:**
+1. **PjM item review**, P1-1: about 164 items. Check contract and delivery items against A201, B101, A133 and A141 (supplied). Check practice items against the *Architect's Handbook of Professional Practice* 15e (supplied; read it with the Drive connector and grep it on disk). Then PPD, PA and PcM.
+2. **PDD case expansion**, P1-4: grow case-rec, keeping its ids. Add a coordinated set of original exhibits (plan, building section, wall section W3, details 8/A-521 and others, door and window schedules, a Section 07 27 00 excerpt, a consultant memo) and at least 10 multi-exhibit items. Then CE case-firehall (contract information, RFI and submittal log, field report, test report, G702/G703-style application, change proposal, CO log, punch list, closeout).
+3. **Coverage**, P1-3: build the deficiency matrix and author items for objectives under 8 eligible items: pdd-2.2, 2.4, 3.1, 3.3, 5.1; ppd-1.1, 1.2, 1.3, 3.2, 5.1, 5.3; pjm-1.1, 1.2, 4.1, 4.2; pa-4.7.
+4. **Lessons**, P1-2: expand the PDD envelope and detailing lessons and the CE construction administration lessons, and record each lesson's review state.
+5. **Exam breaks**: NCARB says break time can be split, but the app allows a single break. Verify in the Guidelines and correct.
+
+Do not repeat the audits. Measured state is in SOURCE-REQUIREMENTS.md and the RELEASE-READINESS.md blocker table.
+
 ## Final acceptance and release readiness sprint (2026-12-11)
 Report: RELEASE-READINESS.md. Manual guide: USER-ACCEPTANCE-TESTING.md (39 tests, for Lexy). New suite: tests/browser-release.cjs.
 Determination: conditionally ready for manual UAT; not ready for production. No P0; four P1 content blockers (unverified questions, unverified lesson text, coverage, thin PDD and CE cases) need verification work or Lexy's explicit approval to release as labelled provisional content.

@@ -21,6 +21,8 @@ def gen(div, S, A701, EXPLAIN, FAMILIES, extra_internal_notes, out, src_titles):
             R[i] = {'s': 'internal', 'note': extra_internal_notes.get(i, '')}
     for v in R.values():
         v['by'] = 'Claude (AI), item-by-item review'; v['d'] = '2026-12-11'
+        if v['s'] == 'internal' and v['note'].startswith('Arithmetic recomputed'): v['s'] = 'calc-checked'
+        if v['s'] == 'calc-checked': v['note'] = ('Key reviewed; ' + v['note'][0].lower() + v['note'][1:]).strip(); continue
         if v['s'] == 'internal': v['note'] = ('Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic. ' + v['note']).strip()
         if v['s'] == 'source': v['note'] = ('Key checked against the document text. ' + v['note']).strip()
     js = f"""/* ============================================================

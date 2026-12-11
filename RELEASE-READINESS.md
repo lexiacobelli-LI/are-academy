@@ -162,6 +162,17 @@ Command per suite: `node tests/<suite>.cjs` against `python3 -m http.server` ser
 
 ### P0: none
 
+### Live P1 resolution table (updated 2026-12-11, batch 1)
+
+Lexy's decision (12-11): no provisional release and no scope exclusion. All four P1s must be resolved by development and verification.
+
+| P1 | Baseline (12-11 a.m.) | Now | Done | Remaining | Evidence | Limits | Status |
+|---|---|---|---|---|---|---|---|
+| P1-1 Items unverified | 869 automated-only of 1,012 | 562 automated-only. Reviewed: 118 source, 47 calc, 273 internal, 12 issuer | All 157 CE and 158 PDD items read and judged. 101 CE keys checked against A201, B101 and A701 text; 17 PDD against the ADA Standards, A201, B101 and A701. 4 CE explanations corrected; 39 duplicate families registered; 0 quarantined (no wrong key found) | PjM, PPD, PA, PcM: 562 items | review-ce.js, review-pdd.js, tools/review/*_spec.py | Code items wait for IBC and others (SOURCE-REQUIREMENTS.md) | **Open** |
+| P1-2 Lessons unverified | Most lesson text internal only | Unchanged | Source register created | Expand and verify lessons, PDD and CE first | — | IBC, building-science texts | **Open** |
+| P1-3 Coverage | 30 of 91 objectives | 30 of 91 | — | Deficiency matrix; items for objectives under 8 | — | — | **Open** |
+| P1-4 PDD and CE cases | PDD 3 eligible items, CE 4 | Unchanged | — | Full document packages | — | — | **Open** |
+
 ### P1 (block a production release unless you approve labelled provisional content)
 
 | ID | Issue | Options |
