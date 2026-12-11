@@ -70,7 +70,7 @@ Also fixed: plan steps showed the text "undefined" as their icon when the step w
 - Navigation: 148 routes and 151 link targets, no dead ends or broken links. `#progress` is a deliberate alias of `#readiness`.
 - Accessibility: axe finds no critical or serious violations on the dashboard (with setup card), Today's Plan or a concept page with tools. No full keyboard or screen-reader walkthrough has been done.
 - Performance (existing data suite, headless Chromium, not a real device): 6,000 answers / 300 notes / 400 cards / 40 exams load in about 0.5 s; competency 3 ms, recommendations 8 ms, dashboard 20 ms, restore 40 ms.
-- CI result: recorded in QA-ROADMAP.md after push.
+- CI: run 48810467476 passed on 999fadf, including browser-pwa.
 
 ## Remaining risks
 
@@ -102,4 +102,4 @@ Also fixed: plan steps showed the text "undefined" as their icon when the step w
 | Progress preserved; backup and restore | Met |
 | Critical privacy and security resolved or blocking | Blocking: Phase 6 items above |
 | Critical accessibility resolved | Not shown: automated scan only |
-| Critical end-to-end tests pass | Met locally; CI pending at time of writing |
+| Critical end-to-end tests pass | Met: CI run 48810467476 on 999fadf |

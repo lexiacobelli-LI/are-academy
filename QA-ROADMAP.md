@@ -300,3 +300,4 @@ Tests: tests/browser-registry.cjs (new, in CI): official structure, 91 objective
   - correction plan steps showed "undefined" as their icon.
 - New suites: browser-profiles (A–J) and browser-navigation (148 routes, 151 link targets, axe on journey screens). All suites pass locally except browser-pwa, which is CI only.
 
+- CI run 48810467476 passed on 999fadf (all suites, including browser-pwa).
