@@ -35,6 +35,7 @@ for (let n = 1; n <= 34; n++) {
   const id = "q-ppd-x" + String(n).padStart(2, "0"), q = all[id]; if (!q) continue;
   const f = FIX[id], calc = /^Arithmetic/.test(NOTE[id] || "");
   if (f) { if (f.q) q.q = f.q; if (f.o) q.opts[f.o[0]] = f.o[1]; if (f.x) q.explain = f.x; }
+  if (q.verify && ["source", "issuer-pub"].includes(q.verify.s)) { q.verify.note = (q.verify.note || "") + " Also reviewed independently (ChatGPT, checked by Claude) 2026-12-11."; q.hist = (q.hist || []).concat([{ d: D, n: f ? "Corrected after independent review" : "Independent review" }]); continue; } // never downgrade a stronger record
   q.verify = { s: calc ? "calc-checked" : "internal", by: BY, d: D,
     note: (calc ? "Key reviewed; " + NOTE[id].charAt(0).toLowerCase() + NOTE[id].slice(1) : "Key, wording, distractors and objective fit reviewed; no primary source read for this batch. " + (f ? "Corrected per the review (stem, keyed text or explanation; key position unchanged). " : "") + (NOTE[id] || "")).trim() };
   q.hist = (q.hist || []).concat([{ d: D, n: f ? "Corrected after independent review" : "Independent review" }]);

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T20:54:06.857Z",
+ "generated": "2026-12-11T20:54:22.924Z",
  "target": "Internal ARE Academy target of 18 non-overlapping forms per division; not an NCARB requirement.",
  "rules": "Exam-eligible = official ARE 5.0 item type (multiple choice, check-all-that-apply, hotspot), authored (not generated), not quarantined.",
  "quarantine": {},
@@ -6647,7 +6647,7 @@
    "options": 4,
    "workedSteps": false,
    "reference": true,
-   "verification": "calc-checked",
+   "verification": "issuer-pub",
    "reviews": 2,
    "quarantined": false,
    "examEligible": true

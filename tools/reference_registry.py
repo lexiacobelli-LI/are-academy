@@ -37,6 +37,7 @@ S = [
 recs = {}
 for f in sorted(glob.glob(os.path.join(ROOT, 'source/src/review-*.js'))):
     m = re.search(r'const E = ARE\.E, R = (\{.*?\});\nconst X = (\{.*?\});', open(f).read(), re.S)
+    if not m: continue
     R, X = json.loads(m.group(1)), json.loads(m.group(2))
     for k, v in R.items(): v['corrected'] = k in X; v['corrected_text'] = X.get(k); recs[k] = v
 # hand-written review modules (e.g. review-ppd.js) set q.verify directly; read their item list from the built registry

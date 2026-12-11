@@ -9,9 +9,9 @@ The machine-readable versions are REFERENCE-REGISTRY.json (sources, access statu
 |---|---|---|
 | **source** | Key checked against the text of the named document; the record includes the document and section. | 175 |
 | **issuer-pub** | Compared with a publication of the issuing body, not the code or contract itself. | 12 |
-| **calc-checked** | Arithmetic and method recomputed; inputs not checked against a source. | 60 |
-| **internal** | Read and judged item by item by Claude (key, wording, distractors, objective fit); no primary source on hand. | 350 |
-| **unrecorded** | Automated structural checks only. | 415 |
+| **calc-checked** | Arithmetic and method recomputed; inputs not checked against a source. | 62 |
+| **internal** | Read and judged item by item by Claude (key, wording, distractors, objective fit); no primary source on hand. | 381 |
+| **unrecorded** | Automated structural checks only. | 382 |
 
 **Reconciling with the 12-11 baseline (143 recorded):** the old total counted every item, case items included. The division figures in RELEASE-READINESS.md (PcM 26, PA 30, PPD 7) counted only eligible stand-alone items. The two numbers measured different things; both are now reported separately in QUESTION-REGISTRY.json.
 
