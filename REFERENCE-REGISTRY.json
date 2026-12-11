@@ -1,0 +1,645 @@
+{
+ "generated": "by tools/reference_registry.py",
+ "note": "Bibliographic metadata only. Licensed texts stay in the owner’s private folder.",
+ "sources": [
+  {
+   "id": "SRC-AIA-A201-2017",
+   "title": "A201 General Conditions of the Contract for Construction",
+   "issuer": "American Institute of Architects",
+   "edition": "2017",
+   "date": "2017",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "ce",
+    "pjm",
+    "pdd"
+   ],
+   "access": "inspected",
+   "verification_use": "101 items source-checked",
+   "items": [
+    "cs-fh-1",
+    "cs-fh-2",
+    "cs-fh-3",
+    "cs-fh-4",
+    "cs-fh-5",
+    "q-ce-01",
+    "q-ce-02",
+    "q-ce-03",
+    "q-ce-04",
+    "q-ce-06",
+    "q-ce-10",
+    "q-ce-11",
+    "q-ce-13",
+    "q-ce-19",
+    "q-ce-20",
+    "q-ce-21",
+    "q-ce-24",
+    "q-ce-n01",
+    "q-ce-n02",
+    "q-ce-u07",
+    "q-ce-u10",
+    "q-ce-u11",
+    "q-ce-u12",
+    "q-ce-u13",
+    "q-ce-v01",
+    "q-ce-v03",
+    "q-ce-v04",
+    "q-ce-v05",
+    "q-ce-v06",
+    "q-ce-v07",
+    "q-ce-v08",
+    "q-ce-v10",
+    "q-ce-v11",
+    "q-ce-v16",
+    "q-ce-v17",
+    "q-ce-v19",
+    "q-ce-v20",
+    "q-ce-v22",
+    "q-ce-v29",
+    "q-ce-v30",
+    "q-ce-w01",
+    "q-ce-w02",
+    "q-ce-w04",
+    "q-ce-w09",
+    "q-ce-w11",
+    "q-ce-w12",
+    "q-ce-w13",
+    "q-ce-w15",
+    "q-ce-w16",
+    "q-ce-w17",
+    "q-ce-w18",
+    "q-ce-x06",
+    "q-ce-x07",
+    "q-ce-x08",
+    "q-ce-x09",
+    "q-ce-x10",
+    "q-ce-x12",
+    "q-ce-x13",
+    "q-ce-x14",
+    "q-ce-x15",
+    "q-ce-x16",
+    "q-ce-x18",
+    "q-ce-x19",
+    "q-ce-x20",
+    "q-ce-x21",
+    "q-ce-y01",
+    "q-ce-y02",
+    "q-ce-y03",
+    "q-ce-y04",
+    "q-ce-y05",
+    "q-ce-y06",
+    "q-ce-y10",
+    "q-ce-y13",
+    "q-ce-y14",
+    "q-ce-y16",
+    "q-ce-y17",
+    "q-ce-y18",
+    "q-ce-y20",
+    "q-ce-z01",
+    "q-ce-z02",
+    "q-ce-z03",
+    "q-ce-z05",
+    "q-ce-z06",
+    "q-ce-z07",
+    "q-ce-z09",
+    "q-ce-z12",
+    "q-pdd-28",
+    "q-pdd-u09",
+    "q-pdd-x16",
+    "q-pdd-y13",
+    "q-pjm-21",
+    "q-pjm-u08",
+    "q-pjm-v08",
+    "q-pjm-w07",
+    "q-pjm-w08",
+    "q-pjm-w09",
+    "q-pjm-x10",
+    "q-pjm-x15",
+    "q-pjm-x16",
+    "q-pjm-y12",
+    "q-pjm-z02"
+   ],
+   "objectives": [
+    "ce-1.3",
+    "ce-2.1",
+    "ce-2.2",
+    "ce-2.3",
+    "ce-3.1",
+    "ce-3.2",
+    "ce-3.3",
+    "ce-3.4",
+    "ce-4.1",
+    "pdd-2.2",
+    "pdd-2.5",
+    "pjm-2.3",
+    "pjm-3.3"
+   ]
+  },
+  {
+   "id": "SRC-AIA-B101-2017",
+   "title": "B101 Standard Form of Agreement Between Owner and Architect",
+   "issuer": "American Institute of Architects",
+   "edition": "2017",
+   "date": "2017",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "pjm",
+    "pcm",
+    "ce",
+    "pdd"
+   ],
+   "access": "inspected",
+   "verification_use": "33 items source-checked",
+   "items": [
+    "q-ce-w08",
+    "q-pdd-x16",
+    "q-pdd-x33",
+    "q-pdd-x34",
+    "q-pjm-05",
+    "q-pjm-08",
+    "q-pjm-10",
+    "q-pjm-12",
+    "q-pjm-23",
+    "q-pjm-n02",
+    "q-pjm-u06",
+    "q-pjm-u09",
+    "q-pjm-v06",
+    "q-pjm-v07",
+    "q-pjm-v09",
+    "q-pjm-v11",
+    "q-pjm-w01",
+    "q-pjm-w02",
+    "q-pjm-w03",
+    "q-pjm-w04",
+    "q-pjm-w10",
+    "q-pjm-x11",
+    "q-pjm-x12",
+    "q-pjm-x17",
+    "q-pjm-x18",
+    "q-pjm-x22",
+    "q-pjm-y01",
+    "q-pjm-y02",
+    "q-pjm-y03",
+    "q-pjm-y04",
+    "q-pjm-y05",
+    "q-pjm-y13",
+    "q-pjm-z05"
+   ],
+   "objectives": [
+    "ce-3.1",
+    "pdd-2.2",
+    "pdd-5.1",
+    "pjm-3.1",
+    "pjm-3.2",
+    "pjm-3.4",
+    "pjm-4.2",
+    "pjm-4.4"
+   ]
+  },
+  {
+   "id": "SRC-AIA-A701-2018",
+   "title": "A701 Instructions to Bidders",
+   "issuer": "American Institute of Architects",
+   "edition": "2018",
+   "date": "2018",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "ce",
+    "pdd"
+   ],
+   "access": "inspected",
+   "verification_use": "16 items source-checked",
+   "items": [
+    "q-ce-07",
+    "q-ce-08",
+    "q-ce-09",
+    "q-ce-14",
+    "q-ce-u01",
+    "q-ce-u03",
+    "q-ce-w21",
+    "q-ce-w22",
+    "q-ce-w23",
+    "q-ce-x02",
+    "q-ce-x04",
+    "q-ce-x05",
+    "q-ce-y07",
+    "q-ce-y09",
+    "q-pdd-x21",
+    "q-pdd-z10"
+   ],
+   "objectives": [
+    "ce-1.1",
+    "ce-1.2",
+    "ce-1.3",
+    "pdd-2.5"
+   ]
+  },
+  {
+   "id": "SRC-AIA-A101-2017",
+   "title": "A101 Owner–Contractor Agreement, Stipulated Sum",
+   "issuer": "American Institute of Architects",
+   "edition": "2017",
+   "date": "2017",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "ce",
+    "pjm"
+   ],
+   "access": "inspected",
+   "verification_use": "3 items source-checked",
+   "items": [
+    "q-pjm-04",
+    "q-pjm-24",
+    "q-pjm-z04"
+   ],
+   "objectives": [
+    "pjm-3.3"
+   ]
+  },
+  {
+   "id": "SRC-AIA-C401-2017",
+   "title": "C401 Architect–Consultant Agreement",
+   "issuer": "American Institute of Architects",
+   "edition": "2017",
+   "date": "2017",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "pjm",
+    "pcm"
+   ],
+   "access": "inspected",
+   "verification_use": "10 items source-checked",
+   "items": [
+    "q-pjm-06",
+    "q-pjm-22",
+    "q-pjm-u07",
+    "q-pjm-w05",
+    "q-pjm-w20",
+    "q-pjm-x02",
+    "q-pjm-x13",
+    "q-pjm-x14",
+    "q-pjm-y11",
+    "q-pjm-z08"
+   ],
+   "objectives": [
+    "pjm-1.1",
+    "pjm-2.3",
+    "pjm-3.2",
+    "pjm-5.1"
+   ]
+  },
+  {
+   "id": "SRC-AIA-A133-2019",
+   "title": "A133 Owner–CM as Constructor (Cost plus Fee with GMP)",
+   "issuer": "American Institute of Architects",
+   "edition": "2019",
+   "date": "2019",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "pjm",
+    "pcm"
+   ],
+   "access": "inspected (text extracted; not yet cited)",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-AIA-A141-2014",
+   "title": "A141 Owner–Design-Builder Agreement",
+   "issuer": "American Institute of Architects",
+   "edition": "2014",
+   "date": "2014",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "pjm",
+    "pcm"
+   ],
+   "access": "inspected (text extracted; not yet cited)",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-AIA-G701-2017",
+   "title": "G701 Change Order",
+   "issuer": "American Institute of Architects",
+   "edition": "2017",
+   "date": "2017",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "ce"
+   ],
+   "access": "inspected",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-AIA-G702-1992",
+   "title": "G702 Application and Certificate for Payment",
+   "issuer": "American Institute of Architects",
+   "edition": "1992",
+   "date": "1992",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "ce"
+   ],
+   "access": "inspected",
+   "verification_use": "1 items source-checked",
+   "items": [
+    "q-ce-04"
+   ],
+   "objectives": [
+    "ce-3.3"
+   ]
+  },
+  {
+   "id": "SRC-AIA-G704-2017",
+   "title": "G704 Certificate of Substantial Completion",
+   "issuer": "American Institute of Architects",
+   "edition": "2017",
+   "date": "2017",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "ce"
+   ],
+   "access": "inspected",
+   "verification_use": "2 items source-checked",
+   "items": [
+    "q-ce-u12",
+    "q-ce-y17"
+   ],
+   "objectives": [
+    "ce-4.1"
+   ]
+  },
+  {
+   "id": "SRC-AIA-G703-1992",
+   "title": "G703 Continuation Sheet",
+   "issuer": "American Institute of Architects",
+   "edition": "1992",
+   "date": "1992",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "ce"
+   ],
+   "access": "listed",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-AIA-G709-2018",
+   "title": "G709 Proposal Request",
+   "issuer": "American Institute of Architects",
+   "edition": "2018",
+   "date": "2018",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "ce"
+   ],
+   "access": "listed",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-AIA-A195-2008",
+   "title": "A195 Owner–Contractor Agreement for Integrated Project Delivery",
+   "issuer": "American Institute of Architects",
+   "edition": "2008",
+   "date": "2008",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "pjm",
+    "pcm"
+   ],
+   "access": "listed",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-AIA-A295-2008",
+   "title": "A295 General Conditions for Integrated Project Delivery",
+   "issuer": "American Institute of Architects",
+   "edition": "2008",
+   "date": "2008",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "pjm",
+    "pcm"
+   ],
+   "access": "listed",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-AIA-B195-2008",
+   "title": "B195 Owner–Architect Agreement for Integrated Project Delivery (file named untitled.pdf)",
+   "issuer": "American Institute of Architects",
+   "edition": "2008",
+   "date": "2008",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "pjm",
+    "pcm"
+   ],
+   "access": "listed (identified from first page)",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-AIA-B143-2014",
+   "title": "B143 Design-Builder–Architect Agreement",
+   "issuer": "American Institute of Architects",
+   "edition": "2014",
+   "date": "2014",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "pjm",
+    "pcm"
+   ],
+   "access": "listed",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-AHPP-15",
+   "title": "The Architect’s Handbook of Professional Practice",
+   "issuer": "American Institute of Architects (ed. R. L. Hayes); Wiley",
+   "edition": "15th",
+   "date": "2014",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "pcm",
+    "pjm",
+    "ce",
+    "pa",
+    "ppd",
+    "pdd"
+   ],
+   "access": "inspected (full text, 1,187 PDF pages)",
+   "verification_use": "4 items source-checked",
+   "items": [
+    "q-pjm-u12",
+    "q-pjm-x05",
+    "q-pjm-x28",
+    "q-pjm-y06"
+   ],
+   "objectives": [
+    "pjm-2.1",
+    "pjm-2.2",
+    "pjm-5.1"
+   ]
+  },
+  {
+   "id": "SRC-NCARB-AHPP-MAPS",
+   "title": "Navigating the ARE 5.0 with the Architect’s Handbook, 15th ed. (six division guides)",
+   "issuer": "NCARB",
+   "edition": "2017",
+   "date": "2017",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "pcm",
+    "pjm",
+    "pa",
+    "ppd",
+    "pdd",
+    "ce"
+   ],
+   "access": "listed (PDD guide first page read)",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-ADA-2010",
+   "title": "2010 ADA Standards for Accessible Design",
+   "issuer": "U.S. Department of Justice",
+   "edition": "2010",
+   "date": "2010-09-15",
+   "location": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+   "divisions": [
+    "pdd",
+    "ppd",
+    "pa"
+   ],
+   "access": "inspected (retrieved 2026-12-11)",
+   "verification_use": "9 items source-checked",
+   "items": [
+    "q-pdd-30",
+    "q-pdd-u12",
+    "q-pdd-v14",
+    "q-pdd-w20",
+    "q-pdd-w21",
+    "q-pdd-x31",
+    "q-pdd-x32",
+    "q-pdd-y17",
+    "q-pdd-y18"
+   ],
+   "objectives": [
+    "pdd-4.2"
+   ]
+  },
+  {
+   "id": "SRC-NCARB-GUIDELINES-2026",
+   "title": "ARE 5.0 Guidelines",
+   "issuer": "NCARB",
+   "edition": "October 2026",
+   "date": "2026-10",
+   "location": "https://www.ncarb.org/sites/default/files/ARE-5-Guidelines.pdf",
+   "divisions": [
+    "all"
+   ],
+   "access": "inspected (retrieved 2026-12-10/11)",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-NCARB-PRACTICE-EXAMS",
+   "title": "ARE 5.0 Practice Exams (six divisions)",
+   "issuer": "NCARB",
+   "edition": "current",
+   "date": "—",
+   "location": "Owner’s Google Drive “ARE Prep” folder (private; not distributed)",
+   "divisions": [
+    "all"
+   ],
+   "access": "listed; protected content, never an item source",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-ICC-IBC-2021",
+   "title": "International Building Code",
+   "issuer": "ICC",
+   "edition": "2021",
+   "date": "2020",
+   "location": null,
+   "divisions": [
+    "pdd",
+    "ppd",
+    "pa",
+    "ce"
+   ],
+   "access": "not on hand (see SOURCE-REQUIREMENTS.md)",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-ICC-IPC-2021",
+   "title": "International Plumbing Code",
+   "issuer": "ICC",
+   "edition": "2021",
+   "date": "2020",
+   "location": null,
+   "divisions": [
+    "pdd",
+    "ppd"
+   ],
+   "access": "not on hand",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-NFPA-13",
+   "title": "NFPA 13 Installation of Sprinkler Systems",
+   "issuer": "NFPA",
+   "edition": "2022",
+   "date": "2021",
+   "location": null,
+   "divisions": [
+    "pdd",
+    "ppd"
+   ],
+   "access": "not on hand",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  },
+  {
+   "id": "SRC-NFPA-70",
+   "title": "NFPA 70 National Electrical Code",
+   "issuer": "NFPA",
+   "edition": "2023",
+   "date": "2022",
+   "location": null,
+   "divisions": [
+    "pdd"
+   ],
+   "access": "not on hand",
+   "verification_use": "none yet",
+   "items": [],
+   "objectives": []
+  }
+ ]
+}

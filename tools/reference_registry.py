@@ -1,0 +1,67 @@
+"""Builds REFERENCE-REGISTRY.json and CLAIM-VERIFICATION.json from the item review records
+(source/src/review-*.js) and the curated source list below. Access status is 'inspected' only for
+documents whose text was actually read; 'listed' means present in the owner's folder but not opened.
+Usage: python3 tools/reference_registry.py [items-json-dir]"""
+import json, re, sys, glob, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ITEMS = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/work'
+DRIVE = 'Owner’s Google Drive “ARE Prep” folder (private; not distributed)'
+S = [
+ # id, title, issuer, edition, date, location, divisions, access, match-string in review records
+ ('SRC-AIA-A201-2017','A201 General Conditions of the Contract for Construction','American Institute of Architects','2017','2017',DRIVE,['ce','pjm','pdd'],'inspected','AIA A201–2017'),
+ ('SRC-AIA-B101-2017','B101 Standard Form of Agreement Between Owner and Architect','American Institute of Architects','2017','2017',DRIVE,['pjm','pcm','ce','pdd'],'inspected','AIA B101–2017'),
+ ('SRC-AIA-A701-2018','A701 Instructions to Bidders','American Institute of Architects','2018','2018',DRIVE,['ce','pdd'],'inspected','AIA A701–2018'),
+ ('SRC-AIA-A101-2017','A101 Owner–Contractor Agreement, Stipulated Sum','American Institute of Architects','2017','2017',DRIVE,['ce','pjm'],'inspected','AIA A101–2017'),
+ ('SRC-AIA-C401-2017','C401 Architect–Consultant Agreement','American Institute of Architects','2017','2017',DRIVE,['pjm','pcm'],'inspected','AIA C401–2017'),
+ ('SRC-AIA-A133-2019','A133 Owner–CM as Constructor (Cost plus Fee with GMP)','American Institute of Architects','2019','2019',DRIVE,['pjm','pcm'],'inspected (text extracted; not yet cited)',None),
+ ('SRC-AIA-A141-2014','A141 Owner–Design-Builder Agreement','American Institute of Architects','2014','2014',DRIVE,['pjm','pcm'],'inspected (text extracted; not yet cited)',None),
+ ('SRC-AIA-G701-2017','G701 Change Order','American Institute of Architects','2017','2017',DRIVE,['ce'],'inspected','G701'),
+ ('SRC-AIA-G702-1992','G702 Application and Certificate for Payment','American Institute of Architects','1992','1992',DRIVE,['ce'],'inspected','G702'),
+ ('SRC-AIA-G704-2017','G704 Certificate of Substantial Completion','American Institute of Architects','2017','2017',DRIVE,['ce'],'inspected','G704'),
+ ('SRC-AIA-G703-1992','G703 Continuation Sheet','American Institute of Architects','1992','1992',DRIVE,['ce'],'listed',None),
+ ('SRC-AIA-G709-2018','G709 Proposal Request','American Institute of Architects','2018','2018',DRIVE,['ce'],'listed',None),
+ ('SRC-AIA-A195-2008','A195 Owner–Contractor Agreement for Integrated Project Delivery','American Institute of Architects','2008','2008',DRIVE,['pjm','pcm'],'listed',None),
+ ('SRC-AIA-A295-2008','A295 General Conditions for Integrated Project Delivery','American Institute of Architects','2008','2008',DRIVE,['pjm','pcm'],'listed',None),
+ ('SRC-AIA-B195-2008','B195 Owner–Architect Agreement for Integrated Project Delivery (file named untitled.pdf)','American Institute of Architects','2008','2008',DRIVE,['pjm','pcm'],'listed (identified from first page)',None),
+ ('SRC-AIA-B143-2014','B143 Design-Builder–Architect Agreement','American Institute of Architects','2014','2014',DRIVE,['pjm','pcm'],'listed',None),
+ ('SRC-AHPP-15','The Architect’s Handbook of Professional Practice','American Institute of Architects (ed. R. L. Hayes); Wiley','15th','2014',DRIVE,['pcm','pjm','ce','pa','ppd','pdd'],'inspected (full text, 1,187 PDF pages)','Architect’s Handbook'),
+ ('SRC-NCARB-AHPP-MAPS','Navigating the ARE 5.0 with the Architect’s Handbook, 15th ed. (six division guides)','NCARB','2017','2017',DRIVE,['pcm','pjm','pa','ppd','pdd','ce'],'listed (PDD guide first page read)',None),
+ ('SRC-ADA-2010','2010 ADA Standards for Accessible Design','U.S. Department of Justice','2010','2010-09-15','https://www.ada.gov/law-and-regs/design-standards/2010-stds/',['pdd','ppd','pa'],'inspected (retrieved 2026-12-11)','2010 ADA Standards'),
+ ('SRC-NCARB-GUIDELINES-2026','ARE 5.0 Guidelines','NCARB','October 2026','2026-10','https://www.ncarb.org/sites/default/files/ARE-5-Guidelines.pdf',['all'],'inspected (retrieved 2026-12-10/11)',None),
+ ('SRC-NCARB-PRACTICE-EXAMS','ARE 5.0 Practice Exams (six divisions)','NCARB','current','—',DRIVE,['all'],'listed; protected content, never an item source',None),
+ ('SRC-ICC-IBC-2021','International Building Code','ICC','2021','2020',None,['pdd','ppd','pa','ce'],'not on hand (see SOURCE-REQUIREMENTS.md)','IBC'),
+ ('SRC-ICC-IPC-2021','International Plumbing Code','ICC','2021','2020',None,['pdd','ppd'],'not on hand','IPC'),
+ ('SRC-NFPA-13','NFPA 13 Installation of Sprinkler Systems','NFPA','2022','2021',None,['pdd','ppd'],'not on hand','NFPA 13'),
+ ('SRC-NFPA-70','NFPA 70 National Electrical Code','NFPA','2023','2022',None,['pdd'],'not on hand','NEC'),
+]
+recs = {}
+for f in sorted(glob.glob(os.path.join(ROOT, 'source/src/review-*.js'))):
+    m = re.search(r'const E = ARE\.E, R = (\{.*?\});\nconst X = (\{.*?\});', open(f).read(), re.S)
+    R, X = json.loads(m.group(1)), json.loads(m.group(2))
+    for k, v in R.items(): v['corrected'] = k in X; v['corrected_text'] = X.get(k); recs[k] = v
+items = {}
+for f in glob.glob(os.path.join(ITEMS, '*-items.json')):
+    for i in json.load(open(f)): items[i['id']] = i
+def key_text(i):
+    if not i: return None
+    a = i.get('a'); o = i.get('o') or []
+    if isinstance(a, list): return ' | '.join(o[k] for k in a if k < len(o))
+    if isinstance(a, int) and a < len(o): return o[a]
+    return str(a)
+reg = []
+for sid, title, issuer, ed, date, loc, divs, access, match in S:
+    assoc = sorted(k for k, v in recs.items() if match and v['s'] == 'source' and (match in (v.get('src') or '') or match in (v.get('note') or '')))
+    reg.append({'id': sid, 'title': title, 'issuer': issuer, 'edition': ed, 'date': date, 'location': loc, 'divisions': divs, 'access': access,
+                'verification_use': f'{len(assoc)} items source-checked' if assoc else 'none yet', 'items': assoc,
+                'objectives': sorted({items[k]['obj'] for k in assoc if k in items})})
+claims = []
+for k, v in sorted(recs.items()):
+    i = items.get(k)
+    claims.append({'item': k, 'objective': i['obj'] if i else None, 'claim': (i['q'] if i else None), 'keyed_answer': key_text(i),
+                   'class': v['s'], 'source': v.get('src'), 'section': v.get('loc'), 'method': {'source': 'Key compared with the document text; section located by phrase match or reading', 'calc-checked': 'Arithmetic and method recomputed', 'internal': 'Item read and judged without a primary source'}.get(v['s'], v['s']),
+                   'correction': 'Explanation corrected' if v['corrected'] else None, 'corrected_text': v['corrected_text'], 'limitations': v.get('note'), 'reviewed': v['d']})
+json.dump({'generated': 'by tools/reference_registry.py', 'note': 'Bibliographic metadata only. Licensed texts stay in the owner’s private folder.', 'sources': reg}, open(os.path.join(ROOT, 'REFERENCE-REGISTRY.json'), 'w'), indent=1, ensure_ascii=False)
+json.dump({'generated': 'by tools/reference_registry.py from source/src/review-*.js', 'claims': claims}, open(os.path.join(ROOT, 'CLAIM-VERIFICATION.json'), 'w'), indent=1, ensure_ascii=False)
+from collections import Counter
+print('sources', len(reg), 'claims', len(claims), Counter(c['class'] for c in claims))
+for r in reg: print(f"{r['id']:28} {r['access'][:30]:30} {r['verification_use']}")
