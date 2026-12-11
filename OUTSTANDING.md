@@ -22,6 +22,13 @@ Edit this file in place. When you finish an item, mark it `[x]` with the commit 
 - [ ] New items for objectives with fewer than 8 eligible: pjm-1.1, 1.2, 4.1, 4.2; pa-4.7; ppd-1.1, 1.2, 1.3, 3.2, 5.1, 5.3; pdd-2.2, 2.4, 3.1, 3.3, 5.1.
 - [ ] Analysis-level items for 51 objectives.
 - [ ] Case content: PDD has one case with 3 eligible items; CE case-firehall has 4; case-cedar has 3 eligible of 6.
+- [ ] Remaining items from ChatGPT's Assessment & Examination Validation brief (shared chat, 2026-12-10) not yet done:
+  - audit of competency and readiness calculations, with uncalibrated assumptions written up (brief §18);
+  - assessment analytics from real attempts only, with no psychometrics on small samples (§19);
+  - deterministic test profiles for six student types;
+  - more graphical and document-based items, and question families beyond PA's 31 grouped items;
+  - a post-exam remediation pathway linked to the report;
+  - break-lock behaviour (viewed items locked after a break) checked against the Guidelines.
 - [ ] Release gates in ASSESSMENT-VALIDATION.md §6. None are met; all six divisions are not assessment-ready.
 
 ## 3. Division content (all six NOT complete)
