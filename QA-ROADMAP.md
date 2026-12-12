@@ -323,3 +323,10 @@ Tests: tests/browser-registry.cjs (new, in CI): official structure, 91 objective
 - Implemented in 1f31280: normalized passage length capped at 1,200 characters, including long unbroken lines; full-file SHA-256 duplicate fingerprint replaces prefix-only hash. Requires browser Web Crypto in a secure context.
 - Verification: baseline CI passed; no workflow run yet returned for 1f31280 at inspection. New targeted regression tests and built-app verification outstanding; do not count these changes as accepted yet.
 - Outstanding: invalidate prepared tutor excerpts on document removal, dependency integrity review, server-side credential handling, live-provider validation, curriculum technical review and manual UAT. No source claims added.
+
+
+## Phase 6 regression verification and search rendering — 2026-12-12
+- Development QA on efb506d completed successfully (run 48962649908); the committed browser regressions cover full-file hashing, passage bounds and deletion race. Individual job logs were not inspected.
+- fb02451 conservatively clears all prepared excerpts on removal, aborts active tutor requests and removes private responses; already transmitted data cannot be recalled.
+- 9dfff3b fixes search highlighting: match raw text once, escape each segment, then insert only fixed mark tags. Prevents repeated matching inside generated markup or escaped entities. Targeted browser coverage and CI verification pending.
+- Outstanding: document-specific provenance, PDF dependency integrity, credential handling, live-provider validation, curriculum verification and manual UAT. No new source claims. Not production-ready.
