@@ -122,8 +122,16 @@ const addOne = async (file, meta) => {
   R6.docs.push(doc);
   return { ok: true, doc, msg: `${doc.title}: ${doc.passages.length} passages${note ? ". " + note : ""}${doc.missing.length ? ". No " + doc.missing.join(" or ") + " given: results will show it as unknown" : ""}` };
 };
-R6.remove = (id) => { R6.docs = R6.docs.filter(d => d.id !== id); };
-R6.clear = () => { generation++; R6.busy = null; R6.docs = []; R6.q = ""; };
+// Conservatively invalidate all prepared excerpts, including legacy entries without provenance.
+const invalidatePrepared = () => {
+  if (AI.privateRefs) AI.privateRefs.length = 0;
+  const pick = document.getElementById("tuRefPick");
+  if (pick) { pick.innerHTML = '<option value="">No excerpt</option>'; pick.value = ""; }
+  if (ARE.TUTOR && ARE.TUTOR.busy) ARE.TUTOR.busy.abort();
+  document.querySelectorAll("#tuLog [data-private]").forEach(el => el.remove());
+};
+R6.remove = (id) => { R6.docs = R6.docs.filter(d => d.id !== id); invalidatePrepared(); };
+R6.clear = () => { generation++; R6.busy = null; R6.docs = []; R6.q = ""; invalidatePrepared(); };
 /* ---------- search: term scoring with phrase and heading bonus ---------- */
 const STOP = new Set("the and for with what how this that are was were from into shall must may can not any all each its per".split(" "));
 R6.search = (q, n) => {
@@ -180,8 +188,9 @@ Object.assign(ARE.ACTS, {
     const d = R6.docs.find(x => x.id === t.dataset.d), p = d && d.passages[+t.dataset.i]; if (!p) return;
     const ok = AI.addPrivateRef({ title: d.title, edition: d.edition, jurisdiction: d.jurisdiction, location: R6.loc(d, p), authorized: true }, p.text);
     if (!ok) return H.toast("Up to 20 passages per session can be prepared for the tutor. Clear some first.");
+    const prepared = AI.privateRefs[AI.privateRefs.length - 1];
     ARE.TUTOR.toggle(true);
-    setTimeout(() => { const pick = document.getElementById("tuRefPick"); if (pick) { pick.innerHTML = '<option value="">No excerpt</option>' + AI.privateRefs.map((r, i) => `<option value="${i}">${esc(r.title + " — " + r.location)}</option>`).join(""); pick.value = String(AI.privateRefs.length - 1); }
+    setTimeout(() => { if (!AI.privateRefs.includes(prepared)) return; const pick = document.getElementById("tuRefPick"); if (pick) { pick.innerHTML = '<option value="">No excerpt</option>' + AI.privateRefs.map((r, i) => `<option value="${i}">${esc(r.title + " — " + r.location)}</option>`).join(""); pick.value = String(AI.privateRefs.indexOf(prepared)); }
       const inp = document.getElementById("tuIn"); if (inp) inp.focus(); H.toast("Passage selected for your next tutor question only."); }, 50);
   }
 });
