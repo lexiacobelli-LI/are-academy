@@ -46,13 +46,21 @@ test('flashcard drafts are bounded and only explicit saves persist unique cards'
 });
 
 test('private excerpts require authorization and source location',()=>{
- const s=src('ai.js'), c=vm.createContext({AI:{}});
+ const s=src('ai.js'), c=vm.createContext({AI:{}, ARE:{R6:{docs:[{id:'d1',fp:'f1'}]}}});
  vm.runInContext(s.slice(s.indexOf('AI.privateRefs ='),s.indexOf('AI.retrieve =')),c);
  const m={title:'Reference',location:'p. 12',authorized:true};
  assert.equal(c.AI.addPrivateRef({...m,authorized:false},'text'),false);
  assert.equal(c.AI.addPrivateRef({...m,location:''},'text'),false);
  assert.equal(c.AI.addPrivateRef(m,'x'.repeat(12001)),false);
- assert.equal(c.AI.addPrivateRef(m,'Authorized text'),true);
+ const ref=c.AI.addPrivateRef(m,'Authorized text');
+ assert.ok(ref && /^r/.test(ref.rid) && ref.origin.paste, 'returns the excerpt with an id and pasted provenance');
  assert.equal(c.AI.privateRefs.length,1);
  assert.equal(c.AI.privateRefs[0].location,'p. 12');
+ // document provenance: valid only while that exact document (id and fingerprint) is loaded
+ const d=c.AI.addPrivateRef({...m,origin:{doc:'d1',fp:'f1',passage:0}},'From a document');
+ const wrong=c.AI.addPrivateRef({...m,origin:{doc:'d1',fp:'other',passage:0}},'Changed file');
+ assert.equal(c.AI.refValid(ref),true); assert.equal(c.AI.refValid(d),true); assert.equal(c.AI.refValid(wrong),false);
+ assert.equal(c.AI.refById(d.rid),d);
+ c.ARE.R6.docs=[]; assert.equal(c.AI.refValid(d),false,'removed document invalidates its excerpt');
+ const gone=c.AI.dropRefs('d1'); assert.equal(gone.length,2); assert.equal(JSON.stringify(c.AI.privateRefs.map(r=>r.rid)),JSON.stringify([ref.rid]),'pasted excerpt kept');
 });
