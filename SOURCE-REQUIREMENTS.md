@@ -7,7 +7,7 @@ The machine-readable versions are REFERENCE-REGISTRY.json (sources, access statu
 
 | Class | Meaning | Count (2026-12-12) |
 |---|---|---|
-| **source** | Key checked against the text of the named document; the record includes the document and section. | 239 |
+| **source** | Key checked against the text of the named document; the record includes the document and section. | 248 |
 | **issuer-pub** | Compared with a publication of the issuing body, not the code or contract itself. | 12 |
 | **calc-checked** | Arithmetic and method recomputed; inputs not checked against a source. | 77 |
 | **internal** | Read and judged item by item by Claude (key, wording, distractors, objective fit); no primary source on hand. | 475 |

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T16:23:59.087Z",
+ "generated": "2026-12-12T16:39:33.246Z",
  "target": "Internal ARE Academy target of 18 non-overlapping forms per division; not an NCARB requirement.",
  "rules": "Exam-eligible = official ARE 5.0 item type (multiple choice, check-all-that-apply, hotspot), authored (not generated), not quarantined.",
  "quarantine": {},
@@ -21534,6 +21534,213 @@
    "examEligible": true
   },
   {
+   "id": "q-pjm-r01",
+   "rev": "eea66d76",
+   "div": "pjm",
+   "obj": "pjm-3.3",
+   "lesson": "pjm-contracts",
+   "caseId": null,
+   "type": "hot",
+   "officialFormat": true,
+   "level": "analysis",
+   "diff": 2,
+   "family": null,
+   "graphic": true,
+   "rationaleChars": 317,
+   "optionRationales": 0,
+   "options": 0,
+   "workedSteps": false,
+   "reference": true,
+   "verification": "source",
+   "reviews": 1,
+   "quarantined": false,
+   "examEligible": true
+  },
+  {
+   "id": "q-pjm-r02",
+   "rev": "4e798019",
+   "div": "pjm",
+   "obj": "pjm-3.3",
+   "lesson": "pjm-contracts",
+   "caseId": null,
+   "type": "mc",
+   "officialFormat": true,
+   "level": "application",
+   "diff": 2,
+   "family": null,
+   "graphic": false,
+   "rationaleChars": 90,
+   "optionRationales": 4,
+   "options": 4,
+   "workedSteps": false,
+   "reference": true,
+   "verification": "source",
+   "reviews": 1,
+   "quarantined": false,
+   "examEligible": true
+  },
+  {
+   "id": "q-pjm-r03",
+   "rev": "417df0a9",
+   "div": "pjm",
+   "obj": "pjm-4.3",
+   "lesson": "pjm-delivery-docs",
+   "caseId": null,
+   "type": "mc",
+   "officialFormat": true,
+   "level": "analysis",
+   "diff": 3,
+   "family": null,
+   "graphic": false,
+   "rationaleChars": 124,
+   "optionRationales": 4,
+   "options": 4,
+   "workedSteps": false,
+   "reference": true,
+   "verification": "source",
+   "reviews": 1,
+   "quarantined": false,
+   "examEligible": true
+  },
+  {
+   "id": "q-pjm-r04",
+   "rev": "ab3b0692",
+   "div": "pjm",
+   "obj": "pjm-2.3",
+   "lesson": "pjm-quality",
+   "caseId": null,
+   "type": "mc",
+   "officialFormat": true,
+   "level": "analysis",
+   "diff": 2,
+   "family": null,
+   "graphic": false,
+   "rationaleChars": 126,
+   "optionRationales": 4,
+   "options": 4,
+   "workedSteps": false,
+   "reference": true,
+   "verification": "source",
+   "reviews": 1,
+   "quarantined": false,
+   "examEligible": true
+  },
+  {
+   "id": "q-pjm-r05",
+   "rev": "01772071",
+   "div": "pjm",
+   "obj": "pjm-3.1",
+   "lesson": "pjm-contracts",
+   "caseId": null,
+   "type": "mc",
+   "officialFormat": true,
+   "level": "application",
+   "diff": 2,
+   "family": null,
+   "graphic": false,
+   "rationaleChars": 134,
+   "optionRationales": 4,
+   "options": 4,
+   "workedSteps": false,
+   "reference": true,
+   "verification": "source",
+   "reviews": 1,
+   "quarantined": false,
+   "examEligible": true
+  },
+  {
+   "id": "q-pjm-r06",
+   "rev": "dcff13a1",
+   "div": "pjm",
+   "obj": "pjm-1.1",
+   "lesson": "pjm-quality",
+   "caseId": null,
+   "type": "mc",
+   "officialFormat": true,
+   "level": "application",
+   "diff": 2,
+   "family": null,
+   "graphic": false,
+   "rationaleChars": 141,
+   "optionRationales": 4,
+   "options": 4,
+   "workedSteps": false,
+   "reference": true,
+   "verification": "source",
+   "reviews": 1,
+   "quarantined": false,
+   "examEligible": true
+  },
+  {
+   "id": "q-pjm-r07",
+   "rev": "085348f8",
+   "div": "pjm",
+   "obj": "pjm-3.4",
+   "lesson": "pjm-delivery-docs",
+   "caseId": null,
+   "type": "mc",
+   "officialFormat": true,
+   "level": "analysis",
+   "diff": 2,
+   "family": null,
+   "graphic": false,
+   "rationaleChars": 122,
+   "optionRationales": 4,
+   "options": 4,
+   "workedSteps": false,
+   "reference": true,
+   "verification": "source",
+   "reviews": 1,
+   "quarantined": false,
+   "examEligible": true
+  },
+  {
+   "id": "q-pjm-r08",
+   "rev": "154c744c",
+   "div": "pjm",
+   "obj": "pjm-4.3",
+   "lesson": "pjm-delivery-docs",
+   "caseId": null,
+   "type": "ms",
+   "officialFormat": true,
+   "level": "analysis",
+   "diff": 2,
+   "family": null,
+   "graphic": false,
+   "rationaleChars": 63,
+   "optionRationales": 5,
+   "options": 5,
+   "workedSteps": false,
+   "reference": true,
+   "verification": "source",
+   "reviews": 1,
+   "quarantined": false,
+   "examEligible": true
+  },
+  {
+   "id": "q-pjm-r09",
+   "rev": "3f961252",
+   "div": "pjm",
+   "obj": "pjm-3.1",
+   "lesson": "pjm-contracts",
+   "caseId": null,
+   "type": "hot",
+   "officialFormat": true,
+   "level": "analysis",
+   "diff": 2,
+   "family": null,
+   "graphic": true,
+   "rationaleChars": 255,
+   "optionRationales": 0,
+   "options": 0,
+   "workedSteps": false,
+   "reference": true,
+   "verification": "source",
+   "reviews": 1,
+   "quarantined": false,
+   "examEligible": true
+  },
+  {
    "id": "q-pa-s01",
    "rev": "02d74604",
    "div": "pa",
@@ -24049,10 +24256,10 @@
    "discretePerForm": 67,
    "casePerForm": 8,
    "formShortage": 0,
-   "eligibleStandalone": 146,
+   "eligibleStandalone": 155,
    "disjointForms": 2,
-   "shortFor18": 1060,
-   "forcedOverlap3Forms": 55,
+   "shortFor18": 1051,
+   "forcedOverlap3Forms": 46,
    "cases": [
     {
      "id": "case-clinic",
@@ -24073,19 +24280,19 @@
      "eligible": 7
     }
    ],
-   "verifiedEligible": 146,
+   "verifiedEligible": 155,
    "sections": [
     {
      "n": 1,
      "name": "Resource Management",
      "perForm": 7,
-     "eligible": 11,
+     "eligible": 12,
      "disjointForms": 1,
-     "shortFor18": 115,
+     "shortFor18": 114,
      "objectives": [
       {
        "obj": "pjm-1.1",
-       "eligible": 6
+       "eligible": 7
       },
       {
        "obj": "pjm-1.2",
@@ -24097,9 +24304,9 @@
      "n": 2,
      "name": "Project Work Planning",
      "perForm": 13,
-     "eligible": 28,
+     "eligible": 29,
      "disjointForms": 2,
-     "shortFor18": 206,
+     "shortFor18": 205,
      "objectives": [
       {
        "obj": "pjm-2.1",
@@ -24111,7 +24318,7 @@
       },
       {
        "obj": "pjm-2.3",
-       "eligible": 9
+       "eligible": 10
       }
      ]
     },
@@ -24119,13 +24326,13 @@
      "n": 3,
      "name": "Contracts",
      "perForm": 19,
-     "eligible": 44,
+     "eligible": 49,
      "disjointForms": 2,
-     "shortFor18": 298,
+     "shortFor18": 293,
      "objectives": [
       {
        "obj": "pjm-3.1",
-       "eligible": 13
+       "eligible": 15
       },
       {
        "obj": "pjm-3.2",
@@ -24133,11 +24340,11 @@
       },
       {
        "obj": "pjm-3.3",
-       "eligible": 13
+       "eligible": 15
       },
       {
        "obj": "pjm-3.4",
-       "eligible": 9
+       "eligible": 10
       }
      ]
     },
@@ -24145,9 +24352,9 @@
      "n": 4,
      "name": "Project Execution",
      "perForm": 13,
-     "eligible": 32,
+     "eligible": 34,
      "disjointForms": 2,
-     "shortFor18": 202,
+     "shortFor18": 200,
      "objectives": [
       {
        "obj": "pjm-4.1",
@@ -24159,7 +24366,7 @@
       },
       {
        "obj": "pjm-4.3",
-       "eligible": 8
+       "eligible": 10
       },
       {
        "obj": "pjm-4.4",

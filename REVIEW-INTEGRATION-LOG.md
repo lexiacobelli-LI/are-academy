@@ -14,6 +14,7 @@ Classes: `source` = checked against an inspected document; `internal` = professi
 ## Items awaiting independent review (Claude-authored, not yet reviewed by ChatGPT)
 - **case-rec cs-rec-5…16** (12 items, case header PDD / PPD). Classes: 9 `internal`, 3 `calc-checked`. The five intentional discrepancies are listed at the top of source/src/lx-case-rec.js so a reviewer does not treat them as errors.
 - **case-firehall cs-fh-6…21** (16 items, CE / PjM). Classes: 9 `source` (A201–2017 sections listed in the file header), 5 `calc-checked`, 2 `internal` (cs-fh-9 hotspot; cs-fh-16 safety, where the duty to notify is professional practice rather than A201 text). CE is outside ChatGPT’s current PPD/PA lane; listed here so any reviewer can pick them up.
+- **Contract library q-pjm-r01…r09** (9 items, PjM, 2026-12-12). All `source`: A201–2017, B101–2017, A133–2019 and A141–2014 sections named in each record.
 
 ## PPD batch 1: q-ppd-x01…x34
 - **Review report commit:** 0d16531.

@@ -14,7 +14,7 @@ S = [
  ('SRC-AIA-A101-2017','A101 Owner–Contractor Agreement, Stipulated Sum','American Institute of Architects','2017','2017',DRIVE,['ce','pjm'],'inspected','AIA A101–2017'),
  ('SRC-AIA-C401-2017','C401 Architect–Consultant Agreement','American Institute of Architects','2017','2017',DRIVE,['pjm','pcm'],'inspected','AIA C401–2017'),
  ('SRC-AIA-A133-2019','A133 Owner–CM as Constructor (Cost plus Fee with GMP)','American Institute of Architects','2019','2019',DRIVE,['pjm','pcm'],'inspected (text extracted)','A133'),
- ('SRC-AIA-A141-2014','A141 Owner–Design-Builder Agreement','American Institute of Architects','2014','2014',DRIVE,['pjm','pcm'],'inspected (text extracted; not yet cited)',None),
+ ('SRC-AIA-A141-2014','A141 Owner–Design-Builder Agreement','American Institute of Architects','2014','2014',DRIVE,['pjm','pcm'],'inspected (text extracted)','A141'),
  ('SRC-AIA-G701-2017','G701 Change Order','American Institute of Architects','2017','2017',DRIVE,['ce'],'inspected','G701'),
  ('SRC-AIA-G702-1992','G702 Application and Certificate for Payment','American Institute of Architects','1992','1992',DRIVE,['ce'],'inspected','G702'),
  ('SRC-AIA-G704-2017','G704 Certificate of Substantial Completion','American Institute of Architects','2017','2017',DRIVE,['ce'],'inspected','G704'),
@@ -50,13 +50,13 @@ for f in glob.glob(os.path.join(ITEMS, '*-items.json')):
     for i in json.load(open(f)): items[i['id']] = i
 # case-package modules (lx-case-*.js) record verification with SRC/CALC/INT/REV helpers; read them from the source text
 STR = r'"((?:[^"\\]|\\.)*)"'
-for f in sorted(glob.glob(os.path.join(ROOT, 'source/src/lx-case-*.js'))):
+for f in sorted(glob.glob(os.path.join(ROOT, 'source/src/lx-case-*.js')) + glob.glob(os.path.join(ROOT, 'source/src/lx-contract-lib.js'))):
     t = open(f).read()
     if 'verify:' not in t: continue
     rev_note = re.search(r'const REV = \{[^}]*note: ' + STR, t)
-    blocks = re.split(r'(?=\{ id: "cs-[a-z]+-\d+")', t)
+    blocks = re.split(r'(?=\{ id: "(?:cs-[a-z]+-\d+|q-[a-z]+-r\d+)")', t)
     for b in blocks:
-        m = re.match(r'\{ id: "(cs-[a-z]+-\d+)"', b)
+        m = re.match(r'\{ id: "(cs-[a-z]+-\d+|q-[a-z]+-r\d+)"', b)
         if not m or 'verify:' not in b: continue
         k = m.group(1)
         q = re.search(r'\bq: ' + STR, b); qt = q.group(1) if q else None
@@ -68,10 +68,11 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'source/src/lx-case-*.js'))):
         else:
             h = re.search(r'ans: "([^"]+)"', b); key = 'hotspot: ' + h.group(1) if h else None
         obj = re.search(r'obj: "([^"]+)"', b)
-        v = re.search(r'verify: (SRC|CALC|INT|REV)\b(?:\(' + STR + r'(?:, ' + STR + r')?\))?', b)
+        v = re.search(r'verify: (SRCD|SRC|CALC|INT|REV)\b(?:\(' + STR + r'(?:, ' + STR + r')?(?:, ' + STR + r')?\))?', b)
         if not v: continue
-        kind, a1, a2 = v.group(1), v.group(2), v.group(3)
-        if kind == 'SRC': rec = {'s': 'source', 'src': 'AIA A201–2017', 'loc': 'A201 ' + a1, 'note': 'Key checked against the document text. ' + (a2 or '')}
+        kind, a1, a2, a3 = v.group(1), v.group(2), v.group(3), v.group(4)
+        if kind == 'SRCD': rec = {'s': 'source', 'src': a1, 'loc': a2, 'note': 'Key checked against the document text. ' + (a3 or '')}
+        elif kind == 'SRC': rec = {'s': 'source', 'src': 'AIA A201–2017', 'loc': 'A201 ' + a1, 'note': 'Key checked against the document text. ' + (a2 or '')}
         elif kind == 'CALC': rec = {'s': 'calc-checked', 'src': None, 'loc': None, 'note': 'Arithmetic recomputed from the case exhibits: ' + (a1 or '')}
         elif kind == 'INT': rec = {'s': 'internal', 'src': None, 'loc': None, 'note': a1}
         else: rec = {'s': 'internal', 'src': None, 'loc': None, 'note': rev_note.group(1) if rev_note else None}

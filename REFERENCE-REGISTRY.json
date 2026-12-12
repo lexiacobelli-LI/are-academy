@@ -15,7 +15,7 @@
     "pdd"
    ],
    "access": "inspected",
-   "verification_use": "111 items source-checked",
+   "verification_use": "114 items source-checked",
    "items": [
     "cs-fh-1",
     "cs-fh-11",
@@ -118,6 +118,9 @@
     "q-pdd-x16",
     "q-pdd-y13",
     "q-pjm-21",
+    "q-pjm-r01",
+    "q-pjm-r02",
+    "q-pjm-r08",
     "q-pjm-u08",
     "q-pjm-v08",
     "q-pjm-w07",
@@ -144,7 +147,8 @@
     "pdd-2.2",
     "pdd-2.5",
     "pjm-2.3",
-    "pjm-3.3"
+    "pjm-3.3",
+    "pjm-4.3"
    ]
   },
   {
@@ -161,7 +165,7 @@
     "pdd"
    ],
    "access": "inspected",
-   "verification_use": "44 items source-checked",
+   "verification_use": "45 items source-checked",
    "items": [
     "q-ce-w08",
     "q-pcm-06",
@@ -184,6 +188,7 @@
     "q-pjm-12",
     "q-pjm-23",
     "q-pjm-n02",
+    "q-pjm-r07",
     "q-pjm-u06",
     "q-pjm-u09",
     "q-pjm-v06",
@@ -326,12 +331,17 @@
     "pcm"
    ],
    "access": "inspected (text extracted)",
-   "verification_use": "1 items source-checked",
+   "verification_use": "4 items source-checked",
    "items": [
-    "q-pcm-y17"
+    "q-pcm-y17",
+    "q-pjm-r03",
+    "q-pjm-r04",
+    "q-pjm-r08"
    ],
    "objectives": [
-    "pcm-3.2"
+    "pcm-3.2",
+    "pjm-2.3",
+    "pjm-4.3"
    ]
   },
   {
@@ -345,10 +355,19 @@
     "pjm",
     "pcm"
    ],
-   "access": "inspected (text extracted; not yet cited)",
-   "verification_use": "none yet",
-   "items": [],
-   "objectives": []
+   "access": "inspected (text extracted)",
+   "verification_use": "4 items source-checked",
+   "items": [
+    "q-pjm-r05",
+    "q-pjm-r06",
+    "q-pjm-r08",
+    "q-pjm-r09"
+   ],
+   "objectives": [
+    "pjm-1.1",
+    "pjm-3.1",
+    "pjm-4.3"
+   ]
   },
   {
    "id": "SRC-AIA-G701-2017",

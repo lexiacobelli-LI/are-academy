@@ -89,6 +89,25 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-pjx="$
     }
     await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => { location.hash = '#lesson-pjm-schedule'; }); await page.waitForTimeout(600);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 4), false, 'no sideways page overflow on a phone');
+    // ---------- contract relationship library (2026-12-12) ----------
+    const lib = await page.evaluate(() => { const E = ARE.E, ids = ['q-pjm-r01','q-pjm-r02','q-pjm-r03','q-pjm-r04','q-pjm-r05','q-pjm-r06','q-pjm-r07','q-pjm-r08','q-pjm-r09'];
+      const qs = ids.map(id => E.QMAP[id]); const L = ARE.LESSONS.find(l => l.id === 'pjm-contracts');
+      return { found: qs.filter(Boolean).length, elig: qs.filter(q => q && E.examEligible(q)).length, src: qs.filter(q => q && q.verify && q.verify.s === 'source' && /§/.test(q.verify.loc)).length,
+        whyOk: qs.filter(q => q && (q.type === 'mc' || q.type === 'ms')).every(q => q.why.length === q.opts.length),
+        hotKeys: qs.filter(q => q && q.type === 'hot').every(q => new RegExp('data-hs="' + q.ans + '"').test(q.svg)),
+        tips: (L.diagram.match(/class="tip"/g) || []).length, panels: (L.diagram.match(/Design-bid-build|CM at risk|Design-build/g) || []).length }; });
+    assert.equal(lib.found, 9); assert.equal(lib.elig, 9, 'library items eligible'); assert.equal(lib.src, 9, 'library items cite a section');
+    assert.ok(lib.whyOk && lib.hotKeys, 'rationales and hotspot keys'); assert.ok(lib.tips >= 15 && lib.panels >= 3, 'diagram has three panels with tappable lines');
+    await page.evaluate(() => { location.hash = '#lesson-pjm-contracts'; }); await page.waitForTimeout(600);
+    t = await page.locator('#main').innerText(); assert.match(t, /The AIA document on each line/); assert.match(t, /A141 §3\.1\.4/);
+    await page.locator('#s-fig .tip').first().click(); await page.waitForTimeout(150);
+    assert.ok((await page.locator('#main').innerText()).includes('B101'), 'diagram tip text shown');
+    await page.addScriptTag({ content: AXE });
+    assert.deepEqual(await page.evaluate(async () => (await axe.run(document.querySelector('#s-fig'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(v => v.id)), [], 'axe on the library diagram');
+    await page.evaluate(() => ARE.H.startSession({ qids: ['q-pjm-r09'], mode: 'practice', title: 'Library check' })); await page.waitForTimeout(500);
+    const hs = await page.$('#main .hs[data-hs="db-own-db"]'); assert.ok(hs, 'design-build hotspot rendered');
+    await hs.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
+    assert.ok(await page.evaluate(() => document.querySelector('#main .hs[data-hs="db-own-db"]').classList.contains('sel')), 'hotspot line selectable by keyboard');
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log('pjm division checks passed');
   } finally { await browser.close(); }
