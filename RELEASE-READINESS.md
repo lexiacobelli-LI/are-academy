@@ -272,12 +272,14 @@ Independent = eligible stand-alone items plus distinct exam-format case items (o
 | Division | Items per form | Needed for 3 disjoint forms | Stand-alone eligible | Exam-format case items | Independent supply | Gap |
 |---|---|---|---|---|---|---|
 | PCM | 65 | 195 | 169 (169 reviewed) | 6 | 175 | 20 |
-| PJM | 75 | 225 | 155 (155 reviewed) | 2 | 157 | 68 |
-| PA | 75 | 225 | 155 (30 reviewed) | 1 | 156 | 69 |
-| PPD | 100 | 300 | 146 (40 reviewed) | 3 | 149 | 151 |
+| PJM | 75 | 225 | 155 (155 reviewed) | 11 | 166 | 59 |
+| PA | 75 | 225 | 155 (30 reviewed) | 10 | 165 | 60 |
+| PPD | 100 | 300 | 146 (40 reviewed) | 12 | 158 | 142 |
 | PDD | 100 | 300 | 144 (144 reviewed) | 10 | 154 | 146 |
 | CE | 75 | 225 | 149 (149 reviewed) | 17 | 166 | 59 |
-| **Total** | | **1,470** | 918 | 39 | **957** | **513** |
+| **Total** | | **1,470** | 918 | 66 | **984** | **486** |
+
+Updated after exam-format batch 1: nine new cases, 27 items, all with review records (19 calc-checked, 3 source against B101 §4.2.1, 5 internal). At the baseline the gap was 513.
 
 Forms are always full length. Where the supply is short, forms share items, the overlap is the least the pool allows, and the practice-exam page discloses it. Closing the gap means writing about 513 new items with explanations and verification records. Generated or superficial variants will not be counted. Work order:
 1. exam-format cases (they count toward both the case caps and the supply), PjM, PA and PPD first;

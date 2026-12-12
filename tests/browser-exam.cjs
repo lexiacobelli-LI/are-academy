@@ -72,6 +72,15 @@ const BASE = 'http://127.0.0.1:8765/';
     await page.evaluate(() => document.querySelector('[data-act="xcasestart"][data-timed="0"]').click()); await page.waitForTimeout(400);
     const xt = await page.evaluate(() => ({ n: document.querySelectorAll('#main .xv-tabs [role="tab"]').length, xcase: ARE.H.session().xcase }));
     assert.ok(xt.xcase && xt.n >= 1 && xt.n <= 2, 'exam-format case run shows its own one or two resources: ' + JSON.stringify(xt));
+    // ---------- exam-format case batch 1: keys recomputed independently ----------
+    const key = await page.evaluate(() => { const o = {}; ['cs-xbh-1','cs-xbh-2','cs-xbh-3','cs-xbc-1','cs-xbt-1','cs-xbt-3','cs-xbf-1','cs-xbf-2','cs-xbe-1','cs-xbe-2','cs-xbw-1','cs-xbs-1'].forEach(id => { const q = ARE.E.QMAP[id]; o[id] = q.opts[q.ans]; }); return o; });
+    const num = (s) => Number(String(s).replace(/[^0-9.]/g, ''));
+    assert.equal(num(key['cs-xbh-1']), 2.0 * 120 * 150); assert.equal(num(key['cs-xbh-2']), Math.min((120 - 20) * (150 - 10 - 20), 0.7 * 18000));
+    assert.equal(num(key['cs-xbh-3']), 36000 / 300); assert.equal(num(key['cs-xbc-1']), Math.round(5020 * 1.4));
+    assert.equal(num(key['cs-xbt-1']), 0.40 * 150000 * 0.88 / 110); assert.equal(Math.round(26400 * 24200 / 19800 / 100) * 100, num(key['cs-xbt-3']));
+    assert.equal(num(key['cs-xbf-1']), 40 * 12 / 20); assert.match(key['cs-xbf-2'], new RegExp('^' + Math.floor(178.5 / 12) + ' ft 10½ in$'));
+    assert.equal(num(key['cs-xbe-1']), 3000 / 15); assert.equal(num(key['cs-xbe-2']), 200 * 0.2);
+    assert.equal(num(key['cs-xbw-1']), Math.round(1000 / 19.7) / 1000); assert.equal(num(key['cs-xbs-1']), 90 - 42 - 23.45);
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log('exam integrity checks passed');
   } finally { await browser.close(); }
