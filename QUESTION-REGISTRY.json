@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T16:39:33.246Z",
+ "generated": "2026-12-12T17:32:47.846Z",
  "target": "Internal ARE Academy target of 18 non-overlapping forms per division; not an NCARB requirement.",
  "rules": "Exam-eligible = official ARE 5.0 item type (multiple choice, check-all-that-apply, hotspot), authored (not generated), not quarantined.",
  "quarantine": {},
@@ -24137,13 +24137,13 @@
   {
    "div": "pcm",
    "officialItems": 65,
-   "discretePerForm": 50,
-   "casePerForm": 15,
+   "discretePerForm": 59,
+   "casePerForm": 6,
    "formShortage": 0,
    "eligibleStandalone": 169,
-   "disjointForms": 3,
-   "shortFor18": 731,
-   "forcedOverlap3Forms": 6,
+   "disjointForms": 2,
+   "shortFor18": 893,
+   "forcedOverlap3Forms": 16,
    "cases": [
     {
      "id": "case-clinic",
@@ -24163,10 +24163,10 @@
     {
      "n": 1,
      "name": "Business Operations",
-     "perForm": 12,
+     "perForm": 14,
      "eligible": 43,
      "disjointForms": 3,
-     "shortFor18": 173,
+     "shortFor18": 209,
      "objectives": [
       {
        "obj": "pcm-1.1",
@@ -24189,10 +24189,10 @@
     {
      "n": 2,
      "name": "Finances, Risk & Development of Practice",
-     "perForm": 16,
+     "perForm": 19,
      "eligible": 53,
-     "disjointForms": 3,
-     "shortFor18": 235,
+     "disjointForms": 2,
+     "shortFor18": 289,
      "objectives": [
       {
        "obj": "pcm-2.1",
@@ -24211,10 +24211,10 @@
     {
      "n": 3,
      "name": "Practice-Wide Delivery of Services",
-     "perForm": 13,
+     "perForm": 15,
      "eligible": 49,
      "disjointForms": 3,
-     "shortFor18": 185,
+     "shortFor18": 221,
      "objectives": [
       {
        "obj": "pcm-3.1",
@@ -24233,10 +24233,10 @@
     {
      "n": 4,
      "name": "Practice Methodologies",
-     "perForm": 10,
+     "perForm": 12,
      "eligible": 24,
      "disjointForms": 2,
-     "shortFor18": 156,
+     "shortFor18": 192,
      "objectives": [
       {
        "obj": "pcm-4.1",
@@ -24253,13 +24253,13 @@
   {
    "div": "pjm",
    "officialItems": 75,
-   "discretePerForm": 67,
-   "casePerForm": 8,
+   "discretePerForm": 73,
+   "casePerForm": 2,
    "formShortage": 0,
    "eligibleStandalone": 155,
    "disjointForms": 2,
-   "shortFor18": 1051,
-   "forcedOverlap3Forms": 46,
+   "shortFor18": 1159,
+   "forcedOverlap3Forms": 65,
    "cases": [
     {
      "id": "case-clinic",
@@ -24303,10 +24303,10 @@
     {
      "n": 2,
      "name": "Project Work Planning",
-     "perForm": 13,
+     "perForm": 15,
      "eligible": 29,
-     "disjointForms": 2,
-     "shortFor18": 205,
+     "disjointForms": 1,
+     "shortFor18": 241,
      "objectives": [
       {
        "obj": "pjm-2.1",
@@ -24325,10 +24325,10 @@
     {
      "n": 3,
      "name": "Contracts",
-     "perForm": 19,
+     "perForm": 20,
      "eligible": 49,
      "disjointForms": 2,
-     "shortFor18": 293,
+     "shortFor18": 311,
      "objectives": [
       {
        "obj": "pjm-3.1",
@@ -24351,10 +24351,10 @@
     {
      "n": 4,
      "name": "Project Execution",
-     "perForm": 13,
+     "perForm": 15,
      "eligible": 34,
      "disjointForms": 2,
-     "shortFor18": 200,
+     "shortFor18": 236,
      "objectives": [
       {
        "obj": "pjm-4.1",
@@ -24377,10 +24377,10 @@
     {
      "n": 5,
      "name": "Project Quality Control",
-     "perForm": 15,
+     "perForm": 16,
      "eligible": 31,
-     "disjointForms": 2,
-     "shortFor18": 239,
+     "disjointForms": 1,
+     "shortFor18": 257,
      "objectives": [
       {
        "obj": "pjm-5.1",
@@ -24405,13 +24405,13 @@
   {
    "div": "pa",
    "officialItems": 75,
-   "discretePerForm": 61,
-   "casePerForm": 14,
+   "discretePerForm": 74,
+   "casePerForm": 1,
    "formShortage": 0,
    "eligibleStandalone": 155,
    "disjointForms": 2,
-   "shortFor18": 943,
-   "forcedOverlap3Forms": 31,
+   "shortFor18": 1177,
+   "forcedOverlap3Forms": 67,
    "cases": [
     {
      "id": "case-library",
@@ -24431,10 +24431,10 @@
     {
      "n": 1,
      "name": "Environmental & Contextual Conditions",
-     "perForm": 11,
+     "perForm": 13,
      "eligible": 26,
      "disjointForms": 2,
-     "shortFor18": 172,
+     "shortFor18": 208,
      "objectives": [
       {
        "obj": "pa-1.1",
@@ -24453,10 +24453,10 @@
     {
      "n": 2,
      "name": "Codes & Regulations",
-     "perForm": 12,
+     "perForm": 14,
      "eligible": 28,
      "disjointForms": 2,
-     "shortFor18": 188,
+     "shortFor18": 224,
      "objectives": [
       {
        "obj": "pa-2.1",
@@ -24475,10 +24475,10 @@
     {
      "n": 3,
      "name": "Site Analysis & Programming",
-     "perForm": 15,
+     "perForm": 18,
      "eligible": 33,
-     "disjointForms": 2,
-     "shortFor18": 237,
+     "disjointForms": 1,
+     "shortFor18": 291,
      "objectives": [
       {
        "obj": "pa-3.1",
@@ -24497,10 +24497,10 @@
     {
      "n": 4,
      "name": "Building Analysis & Programming",
-     "perForm": 24,
+     "perForm": 29,
      "eligible": 68,
      "disjointForms": 2,
-     "shortFor18": 364,
+     "shortFor18": 454,
      "objectives": [
       {
        "obj": "pa-4.1",
@@ -24537,13 +24537,13 @@
   {
    "div": "ppd",
    "officialItems": 100,
-   "discretePerForm": 89,
-   "casePerForm": 11,
+   "discretePerForm": 97,
+   "casePerForm": 3,
    "formShortage": 0,
    "eligibleStandalone": 146,
    "disjointForms": 1,
-   "shortFor18": 1456,
-   "forcedOverlap3Forms": 124,
+   "shortFor18": 1600,
+   "forcedOverlap3Forms": 145,
    "cases": [
     {
      "id": "case-library",
@@ -24569,10 +24569,10 @@
     {
      "n": 1,
      "name": "Environmental Conditions & Context",
-     "perForm": 12,
+     "perForm": 13,
      "eligible": 20,
      "disjointForms": 1,
-     "shortFor18": 196,
+     "shortFor18": 214,
      "objectives": [
       {
        "obj": "ppd-1.1",
@@ -24591,10 +24591,10 @@
     {
      "n": 2,
      "name": "Codes & Regulations",
-     "perForm": 17,
+     "perForm": 18,
      "eligible": 39,
      "disjointForms": 2,
-     "shortFor18": 267,
+     "shortFor18": 285,
      "objectives": [
       {
        "obj": "ppd-2.1",
@@ -24613,10 +24613,10 @@
     {
      "n": 3,
      "name": "Building Systems, Materials & Assemblies",
-     "perForm": 20,
+     "perForm": 21,
      "eligible": 32,
      "disjointForms": 1,
-     "shortFor18": 328,
+     "shortFor18": 346,
      "objectives": [
       {
        "obj": "ppd-3.1",
@@ -24639,10 +24639,10 @@
     {
      "n": 4,
      "name": "Project Integration of Program & Systems",
-     "perForm": 31,
+     "perForm": 34,
      "eligible": 36,
      "disjointForms": 1,
-     "shortFor18": 522,
+     "shortFor18": 576,
      "objectives": [
       {
        "obj": "ppd-4.1",
@@ -24665,10 +24665,10 @@
     {
      "n": 5,
      "name": "Project Costs & Budgeting",
-     "perForm": 10,
+     "perForm": 11,
      "eligible": 19,
      "disjointForms": 1,
-     "shortFor18": 161,
+     "shortFor18": 179,
      "objectives": [
       {
        "obj": "ppd-5.1",
@@ -24689,13 +24689,13 @@
   {
    "div": "pdd",
    "officialItems": 100,
-   "discretePerForm": 85,
-   "casePerForm": 15,
+   "discretePerForm": 90,
+   "casePerForm": 10,
    "formShortage": 0,
    "eligibleStandalone": 144,
    "disjointForms": 1,
-   "shortFor18": 1386,
-   "forcedOverlap3Forms": 111,
+   "shortFor18": 1476,
+   "forcedOverlap3Forms": 132,
    "cases": [
     {
      "id": "case-rec",
@@ -24709,10 +24709,10 @@
     {
      "n": 1,
      "name": "Integration of Building Materials & Systems",
-     "perForm": 29,
+     "perForm": 31,
      "eligible": 55,
      "disjointForms": 1,
-     "shortFor18": 467,
+     "shortFor18": 503,
      "objectives": [
       {
        "obj": "pdd-1.1",
@@ -24743,10 +24743,10 @@
     {
      "n": 2,
      "name": "Construction Documentation",
-     "perForm": 30,
+     "perForm": 32,
      "eligible": 39,
      "disjointForms": 1,
-     "shortFor18": 501,
+     "shortFor18": 537,
      "objectives": [
       {
        "obj": "pdd-2.1",
@@ -24773,10 +24773,10 @@
     {
      "n": 3,
      "name": "Project Manual & Specifications",
-     "perForm": 13,
+     "perForm": 14,
      "eligible": 20,
      "disjointForms": 1,
-     "shortFor18": 214,
+     "shortFor18": 232,
      "objectives": [
       {
        "obj": "pdd-3.1",
@@ -24795,10 +24795,10 @@
     {
      "n": 4,
      "name": "Codes & Regulations",
-     "perForm": 9,
+     "perForm": 10,
      "eligible": 23,
      "disjointForms": 2,
-     "shortFor18": 139,
+     "shortFor18": 157,
      "objectives": [
       {
        "obj": "pdd-4.1",
@@ -24813,10 +24813,10 @@
     {
      "n": 5,
      "name": "Construction Cost Estimates",
-     "perForm": 4,
+     "perForm": 5,
      "eligible": 7,
      "disjointForms": 1,
-     "shortFor18": 65,
+     "shortFor18": 83,
      "objectives": [
       {
        "obj": "pdd-5.1",
@@ -24829,13 +24829,13 @@
   {
    "div": "ce",
    "officialItems": 75,
-   "discretePerForm": 55,
-   "casePerForm": 20,
+   "discretePerForm": 61,
+   "casePerForm": 14,
    "formShortage": 0,
    "eligibleStandalone": 149,
    "disjointForms": 2,
-   "shortFor18": 841,
-   "forcedOverlap3Forms": 27,
+   "shortFor18": 949,
+   "forcedOverlap3Forms": 36,
    "cases": [
     {
      "id": "case-firehall",
@@ -24849,10 +24849,10 @@
     {
      "n": 1,
      "name": "Preconstruction Activities",
-     "perForm": 11,
+     "perForm": 12,
      "eligible": 28,
      "disjointForms": 2,
-     "shortFor18": 170,
+     "shortFor18": 188,
      "objectives": [
       {
        "obj": "ce-1.1",
@@ -24871,10 +24871,10 @@
     {
      "n": 2,
      "name": "Construction Observation",
-     "perForm": 19,
+     "perForm": 21,
      "eligible": 35,
      "disjointForms": 1,
-     "shortFor18": 307,
+     "shortFor18": 343,
      "objectives": [
       {
        "obj": "ce-2.1",
@@ -24893,10 +24893,10 @@
     {
      "n": 3,
      "name": "Administrative Procedures & Protocols",
-     "perForm": 19,
+     "perForm": 21,
      "eligible": 63,
      "disjointForms": 3,
-     "shortFor18": 279,
+     "shortFor18": 315,
      "objectives": [
       {
        "obj": "ce-3.1",

@@ -72,9 +72,17 @@ E.buildForm = (divId, form) => { const F = sibBuild(divId, form); const k = ORDE
   const spare = E.questions.filter(q => q.div === divId && !q.case && !drill(q) && !used.has(q.id) && !prior.has(q.id)).sort((a, b) => hash(a.id + form) - hash(b.id + form));
   const secOf = {}; (ARE.DIV[divId].sections || []).forEach((sec, i) => sec.obj.forEach(([c]) => { secOf[divId + "-" + c] = i; }));
   let kept = 0; const out = disc.map(id => { if (!prior.has(id) || /^g-/.test(id)) return id; const o = (E.QMAP[id] || {}).obj;
-    const ok = (q) => grp[q.id] == null || !seen.has(grp[q.id]);
+    const own = grp[id]; const ok = (q) => grp[q.id] == null || grp[q.id] === own || !seen.has(grp[q.id]); // a sibling may replace its own family member
     let j = spare.findIndex(q => q.obj === o && ok(q)); if (j < 0) j = spare.findIndex(q => secOf[q.obj] === secOf[o] && ok(q));
     if (j < 0) { kept++; return id; } const q = spare.splice(j, 1)[0]; if (grp[q.id] != null) seen.add(grp[q.id]); return q.id; });
+  // Form C: an item already in both A and B adds three pairwise overlaps; swap it for an item of the same section that is in
+  // only one earlier form (one overlap instead of three), keeping section balance and the one-member-per-family rule.
+  if (k === 2) { const cnt = {}; ORDER.slice(0, k).forEach(f => { const P = E.buildForm(divId, f); P.ids.slice(0, P.discrete).forEach(id => { cnt[id] = (cnt[id] || 0) + 1; }); });
+    const inC = new Set(out), fams = () => new Set(out.filter(id => grp[id] != null).map(id => grp[id]));
+    out.forEach((id, i) => { if (cnt[id] !== 2) return; const o = (E.QMAP[id] || {}).obj, own = grp[id], F2 = fams();
+      const cand = E.questions.filter(q => q.div === divId && !q.case && !drill(q) && cnt[q.id] === 1 && !inC.has(q.id) && secOf[q.obj] === secOf[o] && (grp[q.id] == null || grp[q.id] === own || !F2.has(grp[q.id])))
+        .sort((a, b) => (b.obj === o) - (a.obj === o) || hash(a.id + form) - hash(b.id + form))[0];
+      if (cand) { inC.delete(id); inC.add(cand.id); out[i] = cand.id; } }); }
   return (memo[key] = Object.assign({}, F, { ids: out.concat(rest), overlapKept: kept })); };
 
 /* 4. new applied items */

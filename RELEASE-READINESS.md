@@ -245,3 +245,41 @@ The score does not override the P1 blockers.
 2. You decide on P1-1 to P1-4: verify and author content first, or approve a release with labelled provisional content and disclosed gaps.
 3. You decide on the P2 tutor credential model (keep bring-your-own-key, or approve a proxy).
 4. Only after that, approve the merge and deployment.
+
+## Final curriculum completion sprint: baseline 2026-12-12
+
+### Case-study format (corrected)
+NCARB's ARE 5.0 Guidelines (effective October 1, 2026, read 2026-12-12 from ncarb.org) set these rules:
+- each case study has one or two resources;
+- its items are independent;
+- per division at most: PcM 6 cases / 14 items, PjM 7 / 16, PA 7 / 16, PPD 9 / 20, PDD 9 / 20, CE 7 / 16.
+
+The Case Studies page claimed every case already used one or two resources. That was not true: five of six projects carry 8 to 14 exhibits.
+
+Now (case-format.js):
+- **Exam-format cases:** each project is divided into exam-format cases. Each uses the one or two exhibits its items cite, giving 23 cases from 6 projects.
+- **Timed forms:** forms draw only those cases, with this division's items, within the caps.
+- **Exam viewer:** in a timed form it shows only that case's resources.
+- **Project pages:** each keeps its full document set for study and lists its exam-format cases, each with its own start.
+- **Practice-only items:** 25 items need three or more exhibits and stay practice-only (library 10, clinic 6, rec 5, firehall 3, fieldstone 1). They need rewriting to two exhibits or new cases.
+- **Evidence:** browser-exam checks resources per case, division, caps, form length, the viewer in a timed form and an exam-format run.
+
+**Form builder:** the overlap bound now counts sibling families correctly. A sibling may replace its own family member. In form C, items already in both A and B are swapped for single-overlap items. PA pairwise overlap is 68, the per-section minimum (was 73).
+
+### Item supply for 18 independent forms (1,470 items)
+Independent = eligible stand-alone items plus distinct exam-format case items (official types, not generated, not quarantined). Measured in the built app on 2026-12-12.
+
+| Division | Items per form | Needed for 3 disjoint forms | Stand-alone eligible | Exam-format case items | Independent supply | Gap |
+|---|---|---|---|---|---|---|
+| PCM | 65 | 195 | 169 (169 reviewed) | 6 | 175 | 20 |
+| PJM | 75 | 225 | 155 (155 reviewed) | 2 | 157 | 68 |
+| PA | 75 | 225 | 155 (30 reviewed) | 1 | 156 | 69 |
+| PPD | 100 | 300 | 146 (40 reviewed) | 3 | 149 | 151 |
+| PDD | 100 | 300 | 144 (144 reviewed) | 10 | 154 | 146 |
+| CE | 75 | 225 | 149 (149 reviewed) | 17 | 166 | 59 |
+| **Total** | | **1,470** | 918 | 39 | **957** | **513** |
+
+Forms are always full length. Where the supply is short, forms share items, the overlap is the least the pool allows, and the practice-exam page discloses it. Closing the gap means writing about 513 new items with explanations and verification records. Generated or superficial variants will not be counted. Work order:
+1. exam-format cases (they count toward both the case caps and the supply), PjM, PA and PPD first;
+2. PPD and PDD stand-alone items for the thinnest objectives;
+3. PA, PjM and CE.

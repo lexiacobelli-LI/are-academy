@@ -47,6 +47,31 @@ const BASE = 'http://127.0.0.1:8765/';
     // bank audit records
     const bank = await page.evaluate(() => { const f = ARE.QA.questions(); return { calcOpen: f.filter(x => x.check === 'calculation').length, calcChecked: ARE.E.questions.filter(q => q.type === 'calc' && q.verify).length }; });
     assert.equal(bank.calcOpen, 0, 'every calculation item has been recomputed'); assert.ok(bank.calcChecked >= 28);
+    // ---------- NCARB 2026 case-study format (Guidelines effective 2026-10-01): 1–2 resources, per-division caps ----------
+    const cf = await page.evaluate(() => { const E = ARE.E, xs = ARE.examCases(), caps = ARE.CASE_CAPS, out = { bad: [], forms: {} };
+      xs.forEach(x => { if (x.resources.length < 1 || x.resources.length > 2) out.bad.push(x.id + ' resources ' + x.resources.length);
+        x.qs.forEach(q => { const ex = q.ex || []; if (x.resources.length > 0 && ex.length && !ex.every(id => x.resources.some(r => r.id === id))) out.bad.push(q.id + ' cites an exhibit outside its exam case'); if (!E.examEligible(q)) out.bad.push(q.id + ' not eligible'); }); });
+      ['pcm','pjm','pa','ppd','pdd','ce'].forEach(d => ['A','B','C','R'].forEach(f => { const F = E.buildForm(d, f), cids = F.ids.slice(F.discrete);
+        const wrongDiv = cids.filter(id => E.QMAP[id].div !== d), notX = cids.filter(id => !ARE.EXAM_CASE_OF[id]);
+        out.forms[d + f] = [F.ids.length, F.real, cids.length, F.cases.length];
+        if (F.ids.length !== F.real) out.bad.push(d + f + ' length ' + F.ids.length);
+        if (F.cases.length > caps[d][0] || cids.length > caps[d][1]) out.bad.push(d + f + ' over the case caps');
+        if (wrongDiv.length || notX.length) out.bad.push(d + f + ' case items outside division/format: ' + wrongDiv.concat(notX).join(',')); }));
+      return out; });
+    assert.deepEqual(cf.bad, [], 'exam-format case rules: ' + JSON.stringify(cf.bad.slice(0, 5)));
+    // in a timed form, the viewer shows only the exam case's one or two resources
+    await page.evaluate(() => { location.hash = '#exams'; }); await page.waitForTimeout(300);
+    await page.evaluate(() => document.querySelector('[data-act="form"][data-div="ce"][data-form="A"]').click()); await page.waitForTimeout(400);
+    const tabs = await page.evaluate(async () => { const S = ARE.H.session(); const k = S.qids.findIndex(id => ARE.E.QMAP[id].case);
+      S.i = k; ARE.H.rerender(); await new Promise(r => setTimeout(r, 200)); return { n: document.querySelectorAll('#main .xv-tabs [role="tab"]').length, title: (document.querySelector('#main .xv-head h3') || {}).textContent || '' }; });
+    assert.ok(tabs.n >= 1 && tabs.n <= 2, 'timed form shows one or two resources: ' + JSON.stringify(tabs));
+    await page.evaluate(() => { const S = ARE.H.session(); S.done = true; ARE.E.saveSession && ARE.E.saveSession(S); });
+    // the project page lists its exam-format cases, and one runs with only its own resources
+    await page.evaluate(() => { location.hash = '#case-firehall'; }); await page.waitForTimeout(400);
+    assert.match(await page.locator('#main').innerText(), /Exam-format case studies \(\d+\)/);
+    await page.evaluate(() => document.querySelector('[data-act="xcasestart"][data-timed="0"]').click()); await page.waitForTimeout(400);
+    const xt = await page.evaluate(() => ({ n: document.querySelectorAll('#main .xv-tabs [role="tab"]').length, xcase: ARE.H.session().xcase }));
+    assert.ok(xt.xcase && xt.n >= 1 && xt.n <= 2, 'exam-format case run shows its own one or two resources: ' + JSON.stringify(xt));
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log('exam integrity checks passed');
   } finally { await browser.close(); }

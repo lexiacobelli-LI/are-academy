@@ -218,9 +218,10 @@ E.buildForm = (divId, form) => {
   const seed = form === "R" ? (Date.now() % 1e9) : (E.FORMS[form] + d.n * 17);
   const r = seeded(seed);
   const drill = (q) => !E.examEligible(q);
-  const cases = ARE.CASES.filter(c => c.divs.includes(divId));
-  const caseList = form === "R" ? sshuffle(cases, r) : cases.filter((c, i) => i % 3 === ("ABC".indexOf(form) % 3) || cases.length <= 2);
-  const caseIds = []; caseList.slice(0, 2).forEach(c => c.questions.filter(q => !drill(q)).forEach(q => caseIds.push(q.id)));
+  // Case items follow NCARB's 2026 format (case-format.js): exam-format cases of one or two resources, this
+  // division's items only, within the division's case and item caps.
+  const CF = ARE.formCaseItems ? ARE.formCaseItems(divId, form, r) : { ids: [], cases: [] };
+  const caseIds = CF.ids.filter(id => !drill(E.QMAP[id]));
   const target = Math.max(10, d.items - caseIds.length);
   const msum = d.sections.reduce((a, x) => a + x.mid, 0);
   let ids = [];
@@ -240,12 +241,15 @@ E.buildForm = (divId, form) => {
   }
   ids = sshuffle(ids, r);
   const shortage = Math.max(0, d.items - ids.length - caseIds.length);
-  return { ids: ids.concat(caseIds), discrete: ids.length, cases: caseList.slice(0, 2).map(c => c.id), real: d.items, shortage, seed, eligiblePool: E.questions.filter(q => q.div === divId && !q.case && E.examEligible(q)).length };
+  return { ids: ids.concat(caseIds), discrete: ids.length, cases: CF.cases, real: d.items, shortage, seed, eligiblePool: E.questions.filter(q => q.div === divId && !q.case && E.examEligible(q)).length };
 };
 /* the least total pairwise overlap three forms must have, given the eligible pool in each section */
 E.forcedOverlap = (divId) => { const d = ARE.DIV[divId], F = E.buildForm(divId, "A"), msum = d.sections.reduce((a, x) => a + x.mid, 0);
   return d.sections.reduce((t, sec) => { const keys = sec.obj.map(([c]) => divId + "-" + c), want = Math.round(F.discrete * sec.mid / msum);
-    const pool = E.questions.filter(q => !q.case && keys.includes(q.obj) && E.examEligible(q)).length; return t + Math.max(0, 3 * want - pool); }, 0); };
+    // a sibling family can place at most one member in each form, so it supplies at most three distinct items to three forms
+    const qs = E.questions.filter(q => !q.case && keys.includes(q.obj) && E.examEligible(q)), grp = {}; (ARE.QSIB || []).forEach((g, i) => g.forEach(id => { grp[id] = i; }));
+    const fam = {}; let pool = 0; qs.forEach(q => { if (grp[q.id] == null) pool++; else fam[grp[q.id]] = (fam[grp[q.id]] || 0) + 1; });
+    Object.values(fam).forEach(n => { pool += Math.min(n, 3); }); return t + Math.max(0, 3 * want - pool); }, 0); };
 E.dayKey = (t) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 E.startOfDay = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
 

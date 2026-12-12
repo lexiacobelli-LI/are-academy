@@ -693,7 +693,7 @@ function startSession(o) {
   UI.planStepPending = undefined;
   o.qids = (o.qids || []).filter(id => E.ensureQ(id));
   if (!o.qids.length) { toast("No questions available for that selection yet."); return; }
-  const s = { id: Date.now(), v2: true, title: o.title, mode: o.mode, why: o.why || null, qids: o.qids, i: 0, resp: {}, checked: {}, start: Date.now(), limit: o.limit || 0, div: o.div || null, caseId: o.caseId || null, lessonId: o.lessonId || null, back: o.back || "#exams", done: false, meta: {}, form: o.form || null, planStep: o.planStep, conf: {}, strike: {}, hl: {}, view: "item", maxSeen: 0, lockBefore: 0, breakUsed: false, onBreak: null, breakMin: o.breakMin || 0 };
+  const s = { id: Date.now(), v2: true, title: o.title, mode: o.mode, why: o.why || null, qids: o.qids, i: 0, resp: {}, checked: {}, start: Date.now(), limit: o.limit || 0, div: o.div || null, caseId: o.caseId || null, xcase: o.xcase || null, lessonId: o.lessonId || null, back: o.back || "#exams", done: false, meta: {}, form: o.form || null, planStep: o.planStep, conf: {}, strike: {}, hl: {}, view: "item", maxSeen: 0, lockBefore: 0, breakUsed: false, onBreak: null, breakMin: o.breakMin || 0 };
   if (o.correction) s.correction = o.correction; if (o.formMeta) s.formMeta = o.formMeta; if (o.diag) s.diag = o.diag;
   if (ARE.UI) ARE.UI.resetTools();
   s.qids.forEach(id => {
@@ -733,14 +733,18 @@ function startExam(div) {
 /* ============================================================
    QUIZ SESSION
    ============================================================ */
-function curCase(q) { return q && q.case ? ARE.CASES.find(c => c.id === q.case) : null; }
+// Which case a question is shown with: in timed division forms (and in an exam-format case run) the exam-format
+// case with one or two resources (case-format.js); in a project run from its case page, the full document set.
+function curCase(q, s) { if (!q || !q.case) return null;
+  if (s && ARE.examCases && (s.xcase || (s.form && !s.caseId))) { ARE.examCases(); const x = ARE.examCase(s.xcase || ARE.EXAM_CASE_OF[q.id]); if (x && x.qs.some(y => y.id === q.id)) return x; }
+  return ARE.CASES.find(c => c.id === q.case) || null; }
 function durTick(s, id) { const now = Date.now(); s.dur = s.dur || {}; if (s.cur && s.cur.id) s.dur[s.cur.id] = (s.dur[s.cur.id] || 0) + Math.min(now - s.cur.t, 600000); s.cur = id ? { id, t: now } : null; }
 function vQuiz() {
   const s = SESSION;
   if (s.done) return vResults();
   durTick(s, s.qids[s.i]);
   if (s.mode === "exam") return vExamUI();
-  const id = s.qids[s.i], q = E.QMAP[id], c = curCase(q);
+  const id = s.qids[s.i], q = E.QMAP[id], c = curCase(q, s);
   const instant = s.mode === "practice" || s.mode === "check" || s.mode === "review";
   const checked = !!s.checked[id];
   const answered = Object.keys(s.resp).filter(k => !k.includes("__")).length;
@@ -787,7 +791,7 @@ function vExamUI() {
 <div class="scroll"><table class="tbl esum"><thead><tr><th>Item</th><th>Status</th><th>Flagged</th><th>Section</th><th></th></tr></thead><tbody>${rows.map(x => `<tr class="${x.lk ? "locked" : ""}"><td class="mono">${x.i + 1}${x.q.case ? " · case" : ""}</td><td>${x.st === "Answered" ? x.st : `<b style="color:var(--bad)">${x.st}</b>`}</td><td>${x.fl ? "⚑" : ""}</td><td class="muted">${esc(ARE.OBJ[x.q.obj].secName)}</td><td>${x.lk ? `<span class="muted">Locked after break</span>` : `<button class="btn small" data-act="goto" data-i="${x.i}">Go to item</button>`}</td></tr>`).join("") || `<tr><td colspan="5" class="muted">No items in this view.</td></tr>`}</tbody></table></div>
 <p class="muted" style="font-size:.85rem">Tools: the calculator accepts keyboard input; the whiteboard keeps your work for the whole exam. Right-click (or use the S̶ button) to strike out an answer option.</p></div>`;
   }
-  const id = s.qids[s.i], q = E.QMAP[id], c = curCase(q);
+  const id = s.qids[s.i], q = E.QMAP[id], c = curCase(q, s);
   const locked = s.i < (s.lockBefore || 0);
   return `${bar}<div class="quiz ${c ? "case" : "solo"}">
 ${c ? (ARE.XV ? ARE.XV.render(c, s) : `<aside class="panel case-res stack" aria-label="Case resources"><span class="eyebrow">Case study</span><h3>${esc(c.title)}</h3><p class="muted" style="font-size:.9rem">${esc(c.brief)}</p><div class="tabs" role="tablist">${c.resources.map((r, i) => `<button role="tab" class="${(s.resTab || 0) === i ? "on" : ""}" data-act="restab" data-i="${i}">${esc(r.name)}</button>`).join("")}</div><div class="scroll">${c.resources[s.resTab || 0].html}</div></aside>`) : ""}
@@ -990,15 +994,22 @@ function caseCard(c) {
   return `<a class="lessoncard" href="#${c.id}"><div class="row between"><span class="row" style="gap:6px">${c.divs.map(d => `<span class="chip code">${divCode(d)}</span>`).join("")}</span><span class="status">${["", "Level 1 · Introductory", "Level 2 · Intermediate", "Level 3 · Advanced"][c.level]}</span></div><h3>${esc(c.title)}</h3><p class="muted" style="font-size:.9rem">${esc(c.brief)}</p><span class="muted mono" style="font-size:0.8125rem">${c.resources.length} resources · ${c.questions.length} items${last ? ` · last ${last.correct}/${last.n}` : ""}</span></a>`;
 }
 function vCases() {
-  return `<div class="stack" style="gap:6px"><span class="eyebrow">Case study training</span><h1>Case Studies</h1><p class="muted" style="max-width:72ch">Each case gives you project documents and asks you to find information, calculate and decide. Following NCARB's April 2026 format, every case uses one or two resources. Cases run untimed by default; the division simulations include them under time.</p></div>
+  return `<div class="stack" style="gap:6px"><span class="eyebrow">Case study training</span><h1>Case Studies</h1><p class="muted" style="max-width:72ch">Each case gives you project documents and asks you to find information, calculate and decide. Each project keeps its full document set for study. For timed practice it is divided into exam-format case studies of one or two resources, as NCARB's April 2026 format uses. Cases run untimed by default; the division simulations include them under time.</p></div>
 <div class="grid g2">${ARE.CASES.slice().sort((a, b) => a.level - b.level).map(caseCard).join("")}</div>`;
+}
+function xcaseList(c) {
+  if (!ARE.examCases) return ""; const xs = ARE.examCases().filter(x => x.parent === c.id), po = (ARE.CASE_PRACTICE_ONLY || {})[c.id] || [];
+  if (c.resources.length <= 2) return "";
+  return `<section class="panel stack xcases"><h2>Exam-format case studies (${xs.length})</h2><p class="muted" style="max-width:72ch">On the ARE, each case study gives one or two resources, and its questions do not depend on one another (NCARB ARE 5.0 Guidelines, October 2026). This project's documents are divided that way for timed practice. Each short case below uses only the exhibits named, as the division practice exams do.${po.length ? ` ${po.length} question${po.length > 1 ? "s" : ""} in this project draw on three or more exhibits; ${po.length > 1 ? "they stay" : "it stays"} in the full document set for study and ${po.length > 1 ? "are" : "is"} not used in timed exams.` : ""}</p>
+<ul class="xcase-l">${xs.map(x => `<li><span>${x.resources.map(r => `<b class="mono">${esc(r.id)}</b> ${esc(r.name)}`).join(" <span class=\"muted\">+</span> ")} <span class="muted">· ${x.qs.length} question${x.qs.length > 1 ? "s" : ""}</span></span><span class="row"><button class="btn sm" data-act="xcasestart" data-id="${esc(x.id)}" data-timed="0">Start</button><button class="btn sm ghost" data-act="xcasestart" data-id="${esc(x.id)}" data-timed="1">Timed</button></span></li>`).join("")}</ul></section>`;
 }
 function vCaseIntro(id) {
   const c = ARE.CASES.find(x => x.id === id);
   return `<div class="tblock"><div class="tb-main"><span class="eyebrow">Case study · ${c.divs.map(divCode).join(" / ")}</span><h1>${esc(c.title)}</h1><p style="max-width:70ch">${esc(c.brief)}</p>
-<div class="row"><button class="btn primary" data-act="casestart" data-id="${c.id}" data-timed="0">Start case (untimed)</button><button class="btn" data-act="casestart" data-id="${c.id}" data-timed="1">Start timed</button></div></div>
+<div class="row"><button class="btn primary" data-act="casestart" data-id="${c.id}" data-timed="0">${c.resources.length > 2 ? "Study the full document set" : "Start case (untimed)"}</button><button class="btn" data-act="casestart" data-id="${c.id}" data-timed="1">${c.resources.length > 2 ? "Full set, timed" : "Start timed"}</button></div></div>
 <div class="tb-side"><div><small>Items</small><b>${c.questions.length}</b></div><div><small>Level</small><b>${c.level}</b></div></div></div>
 ${c.meta ? `<section class="panel case-meta"><h2>Project facts</h2><dl>${[["Organization", c.meta.type], ["Location", c.meta.location], ["Phase", c.meta.phase], ["Owner or client", c.meta.owner], ["Budget", c.meta.budget], ["Schedule", c.meta.schedule], ["Objectives", (c.meta.objectives || []).map(o => ARE.OBJ && ARE.OBJ[o] ? o.toUpperCase() + " " + ARE.OBJ[o].title : o).join("; ")]].filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${c.meta.verify ? `<p class="muted" style="font-size:.85rem">Checked ${esc(c.meta.verify.d)}: ${esc(c.meta.verify.note)}.</p>` : ""}</section>` : ""}
+${xcaseList(c)}
 <section class="stack"><h2>Exhibits (${c.resources.length})</h2><p class="muted">During the case the exhibits open in a viewer beside each question, with zoom, search and full screen. Each question lists the exhibits it draws on.</p>${c.resources.map((r, i) => `<details class="panel"><summary><b class="mono">${esc(r.id || "EX-" + String(i + 1).padStart(2, "0"))}</b> ${esc(r.name)}</summary><div class="scroll">${r.svg || r.html || ""}</div></details>`).join("")}</section>`;
 }
 
@@ -1342,6 +1353,7 @@ document.addEventListener("click", (e) => {
     }
     case "discard": E.saveSession(null); SESSION = null; rerender(); break;
     case "casestart": { const c = ARE.CASES.find(x => x.id === t.dataset.id); const timed = t.dataset.timed === "1"; startSession({ qids: c.questions.map(q => q.id), mode: timed ? "exam" : "case", title: c.title, caseId: c.id, div: c.divs[0], limit: timed ? c.questions.length * 3 * 60000 : 0 }); break; }
+    case "xcasestart": { ARE.examCases(); const x = ARE.examCase(t.dataset.id); if (!x) break; const timed = t.dataset.timed === "1"; const d = ARE.DIV[x.divs[0]]; startSession({ qids: x.qs.map(q => q.id), mode: timed ? "exam" : "case", title: x.title, caseId: x.parent, xcase: x.id, div: x.divs[0], back: "#" + x.parent, limit: timed ? Math.round(parseMin(d.time) / d.items * x.qs.length * 60000) : 0 }); break; }
     // quiz controls
     case "choose": s.resp[s.qids[s.i]] = +t.dataset.i; E.saveSession(s); rerender(); break;
     case "choosecalc": s.resp[s.qids[s.i]] = t.dataset.v; E.saveSession(s); rerender(); break;
