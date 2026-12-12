@@ -341,3 +341,10 @@ Baseline: 755f5ed, CI passing; ChatGPT's ingestion hardening (1f31280, fb02451, 
 - **Credentials:** no change. Keys stay in memory only (`saveCfg` blanks them before writing), and the existing test confirms no key reaches localStorage.
 - **Tests:** browser-tutor adds provenance, stale-picker, re-add, in-flight-removal, delimiter-injection and pinned-hash checks. browser-ingest adds tampered-script and tampered-worker refusal. Mock CDN routes now send `Access-Control-Allow-Origin`, as cdnjs does. Local runs pass: tutor, ingest, release, navigation, smoke.
 - **Infrastructure-dependent blockers (not bypassed):** server-side credential handling would need a proxy and secrets, which the brief excludes. Live-provider validation needs real provider keys. Both stay as manual UAT items. Already-transmitted excerpts cannot be recalled from a provider.
+
+## Final completion sprint, batches 1–3: evidence and open items (Claude, 2026-12-12)
+- **CI miss and fix:** e0791f2, dc6d40a and 10db50a failed CI at the unit-test step. evidence.test.cjs expected `addPrivateRef` to return `true`; since e0791f2 it returns the excerpt with its provenance. The browser suites had passed locally, but CI never reached them. I had not rerun the unit tests locally. Fixed in 1db9c66, which also adds unit coverage for `refValid`, `refById` and `dropRefs`. CI passed on 1db9c66, every browser suite included. Rule going forward: run `node --test tests/*.test.cjs` locally before every push.
+- **Objective audit (section C), status:**
+  - **Structure confirmed:** the app's 91 objectives match the October 1, 2026 Guidelines in division, section and numbering (PcM 1.1–4.2, PjM 1.1–5.4 checked against ncarb.org).
+  - **Wording not yet confirmed:** NCARB revised the wording of 12 objectives on April 27, 2026; secondary sources name PA 4.5 and PPD 5.2 among them. The web tool returns the Guidelines only in paraphrase, so it cannot confirm exact wording. NCARB's own list of the 12 was not reachable.
+  - **Next:** compare against the exact text in the owner's Guidelines copy (Drive) and update `ARE.OBJ` titles and the affected lessons, keeping objective ids.
