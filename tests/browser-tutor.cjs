@@ -101,6 +101,26 @@ const PDFJS = path.dirname(require.resolve('pdfjs-dist/package.json')) + '/build
     const cards = await page.evaluate(() => ARE.E.S.cards.slice(-1)[0]);
     assert.equal(await page.evaluate(() => ARE.E.S.cards.length), cards0 + 1, 'only the kept card is saved'); assert.match(cards.front, /^EDITED/, 'edited text saved'); assert.equal(cards.ai, true, 'card marked as AI-drafted');
     assert.equal(await page.evaluate(() => ARE.AI.saveDraftCards('pcm-3.2', [{ front: 'edited: what is a stipulated sum?', back: 'x' }])), 0, 'duplicate front not saved twice');
+    // ---------- ingestion hardening and deletion regression ----------
+    const hardened = await page.evaluate(async () => {
+      const prefix = 'x'.repeat(70000);
+      const meta = { authorized: true };
+      const first = await ARE.R6.add(new File([prefix + 'A'], 'long-a.txt'), meta);
+      const second = await ARE.R6.add(new File([prefix + 'B'], 'long-b.txt'), meta);
+      const duplicate = await ARE.R6.add(new File([prefix + 'A'], 'renamed.txt'), meta);
+      return { first: first.ok, second: second.ok, duplicate: duplicate.ok,
+        max: Math.max(...first.doc.passages.map(p => p.text.length)),
+        reconstructed: first.doc.passages.map(p => p.text).join('') === prefix + 'A' };
+    });
+    assert.deepEqual(hardened, { first: true, second: true, duplicate: false, max: 1200, reconstructed: true });
+    await page.evaluate(() => {
+      const d = ARE.R6.docs[0];
+      ARE.ACTS.r6ask({ dataset: { d: d.id, i: '0' } });
+      ARE.R6.remove(d.id);
+    });
+    await page.waitForTimeout(150);
+    assert.equal(await page.evaluate(() => ARE.AI.privateRefs.length), 0, 'removal invalidates prepared excerpts');
+    assert.equal(await page.evaluate(() => document.getElementById('tuRefPick').value), '', 'delayed selection cannot restore removed excerpt');
     // ---------- clearing ----------
     await page.evaluate(() => { location.hash = '#reference'; }); await page.waitForTimeout(300);
     await page.evaluate(() => document.querySelector('[data-act="r6clear"]').click()); await page.waitForTimeout(150);
