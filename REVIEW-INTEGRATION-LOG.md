@@ -9,6 +9,7 @@ Classes: `source` = checked against an inspected document; `internal` = professi
 |---|---|---|---|---|
 | 2026-12-11 (pm) | fb75ee6 | No change since 0d16531 (batch 1, processed) | Not yet created | None; Claude continued with P1-4 |
 | 2026-12-11 (pm, before CE commit) | 20bc62f (no remote changes) | No change | Not yet created | None |
+| 2026-12-12 | 4bfbfbf (6 incoming commits: reference ingestion and tutor hardening in refs6.js, QA-ROADMAP notes, browser-tutor tests) | No change | Not yet created | Code changes read and adopted into the build unchanged; browser-tutor, release, CE and PDD suites pass with them. No review findings to process |
 
 ## Items awaiting independent review (Claude-authored, not yet reviewed by ChatGPT)
 - **case-rec cs-rec-5…16** (12 items, case header PDD / PPD). Classes: 9 `internal`, 3 `calc-checked`. The five intentional discrepancies are listed at the top of source/src/lx-case-rec.js so a reviewer does not treat them as errors.

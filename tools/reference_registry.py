@@ -13,7 +13,7 @@ S = [
  ('SRC-AIA-A701-2018','A701 Instructions to Bidders','American Institute of Architects','2018','2018',DRIVE,['ce','pdd'],'inspected','AIA A701–2018'),
  ('SRC-AIA-A101-2017','A101 Owner–Contractor Agreement, Stipulated Sum','American Institute of Architects','2017','2017',DRIVE,['ce','pjm'],'inspected','AIA A101–2017'),
  ('SRC-AIA-C401-2017','C401 Architect–Consultant Agreement','American Institute of Architects','2017','2017',DRIVE,['pjm','pcm'],'inspected','AIA C401–2017'),
- ('SRC-AIA-A133-2019','A133 Owner–CM as Constructor (Cost plus Fee with GMP)','American Institute of Architects','2019','2019',DRIVE,['pjm','pcm'],'inspected (text extracted; not yet cited)',None),
+ ('SRC-AIA-A133-2019','A133 Owner–CM as Constructor (Cost plus Fee with GMP)','American Institute of Architects','2019','2019',DRIVE,['pjm','pcm'],'inspected (text extracted)','A133'),
  ('SRC-AIA-A141-2014','A141 Owner–Design-Builder Agreement','American Institute of Architects','2014','2014',DRIVE,['pjm','pcm'],'inspected (text extracted; not yet cited)',None),
  ('SRC-AIA-G701-2017','G701 Change Order','American Institute of Architects','2017','2017',DRIVE,['ce'],'inspected','G701'),
  ('SRC-AIA-G702-1992','G702 Application and Certificate for Payment','American Institute of Architects','1992','1992',DRIVE,['ce'],'inspected','G702'),

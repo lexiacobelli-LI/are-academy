@@ -3,9 +3,9 @@
 Updated 2026-12-10 by Claude. See QA-ROADMAP.md for evidence and AUDIT-FINDINGS.md for corrections.
 
 ## CHECKPOINT: release-blocker program (resume here)
-Last batch: 2026-12-11. CE, PDD and PjM items reviewed item by item; PDD and CE cases expanded (P1-4). **Next: PcM review (1), then the contract relationship library (1a), then coverage (3).** Records are in source/src/review-ce.js and review-pdd.js; specs are in tools/review/.
+Last batch: 2026-12-11. CE, PDD and PjM items reviewed item by item; PDD and CE cases expanded (P1-4). PcM reviewed 12-12. **Next: the contract relationship library (1a), then coverage (3).** Records are in source/src/review-ce.js and review-pdd.js; specs are in tools/review/.
 **Next tasks, in order:**
-1. ~~PjM item review~~ **Done 12-11** (review-pjm.js). Next for P1-1: **PcM** (Claude), using the Handbook (text at /home/claude/sources/ahpp/ahpp15.txt; re-download from Drive if the workspace was reset; PDF page = printed page + 20 around chapter 10) plus B101 and C401. PPD and PA are ChatGPT's lane: at each sync, process new rows in REVIEW-CHATGPT-*.md into REVIEW-INTEGRATION-LOG.md before other work.
+1. ~~PjM item review~~ **Done 12-11**; ~~PcM item review~~ **Done 12-12** (review-pcm.js from tools/review/pcm_spec.py via run_review.py; Handbook printed page = PDF page − 20 throughout). Claude’s P1-1 lanes are complete. The 237 remaining items are PPD and PA, ChatGPT’s lane: at each sync, process new rows in REVIEW-CHATGPT-*.md into REVIEW-INTEGRATION-LOG.md before other work.
 1a. **Contract relationship library** (new sprint §5): an original diagram of owner, architect, contractor, consultants, CM and design-builder under DBB, CMAR and DB, linked to B101, A101/A201, C401, A133 and A141 (text on hand); scenario questions; put it in the PjM delivery lesson.
 2. ~~PDD and CE case expansion~~ **Done 12-11** (src/lx-case-rec.js: 12 exhibits, 15 eligible; src/lx-case-fh.js: 11 exhibits, 20 eligible; tested in browser-pdd and browser-ce). Remaining for P1-4: independent review of cs-rec-5..16 and cs-fh-6..21 (listed in REVIEW-INTEGRATION-LOG.md).
 3. **Coverage**, P1-3: build the deficiency matrix and author items for objectives under 8 eligible items: pdd-2.2, 2.4, 3.1, 3.3, 5.1; ppd-1.1, 1.2, 1.3, 3.2, 5.1, 5.3; pjm-1.1, 1.2, 4.1, 4.2; pa-4.7.
@@ -80,7 +80,7 @@ Concurrent contribution reconciled: ChatGPT commit 4e7098b corrected the PPD wor
 - PDD baseline (built app): 7 lessons (pdd-envelope, -specs, -sizing, -docs, -firerated, -roofing, -mepsizing), 6 diagrams, 0 interactive tools, 153 stand-alone questions over 17 objectives, case-rec with 2 exhibits and 4 questions; forms need 97 stand-alone items each.
 
 ## Division status (checked 2026-12-10, start of the PPD sprint)
-- PcM: final PcM review not yet done (scheduled after CE).
+- PcM: item-by-item review done 12-12 (55 source, 7 calc-checked, 83 internal; 39 earlier records kept).
 - PjM: NOT complete (see below).
 - PA: NOT complete (see PA-COMPLETION-REPORT.md: existing-building lessons, 5 drawing types, analysis items for 7 objectives, flashcards/prerequisites/tutor links).
 - CI green at 2b65da3; no ChatGPT commits since.

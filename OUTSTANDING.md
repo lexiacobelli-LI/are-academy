@@ -11,7 +11,7 @@ Edit this file in place. When you finish an item, mark it `[x]` with the commit 
 - Both: no main merge, deployment, paid service, credential or AI video without Lexy's approval. No fabricated citations, results or verification.
 
 ## 1. Correctness and verification (highest priority)
-- [ ] **Item verification.** 869 of 1,012 items have no recorded verification. Do PDD and CE first, then PjM; for each, record `verify` status and history, and quarantine any failure in `ARE.QUARANTINE`. *Suggested split: ChatGPT reviews keys and rationales against sources; Claude records status, runs the registry and quarantines.*
+- [ ] **Item verification.** 237 of 1,040 items have no recorded review, all PA (126) and PPD (111), which is ChatGPT's lane. CE, PDD, PjM (12-11) and PcM (12-12) are reviewed item by item, with document and section or page recorded wherever a source was on hand. Code-dependent items wait for the IBC and others (SOURCE-REQUIREMENTS.md).
 - [ ] **Primary-source verification** of lesson claims (ChatGPT's PjM scheduling, glossary and formula batches are internal-consistency only so far). Also IBC 1804.4 secondary source for PA.
 - [ ] Compare the 91 objective statements with the NCARB Guidelines wording.
 - [ ] Short rationales: 94 items have an explanation under 40 characters; list in `QUESTION-REGISTRY.json` (`rationaleChars`). *ChatGPT lane.*
@@ -33,7 +33,7 @@ Edit this file in place. When you finish an item, mark it `[x]` with the commit 
 
 ## 3. Division content (all six NOT complete)
 - [ ] **PcM:** organization, ethics, HR, marketing, contracts, risk/insurance and quality lessons; billing-rate, fee, staffing and profitability tools; go/no-go, contract-review, ethics and insurance exercises; Fieldstone exhibit expansion; journey test; report.
-- [ ] **PjM:** review of 151 stand-alone items; level-3 items for 5 objectives; scheduling visual and case exhibit review (ChatGPT's open items); journey test; report.
+- [ ] **PjM:** item review done 12-11; remaining: level-3 items for 5 objectives; scheduling visual and case exhibit review (ChatGPT's open items); journey test; report.
 - [ ] **PA:** pa-building and pa-existing lessons; floodplain, watershed, accessible-route, existing-building and site-comparison drawings; analysis items for 7 objectives; flashcards, prerequisites and tutor links.
 - [ ] **PPD:** MEP batch; life safety (egress); lighting, acoustics and life-cycle cost; case-cedar expansion; bank audit; journey test; report.
 - [ ] **PDD:** thermal tools, assembly builder, flashing, coordination, takeoff, sequencing and spec exercises; more details; drawing-set case; bank audit; journey test; report.

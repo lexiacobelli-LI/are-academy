@@ -52,6 +52,19 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-pcx="$
     for (const [w, h] of [[820, 1180], [390, 844]]) { await page.setViewportSize({ width: w, height: h });
       for (const r of LESSONS) { await page.evaluate(x => { location.hash = x; }, r); await page.waitForTimeout(500);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 4), false, `no sideways page overflow at ${w}px`); } }
+    // ---------- PcM item review (P1-1, 2026-12-12) ----------
+    const rv = await page.evaluate(() => { const E = ARE.E, all = [...E.questions, ...ARE.CASES.flatMap(c => c.questions)].map(q => E.QMAP[q.id] || q).filter(q => q.div === 'pcm' && !E.generated(q));
+      const ids = [...new Set(all.map(q => q.id))], get = id => E.QMAP[id];
+      const src = ids.map(get).filter(q => q.verify && q.verify.s === 'source');
+      return { n: ids.length, unrecorded: ids.filter(id => !(get(id).verify && get(id).verify.s)), src: src.length,
+        srcCited: src.every(q => q.verify.src && q.verify.loc && (/^(A201|B101|A133) §/.test(q.verify.loc) || /p\. \d/.test(q.verify.loc))),
+        v25: get('q-pcm-v25').opts.filter(o => /^Workers’ compensation coverage for the intern$/.test(o)).length,
+        pilotKept: get('q-pcm-p01').verify.by === 'Claude (AI), Phase 3 pilot review',
+        short: ids.map(get).flatMap(q => (q.opts || []).map(o => String(o))).filter(o => /^[A-Z][a-z]+$/.test(o) && !/^(None|Backlog|Neither|Both|Never|Strength|Weakness|Opportunity|Threat)$/.test(o)) }; });
+    assert.deepEqual(rv.unrecorded, [], 'every PcM item has a review record');
+    assert.ok(rv.src >= 55 && rv.srcCited, 'source records name a section or page: ' + rv.src);
+    assert.equal(rv.v25, 1, 'q-pcm-v25 distractor restored in full'); assert.ok(rv.pilotKept, 'earlier review records are not overwritten');
+    assert.deepEqual(rv.short, [], 'no option text cut to a single word');
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log('pcm final-sprint checks passed');
   } finally { await browser.close(); }
