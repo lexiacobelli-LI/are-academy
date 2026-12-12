@@ -27,7 +27,7 @@ R6.split = (pages) => { // pages: [{ page: n|null, text }]
   let section = "";
   pages.forEach(pg => {
     let buf = "", bufSec = section;
-    const flush = () => { const t = buf.replace(/\s+/g, " ").trim(); if (t.length > 20) out.push({ page: pg.page, section: bufSec, text: t }); buf = ""; bufSec = section; };
+    const flush = () => { const t = buf.replace(/\s+/g, " ").trim(); if (t.length > 20) { let rest = t; while (rest.length > PASSAGE) { const space = rest.lastIndexOf(" ", PASSAGE); const cut = space > PASSAGE / 2 ? space : PASSAGE; out.push({ page: pg.page, section: bufSec, text: rest.slice(0, cut) }); rest = rest.slice(cut).trimStart(); } if (rest) out.push({ page: pg.page, section: bufSec, text: rest }); } buf = ""; bufSec = section; };
     String(pg.text || "").split(/\n/).forEach(line => {
       const l = line.trim(); if (!l) { buf += "\n"; return; }
       if (HEAD_RX.test(l) && l.length < 120) { if (buf.trim()) flush(); section = l.replace(/^#+\s*/, "").slice(0, 100); bufSec = section; }
@@ -80,7 +80,7 @@ const pdfError = (e) => { const n = (e && e.name) || "";
   if (n === "PasswordException") return "This PDF is password-protected. Remove the password in a PDF reader you are licensed to use, then load it again.";
   if (n === "InvalidPDFException" || n === "FormatError") return "This file is not a readable PDF (it may be damaged or not really a PDF).";
   return (e && e.message) || "That PDF could not be read."; };
-const fingerprint = async (file) => { const head = await file.slice(0, 4096).text().catch(() => ""); let h = 0; for (let i = 0; i < head.length; i++) h = (h * 31 + head.charCodeAt(i)) | 0; return file.size + ":" + h; };
+const fingerprint = async (file) => { const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer()); return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join(""); };
 R6.cancel = () => { if (!R6.busy) return false; generation++; R6.busy = null; return true; };
 R6.add = async (file, meta) => {
   if (R6.busy) return { ok: false, msg: "Another document is still being read. Wait for it to finish or cancel it." };
