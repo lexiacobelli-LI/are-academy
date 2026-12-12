@@ -2,6 +2,21 @@
 
 Updated 2026-12-10 by Claude. See QA-ROADMAP.md for evidence and AUDIT-FINDINGS.md for corrections.
 
+## Plan from 2026-12-12 (final completion sprint), in order
+Baseline: 1cfff8a, CI passing. No new ChatGPT findings since PPD batch 1 (34 items); no PA report yet.
+1. **Objective wording audit.** Read the Guidelines copy in the owner's Drive folder. Compare all 91 objective titles, the 12 revised on April 27, 2026 in particular. Update `ARE.OBJ` titles and the affected lesson text, keeping ids. Small; blocks the curriculum audit.
+2. **Rewrite the 25 practice-only case items** so each needs at most two exhibits (library 10, clinic 6, rec 5, firehall 3, fieldstone 1). This is the cheapest way to add exam-format case items: already written and reviewed, only the exhibit dependency changes. Flag each rewritten item for re-review.
+3. **Item supply, in batches of about 30 reviewed items.** Gap 486: PPD 142, PDD 146, PA 60, PjM 59, CE 59, PcM 20. Order: PDD and PPD thinnest objectives first (ppd-1.1, 5.1, 5.3; pdd-2.2, 2.4, 3.1, 3.3, 5.1), exam-format cases up to each division's NCARB cap, then stand-alone items. At about 30 items a batch, closing the gap takes about 16 batches.
+4. **Per-objective curriculum matrix (91 rows):** lesson, diagram, worked calculation, misconception/trap, interactive tool, practice items, sources and verification. Measured from the app, not hand-filled. Then fill the gaps it shows, lessons and diagrams first.
+5. **CA document exercises (sprint §6):** original fictional RFIs, submittals, pay applications, change orders and certificates, built on the firehall record.
+6. **Student journey pass and acceptance matrix:** diagnostic → plan → lesson → exercise → review → practice → exam → remediation, on phone and desktop, with keyboard and recovery. Evidence goes into RELEASE-READINESS.
+7. **Release candidate and manual UAT checklist** once the achievable criteria are met. Stop at the review gate.
+
+Decisions needed from the owner:
+- **PPD and PA review lane (237 items unreviewed):** ChatGPT has delivered 34. Keep the lane with ChatGPT, or let Claude review them?
+- **The 1,470-item target:** release requirement, or a target with disclosed overlap meanwhile? Two disjoint forms per division need 980 items; the app has 984 overall but is short in PPD and PDD.
+- **Sources:** the IBC 2021 chapters listed in SOURCE-REQUIREMENTS.md would let code-dependent items move from `internal` to `source`.
+
 ## CHECKPOINT: release-blocker program (resume here)
 Last batch: 2026-12-11. CE, PDD and PjM items reviewed item by item; PDD and CE cases expanded (P1-4). Final completion sprint started 12-12: Phase 6 provenance/integrity done (e0791f2); case studies moved to the NCARB 2026 format (one or two resources). Exam-format batch 1 done (9 cases, 27 items; gap 486). **Next: PDD and PPD stand-alone items for the thinnest objectives (ppd-1.1, 5.1, 5.3 at 6; pdd-5.1, 4.x), then rewrite the 25 practice-only case items to two exhibits where possible.** Records are in source/src/review-ce.js and review-pdd.js; specs are in tools/review/.
 **Next tasks, in order:**
