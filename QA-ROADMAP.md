@@ -317,3 +317,9 @@ Tests: tests/browser-registry.cjs (new, in CI): official structure, 91 objective
 - **Commit a107e33** on `phases-1-6-qa`. CI run 48855225585 passed (all suites, including browser-pwa and browser-release).
 - Determination in RELEASE-READINESS.md: conditionally ready for manual UAT; not ready for production. Awaiting Lexy's UAT and decisions on P1-1 to P1-4. No merge or deploy has been done.
 
+
+## Phase 6 ingestion hardening — 2026-12-12
+- Baseline 4406a18: Development QA completed successfully (run 48879318104).
+- Implemented in 1f31280: normalized passage length capped at 1,200 characters, including long unbroken lines; full-file SHA-256 duplicate fingerprint replaces prefix-only hash. Requires browser Web Crypto in a secure context.
+- Verification: baseline CI passed; no workflow run yet returned for 1f31280 at inspection. New targeted regression tests and built-app verification outstanding; do not count these changes as accepted yet.
+- Outstanding: invalidate prepared tutor excerpts on document removal, dependency integrity review, server-side credential handling, live-provider validation, curriculum technical review and manual UAT. No source claims added.
