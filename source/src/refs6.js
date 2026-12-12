@@ -147,7 +147,14 @@ R6.search = (q, n) => {
 };
 R6.loc = (d, p) => [p.page ? "p. " + p.page : "", p.section ? "“" + p.section + "”" : ""].filter(Boolean).join(", ") || "location not marked in the file";
 const snippet = (text, q) => { const terms = (String(q).toLowerCase().match(/[a-z0-9.§-]{3,}/g) || []); const low = text.toLowerCase(); let at = 0; for (const t of terms) { const k = low.indexOf(t); if (k >= 0) { at = Math.max(0, k - 160); break; } }
-  let s = esc(text.slice(at, at + 520)); terms.forEach(t => { s = s.replace(new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>"); }); return (at ? "… " : "") + s + (at + 520 < text.length ? " …" : ""); };
+  const raw = text.slice(at, at + 520);
+  const pattern = [...new Set(terms)].sort((a,b) => b.length-a.length).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  let s = "", cursor = 0;
+  if (pattern) for (const m of raw.matchAll(new RegExp(pattern, "gi"))) {
+    s += esc(raw.slice(cursor, m.index)) + "<mark>" + esc(m[0]) + "</mark>";
+    cursor = m.index + m[0].length;
+  }
+  s += esc(raw.slice(cursor)); return (at ? "… " : "") + s + (at + 520 < text.length ? " …" : ""); };
 
 /* ---------- Reference Library: "My sources" tab ---------- */
 R6.view = () => {
