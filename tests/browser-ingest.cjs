@@ -10,7 +10,7 @@ const fx = (f) => fs.readFileSync(path.join(__dirname, 'fixtures', f)).toString(
   try {
     const page = await browser.newPage();
     const errors = []; page.on('pageerror', e => errors.push(e.message));
-    await page.route('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/*', r => r.fulfill({ path: PDFJS + r.request().url().split('/').pop(), contentType: 'application/javascript' }));
+    await page.route('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/*', r => r.fulfill({ path: PDFJS + r.request().url().split('/').pop(), contentType: 'application/javascript', headers: { 'Access-Control-Allow-Origin': '*' } }));
     await page.goto(BASE + '#reference');
     await page.waitForFunction(() => window.ARE && ARE.R6 && ARE.E && ARE.E.questions);
     await page.evaluate(() => {
@@ -60,6 +60,18 @@ const fx = (f) => fs.readFileSync(path.join(__dirname, 'fixtures', f)).toString(
     const leak = await page.evaluate(() => { const b = JSON.stringify(ARE.H.exportData ? ARE.H.exportData() : ARE.E.S); return /occupant load factor|Contract notes \(test\)/.test(JSON.stringify(localStorage) + b); });
     assert.equal(leak, false, 'imported text absent from storage and backups');
     assert.deepEqual(errors, [], 'uncaught browser errors');
+    // ---------- dependency integrity: a modified CDN file is refused (2026-12-12) ----------
+    for (const bad of ['pdf.min.js', 'pdf.worker.min.js']) {
+      const p2 = await browser.newPage(); const errs2 = []; p2.on('pageerror', e => errs2.push(e.message));
+      await p2.route('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/*', r => { const f = r.request().url().split('/').pop();
+        const body = fs.readFileSync(PDFJS + f, 'utf8') + (f === bad ? '\n/* tampered */' : '');
+        r.fulfill({ body, contentType: 'application/javascript', headers: { 'Access-Control-Allow-Origin': '*' } }); });
+      await p2.goto(BASE + '#reference'); await p2.waitForFunction(() => window.ARE && ARE.R6);
+      const t = await p2.evaluate(async (b64) => { const f = new File([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], 'code.pdf', { type: 'application/pdf' });
+        const r = await ARE.R6.add(f, { authorized: true }); return { ok: r.ok, msg: r.msg, docs: ARE.R6.docs.length, lib: !!(window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions.workerSrc) }; }, fx('sample-code.pdf'));
+      assert.equal(t.ok, false, bad + ' tampered: import refused'); assert.equal(t.docs, 0); assert.match(t.msg, /integrity check/, bad + ': ' + t.msg);
+      await p2.close();
+    }
     console.log('reference ingestion regression checks passed');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

@@ -16,6 +16,8 @@
 const E = ARE.E, H = ARE.H, AI = ARE.AI, esc = H.esc;
 const R6 = ARE.R6 = { docs: [] };
 const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+const SRI = { main: "sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e", worker: "sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2" };
+R6.SRI = SRI;
 const MAX_DOCS = 12, MAX_CHARS = 2_000_000, MAX_BYTES = 25 * 1024 * 1024, PASSAGE = 1200;
 let generation = 0;
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, n || 200);
@@ -49,9 +51,15 @@ R6.textPages = (text) => {
 let pdfReady = null;
 R6.loadPdfJs = () => pdfReady = pdfReady || new Promise((res, rej) => {
   if (window.pdfjsLib) return res(window.pdfjsLib);
-  const s = document.createElement("script"); s.src = PDFJS + "pdf.min.js"; s.crossOrigin = "anonymous";
-  s.onload = () => { try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js"; res(window.pdfjsLib); } catch (e) { rej(e); } };
-  s.onerror = () => { pdfReady = null; rej(new Error("The PDF reader could not be loaded (needs an internet connection the first time).")); };
+  // Integrity: both files are pinned to the pdfjs-dist 3.11.174 build. The script uses SRI; the worker is fetched with
+  // an integrity check and started from a blob URL, so a modified CDN file is refused rather than run.
+  const s = document.createElement("script"); s.src = PDFJS + "pdf.min.js"; s.crossOrigin = "anonymous"; s.integrity = SRI.main;
+  s.onload = async () => { try {
+      const w = await fetch(PDFJS + "pdf.worker.min.js", { integrity: SRI.worker, mode: "cors", credentials: "omit" });
+      if (!w.ok) throw new Error("worker " + w.status);
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([await w.arrayBuffer()], { type: "text/javascript" }));
+      res(window.pdfjsLib); } catch (e) { pdfReady = null; rej(new Error("The PDF reader could not be loaded or failed its integrity check (it needs an internet connection the first time). Nothing was read.")); } };
+  s.onerror = () => { pdfReady = null; rej(new Error("The PDF reader could not be loaded or failed its integrity check (it needs an internet connection the first time). Nothing was read.")); };
   document.head.appendChild(s);
 });
 R6.pdfPages = async (buf, epoch) => {
@@ -123,15 +131,18 @@ const addOne = async (file, meta) => {
   return { ok: true, doc, msg: `${doc.title}: ${doc.passages.length} passages${note ? ". " + note : ""}${doc.missing.length ? ". No " + doc.missing.join(" or ") + " given: results will show it as unknown" : ""}` };
 };
 // Conservatively invalidate all prepared excerpts, including legacy entries without provenance.
-const invalidatePrepared = () => {
-  if (AI.privateRefs) AI.privateRefs.length = 0;
-  const pick = document.getElementById("tuRefPick");
-  if (pick) { pick.innerHTML = '<option value="">No excerpt</option>'; pick.value = ""; }
-  if (ARE.TUTOR && ARE.TUTOR.busy) ARE.TUTOR.busy.abort();
-  document.querySelectorAll("#tuLog [data-private]").forEach(el => el.remove());
+// Document-specific invalidation: drop the removed document's excerpts (and any legacy excerpt without provenance),
+// abort a tutor request that is using one of them, and remove responses built from them. Pasted excerpts and
+// excerpts from other documents are kept. AI.refValid also rejects any excerpt whose document is gone, so a stale
+// picker value or callback cannot send it.
+const invalidatePrepared = (docId) => {
+  const gone = AI.dropRefs ? AI.dropRefs(docId) : [];
+  const T = ARE.TUTOR; if (T && T.busy && T.busyRef && (gone.includes(T.busyRef) || !AI.refValid(T.busyRef))) T.busy.abort();
+  const pick = document.getElementById("tuRefPick"); if (pick) { const keep = pick.value; pick.innerHTML = AI.refPickHtml(keep); }
+  document.querySelectorAll("#tuLog [data-private-doc]").forEach(el => { if (docId === "*" || el.dataset.privateDoc === docId) el.remove(); });
 };
-R6.remove = (id) => { R6.docs = R6.docs.filter(d => d.id !== id); invalidatePrepared(); };
-R6.clear = () => { generation++; R6.busy = null; R6.docs = []; R6.q = ""; invalidatePrepared(); };
+R6.remove = (id) => { R6.docs = R6.docs.filter(d => d.id !== id); invalidatePrepared(id); };
+R6.clear = () => { generation++; R6.busy = null; R6.docs = []; R6.q = ""; invalidatePrepared("*"); };
 /* ---------- search: term scoring with phrase and heading bonus ---------- */
 const STOP = new Set("the and for with what how this that are was were from into shall must may can not any all each its per".split(" "));
 R6.search = (q, n) => {
@@ -193,11 +204,11 @@ Object.assign(ARE.ACTS, {
   r6ask: (t) => {
     if (ARE.TUTOR && ARE.TUTOR.blocked()) return H.toast("The tutor is not available during an exam.");
     const d = R6.docs.find(x => x.id === t.dataset.d), p = d && d.passages[+t.dataset.i]; if (!p) return;
-    const ok = AI.addPrivateRef({ title: d.title, edition: d.edition, jurisdiction: d.jurisdiction, location: R6.loc(d, p), authorized: true }, p.text);
+    const ok = AI.addPrivateRef({ title: d.title, edition: d.edition, jurisdiction: d.jurisdiction, location: R6.loc(d, p), authorized: true, origin: { doc: d.id, fp: d.fp, passage: p.i } }, p.text);
     if (!ok) return H.toast("Up to 20 passages per session can be prepared for the tutor. Clear some first.");
-    const prepared = AI.privateRefs[AI.privateRefs.length - 1];
+    const prepared = ok;
     ARE.TUTOR.toggle(true);
-    setTimeout(() => { if (!AI.privateRefs.includes(prepared)) return; const pick = document.getElementById("tuRefPick"); if (pick) { pick.innerHTML = '<option value="">No excerpt</option>' + AI.privateRefs.map((r, i) => `<option value="${i}">${esc(r.title + " — " + r.location)}</option>`).join(""); pick.value = String(AI.privateRefs.indexOf(prepared)); }
+    setTimeout(() => { if (!AI.refValid(prepared)) return; const pick = document.getElementById("tuRefPick"); if (pick) { pick.innerHTML = AI.refPickHtml(prepared.rid); pick.value = prepared.rid; }
       const inp = document.getElementById("tuIn"); if (inp) inp.focus(); H.toast("Passage selected for your next tutor question only."); }, 50);
   }
 });
