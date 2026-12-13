@@ -115,6 +115,21 @@ const txt = (page) => page.evaluate(() => document.querySelector('[data-pdx="vie
       assert.equal(n(k['q-pdd-c18'].key), Math.ceil(100 * 40 / (120 * 20 * 0.8)));
       assert.equal(n(k['q-pdd-c19'].key), 120 / 8);
     }
+    // ---------- exam-format cases batch 2 (2026-12-12) and global ID uniqueness ----------
+    {
+      const r = await page.evaluate(() => { ARE.examCases(); const ids = {}; (ARE.Q || []).forEach(q => ids[q.id] = (ids[q.id] || 0) + 1); ARE.CASES.forEach(c => c.questions.forEach(q => ids[q.id] = (ids[q.id] || 0) + 1));
+        const cs = ['case-xb-river', 'case-xb-elm', 'case-xb-door', 'case-xb-maple'].map(id => ARE.CASES.find(c => c.id === id));
+        const key = (id) => { const q = cs.flatMap(c => c.questions).find(x => x.id === id); return Array.isArray(q.ans) ? q.ans.map(i => q.opts[i]) : q.opts[q.ans]; };
+        return { dup: Object.entries(ids).filter(([, n]) => n > 1).map(([k]) => k), exam: cs.flatMap(c => c.questions).filter(q => ARE.EXAM_CASE_OF[q.id]).length, res: cs.map(c => c.resources.length),
+          k: { r2: key('cs-xbr-2'), k1: key('cs-xbk-1'), k2: key('cs-xbk-2'), d1: key('cs-xbd-1'), m1: key('cs-xbm-1'), m2: key('cs-xbm-2'), m3: key('cs-xbm-3') } }; });
+      assert.deepEqual(r.dup, [], 'every question ID is unique across the bank and the cases');
+      assert.equal(r.exam, 12, 'all 12 new case items are exam-format'); assert.ok(r.res.every(n => n >= 1 && n <= 2), 'one or two resources per case');
+      const n = (s) => Number(String(s).replace(/[^0-9.]/g, ''));
+      assert.equal(n(r.k.r2), +(3 * 4.2).toFixed(1)); assert.equal(n(r.k.k1), 156 - 5.5 - 18 - 108 - 2);
+      assert.match(r.k.k2, /^40 in × 15 in$/); assert.ok(40 * 15 === 600 && 15 + 3 <= 156 - 5.5 - 18 - 108 - 2);
+      assert.deepEqual(r.k.d1, ['D12', 'D15']); assert.equal(n(r.k.m1), (64 - 58) * 18000);
+      assert.match(r.k.m2, new RegExp('^' + (0.015 * 18000 * 6500 * 24 / 1e6).toFixed(1))); assert.match(r.k.m3, new RegExp('^A, ' + (0.4 * 5 + 0.3 * 4 + 0.2 * 3 + 0.1 * 4).toFixed(1) + ' against ' + (0.4 * 3 + 0.3 * 3 + 0.2 * 4 + 0.1 * 5).toFixed(1)));
+    }
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log('pdd division checks passed');
   } finally { await browser.close(); }

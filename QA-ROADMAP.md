@@ -531,3 +531,18 @@ New module `pathway.js`. It is built on the existing readiness engine, planner a
 - **Primary-source checks.** 5 records moved from internal to source against the published 2010 ADA Standards text (§208.2.4, §208.3.1, §403.3, §404.2.3, §405.2), via `review-src1.js`. `tools/reference_registry.py` now applies `review-src*.js` last, as the app does.
 - **Claim records:** 1,037 (internal 631, source 271, calc-checked 135).
 - **DOCUMENTS-NEEDED.md:** a prioritized list of documents to supply, with the internal records each would resolve (IBC 2021 about 58, NFPA 13 about 13, MasterFormat about 7, and so on), plus the public documents Claude can check without help.
+
+## Mastery sprint, batch 4: exam-format case studies for PDD and PPD (Claude, 2026-12-12)
+
+Four new cases (`lx-case-xb2.js`), each with one or two resources and three independent items. All 12 items are in the timed forms.
+
+| Case | Division | Tests |
+|---|---|---|
+| case-xb-river | PDD | Wall section vs specifications (intentional conflict), continuous insulation R-value, head flashing end dams |
+| case-xb-elm | PDD | Corridor section arithmetic (22.5 in clear), equal-area duct that fits, where to document it |
+| case-xb-door | PDD | Corridor doors against an adopted-requirements excerpt (select two), hold-open on detection, where to correct |
+| case-xb-maple | PPD | Cost premium, degree-day heat loss difference (42.1 million Btu a year), weighted board decision |
+
+**Defect found:** the new corridor case reused the IDs cs-xbe-1…3 of case-xb-hall and silently replaced its items in the forms. It was renamed cs-xbk. browser-pdd now fails if any question ID appears twice across the bank and the cases.
+
+**Supply:** exam-format case items PDD 10 → 19, PPD 12 → 15. Family-independent supply 960 → **972** (gap 498).

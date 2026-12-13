@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T04:56:21.144Z",
+ "generated": "2026-12-13T05:05:13.849Z",
  "divisions": {
   "pcm": {
    "code": "PcM",
@@ -248,9 +248,9 @@
     }
    ],
    "formsDiscrete": [
-    88,
-    88,
-    88
+    85,
+    85,
+    85
    ]
   },
   "pdd": {
@@ -316,9 +316,9 @@
     }
    ],
    "formsDiscrete": [
-    90,
-    90,
-    90
+    81,
+    81,
+    81
    ]
   },
   "ce": {
@@ -1701,14 +1701,14 @@
    ],
    "standalone": 13,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 0,
     "application": 11,
-    "analysis": 3
+    "analysis": 4
    },
    "verification": {
-    "calc-checked": 13,
+    "calc-checked": 14,
     "internal": 1
    },
    "deficiencies": [],
@@ -1796,14 +1796,15 @@
    ],
    "standalone": 11,
    "generatedPractice": 0,
-   "caseQuestions": 3,
+   "caseQuestions": 4,
    "cognitive": {
     "knowledge": 0,
-    "application": 9,
+    "application": 10,
     "analysis": 5
    },
    "verification": {
-    "internal": 14
+    "internal": 14,
+    "calc-checked": 1
    },
    "deficiencies": [],
    "sufficient": true
@@ -1827,15 +1828,15 @@
    ],
    "standalone": 10,
    "generatedPractice": 0,
-   "caseQuestions": 2,
+   "caseQuestions": 3,
    "cognitive": {
     "knowledge": 1,
     "application": 9,
-    "analysis": 2
+    "analysis": 3
    },
    "verification": {
     "internal": 11,
-    "calc-checked": 1
+    "calc-checked": 2
    },
    "deficiencies": [],
    "sufficient": true
@@ -1857,14 +1858,14 @@
    ],
    "standalone": 14,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 1,
-    "application": 10,
+    "application": 12,
     "analysis": 3
    },
    "verification": {
-    "internal": 13,
+    "internal": 15,
     "calc-checked": 1
    },
    "deficiencies": [],
@@ -1921,14 +1922,14 @@
    ],
    "standalone": 13,
    "generatedPractice": 0,
-   "caseQuestions": 3,
+   "caseQuestions": 4,
    "cognitive": {
     "knowledge": 1,
     "application": 10,
-    "analysis": 5
+    "analysis": 6
    },
    "verification": {
-    "internal": 16
+    "internal": 17
    },
    "deficiencies": [],
    "sufficient": true
@@ -2067,14 +2068,14 @@
    ],
    "standalone": 8,
    "generatedPractice": 0,
-   "caseQuestions": 2,
+   "caseQuestions": 3,
    "cognitive": {
     "knowledge": 1,
     "application": 6,
-    "analysis": 3
+    "analysis": 4
    },
    "verification": {
-    "internal": 9,
+    "internal": 10,
     "source": 1
    },
    "deficiencies": [],
@@ -2099,14 +2100,14 @@
    ],
    "standalone": 13,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 0,
     "application": 12,
-    "analysis": 2
+    "analysis": 3
    },
    "verification": {
-    "internal": 14
+    "internal": 15
    },
    "deficiencies": [],
    "sufficient": true
@@ -2128,15 +2129,15 @@
    ],
    "standalone": 11,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
     "application": 10,
-    "analysis": 1
+    "analysis": 2
    },
    "verification": {
     "source": 10,
-    "internal": 1
+    "internal": 2
    },
    "deficiencies": [],
    "sufficient": true
@@ -2995,14 +2996,14 @@
    ],
    "standalone": 14,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 0,
     "application": 12,
-    "analysis": 3
+    "analysis": 4
    },
    "verification": {
-    "calc-checked": 3,
+    "calc-checked": 4,
     "internal": 12
    },
    "deficiencies": [],
@@ -3150,14 +3151,14 @@
    ],
    "standalone": 8,
    "generatedPractice": 0,
-   "caseQuestions": 2,
+   "caseQuestions": 3,
    "cognitive": {
     "knowledge": 0,
     "application": 6,
-    "analysis": 4
+    "analysis": 5
    },
    "verification": {
-    "calc-checked": 4,
+    "calc-checked": 5,
     "internal": 6
    },
    "deficiencies": [],
@@ -3212,14 +3213,14 @@
    ],
    "standalone": 9,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 0,
-    "application": 7,
+    "application": 8,
     "analysis": 3
    },
    "verification": {
-    "calc-checked": 4,
+    "calc-checked": 5,
     "internal": 6
    },
    "deficiencies": [],
