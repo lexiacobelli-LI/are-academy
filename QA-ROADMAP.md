@@ -499,3 +499,28 @@ Span ranges, depth ratios and FCI bands are labelled rules of thumb.
 | PPD | 300 | 153 | 172 | 128 |
 | PDD | 300 | 151 | 171 | 129 |
 | All | 1,470 | 921 | **960** | **510** |
+
+## Mastery sprint, batch 2: guided study path and exam readiness check (Claude, 2026-12-12)
+
+New module `pathway.js`. It is built on the existing readiness engine, planner and recommendations, adds no new data store, and adds no new page.
+
+- **Division order.** If the planner has your own order, that order is used. Otherwise the app recommends one: PcM → PjM → CE → PA → PPD → PDD, with a reason for each division and a note on what each builds on. You can reorder with ↑/↓ or apply the recommended order; the choice saves to `E.S.planner.divs`, which the planner, Today's Plan and recommendations already use.
+- **Focus division.** The nearest booked exam, otherwise the first division not yet ready for a final check.
+- **Overlap.** 17 curated groups of objectives in different divisions that test the same knowledge (for example B101 across PcM and PjM; occupancy, area and egress across PA, PPD and PDD).
+  - Competency demonstrated in one division is shown where it applies in another.
+  - It becomes a "confirm with practice" recommendation. It never sets a level by itself.
+- **Six learning states per objective:** not yet studied, introduced, developing, needs remediation, demonstrated, retained. They are mapped from the readiness engine's statuses.
+- **Exam readiness check per division:** 8 factors.
+  - The factors: objectives demonstrated (weighted), unseen first-attempt accuracy, first sittings of timed forms (accuracy, spread, pace), case studies, retention a week or more later, misconceptions, confidence calibration, lessons completed.
+  - Stages: Not started → Building knowledge → Developing toward readiness → Ready for a final check.
+  - Only first attempts and first sittings count. The check states that it is not an NCARB score or a pass prediction.
+- **Weekly mix.** Minutes split between new material, weaknesses, cumulative review (including earlier divisions) and timed or case work. The split shifts as an exam date approaches, and each share has its reason.
+- **Placement in existing screens:** compact panel on the dashboard after the recommendations; full path in the Study Planner; readiness check on each division's readiness page.
+
+**New test `browser-pathway` (in CI) covers these journeys:**
+1. New learner.
+2. Reordering, then booking an exam.
+3. 40 answers on two familiar questions stay at "Building knowledge".
+4. Carry-over from PcM to PjM: recommended, no level awarded.
+5. A strong CE learner reaches "Ready for a final check"; a weak unseen form holds the stage back, and a perfect retake does not hide it.
+6. Layouts at 820 px and 390 px.
