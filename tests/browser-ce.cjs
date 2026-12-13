@@ -97,6 +97,30 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-cex="$
     await page.evaluate(() => document.querySelector('[data-act="next"]').scrollIntoView({ block: 'center' })); await page.waitForTimeout(150);
     assert.ok(await page.evaluate(() => { const n = document.querySelector('[data-act="next"]'), r = n.getBoundingClientRect(); return n.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }), 'Next button is not covered on phones');
     await page.setViewportSize({ width: 1280, height: 900 });
+    // ---------- CE and PcM instruction batch 1; CE, PcM and PjM analysis items (2026-12-12) ----------
+    for (const [id, anchors, minWx, minSvg] of [['ce-observation', ['cex-bidding', 'cex-performance'], 2, 2], ['ce-payment', ['cex-select'], 1, 1], ['pcm-risk', ['pcx-strategies', 'pcx-claimsmade'], 2, 2]]) {
+      await page.evaluate((h) => { location.hash = '#lesson-' + h; }, id); await page.waitForTimeout(500);
+      const r = await page.evaluate((a) => ({ missing: a.filter(x => !document.getElementById(x)), wx: document.querySelectorAll('#main .wx').length,
+        svgs: [...document.querySelectorAll('#main figure svg')].filter(s => s.getAttribute('aria-label')).length,
+        badLinks: [...document.querySelectorAll('#main a[href^="#lesson-"]')].map(x => x.getAttribute('href').slice(8)).filter(l => !ARE.E.LMAP[l]),
+        overflow: document.documentElement.scrollWidth > innerWidth + 4 }), anchors);
+      assert.deepEqual(r.missing, [], id + ' sections'); assert.ok(r.wx >= minWx && r.svgs >= minSvg, id + ' depth ' + JSON.stringify(r)); assert.deepEqual(r.badLinks, [], id + ' cross-links'); assert.equal(r.overflow, false, id + ' no sideways overflow');
+    }
+    {
+      const ids = ['ce-a01','ce-a02','ce-a03','ce-a04','ce-a05','ce-a06','pcm-a01','pcm-a02','pcm-a03','pcm-a04','pcm-a05','pcm-a06','pjm-a01','pjm-a02','pjm-a03','pjm-a04','pjm-a05','pjm-a06','pjm-a07'].map(x => 'q-' + x);
+      const k = await page.evaluate((ids) => Object.fromEntries(ids.map(id => { const q = ARE.E.QMAP[id]; return [id, { key: q.opts[q.ans], elig: ARE.E.examEligible(q), v: q.verify && q.verify.s, lesson: !!ARE.E.LMAP[q.lesson], lvl: ARE.QLEVEL[id], div: q.div, obj: q.obj }]; })), ids);
+      Object.entries(k).forEach(([id, v]) => { assert.ok(v.elig && v.v && v.lesson && v.lvl, id + ' eligible, reviewed, linked, levelled'); assert.equal(v.div, id.split('-')[1], id + ' division'); assert.ok(v.obj.startsWith(v.div + '-'), id + ' objective'); });
+      const n = (s) => Number(String(s).replace(/[^0-9.]/g, ''));
+      assert.match(k['q-ce-a01'].key, new RegExp('^B, at \\$' + (5.70 + 0.15).toFixed(2)), 'alternate 1 totals recomputed');
+      assert.ok(5.70 + 0.15 < 5.62 + 0.25 && 5.70 + 0.15 < 5.66 + 0.20, 'B is low with alternate 1');
+      const R = 0.6 * (2.25 / 2.50 * 100) + 0.4 * 90, P = 0.6 * (2.25 / 2.40 * 100) + 0.4 * 70; assert.ok(R > P && R > 82); assert.match(k['q-ce-a03'].key, new RegExp('^R, with ' + R.toFixed(1)));
+      assert.match(k['q-ce-a05'].key, new RegExp('^' + ((420000 * 3.412 + 6500 * 100) / 30000).toFixed(1)), 'EUI recomputed');
+      assert.equal(+k['q-pcm-a01'].key, Math.ceil((16000 - 12 * 1040 * 0.8) / (1040 * 0.8)), 'added staff recomputed');
+      assert.equal(n(k['q-pcm-a04'].key), 75000 + (2300000 - 75000 - 2000000), 'firm share recomputed');
+      assert.match(k['q-pjm-a04'].key, new RegExp('^' + 84000 / 120 / 10 + ' h per week; about ' + 84000 / 120 / 10 / 40), 'staffing recomputed');
+      const cue = await page.evaluate(() => ARE.Q.filter(q => /^q-(ce|pcm|pjm|pa|ppd|pdd)-a\d\d$/.test(q.id) && q.type === 'mc').filter(q => q.opts[q.ans].length > 1.3 * Math.max(...q.opts.filter((o, i) => i !== q.ans).map(o => o.length))).map(q => q.id));
+      assert.deepEqual(cue, [], 'no analysis-level key is more than 30% longer than every distractor');
+    }
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log('ce division checks passed');
   } finally { await browser.close(); }

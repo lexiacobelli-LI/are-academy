@@ -15,7 +15,7 @@
     "pdd"
    ],
    "access": "inspected",
-   "verification_use": "115 items source-checked",
+   "verification_use": "116 items source-checked",
    "items": [
     "cs-fh-1",
     "cs-fh-11",
@@ -43,6 +43,7 @@
     "q-ce-20",
     "q-ce-21",
     "q-ce-24",
+    "q-ce-a06",
     "q-ce-n01",
     "q-ce-n02",
     "q-ce-u07",
@@ -167,11 +168,12 @@
     "pdd"
    ],
    "access": "inspected",
-   "verification_use": "51 items source-checked",
+   "verification_use": "55 items source-checked",
    "items": [
     "cs-xbl-1",
     "cs-xbl-2",
     "cs-xbl-3",
+    "q-ce-a02",
     "q-ce-w08",
     "q-pa-a07",
     "q-pa-w04",
@@ -179,6 +181,8 @@
     "q-pcm-06",
     "q-pcm-12",
     "q-pcm-13",
+    "q-pcm-a05",
+    "q-pcm-a06",
     "q-pcm-u13",
     "q-pcm-v09",
     "q-pcm-v16",
@@ -195,6 +199,7 @@
     "q-pjm-10",
     "q-pjm-12",
     "q-pjm-23",
+    "q-pjm-a05",
     "q-pjm-n02",
     "q-pjm-r07",
     "q-pjm-u06",
@@ -222,10 +227,12 @@
     "q-pjm-z05"
    ],
    "objectives": [
+    "ce-1.1",
     "ce-3.1",
     "pa-4.2",
     "pcm-1.4",
     "pcm-2.2",
+    "pcm-3.1",
     "pcm-3.3",
     "pdd-2.2",
     "pdd-5.1",

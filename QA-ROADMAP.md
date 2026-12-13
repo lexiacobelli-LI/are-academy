@@ -447,3 +447,31 @@ Span ranges, depth ratios and FCI bands are labelled rules of thumb.
 **Independent item supply:** 1,030 of 1,470 (PA 179 of 225). Gap 440.
 
 **Next:** PcM (6/12), PjM (12/17) and CE (9/12) objectives under the rule.
+
+## Personal study readiness sprint, batch 4: CE, PcM and PjM; every objective now meets the coverage rule (Claude, 2026-12-12)
+
+**Coverage rule: 77 → 91 / 91** (CE 12/12, PcM 12/12, PjM 17/17, PA 16/16, PPD 17/17, PDD 17/17). The sprint started at 41 / 91.
+
+**New teaching sections.** Each follows principle → table → diagram → worked example → traps → ARE note → links.
+
+| Lesson | New sections | Diagrams | Worked examples |
+|---|---|---|---|
+| ce-observation | Advising through bidding; evaluating performance after completion | bidding timeline; post-completion timeline | low bidder with alternates; energy use intensity against target |
+| ce-payment | Criteria for selecting contractors | selection-method spectrum | best-value weighted score |
+| pcm-risk | Four risk strategies and the standard of care; how professional liability insurance responds | strategy quadrants; claims-made timeline | reviewing a broad indemnity; who pays on a claim above the limit |
+
+**Sources read this session:**
+- **B101–2017:** §2.2, §2.5, §3.5.1, §3.5.2.2, §3.5.2.3, §3.5.3.2, §3.6.6.1, §3.6.6.5, §4.2, §4.2.1 (.1, .6, .7, .9) and §5.3.
+- **A201–2017:** §12.2.2.1.
+- **AIA Handbook (15th ed.):** §16.1 Table 16.1 (p. 989), limitation of liability (p. 994), and §16.2 pp. 1008–1010.
+- **Not on hand:** the NCARB Model Rules (the reporting duty is internal) and the IBC.
+
+**19 new analysis- and judgment-level items** (q-ce-a01…a06, q-pcm-a01…a06, q-pjm-a01…a07):
+- review status: 7 calc-checked, 7 source, 5 internal;
+- browser-ce recomputes 7 keys;
+- the length-cue check now covers all six divisions' analysis items.
+
+**Claim records:** 1,037 (internal 636, source 266, calc-checked 135).
+**Independent item supply:** 1,049 of 1,470 (gap 421).
+
+**Next:** item supply for PPD (gap 124) and PDD (gap 132); case-study rewrites; study pathway and readiness recommendations.
