@@ -1,33 +1,82 @@
-# Documents needed to close verification gaps
+# Reference documents to supply
 
-Updated 2026-12-12. Counts come from `CLAIM-VERIFICATION.json`: 1,037 records, of which 631 are internal, 271 source and 135 calc-checked. Each count is the number of **internal** records (reviewed by Claude, not checked against a primary source) whose question, key or note refers to that document. Records were matched by keyword, so a few may be counted under two documents. The counts show priority; they are not exact totals.
+Generated 2026-12-13 by `tools/docs_needed.py` from `CLAIM-VERIFICATION.json` (1140 records: 271 checked against a primary source, 170 with arithmetic recomputed, 699 internal review) and the text of the 38 lessons.
 
-The AIA documents already on hand (A201, B101, A133, A141) and the AIA Handbook (15th ed.) are not listed. Claims that depend on them are already recorded as "source" where they were checked.
+**How material is verified.**
+- **Primary source:** the key was checked against the document's text (AIA A201, B101, A133 and A141 on hand; the AIA Handbook, 15th ed.; the published 2010 ADA Standards).
+- **Recomputed:** the arithmetic was redone.
+- **Internal review:** checked for technical soundness by Claude without the primary text.
+- **Automated structural validation:** the browser tests check that every item is eligible, linked, fully explained and correctly keyed where calculable.
+- **Unverified:** no question in the bank is unverified; every item has one of the records above.
 
-## Please supply (priority order)
+Material that depends on a missing document is still usable for study: those questions say so in their review record, and the values are standard professional knowledge. Treat them as 'check against your code or standard'.
 
-| # | Document (edition) | Internal records affected | Divisions most affected | What to send |
-|---|---|---|---|---|
-| 1 | ICC International Building Code, 2021 | about 58 | PDD 24, PPD 18, PA 10 | Chapters 3, 5, 6, 7, 10, 11, 16, 18, and §2603 (foam plastics in exterior walls). A PDF or printout of those chapters is enough. |
-| 2 | NFPA 13, Installation of Sprinkler Systems (the edition the IBC 2021 references) | about 13 | PPD 5, PDD 3 | Chapters on system types (wet, dry, preaction, deluge) and protection areas per sprinkler. |
-| 3 | CSI MasterFormat (2020 edition or later) and SectionFormat | about 7 | PDD 7 | The division list and the three-part section format. |
-| 4 | ICC International Existing Building Code, 2021 | about 4 | PA 4 | Chapters on the work-area method (alteration levels) and change of occupancy. |
-| 5 | U.S. National CAD Standard (current version) | about 4 | PDD 4 | Sheet identification (discipline and sheet-type designators). |
-| 6 | IECC 2021 or ASHRAE 90.1 (the edition your jurisdiction adopts) | about 4 | PPD 3 | Envelope requirements (vestibules, fenestration SHGC and U-factor). |
-| 7 | ASTM E1527-21 and E1903 | about 3 | PA 3 | Scope sections of each (Phase I and Phase II ESA). |
-| 8 | AIA C401, A401, B133, B143 | about 2 | PjM 2 | The current editions, if you have them. |
-| 9 | ICC International Plumbing Code 2021; NFPA 70 (NEC) | 1 each | PPD, PDD | Only if convenient: drainage slope table; the continuous-load rule. |
+## Please supply (ranked by internal records each would resolve)
+
+| # | Document and edition | Parts needed | Access | Internal records | Lessons that rely on it |
+|---|---|---|---|---|---|
+| 1 | ICC International Building Code, 2021 edition | Chapters 3 (occupancy), 5 (heights and areas), 6 (construction types), 7 (fire-resistance), 10 (means of egress), 11 (accessibility), 16 and 18 (structural, soils), §2603 (foam plastic) | licensed (ICC; free read-only view online, but not quotable here) | 65 | pa-zoning, ppd-egress, pdd-specs, ppd-siting, ppd-systems, ppd-integration, pdd-sizing, pa-site, pa-building, pjm-delivery-docs, pa-existing, ppd-heightarea, pdd-firerated, ppd-access, pdd-roofing, pdd-mepsizing |
+| 2 | CSI MasterFormat (2020 or later) and CSI SectionFormat / PageFormat | division and section numbers; three-part format | licensed (CSI) | 19 | pdd-specs, ce-admin, ce-payment, ce-observation, pa-budget |
+| 3 | NFPA 13, Standard for the Installation of Sprinkler Systems (edition referenced by the 2021 IBC) | system types; hazard classification | licensed (NFPA) | 14 | ppd-egress, ce-admin, ppd-siting, ppd-systems, ppd-integration, pdd-sizing, ppd-heightarea |
+| 4 | ICC International Existing Building Code, 2021 edition | work-area method (alteration levels), change of occupancy | licensed (ICC) | 4 | pa-building, pa-existing |
+| 5 | U.S. National CAD Standard (current version) | sheet identification, drawing conventions | licensed (NIBS) | 4 | pdd-specs |
+| 6 | IECC 2021 or ASHRAE/IES 90.1 (edition your jurisdiction adopts) | envelope, vestibules, fenestration | licensed (ICC / ASHRAE) | 4 | ppd-envelope, ppd-integration, pjm-delivery-docs |
+| 7 | ASTM E1527-21 and ASTM E1903 | scope of Phase I and Phase II environmental site assessments | licensed (ASTM) | 3 | pa-site, pa-existing |
+| 8 | AIA C401, A401, B133 and B143 (current editions) | architect–consultant, contractor–subcontractor and CM agreements | licensed (AIA) | 2 | pcm-delivery, pjm-contracts |
+| 9 | ICC International Plumbing Code, 2021 edition | drainage slopes, fixture counts | licensed (ICC) | 1 | ppd-integration, pdd-sizing, pdd-roofing, pdd-mepsizing |
+| 10 | NFPA 70, National Electrical Code (edition your jurisdiction adopts) | continuous loads, branch circuits | licensed (NFPA) | 1 | pdd-sizing, pdd-mepsizing |
 
 ## Public documents Claude can check without your help
 
-These are published free online. They will be checked in later batches and moved to "source" where the text confirms the key:
-
-| Document | Internal records still affected | Status |
+| Document | Internal records still referring to it | Lessons |
 |---|---|---|
-| 2010 ADA Standards (U.S. Access Board text) | about 9 | 5 records moved to source on 2026-12-12 (§208.2.4, §208.3.1, §403.3, §404.2.3, §405.2). Earlier in the sprint, other items were checked against §206.4.1, §304.3, §604.2, §604.5.1 and §604.5.2. |
-| Secretary of the Interior's Standards for the Treatment of Historic Properties | about 7 | Not yet checked. |
-| NCARB Model Rules of Conduct | about 3 | Not yet checked. |
+| 2010 ADA Standards for Accessible Design (U.S. Access Board text) | 14 | pa-zoning, pa-program, ppd-egress, pcm-firm, ppd-siting, ppd-integration, pdd-docs, pa-site, pa-building, pjm-delivery-docs, pa-existing, ppd-access, pdd-mepsizing |
+| Secretary of the Interior's Standards for the Treatment of Historic Properties (NPS) | 7 | pa-zoning, pcm-firm, ppd-siting, pa-existing |
+| NCARB Model Rules of Conduct | 3 | pcm-risk, pcm-ethics |
 
-## What will never come from a document
+The 2010 ADA Standards have been checked for §206.4.1, §208.2.4, §208.3.1, §304.3, §403.3, §404.2.3, §405.2, §604.2 and §604.5.1–.2; the remaining ADA-related records are judgment items or other sections. The Secretary's Standards and the NCARB Model Rules have not yet been checked.
 
-Professional-judgment questions (best response, best sequence, best configuration) are reviewed for reasoning, not quoted text. They stay "internal" by design, and the question record says so.
+## Affected questions by document
+
+### 1. ICC International Building Code, 2021 edition
+
+Questions with internal records that refer to it (65): **CE** q-ce-u05; **PA** q-pa-10, q-pa-a02, q-pa-u04, q-pa-v04, q-pa-v10, q-pa-x07, q-pa-x08, q-pa-y04, q-pa-y10, q-pa-z06; **PCM** q-pcm-a02, q-pcm-n01; **PDD** cs-rec-10, cs-rec-11, cs-rec-12, cs-rec-13, cs-rec-14, cs-rec-15, cs-rec-5, cs-rec-6, cs-rec-8, q-pdd-10, q-pdd-20, q-pdd-32, q-pdd-c01, q-pdd-n03, q-pdd-u11, q-pdd-v13, q-pdd-w18, q-pdd-w19, q-pdd-x29, q-pdd-x30, q-pdd-y01, q-pdd-y05, q-pdd-z01, q-pdd-z07, q-pdd-z13; **PJM** q-pjm-29, q-pjm-u13, q-pjm-x26; **PPD** cs-ch-3, q-ppd-12, q-ppd-13, q-ppd-22, q-ppd-23, q-ppd-b20, q-ppd-d03, q-ppd-d10, q-ppd-d12, q-ppd-d14, q-ppd-d16, q-ppd-v05, q-ppd-v06, q-ppd-v07, q-ppd-v12, q-ppd-w02, q-ppd-w14, q-ppd-x10, q-ppd-x11, q-ppd-y02, q-ppd-y03, q-ppd-y05, q-ppd-y06, q-ppd-y07
+
+### 2. CSI MasterFormat (2020 or later) and CSI SectionFormat / PageFormat
+
+Questions with internal records that refer to it (19): **PDD** cs-rec-10, cs-rec-14, cs-rec-3, cs-rec-4, cs-rec-5, cs-xbr-1, q-pdd-05, q-pdd-a08, q-pdd-a11, q-pdd-e01, q-pdd-e02, q-pdd-e03, q-pdd-u10, q-pdd-w22, q-pdd-x23, q-pdd-x25, q-pdd-x26, q-pdd-y15, q-pdd-z12
+
+### 3. NFPA 13, Standard for the Installation of Sprinkler Systems (edition referenced by the 2021 IBC)
+
+Questions with internal records that refer to it (14): **PA** q-pa-a02, q-pa-v10; **PCM** q-pcm-y02; **PDD** q-pdd-19, q-pdd-a01, q-pdd-x02; **PJM** cs-xbp-3, q-pjm-x31; **PPD** q-ppd-13, q-ppd-27, q-ppd-d12, q-ppd-v06, q-ppd-x18, q-ppd-y07
+
+### 4. ICC International Existing Building Code, 2021 edition
+
+Questions with internal records that refer to it (4): **PA** q-pa-v10, q-pa-w02, q-pa-y01, q-pa-y04
+
+### 5. U.S. National CAD Standard (current version)
+
+Questions with internal records that refer to it (4): **PDD** q-pdd-07, q-pdd-a07, q-pdd-x19, q-pdd-y12
+
+### 6. IECC 2021 or ASHRAE/IES 90.1 (edition your jurisdiction adopts)
+
+Questions with internal records that refer to it (4): **PA** q-pa-w19; **PPD** q-ppd-22, q-ppd-a17, q-ppd-x11
+
+### 7. ASTM E1527-21 and ASTM E1903
+
+Questions with internal records that refer to it (3): **PA** q-pa-07, q-pa-18, q-pa-w05
+
+### 8. AIA C401, A401, B133 and B143 (current editions)
+
+Questions with internal records that refer to it (2): **PJM** q-pjm-18, q-pjm-w06
+
+### 9. ICC International Plumbing Code, 2021 edition
+
+Questions with internal records that refer to it (1): **PPD** q-ppd-v07
+
+### 10. NFPA 70, National Electrical Code (edition your jurisdiction adopts)
+
+Questions with internal records that refer to it (1): **PDD** q-pdd-v05
+
+Professional-judgment questions (best response, best sequence, best configuration) are reviewed for reasoning and stay 'internal' by design; no document would change their status.
+
