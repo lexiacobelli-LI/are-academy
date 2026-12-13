@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T03:36:13.995Z",
+ "generated": "2026-12-13T03:54:17.311Z",
  "divisions": {
   "pcm": {
    "code": "PcM",
@@ -792,8 +792,7 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 9,
-    "internal": 3
+    "internal": 12
    },
    "deficiencies": [],
    "sufficient": true
@@ -825,8 +824,7 @@
    },
    "verification": {
     "calc-checked": 1,
-    "unrecorded": 7,
-    "internal": 2
+    "internal": 9
    },
    "deficiencies": [],
    "sufficient": true
@@ -855,8 +853,7 @@
     "analysis": 1
    },
    "verification": {
-    "internal": 2,
-    "unrecorded": 7,
+    "internal": 9,
     "calc-checked": 1
    },
    "deficiencies": [],
@@ -887,8 +884,7 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 8,
-    "internal": 1
+    "internal": 9
    },
    "deficiencies": [
     "no analysis-level item"
@@ -919,9 +915,8 @@
     "analysis": 7
    },
    "verification": {
-    "calc-checked": 4,
-    "unrecorded": 8,
-    "internal": 8
+    "calc-checked": 8,
+    "internal": 12
    },
    "deficiencies": [],
    "sufficient": true
@@ -951,8 +946,7 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 9,
-    "internal": 3,
+    "internal": 12,
     "calc-checked": 1
    },
    "deficiencies": [
@@ -987,9 +981,8 @@
     "analysis": 0
    },
    "verification": {
-    "calc-checked": 1,
-    "internal": 7,
-    "unrecorded": 6,
+    "calc-checked": 3,
+    "internal": 11,
     "issuer-pub": 3
    },
    "deficiencies": [
@@ -1023,8 +1016,7 @@
     "analysis": 5
    },
    "verification": {
-    "unrecorded": 6,
-    "internal": 8
+    "internal": 14
    },
    "deficiencies": [],
    "sufficient": true
@@ -1055,8 +1047,8 @@
     "analysis": 3
    },
    "verification": {
-    "unrecorded": 8,
-    "internal": 7
+    "internal": 14,
+    "calc-checked": 1
    },
    "deficiencies": [],
    "sufficient": true
@@ -1088,8 +1080,8 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 10,
-    "internal": 3
+    "internal": 12,
+    "calc-checked": 1
    },
    "deficiencies": [],
    "sufficient": true
@@ -1120,8 +1112,8 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 9,
-    "internal": 1
+    "internal": 8,
+    "source": 2
    },
    "deficiencies": [
     "no diagram or interactive visual in mapped lessons",
@@ -1154,9 +1146,8 @@
     "analysis": 2
    },
    "verification": {
-    "calc-checked": 3,
-    "unrecorded": 8,
-    "internal": 4
+    "calc-checked": 6,
+    "internal": 9
    },
    "deficiencies": [],
    "sufficient": true
@@ -1186,8 +1177,7 @@
     "analysis": 0
    },
    "verification": {
-    "internal": 2,
-    "unrecorded": 8
+    "internal": 10
    },
    "deficiencies": [
     "no analysis-level item"
@@ -1219,9 +1209,8 @@
     "analysis": 3
    },
    "verification": {
-    "calc-checked": 2,
-    "internal": 4,
-    "unrecorded": 8
+    "calc-checked": 4,
+    "internal": 10
    },
    "deficiencies": [],
    "sufficient": true
@@ -1250,7 +1239,7 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 10
+    "internal": 10
    },
    "deficiencies": [
     "no diagram or interactive visual in mapped lessons",
@@ -1283,8 +1272,7 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 5,
-    "internal": 1,
+    "internal": 6,
     "calc-checked": 1
    },
    "deficiencies": [
@@ -2771,8 +2759,7 @@
     "analysis": 3
    },
    "verification": {
-    "unrecorded": 4,
-    "internal": 3,
+    "internal": 7,
     "calc-checked": 2
    },
    "deficiencies": [],
@@ -2804,8 +2791,7 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 5,
-    "internal": 3
+    "internal": 8
    },
    "deficiencies": [],
    "sufficient": true
@@ -2834,8 +2820,7 @@
     "analysis": 2
    },
    "verification": {
-    "unrecorded": 5,
-    "internal": 4
+    "internal": 9
    },
    "deficiencies": [],
    "sufficient": true
@@ -2864,9 +2849,8 @@
     "analysis": 2
    },
    "verification": {
-    "unrecorded": 5,
-    "calc-checked": 3,
-    "internal": 1
+    "internal": 5,
+    "calc-checked": 4
    },
    "deficiencies": [],
    "sufficient": true
@@ -2901,9 +2885,9 @@
    },
    "verification": {
     "issuer-pub": 9,
-    "calc-checked": 2,
-    "unrecorded": 13,
-    "internal": 2
+    "calc-checked": 8,
+    "internal": 8,
+    "source": 1
    },
    "deficiencies": [],
    "sufficient": true
@@ -2938,9 +2922,9 @@
     "analysis": 3
    },
    "verification": {
-    "unrecorded": 12,
-    "internal": 2,
-    "calc-checked": 1
+    "source": 2,
+    "internal": 11,
+    "calc-checked": 2
    },
    "deficiencies": [],
    "sufficient": true
@@ -2969,8 +2953,7 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 7,
-    "internal": 3
+    "internal": 10
    },
    "deficiencies": [],
    "sufficient": true
@@ -3000,9 +2983,8 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 5,
-    "calc-checked": 2,
-    "internal": 2
+    "internal": 7,
+    "calc-checked": 2
    },
    "deficiencies": [],
    "sufficient": true
@@ -3031,8 +3013,7 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 7,
-    "internal": 3
+    "internal": 10
    },
    "deficiencies": [],
    "sufficient": true
@@ -3064,8 +3045,7 @@
    },
    "verification": {
     "calc-checked": 3,
-    "unrecorded": 6,
-    "internal": 3
+    "internal": 9
    },
    "deficiencies": [],
    "sufficient": true
@@ -3094,8 +3074,7 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 8,
-    "internal": 2,
+    "internal": 10,
     "calc-checked": 1
    },
    "deficiencies": [],
@@ -3126,8 +3105,7 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 6,
-    "internal": 1,
+    "internal": 7,
     "calc-checked": 2
    },
    "deficiencies": [],
@@ -3159,8 +3137,9 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 7,
-    "internal": 3
+    "calc-checked": 1,
+    "internal": 8,
+    "source": 1
    },
    "deficiencies": [],
    "sufficient": true
@@ -3189,8 +3168,7 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 7,
-    "internal": 3
+    "internal": 10
    },
    "deficiencies": [],
    "sufficient": true
@@ -3220,9 +3198,8 @@
     "analysis": 4
    },
    "verification": {
-    "unrecorded": 4,
-    "internal": 4,
-    "calc-checked": 2
+    "calc-checked": 4,
+    "internal": 6
    },
    "deficiencies": [],
    "sufficient": true
@@ -3251,9 +3228,8 @@
     "analysis": 2
    },
    "verification": {
-    "unrecorded": 6,
-    "internal": 2,
-    "calc-checked": 1
+    "internal": 7,
+    "calc-checked": 2
    },
    "deficiencies": [],
    "sufficient": true
@@ -3284,9 +3260,8 @@
     "analysis": 3
    },
    "verification": {
-    "calc-checked": 3,
-    "unrecorded": 4,
-    "internal": 3
+    "calc-checked": 4,
+    "internal": 6
    },
    "deficiencies": [],
    "sufficient": true

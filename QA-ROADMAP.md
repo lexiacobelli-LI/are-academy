@@ -395,3 +395,22 @@ Every new section follows principle → application → worked example with unit
 **Test fix:** three fixtures built exam dates from UTC, so the profile test failed in the evening Eastern time. They now use local dates; the app itself already uses local day keys (`E.dayKey`).
 
 **Next:** PcM (6/12), PA (9/16), PjM (12/17) and CE (9/12) objectives under the rule; review the 237 unreviewed PA and PPD items; questions toward the 454 gap.
+
+## Personal study readiness sprint, batch 2: PA and PPD item review (Claude, 2026-12-12)
+
+**Unreviewed items: 237 → 0.** Every stand-alone item in all six divisions now has a review record.
+
+| Division | Items reviewed | Internal | Calc-checked | Source |
+|---|---|---|---|---|
+| PPD | 111 | 94 | 13 | 4 (2010 ADA §206.4.1, 304.3, 405.2, 604.2) |
+| PA | 126 | 111 | 13 | 2 (B101 §5.5, 5.9, 10.6) |
+
+- **Calculations:** all 26 recomputed, and none was wrong.
+- **Claim records:** 767 → 1,004 (internal 624, source 259, calc-checked 121).
+- **Defect class found and fixed: overlapping distractors.** A bank-wide scan flagged 26 pairs; I read each one.
+  - 39 items repaired: PPD 21 (17 + 4 in ChatGPT's batch), PA 4, PDD 6, CE 4, PjM 3.
+  - 7 pairs left unchanged because they make different claims.
+  - Keys unchanged; the fix modules refuse to touch a keyed option.
+- **Sibling families:** two new PA families (near-duplicate items will not appear on the same form).
+- **Test change:** browser-release looked for an unreviewed item to check the "not yet reviewed" label. None remain, so it now clears the record on one item in the test page only.
+- **Still internal:** IBC, IEBC, ASTM and FAA facts. They need the documents listed in SOURCE-REQUIREMENTS.md to move to "source".

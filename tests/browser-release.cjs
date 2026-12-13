@@ -81,7 +81,7 @@ const ready = (p) => p.waitForFunction(() => window.ARE && ARE.E && ARE.E.questi
     {
       const p = await browser.newPage(); await p.goto(BASE + '#lesson-pdd-envelope'); await ready(p); await p.waitForTimeout(300);
       assert.match(await p.locator('#jrreview').innerText(), /not yet checked line by line against primary sources/, 'lessons state their review status');
-      await p.evaluate(() => { const q = ARE.E.questions.find(q => !q.verify && q.type === 'mc' && !q.case); ARE.H.startSession({ qids: [q.id], mode: 'practice', title: 't' }); }); await p.waitForTimeout(200);
+      await p.evaluate(() => { let q = ARE.E.questions.find(q => !q.verify && q.type === 'mc' && !q.case); if (!q) { q = ARE.E.questions.find(q => q.type === 'mc' && !q.case); delete q.verify; }  /* every stand-alone item now has a record; clear one in this page only to test the label */ ARE.H.startSession({ qids: [q.id], mode: 'practice', title: 't' }); }); await p.waitForTimeout(200);
       await p.evaluate(() => { document.querySelector('.opt[data-act="choose"]').click(); document.querySelector('[data-act="checkans"]').click(); }); await p.waitForTimeout(200);
       assert.match(await p.locator('#main').innerText(), /Content status: not yet reviewed against a source/, 'unreviewed questions say so after answering');
       await p.close();

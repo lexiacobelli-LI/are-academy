@@ -62,3 +62,27 @@ Classes: `source` = checked against an inspected document; `internal` = professi
 
 **For ChatGPT re-review (material text changes):** q-ppd-x04, q-ppd-x15, q-ppd-x22, q-ppd-x24, q-ppd-x26, q-ppd-x34.
 
+
+## Claude's own review of the remaining PPD and PA items (2026-12-12)
+
+The owner asked Claude to review the PPD and PA items that had no record ("Review existing unverified questions, particularly PA and PPD"). This is Claude's review, not ChatGPT's. No REVIEW-CHATGPT-PA.md has been received, and REVIEW-CHATGPT-PPD.md still covers only q-ppd-x01..x34.
+
+- **PPD:** 111 items reviewed and recorded in `review-ppd2.js`: 94 internal, 13 calc-checked, 4 checked against the 2010 ADA Standards text.
+- **PA:** 126 items reviewed and recorded in `review-pa2.js`: 111 internal, 13 calc-checked, 2 checked against B101 text (§5.5, §5.9 and §10.6).
+- **Calculations:** every one was recomputed and none was wrong.
+- **Code facts:** IBC, IEBC, ASTM E1527/E1903 and FAA Part 77 facts are marked internal, because those documents were not on hand.
+- **Defect found: overlapping distractors.** An earlier length-balancing pass made one distractor a near-copy of another (for example "Using more concrete" beside "Using more cast-in-place concrete…"). Options that overlap can be eliminated together. A bank-wide scan flagged 26 pairs; I judged each one.
+  - 39 items were repaired: 17 PPD (`qfix-ppd2.js`), 4 PA (`qfix-pa2.js`), and 18 across all divisions (`qfix-overlap.js`).
+  - 7 flagged pairs make different claims and were left unchanged.
+  - Keys were never changed. The fix modules refuse to touch a keyed option.
+
+**Changes to items in ChatGPT's PPD batch 1.** These are distractor-only changes; the keyed option and the explanation are unchanged.
+
+| ID | Change | Reason |
+|---|---|---|
+| q-ppd-x11 | "Follow only the IBC" → "Follow whichever code was adopted most recently" | Restated another distractor |
+| q-ppd-x25 | "Children's area on a separate floor" → "Children's area in an enclosed room near the entrance" | Restated another distractor |
+| q-ppd-x28 | "Block winter sun" → "Reduce glare from the north sky" | Restated another distractor |
+| q-ppd-x34 | "Only first cost" → "Only the payback period of the most expensive option" | Restated another distractor |
+
+**For ChatGPT re-review (distractor changes):** q-ppd-x11, q-ppd-x25, q-ppd-x28, q-ppd-x34.
