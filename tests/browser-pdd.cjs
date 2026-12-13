@@ -96,6 +96,25 @@ const txt = (page) => page.evaluate(() => document.querySelector('[data-pdx="vie
       await page.addScriptTag({ content: AXE });
       assert.deepEqual(await page.evaluate(async () => (await axe.run(document.querySelector('#main'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(v => v.id + ':' + v.nodes.length)), [], 'axe on ' + id);
     }
+    // ---------- PPD and PDD inventory batch 2 (2026-12-12): eligibility, links, recomputed keys ----------
+    {
+      const ids = [...Array(22)].map((_, i) => 'q-ppd-b' + String(i + 1).padStart(2, '0')).concat([...Array(21)].map((_, i) => 'q-pdd-c' + String(i + 1).padStart(2, '0')));
+      const k = await page.evaluate((ids) => Object.fromEntries(ids.map(id => { const q = ARE.E.QMAP[id]; return [id, q && { key: q.opts[q.ans], ok: ARE.E.examEligible(q) && !!(q.verify && q.verify.s) && !!ARE.E.LMAP[q.lesson] && q.why.length === q.opts.length && !!ARE.QLEVEL[id] }]; })), ids);
+      Object.entries(k).forEach(([id, v]) => assert.ok(v && v.ok, id + ' present, eligible, reviewed, linked, explained'));
+      const n = (s) => Number(String(s).replace(/[^0-9.]/g, ''));
+      assert.equal(n(k['q-ppd-b01'].key), (12000 - 1800 - 360) / 12000);
+      assert.match(k['q-ppd-b02'].key, new RegExp('^' + (110 - 30) / 2 + ' ft')); assert.equal((150 - 70) / 2, (110 - 30) / 2);
+      assert.equal(n(k['q-ppd-b06'].key), 3 * 9 + 2);
+      assert.equal(n(k['q-ppd-b08'].key), Math.round((24 * 900 + 6000) / 0.68 / 100) * 100);
+      assert.equal(n(k['q-ppd-b09'].key), 30 * 12 / 12);
+      assert.match(k['q-ppd-b12'].key, new RegExp((6 / Math.tan(73 * Math.PI / 180)).toFixed(1)));
+      assert.equal(n(k['q-pdd-c02'].key), 1 / (0.25 / 2));
+      assert.equal(n(k['q-pdd-c06'].key), 96 + 0.02 * 150);
+      assert.equal(n(k['q-pdd-c16'].key), (4 * 750 * 150 + 750 * 40) / 1000);
+      assert.equal(n(k['q-pdd-c17'].key), Math.ceil(24 * 12 / 33));
+      assert.equal(n(k['q-pdd-c18'].key), Math.ceil(100 * 40 / (120 * 20 * 0.8)));
+      assert.equal(n(k['q-pdd-c19'].key), 120 / 8);
+    }
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log('pdd division checks passed');
   } finally { await browser.close(); }

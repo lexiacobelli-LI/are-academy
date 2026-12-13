@@ -475,3 +475,27 @@ Span ranges, depth ratios and FCI bands are labelled rules of thumb.
 **Independent item supply:** 1,049 of 1,470 (gap 421).
 
 **Next:** item supply for PPD (gap 124) and PDD (gap 132); case-study rewrites; study pathway and readiness recommendations.
+
+## Mastery sprint, batch 1: honest independence count; PPD and PDD inventory (Claude, 2026-12-12)
+
+**Verified at the start:**
+- coverage rule: 91 / 91;
+- CI green on 05e7bf7;
+- 1,049 exam-eligible items, matching the previous report.
+
+**Correction.** The 1,049 figure counted every member of a near-duplicate family (ARE.QSIB) separately. The forms never put two members of one family on the same form, so the honest measure of independence counts each family once. New tool: `tools/supply.cjs` (`BASE=… node tools/supply.cjs`).
+- Family-independent supply was **921, gap 549**, not 1,049 / 421.
+
+**Added: 43 items**
+- PPD: q-ppd-b01…b22, targeting Section 4 (integration) and Section 3 (systems).
+- PDD: q-pdd-c01…c21, targeting Section 2 (documentation) and Section 1 (integration).
+- Each is a new scenario or calculation, checked against the existing stems in those sections.
+- Review status: 14 calc-checked, 29 internal.
+- browser-pdd recomputes 12 keys and checks all 43 for eligibility, review record, lesson link and full rationales.
+- The length-cue check covers every a-, b- and c-series item. 21 of these 43 failed it on first draft and were rewritten before commit.
+
+| Division | Need (3 forms) | Family-independent before | Now | Gap |
+|---|---|---|---|---|
+| PPD | 300 | 153 | 172 | 128 |
+| PDD | 300 | 151 | 171 | 129 |
+| All | 1,470 | 921 | **960** | **510** |

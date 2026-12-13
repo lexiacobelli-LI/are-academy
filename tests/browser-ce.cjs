@@ -118,7 +118,7 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-cex="$
       assert.equal(+k['q-pcm-a01'].key, Math.ceil((16000 - 12 * 1040 * 0.8) / (1040 * 0.8)), 'added staff recomputed');
       assert.equal(n(k['q-pcm-a04'].key), 75000 + (2300000 - 75000 - 2000000), 'firm share recomputed');
       assert.match(k['q-pjm-a04'].key, new RegExp('^' + 84000 / 120 / 10 + ' h per week; about ' + 84000 / 120 / 10 / 40), 'staffing recomputed');
-      const cue = await page.evaluate(() => ARE.Q.filter(q => /^q-(ce|pcm|pjm|pa|ppd|pdd)-a\d\d$/.test(q.id) && q.type === 'mc').filter(q => q.opts[q.ans].length > 1.3 * Math.max(...q.opts.filter((o, i) => i !== q.ans).map(o => o.length))).map(q => q.id));
+      const cue = await page.evaluate(() => ARE.Q.filter(q => /^q-(ce|pcm|pjm|pa|ppd|pdd)-[a-c]\d\d$/.test(q.id) && q.type === 'mc').filter(q => q.opts[q.ans].length > 1.3 * Math.max(...q.opts.filter((o, i) => i !== q.ans).map(o => o.length))).map(q => q.id));
       assert.deepEqual(cue, [], 'no analysis-level key is more than 30% longer than every distractor');
     }
     assert.deepEqual(errors, [], 'uncaught browser errors');
