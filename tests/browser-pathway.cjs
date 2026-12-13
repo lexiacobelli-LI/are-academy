@@ -66,6 +66,9 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
     assert.equal(r.forms, 2, 'a retake of Form A does not count as a new sitting'); assert.equal(r.timed, 'open', 'a weak unseen form is not hidden by a perfect retake'); assert.notEqual(r.stage, 'check');
     await go('#readiness-ce'); assert.match(await page.locator('#pwcheck').innerText(), /does not predict whether you will pass/);
 
+    // ---------- tutor context ----------
+    await go('#readiness-ce'); r = await page.evaluate(() => (ARE.AI.context().parts.find(x => x.startsWith('STUDY PATH')) || ''));
+    assert.match(r, /CE stage: /, 'the tutor sees the readiness check for the division in view'); assert.match(r, /not an NCARB score/);
     // ---------- 6. layouts ----------
     for (const [w, h] of [[820, 1180], [390, 844]]) { await page.setViewportSize({ width: w, height: h });
       for (const x of ['#dashboard', '#planner', '#readiness-ce']) { await go(x); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 4), false, `no sideways overflow at ${w}px on ${x}`); } }

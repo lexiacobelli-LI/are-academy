@@ -524,3 +524,10 @@ New module `pathway.js`. It is built on the existing readiness engine, planner a
 4. Carry-over from PcM to PjM: recommended, no level awarded.
 5. A strong CE learner reaches "Ready for a final check"; a weak unseen form holds the stage back, and a perfect retake does not hide it.
 6. Layouts at 820 px and 390 px.
+
+## Mastery sprint, batch 3: tutor sees the study path; source register (Claude, 2026-12-12)
+
+- **Tutor.** It already used lesson, question and case context, with modes for Socratic guidance, step-by-step working, compare-and-contrast, testing understanding and generating practice questions. It now also sees the order, the focus division and the readiness check for the division in view, so "Why is this recommended?" can answer from the factors. Private-document protections and the bring-your-own-key model are unchanged. Covered by browser-pathway.
+- **Primary-source checks.** 5 records moved from internal to source against the published 2010 ADA Standards text (§208.2.4, §208.3.1, §403.3, §404.2.3, §405.2), via `review-src1.js`. `tools/reference_registry.py` now applies `review-src*.js` last, as the app does.
+- **Claim records:** 1,037 (internal 631, source 271, calc-checked 135).
+- **DOCUMENTS-NEEDED.md:** a prioritized list of documents to supply, with the internal records each would resolve (IBC 2021 about 58, NFPA 13 about 13, MasterFormat about 7, and so on), plus the public documents Claude can check without help.

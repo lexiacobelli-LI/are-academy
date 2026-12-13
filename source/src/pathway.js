@@ -186,6 +186,18 @@ if (P4 && P4.recommend) { const base = P4.recommend;
         evidence: `${g.there.map(x => H.objLabel(x)).join(", ")} at Proficient or better; ${H.objLabel(k)} not yet.` }); }
     return list.sort((a, b) => b.pri - a.pri); }; }
 
+/* the tutor sees the study path and the readiness check when a division is in context (no new data leaves
+   the browser beyond what the tutor already sends; the learner's own provider key is used as before) */
+if (ARE.AI && ARE.AI.context) { const base = ARE.AI.context;
+  ARE.AI.context = () => { const out = base(); try {
+    const hm = /^#readiness-([a-z]+)$/.exec(location.hash || ""), div = out.div || (hm && hm[1]) || PW.focus(); if (!div || !ARE.DIV[div]) return out;
+    const c = PW.check(div), O = PW.order();
+    out.parts.push("STUDY PATH AND READINESS (computed by the app from the learner's own answers; not an NCARB score):\nOrder: " + O.list.map(d => ARE.DIV[d].code).join(" → ") + (O.custom ? " (learner's order)" : " (recommended order)") +
+      "\nFocus division: " + ARE.DIV[PW.focus()].code + "\n" + ARE.DIV[div].code + " stage: " + c.stage.t + ". " + c.factors.map(f => f.name + ": " + ({ met: "met", open: "not yet", thin: "not enough evidence" })[f.state] + " (" + f.detail + ")").join("; ") +
+      "\nObjectives needing remediation: " + (c.states.remediate.map(k => ARE.DIV[ARE.OBJ[k].div].code + " " + ARE.OBJ[k].code).join(", ") || "none") +
+      "\nWhen asked what to study, ground the answer in these factors and the recommendations; never present them as a pass probability.");
+  } catch (e) {} return out; }; }
+
 /* place the panels inside existing screens */
 const prevAfter = ARE.AFTER;
 ARE.AFTER = (h) => { if (prevAfter) prevAfter(h);

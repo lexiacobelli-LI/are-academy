@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T04:41:17.407Z",
+ "generated": "2026-12-13T04:56:22.270Z",
  "target": "Internal ARE Academy target of 18 non-overlapping forms per division; not an NCARB requirement.",
  "rules": "Exam-eligible = official ARE 5.0 item type (multiple choice, check-all-that-apply, hotspot), authored (not generated), not quarantined.",
  "quarantine": {},
@@ -3266,8 +3266,8 @@
    "options": 4,
    "workedSteps": false,
    "reference": true,
-   "verification": "internal",
-   "reviews": 1,
+   "verification": "source",
+   "reviews": 2,
    "quarantined": false,
    "examEligible": true
   },
@@ -6716,8 +6716,8 @@
    "options": 4,
    "workedSteps": false,
    "reference": true,
-   "verification": "internal",
-   "reviews": 1,
+   "verification": "source",
+   "reviews": 2,
    "quarantined": false,
    "examEligible": true
   },
@@ -12236,8 +12236,8 @@
    "options": 4,
    "workedSteps": false,
    "reference": true,
-   "verification": "internal",
-   "reviews": 1,
+   "verification": "source",
+   "reviews": 2,
    "quarantined": false,
    "examEligible": true
   },
@@ -12328,8 +12328,8 @@
    "options": 4,
    "workedSteps": false,
    "reference": true,
-   "verification": "internal",
-   "reviews": 1,
+   "verification": "source",
+   "reviews": 2,
    "quarantined": false,
    "examEligible": true
   },
@@ -24978,8 +24978,8 @@
    "options": 4,
    "workedSteps": true,
    "reference": true,
-   "verification": "internal",
-   "reviews": 1,
+   "verification": "source",
+   "reviews": 2,
    "quarantined": false,
    "examEligible": true
   },

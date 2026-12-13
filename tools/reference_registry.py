@@ -78,6 +78,11 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'source/src/lx-case-*.js')) + glob.
         else: rec = {'s': 'internal', 'src': None, 'loc': None, 'note': rev_note.group(1) if rev_note else None}
         rec.update({'d': '2026-12-11', 'corrected': False, 'corrected_text': None})
         recs[k] = rec; items.setdefault(k, {'obj': obj.group(1) if obj else None, 'q': qt, 'o': [], 'a': key})
+# primary-source upgrades (review-src*.js) load last in the app, so they also win here
+for f in sorted(glob.glob(os.path.join(ROOT, 'source/src/review-src*.js'))):
+    t = open(f).read(); m = re.search(r'R = (\{.*?\});\n', t, re.S)
+    if m:
+        for k, v in json.loads(m.group(1)).items(): v.setdefault('corrected', False); v.setdefault('corrected_text', None); recs[k] = v
 def key_text(i):
     if not i: return None
     a = i.get('a'); o = i.get('o') or []

@@ -650,8 +650,9 @@
     "pa"
    ],
    "access": "inspected (retrieved 2026-12-11)",
-   "verification_use": "14 items source-checked",
+   "verification_use": "19 items source-checked",
    "items": [
+    "cs-lib-9",
     "q-pdd-30",
     "q-pdd-a12",
     "q-pdd-u12",
@@ -663,12 +664,18 @@
     "q-pdd-y17",
     "q-pdd-y18",
     "q-ppd-08",
+    "q-ppd-15",
     "q-ppd-n02",
+    "q-ppd-x12",
+    "q-ppd-z01",
     "q-ppd-z03",
-    "q-ppd-z04"
+    "q-ppd-z04",
+    "q-ppd-z05"
    ],
    "objectives": [
+    "pa-3.1",
     "pdd-4.2",
+    "ppd-1.1",
     "ppd-2.2",
     "ppd-2.3",
     "ppd-4.3"

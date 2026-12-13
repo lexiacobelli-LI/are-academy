@@ -86,3 +86,7 @@ The owner asked Claude to review the PPD and PA items that had no record ("Revie
 | q-ppd-x34 | "Only first cost" → "Only the payback period of the most expensive option" | Restated another distractor |
 
 **For ChatGPT re-review (distractor changes):** q-ppd-x11, q-ppd-x25, q-ppd-x28, q-ppd-x34.
+
+## Verification-class change to one item in ChatGPT's PPD batch 1 (Claude, 2026-12-12)
+
+q-ppd-x12 was internal and is now **source**. Its key (grade the walk at 5% or less, or provide a compliant ramp) was checked against the published 2010 ADA Standards §403.3 (walking surfaces not steeper than 1:20) and §405.2 (ramp runs not steeper than 1:12). The text and key are unchanged; the record is in `review-src1.js`. No re-review needed.

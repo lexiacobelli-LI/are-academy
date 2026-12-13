@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T04:41:16.302Z",
+ "generated": "2026-12-13T04:56:21.144Z",
  "divisions": {
   "pcm": {
    "code": "PcM",
@@ -974,8 +974,9 @@
    },
    "verification": {
     "calc-checked": 4,
-    "internal": 12,
-    "issuer-pub": 3
+    "internal": 11,
+    "issuer-pub": 3,
+    "source": 1
    },
    "deficiencies": [],
    "sufficient": true
@@ -2715,7 +2716,8 @@
     "analysis": 3
    },
    "verification": {
-    "internal": 7,
+    "internal": 6,
+    "source": 1,
     "calc-checked": 2
    },
    "deficiencies": [],
@@ -2842,8 +2844,8 @@
    "verification": {
     "issuer-pub": 9,
     "calc-checked": 8,
-    "internal": 8,
-    "source": 1
+    "internal": 7,
+    "source": 2
    },
    "deficiencies": [],
    "sufficient": true
@@ -2878,8 +2880,8 @@
     "analysis": 3
    },
    "verification": {
-    "source": 2,
-    "internal": 11,
+    "source": 4,
+    "internal": 9,
     "calc-checked": 2
    },
    "deficiencies": [],
