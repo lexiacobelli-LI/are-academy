@@ -54,9 +54,9 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'source/src/lx-case-*.js')) + glob.
     t = open(f).read()
     if 'verify:' not in t: continue
     rev_note = re.search(r'const REV = \{[^}]*note: ' + STR, t)
-    blocks = re.split(r'(?=\{ id: "(?:cs-[a-z]+-\d+|q-[a-z]+-[ar]\d+)")', t)
+    blocks = re.split(r'(?=\{ id: "(?:cs-[a-z]+-\d+|q-[a-z]+-[a-z]\d+)")', t)
     for b in blocks:
-        m = re.match(r'\{ id: "(cs-[a-z]+-\d+|q-[a-z]+-[ar]\d+)"', b)
+        m = re.match(r'\{ id: "(cs-[a-z]+-\d+|q-[a-z]+-[a-z]\d+)"', b)
         if not m or 'verify:' not in b: continue
         k = m.group(1)
         q = re.search(r'\bq: ' + STR, b); qt = q.group(1) if q else None
