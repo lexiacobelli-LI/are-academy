@@ -81,6 +81,23 @@ const LESSONS = ['#lesson-ppd-systems', '#lesson-ppd-envelope', '#lesson-ppd-sit
         const small = await page.evaluate(() => [...document.querySelectorAll('[data-ppx] svg')].map(s => Math.round(s.getBoundingClientRect().width)).filter(x => x < 280));
         assert.deepEqual(small, [], `drawings at least 280 px wide at ${w}px on ${r}`); }
     }
+    // ---------- PPD instruction batch 1 and analysis items (2026-12-12) ----------
+    for (const [id, anchors, minWx, minSvg] of [['ppd-siting', ['ppx-constraints', 'ppx-zoning', 'ppx-storm', 'ppx-config'], 3, 4], ['ppd-integration', ['ppx-estimate', 'ppx-ve'], 2, 1]]) {
+      await page.evaluate((h) => { location.hash = '#lesson-' + h; }, id); await page.waitForTimeout(500);
+      const r = await page.evaluate((a) => ({ missing: a.filter(x => !document.getElementById(x)), wx: document.querySelectorAll('#main .wx').length,
+        svgs: [...document.querySelectorAll('#main figure svg')].filter(s => s.getAttribute('aria-label')).length,
+        badLinks: [...document.querySelectorAll('#main a[href^="#lesson-"]')].map(x => x.getAttribute('href').slice(8)).filter(l => !ARE.E.LMAP[l]) }), anchors);
+      assert.deepEqual(r.missing, [], id + ' sections'); assert.ok(r.wx >= minWx && r.svgs >= minSvg, id + ' depth ' + JSON.stringify(r)); assert.deepEqual(r.badLinks, [], id + ' cross-links');
+    }
+    const k = await page.evaluate(() => { const o = {}; ['q-ppd-a01','q-ppd-a05','q-ppd-a06','q-ppd-a10','q-ppd-a13','q-ppd-a15','q-ppd-a16','q-pdd-a02','q-pdd-a04','q-pdd-a05','q-pdd-a13'].forEach(id => { const q = ARE.E.QMAP[id]; o[id] = { key: q.opts[q.ans], elig: ARE.E.examEligible(q), v: q.verify && q.verify.s, lesson: !!ARE.E.LMAP[q.lesson] }; }); return o; });
+    Object.entries(k).forEach(([id, v]) => assert.ok(v.elig && v.v && v.lesson, id + ' eligible, reviewed, linked'));
+    const n = (s) => Number(String(s).replace(/[^0-9.]/g, ''));
+    assert.equal(n(k['q-ppd-a01'].key), (150 - 10 - 50) * (250 - 20 - 25)); assert.equal(n(k['q-ppd-a05'].key), 4 * 0.6 * 12000);
+    assert.equal(n(k['q-ppd-a06'].key), Math.round((1.2 * 0.9 + 0.8 * 0.25) / 2 * 8 * 10) / 10); assert.match(k['q-ppd-a10'].key, /38%/);
+    assert.match(k['q-ppd-a13'].key, /^A, 3\.95 to 3\.80$/); assert.match(k['q-ppd-a15'].key, new RegExp('\\$' + Math.round(280 * 1.05 / 0.95 * 1.035 ** 3) + '/sf'));
+    assert.match(k['q-ppd-a16'].key, new RegExp(String(Math.round((6000 * (1 - 1.04 ** -25) / 0.04 - 80000) / 100) / 10).replace('.', '\\.') + ',?\\d*|13,700'));
+    assert.equal(n(k['q-pdd-a02'].key), Math.ceil(40 * 1200 / (5000 * 0.45 * 0.8))); assert.match(k['q-pdd-a04'].key, /^4\.0%/);
+    assert.match(k['q-pdd-a05'].key, /93\.80/); assert.match(k['q-pdd-a13'].key, new RegExp(String(Math.round(9066816 * (1.04 ** 1.75 - 1.04) / 1000))));
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log('ppd division checks passed');
   } finally { await browser.close(); }

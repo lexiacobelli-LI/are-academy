@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T03:18:05.923Z",
+ "generated": "2026-12-13T03:36:13.995Z",
  "divisions": {
   "pcm": {
    "code": "PcM",
@@ -1713,21 +1713,19 @@
     "control-layers",
     "systems-coordination"
    ],
-   "standalone": 9,
+   "standalone": 10,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
     "application": 9,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "internal": 9
+    "internal": 10
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pdd-1.2",
@@ -1806,22 +1804,20 @@
    "concepts": [
     "specialty-integration"
    ],
-   "standalone": 9,
+   "standalone": 10,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
     "application": 9,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
     "internal": 8,
-    "calc-checked": 1
+    "calc-checked": 2
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pdd-1.5",
@@ -1903,21 +1899,19 @@
    "concepts": [
     "drawing-set"
    ],
-   "standalone": 9,
+   "standalone": 10,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 1,
     "application": 8,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "internal": 9
+    "internal": 10
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pdd-2.2",
@@ -1934,24 +1928,21 @@
    "concepts": [
     "drawing-set"
    ],
-   "standalone": 7,
+   "standalone": 9,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 1,
     "application": 7,
-    "analysis": 0
+    "analysis": 2
    },
    "verification": {
     "internal": 5,
-    "calc-checked": 2,
+    "calc-checked": 4,
     "source": 1
    },
-   "deficiencies": [
-    "only 7 stand-alone items",
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pdd-2.3",
@@ -2000,22 +1991,19 @@
    "concepts": [
     "drawing-set"
    ],
-   "standalone": 7,
+   "standalone": 9,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 1,
     "application": 6,
-    "analysis": 0
+    "analysis": 2
    },
    "verification": {
-    "internal": 7
+    "internal": 9
    },
-   "deficiencies": [
-    "only 7 stand-alone items",
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pdd-2.5",
@@ -2062,21 +2050,19 @@
    "concepts": [
     "project-manual"
    ],
-   "standalone": 8,
+   "standalone": 9,
    "generatedPractice": 0,
    "caseQuestions": 2,
    "cognitive": {
     "knowledge": 1,
     "application": 9,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "internal": 10
+    "internal": 11
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pdd-3.2",
@@ -2093,21 +2079,19 @@
    "concepts": [
     "project-manual"
    ],
-   "standalone": 8,
+   "standalone": 9,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
     "application": 8,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "internal": 8
+    "internal": 9
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pdd-3.3",
@@ -2124,21 +2108,20 @@
    "concepts": [
     "project-manual"
    ],
-   "standalone": 6,
+   "standalone": 8,
    "generatedPractice": 0,
    "caseQuestions": 2,
    "cognitive": {
     "knowledge": 1,
     "application": 6,
-    "analysis": 1
+    "analysis": 3
    },
    "verification": {
-    "internal": 8
+    "internal": 9,
+    "source": 1
    },
-   "deficiencies": [
-    "only 6 stand-alone items"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pdd-4.1",
@@ -2186,22 +2169,20 @@
    "concepts": [
     "regulatory-detailing"
    ],
-   "standalone": 10,
+   "standalone": 11,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
     "application": 10,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "source": 9,
+    "source": 10,
     "internal": 1
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pdd-5.1",
@@ -2218,23 +2199,21 @@
    "concepts": [
     "cost-alignment"
    ],
-   "standalone": 8,
+   "standalone": 10,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
     "application": 9,
-    "analysis": 0
+    "analysis": 2
    },
    "verification": {
-    "calc-checked": 2,
-    "internal": 5,
+    "calc-checked": 3,
+    "internal": 6,
     "source": 2
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pjm-1.1",
@@ -2775,31 +2754,29 @@
    "lessons": [
     "ppd-siting"
    ],
-   "lessonWords": 708,
-   "diagrams": 5,
-   "workedExamples": 0,
+   "lessonWords": 1709,
+   "diagrams": 9,
+   "workedExamples": 6,
    "tools": 0,
    "concepts": [
     "passive-strategies",
     "site-planning"
    ],
-   "standalone": 6,
+   "standalone": 8,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
     "application": 6,
-    "analysis": 1
+    "analysis": 3
    },
    "verification": {
     "unrecorded": 4,
-    "internal": 2,
-    "calc-checked": 1
+    "internal": 3,
+    "calc-checked": 2
    },
-   "deficiencies": [
-    "only 6 stand-alone items"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-1.2",
@@ -2810,31 +2787,28 @@
     "ppd-envelope",
     "ppd-integration"
    ],
-   "lessonWords": 1815,
-   "diagrams": 1,
-   "workedExamples": 4,
+   "lessonWords": 2405,
+   "diagrams": 2,
+   "workedExamples": 8,
    "tools": 2,
    "concepts": [
     "envelope-thermal",
     "passive-strategies"
    ],
-   "standalone": 7,
+   "standalone": 8,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
     "application": 7,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
     "unrecorded": 5,
-    "internal": 2
+    "internal": 3
    },
-   "deficiencies": [
-    "only 7 stand-alone items",
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-1.3",
@@ -2844,30 +2818,27 @@
    "lessons": [
     "ppd-siting"
    ],
-   "lessonWords": 708,
-   "diagrams": 5,
-   "workedExamples": 0,
+   "lessonWords": 1709,
+   "diagrams": 9,
+   "workedExamples": 6,
    "tools": 0,
    "concepts": [
     "site-planning"
    ],
-   "standalone": 7,
+   "standalone": 9,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 1,
     "application": 6,
-    "analysis": 0
+    "analysis": 2
    },
    "verification": {
     "unrecorded": 5,
-    "internal": 2
+    "internal": 4
    },
-   "deficiencies": [
-    "only 7 stand-alone items",
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-2.1",
@@ -2877,31 +2848,28 @@
    "lessons": [
     "ppd-siting"
    ],
-   "lessonWords": 708,
-   "diagrams": 5,
-   "workedExamples": 0,
+   "lessonWords": 1709,
+   "diagrams": 9,
+   "workedExamples": 6,
    "tools": 0,
    "concepts": [
     "site-planning"
    ],
-   "standalone": 7,
+   "standalone": 9,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
     "application": 7,
-    "analysis": 0
+    "analysis": 2
    },
    "verification": {
     "unrecorded": 5,
-    "calc-checked": 1,
+    "calc-checked": 3,
     "internal": 1
    },
-   "deficiencies": [
-    "only 7 stand-alone items",
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-2.2",
@@ -2913,9 +2881,9 @@
     "ppd-heightarea",
     "ppd-access"
    ],
-   "lessonWords": 2027,
-   "diagrams": 0,
-   "workedExamples": 1,
+   "lessonWords": 2425,
+   "diagrams": 1,
+   "workedExamples": 3,
    "tools": 0,
    "concepts": [
     "occupant-load",
@@ -2937,10 +2905,8 @@
     "unrecorded": 13,
     "internal": 2
    },
-   "deficiencies": [
-    "no diagram or interactive visual in mapped lessons"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-2.3",
@@ -2953,9 +2919,9 @@
     "ppd-heightarea",
     "ppd-access"
    ],
-   "lessonWords": 2588,
-   "diagrams": 0,
-   "workedExamples": 1,
+   "lessonWords": 3576,
+   "diagrams": 2,
+   "workedExamples": 7,
    "tools": 0,
    "concepts": [
     "occupant-load",
@@ -2976,10 +2942,8 @@
     "internal": 2,
     "calc-checked": 1
    },
-   "deficiencies": [
-    "no diagram or interactive visual in mapped lessons"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-3.1",
@@ -2996,22 +2960,20 @@
    "concepts": [
     "mep-selection"
    ],
-   "standalone": 8,
+   "standalone": 9,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 1,
     "application": 8,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
     "unrecorded": 7,
-    "internal": 2
+    "internal": 3
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-3.2",
@@ -3060,22 +3022,20 @@
    "concepts": [
     "special-systems"
    ],
-   "standalone": 9,
+   "standalone": 10,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 1,
     "application": 8,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
     "unrecorded": 7,
-    "internal": 2
+    "internal": 3
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-3.4",
@@ -3094,23 +3054,21 @@
     "construction-type",
     "envelope-thermal"
    ],
-   "standalone": 10,
+   "standalone": 11,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
     "application": 11,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
     "calc-checked": 3,
     "unrecorded": 6,
-    "internal": 2
+    "internal": 3
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-4.1",
@@ -3120,29 +3078,28 @@
    "lessons": [
     "ppd-siting"
    ],
-   "lessonWords": 708,
-   "diagrams": 5,
-   "workedExamples": 0,
+   "lessonWords": 1709,
+   "diagrams": 9,
+   "workedExamples": 6,
    "tools": 0,
    "concepts": [
     "site-planning"
    ],
-   "standalone": 10,
+   "standalone": 11,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
     "application": 10,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
     "unrecorded": 8,
-    "internal": 2
+    "internal": 2,
+    "calc-checked": 1
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-4.2",
@@ -3185,31 +3142,28 @@
     "ppd-integration",
     "ppd-access"
    ],
-   "lessonWords": 1092,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 1682,
+   "diagrams": 1,
+   "workedExamples": 4,
    "tools": 0,
    "concepts": [
     "accessibility-design",
     "program-integration"
    ],
-   "standalone": 9,
+   "standalone": 10,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 1,
     "application": 8,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
     "unrecorded": 7,
-    "internal": 2
+    "internal": 3
    },
-   "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-4.4",
@@ -3219,29 +3173,27 @@
    "lessons": [
     "ppd-siting"
    ],
-   "lessonWords": 708,
-   "diagrams": 5,
-   "workedExamples": 0,
+   "lessonWords": 1709,
+   "diagrams": 9,
+   "workedExamples": 6,
    "tools": 0,
    "concepts": [
     "passive-strategies"
    ],
-   "standalone": 9,
+   "standalone": 10,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
     "application": 9,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
     "unrecorded": 7,
-    "internal": 2
+    "internal": 3
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-5.1",
@@ -3251,32 +3203,29 @@
    "lessons": [
     "ppd-integration"
    ],
-   "lessonWords": 561,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 1151,
+   "diagrams": 1,
+   "workedExamples": 4,
    "tools": 0,
    "concepts": [
     "program-integration",
     "cost-evaluation"
    ],
-   "standalone": 6,
+   "standalone": 8,
    "generatedPractice": 0,
    "caseQuestions": 2,
    "cognitive": {
     "knowledge": 0,
     "application": 6,
-    "analysis": 2
+    "analysis": 4
    },
    "verification": {
     "unrecorded": 4,
-    "internal": 3,
-    "calc-checked": 1
+    "internal": 4,
+    "calc-checked": 2
    },
-   "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
-    "only 6 stand-alone items"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-5.2",
@@ -3286,30 +3235,28 @@
    "lessons": [
     "ppd-integration"
    ],
-   "lessonWords": 561,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 1151,
+   "diagrams": 1,
+   "workedExamples": 4,
    "tools": 0,
    "concepts": [
     "cost-evaluation"
    ],
-   "standalone": 7,
+   "standalone": 8,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
     "application": 7,
-    "analysis": 1
+    "analysis": 2
    },
    "verification": {
     "unrecorded": 6,
-    "internal": 2
+    "internal": 2,
+    "calc-checked": 1
    },
-   "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
-    "only 7 stand-alone items"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-5.3",
@@ -3320,31 +3267,29 @@
     "ppd-envelope",
     "ppd-integration"
    ],
-   "lessonWords": 1815,
-   "diagrams": 1,
-   "workedExamples": 4,
+   "lessonWords": 2405,
+   "diagrams": 2,
+   "workedExamples": 8,
    "tools": 2,
    "concepts": [
     "envelope-thermal",
     "cost-evaluation"
    ],
-   "standalone": 7,
+   "standalone": 9,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
     "application": 7,
-    "analysis": 1
+    "analysis": 3
    },
    "verification": {
-    "calc-checked": 2,
+    "calc-checked": 3,
     "unrecorded": 4,
-    "internal": 2
+    "internal": 3
    },
-   "deficiencies": [
-    "only 7 stand-alone items"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   }
  ]
 }

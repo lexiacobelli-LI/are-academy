@@ -50,13 +50,13 @@ for f in glob.glob(os.path.join(ITEMS, '*-items.json')):
     for i in json.load(open(f)): items[i['id']] = i
 # case-package modules (lx-case-*.js) record verification with SRC/CALC/INT/REV helpers; read them from the source text
 STR = r'"((?:[^"\\]|\\.)*)"'
-for f in sorted(glob.glob(os.path.join(ROOT, 'source/src/lx-case-*.js')) + glob.glob(os.path.join(ROOT, 'source/src/lx-contract-lib.js'))):
+for f in sorted(glob.glob(os.path.join(ROOT, 'source/src/lx-case-*.js')) + glob.glob(os.path.join(ROOT, 'source/src/lx-contract-lib.js')) + glob.glob(os.path.join(ROOT, 'source/src/lx-*-q[0-9]*.js'))):
     t = open(f).read()
     if 'verify:' not in t: continue
     rev_note = re.search(r'const REV = \{[^}]*note: ' + STR, t)
-    blocks = re.split(r'(?=\{ id: "(?:cs-[a-z]+-\d+|q-[a-z]+-r\d+)")', t)
+    blocks = re.split(r'(?=\{ id: "(?:cs-[a-z]+-\d+|q-[a-z]+-[ar]\d+)")', t)
     for b in blocks:
-        m = re.match(r'\{ id: "(cs-[a-z]+-\d+|q-[a-z]+-r\d+)"', b)
+        m = re.match(r'\{ id: "(cs-[a-z]+-\d+|q-[a-z]+-[ar]\d+)"', b)
         if not m or 'verify:' not in b: continue
         k = m.group(1)
         q = re.search(r'\bq: ' + STR, b); qt = q.group(1) if q else None

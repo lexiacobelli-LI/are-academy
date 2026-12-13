@@ -35,7 +35,7 @@ const seed = (page, fn, arg) => page.evaluate(fn, arg);
       assert.ok(await page.locator('#jrsetup').count(), 'first visit shows the optional setup card');
       assert.match(await page.locator('#jrsetup').innerText(), /not evidence of what you know/, 'explains that self-report is not evidence');
       await page.click('[data-act="jrdiv"][data-div="pjm"]');
-      const date = new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10);
+      const date = ((d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'))(new Date(Date.now() + 90 * 864e5));
       await page.fill('#jrDate', date); await page.fill('#jrDays', '4'); await page.selectOption('#jrMins', '30');
       await page.click('[data-act="jrsave"]'); await page.waitForTimeout(500);
       const P = await page.evaluate(() => ARE.E.S.planner);
@@ -118,7 +118,7 @@ const seed = (page, fn, arg) => page.evaluate(fn, arg);
     // ---------- E: approaching an exam ----------
     await profile('E exam in 12 days: case and timed form recommended, report gives remediation', async () => {
       const { ctx, page, errors } = await fresh(browser);
-      await seed(page, () => { const E = ARE.E, P = E.S.planner, t0 = Date.now() - 20 * 864e5; P.divs = ['pa']; P.examDates = { pa: new Date(Date.now() + 12 * 864e5).toISOString().slice(0, 10) };
+      await seed(page, () => { const E = ARE.E, P = E.S.planner, t0 = Date.now() - 20 * 864e5; P.divs = ['pa']; P.examDates = { pa: ((d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'))(new Date(Date.now() + 12 * 864e5)) };
         let t = t0; E.questions.filter(q => q.div === 'pa' && !q.case && E.examEligible(q)).slice(0, 60).forEach((q, i) => { t += 3600e3; E.S.attempts.push({ q: q.id, ok: i % 4 !== 0, t, ms: 60000, m: 'practice', c: 2 }); });
         E.S.onboard = { t: Date.now() }; E.S.updatedAt = Date.now(); E._memo = null; E.save(); });
       await page.reload(); await ready(page); await page.waitForTimeout(300);
@@ -139,7 +139,7 @@ const seed = (page, fn, arg) => page.evaluate(fn, arg);
     // ---------- F: several divisions ----------
     await profile('F multi-division: nearest exam leads, competency stays per objective', async () => {
       const { ctx, page, errors } = await fresh(browser);
-      await seed(page, () => { const P = ARE.E.S.planner; P.divs = ['pjm', 'pcm']; P.examDates = { pcm: new Date(Date.now() + 25 * 864e5).toISOString().slice(0, 10), pjm: new Date(Date.now() + 70 * 864e5).toISOString().slice(0, 10) }; ARE.E.S.onboard = { t: 1 }; ARE.E.save(); });
+      await seed(page, () => { const P = ARE.E.S.planner; P.divs = ['pjm', 'pcm']; P.examDates = { pcm: ((d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'))(new Date(Date.now() + 25 * 864e5)), pjm: ((d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'))(new Date(Date.now() + 70 * 864e5)) }; ARE.E.S.onboard = { t: 1 }; ARE.E.save(); });
       const before = await page.evaluate(() => ARE.DIV.pjm.objectives.map(o => ARE.E.comp(o.key).level).join());
       await page.evaluate(() => { const ids = ARE.E.questions.filter(q => q.obj === 'pcm-2.1' && !q.case && ARE.E.examEligible(q)).slice(0, 8).map(q => q.id); ARE.H.startSession({ qids: ids, mode: 'practice', title: 'F' }); }); await page.waitForTimeout(300);
       await runSession(page, () => true);
@@ -182,7 +182,7 @@ const seed = (page, fn, arg) => page.evaluate(fn, arg);
     // ---------- I: 15 minutes a day ----------
     await profile('I 15 minutes: session fits, time check warns when workload exceeds time', async () => {
       const { ctx, page, errors } = await fresh(browser);
-      await seed(page, () => { const P = ARE.E.S.planner; P.divs = ['ppd']; P.days = 3; P.mins = 15; P.hours = 0.75; P.examDates = { ppd: new Date(Date.now() + 21 * 864e5).toISOString().slice(0, 10) }; ARE.E.S.onboard = { t: 1 }; ARE.E.save(); });
+      await seed(page, () => { const P = ARE.E.S.planner; P.divs = ['ppd']; P.days = 3; P.mins = 15; P.hours = 0.75; P.examDates = { ppd: ((d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'))(new Date(Date.now() + 21 * 864e5)) }; ARE.E.S.onboard = { t: 1 }; ARE.E.save(); });
       const plan = await page.evaluate(() => ARE.L.buildToday(15));
       assert.ok(plan.steps.reduce((a, s) => a + s.min, 0) <= 15, 'the 15-minute session fits'); assert.ok(plan.steps.every(s => s.min >= 2));
       await page.evaluate(() => { location.hash = '#planner'; }); await page.waitForTimeout(400);

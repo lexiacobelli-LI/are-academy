@@ -348,3 +348,50 @@ Baseline: 755f5ed, CI passing; ChatGPT's ingestion hardening (1f31280, fb02451, 
   - **Structure confirmed:** the app's 91 objectives match the October 1, 2026 Guidelines in division, section and numbering (PcM 1.1–4.2, PjM 1.1–5.4 checked against ncarb.org).
   - **Wording not yet confirmed:** NCARB revised the wording of 12 objectives on April 27, 2026; secondary sources name PA 4.5 and PPD 5.2 among them. The web tool returns the Guidelines only in paraphrase, so it cannot confirm exact wording. NCARB's own list of the 12 was not reachable.
   - **Next:** compare against the exact text in the owner's Guidelines copy (Drive) and update `ARE.OBJ` titles and the affected lessons, keeping objective ids.
+
+## Personal study readiness sprint, batch 1: PDD and PPD instruction and analysis items (Claude, 2026-12-12)
+Scope change: the app is for the owner's personal ARE study. Curriculum depth comes first, PPD and PDD before the other divisions.
+
+**Coverage rule (all measured by tools/registry.cjs from the built app):**
+
+| Division | Objectives meeting the rule at sprint start | Now |
+|---|---|---|
+| PDD | 3 / 17 | **17 / 17** |
+| PPD | 2 / 17 | **17 / 17** |
+| PcM | 6 / 12 | 6 / 12 |
+| PjM | 12 / 17 | 12 / 17 |
+| PA | 9 / 16 | 9 / 16 |
+| CE | 9 / 12 | 9 / 12 |
+| **Total** | **41 / 91** | **70 / 91** |
+
+(The 61 figure in the brief is the older 30 / 91 baseline.)
+
+**Lesson depth (words as rendered; diagrams; worked examples):**
+
+| Lesson | Before (words) | After |
+|---|---|---|
+| pdd-sizing | 943 | about 2,900; 3 diagrams; 5 worked examples |
+| pdd-docs | 513 | about 3,100; 5 diagrams; 3 worked examples |
+| pdd-specs | 729 | about 2,700; 2 diagrams; 2 worked examples |
+| ppd-siting | 708 | about 3,000; 4 new diagrams; 3 worked examples |
+| ppd-integration | 561 | about 2,000; 1 diagram; 2 worked examples |
+| ppd-egress | — | new exit-layout section, scaled plan and worked example |
+
+Every new section follows principle → application → worked example with units → diagram → misconceptions and exam traps → how it appears on the ARE → links to other divisions (all links resolve; tested).
+
+**Questions:**
+- 32 new analysis- and judgment-level items: q-pdd-a01…a14 and q-ppd-a01…a18. Each is linked to its lesson, so a wrong answer leads back to instruction.
+- Verification: 13 calc-checked, 3 source (A201 §1.2.2; 2010 ADA §604.5.1/604.5.2), 16 internal.
+- Every distractor was checked to map to a stated mistake. The tests recompute 11 keys independently.
+
+**Independent item supply:** 1,016 of 1,470 (gap 454, was 486).
+
+**Sources checked this batch:**
+- 2010 ADA Standards §604.2, 604.3.1, 604.5.1, 604.5.2 and 609.4 (Access Board text).
+- A201–2017 §1.1.1, 1.2.1 and 1.2.2.
+- B101–2017 §6.5 and 6.6.
+- Code, zoning, rainfall and cost values in lessons are labelled as teaching values or fictional. IBC §1007.1.1 (exit separation) is named but not verified (IBC not on hand).
+
+**Test fix:** three fixtures built exam dates from UTC, so the profile test failed in the evening Eastern time. They now use local dates; the app itself already uses local day keys (`E.dayKey`).
+
+**Next:** PcM (6/12), PA (9/16), PjM (12/17) and CE (9/12) objectives under the rule; review the 237 unreviewed PA and PPD items; questions toward the 454 gap.

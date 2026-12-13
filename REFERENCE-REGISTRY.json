@@ -15,7 +15,7 @@
     "pdd"
    ],
    "access": "inspected",
-   "verification_use": "114 items source-checked",
+   "verification_use": "115 items source-checked",
    "items": [
     "cs-fh-1",
     "cs-fh-11",
@@ -114,6 +114,7 @@
     "q-ce-z12",
     "q-pcm-v28",
     "q-pdd-28",
+    "q-pdd-a10",
     "q-pdd-u09",
     "q-pdd-x16",
     "q-pdd-y13",
@@ -146,6 +147,7 @@
     "pcm-1.4",
     "pdd-2.2",
     "pdd-2.5",
+    "pdd-3.3",
     "pjm-2.3",
     "pjm-3.3",
     "pjm-4.3"
@@ -637,9 +639,10 @@
     "pa"
    ],
    "access": "inspected (retrieved 2026-12-11)",
-   "verification_use": "9 items source-checked",
+   "verification_use": "10 items source-checked",
    "items": [
     "q-pdd-30",
+    "q-pdd-a12",
     "q-pdd-u12",
     "q-pdd-v14",
     "q-pdd-w20",

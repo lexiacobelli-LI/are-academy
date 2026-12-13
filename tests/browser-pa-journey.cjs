@@ -36,7 +36,7 @@ const fillAndSubmit = async (page) => { // three answers in four correct
     // 1. no PA progress
     const start = await page.evaluate(() => ({ n: ARE.E.S.attempts.filter(a => (ARE.E.QMAP[a.q] || {}).div === 'pa').length, l: Object.keys(ARE.E.S.lessons).filter(k => k.startsWith('pa-')).length }));
     assert.deepEqual(start, { n: 0, l: 0 }, 'step 1: new profile has no PA progress');
-    await page.evaluate(() => { const P = ARE.E.S.planner; P.examDates = P.examDates || {}; P.examDates.pa = new Date(Date.now() + 45 * 864e5).toISOString().slice(0, 10); P.divs = ['pa']; ARE.E.save(); });
+    await page.evaluate(() => { const P = ARE.E.S.planner; P.examDates = P.examDates || {}; P.examDates.pa = ((d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'))(new Date(Date.now() + 45 * 864e5)); P.divs = ['pa']; ARE.E.save(); });
     let rec = await page.evaluate(() => ARE.P4.recommend()[0]);
     assert.equal(rec.kind, 'diagnostic'); assert.equal(rec.div, 'pa');
     // 2. diagnostic: right on everything except zoning capacity items
