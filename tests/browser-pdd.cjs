@@ -115,6 +115,21 @@ const txt = (page) => page.evaluate(() => document.querySelector('[data-pdx="vie
       assert.equal(n(k['q-pdd-c18'].key), Math.ceil(100 * 40 / (120 * 20 * 0.8)));
       assert.equal(n(k['q-pdd-c19'].key), 120 / 8);
     }
+    // ---------- inventory batch 3 (2026-12-13): 48 items present, eligible, linked, explained; keys recomputed ----------
+    {
+      const ids = [...Array(24)].map((_, i) => 'q-ppd-d' + String(i + 1).padStart(2, '0')).concat([...Array(24)].map((_, i) => 'q-pdd-e' + String(i + 1).padStart(2, '0')));
+      const k = await page.evaluate((ids) => Object.fromEntries(ids.map(id => { const q = ARE.E.QMAP[id]; return [id, q && { key: q.opts[q.ans], ok: ARE.E.examEligible(q) && !!(q.verify && q.verify.s) && !!ARE.E.LMAP[q.lesson] && q.why.length === q.opts.length && !!ARE.QLEVEL[id] }]; })), ids);
+      Object.entries(k).forEach(([id, v]) => assert.ok(v && v.ok, id + ' present, eligible, reviewed, linked, explained'));
+      const n = (s) => Number(String(s).replace(/[^0-9.]/g, ''));
+      assert.equal(n(k['q-ppd-d01'].key), +(120 * 350 / 43560).toFixed(2)); assert.equal(n(k['q-ppd-d04'].key), 5 * 10);
+      assert.equal(n(k['q-ppd-d05'].key), Math.round(300000 / 1300)); assert.equal(n(k['q-ppd-d06'].key), Math.round(20000 * 36 * 0.623 * 0.85 / 1000) * 1000);
+      assert.equal(n(k['q-ppd-d08'].key), 10 + 15); assert.equal(n(k['q-ppd-d18'].key), Math.ceil(600 / 25 / 0.85));
+      assert.equal(n(k['q-ppd-d21'].key), (200000 + 20 * 10000) - (260000 + 20 * 4000)); assert.equal(n(k['q-ppd-d22'].key), Math.round((40000 / 0.7 - 40000 / 0.75) * 400 / 10000) * 10000);
+      assert.equal(n(k['q-ppd-d23'].key), 12 / 1.25); assert.equal(n(k['q-pdd-e09'].key), 96.5 - 92.0);
+      assert.equal(n(k['q-pdd-e11'].key), Math.ceil(150 / 7)); assert.equal(n(k['q-pdd-e18'].key), 144 / 600);
+      assert.equal(n(k['q-pdd-e19'].key), 40 * 450 / 12000); assert.equal(n(k['q-pdd-e20'].key), Math.round(21600 / (1.08 * 20)));
+      assert.equal(n(k['q-pdd-e22'].key), +(0.049 * 240000 / 3000).toFixed(1)); assert.equal(n(k['q-pdd-e24'].key), Math.round(2400 * 28 * 1.1 * 1.08));
+    }
     // ---------- exam-format cases batch 2 (2026-12-12) and global ID uniqueness ----------
     {
       const r = await page.evaluate(() => { ARE.examCases(); const ids = {}; (ARE.Q || []).forEach(q => ids[q.id] = (ids[q.id] || 0) + 1); ARE.CASES.forEach(c => c.questions.forEach(q => ids[q.id] = (ids[q.id] || 0) + 1));

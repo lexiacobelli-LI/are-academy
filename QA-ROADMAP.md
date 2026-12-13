@@ -562,3 +562,12 @@ Four new cases (`lx-case-xb2.js`), each with one or two resources and three inde
 - Checked against the app before writing: the tutor mode names, the interactive tool names, PDF reading in the browser, excerpt authorization, document removal, and offline use.
 - browser-pathway checks: 12 sections, the navigation entry, links only to real screens, and that the guide's diagnostic button starts a real session.
 - Renders without overflow at 1280, 820 and 390 px.
+
+## Final readiness sprint, batch 2: 48 PPD and PDD items (Claude, 2026-12-13)
+
+- **Added:** q-ppd-d01…d24 (site sizing, passive design, renewables, water, massing, daylight planes, easements, egress distribution, fire separation distance, accessible egress, configuration, integration, program, environment, life-cycle cost, efficiency, soft costs, chilled beams) and q-pdd-e01…e24 (allowances, unit prices, reference standards, delegated design, manufacturer coordination, schedules, drawing types, retaining walls, utility crossings, stair geometry, handrails, beam openings, numbering, addenda and change documents, galvanic corrosion, veneer deflection, cooling load, airflow, acoustics, listed assemblies, estimating).
+- **Checks:**
+  - Stems were compared with the existing questions in the target sections before writing.
+  - 23 items had a long correct option on first draft and were rebalanced before commit.
+  - browser-pdd checks all 48 for eligibility, review record, lesson link and full rationales, and recomputes 18 keys.
+- **Supply (family-independent):** PPD 175 → 198, PDD 180 → 203; total 972 → **1,018**, gap **452**.
