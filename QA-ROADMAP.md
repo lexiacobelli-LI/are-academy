@@ -408,9 +408,42 @@ Every new section follows principle → application → worked example with unit
 - **Calculations:** all 26 recomputed, and none was wrong.
 - **Claim records:** 767 → 1,004 (internal 624, source 259, calc-checked 121).
 - **Defect class found and fixed: overlapping distractors.** A bank-wide scan flagged 26 pairs; I read each one.
-  - 39 items repaired: PPD 21 (17 + 4 in ChatGPT's batch), PA 4, PDD 6, CE 4, PjM 3.
+  - 39 items repaired: PPD 21 (17 + 4 in ChatGPT's batch), PA 4, PDD 7, CE 4, PjM 3.
   - 7 pairs left unchanged because they make different claims.
   - Keys unchanged; the fix modules refuse to touch a keyed option.
 - **Sibling families:** two new PA families (near-duplicate items will not appear on the same form).
 - **Test change:** browser-release looked for an unreviewed item to check the "not yet reviewed" label. None remain, so it now clears the record on one item in the test page only.
 - **Still internal:** IBC, IEBC, ASTM and FAA facts. They need the documents listed in SOURCE-REQUIREMENTS.md to move to "source".
+
+## Personal study readiness sprint, batch 3: PA instruction and analysis items; length-cue repair (Claude, 2026-12-12)
+
+**PA coverage rule: 9 / 16 → 16 / 16.** Total across divisions: 70 → **77 / 91**.
+
+| Lesson | Before (words) | After |
+|---|---|---|
+| pa-building | 396 | about 1,600; span-range chart, adjacency matrix and bubble diagram; 2 worked examples (stories under a height limit; stacking a library) |
+| pa-existing | about 570 | about 1,100; reports-to-decisions diagram; facility condition index worked example |
+
+**Sources.** B101–2017 was read this session for:
+- §3.1.2: the architect may rely on owner information but must give notice of errors;
+- §4.1.1.1, .4, .5: programming, existing-facilities surveys and site evaluation are Supplemental Services;
+- §5.4: the owner furnishes surveys;
+- §5.5: the owner furnishes geotechnical services;
+- §5.9: the owner furnishes tests and reports.
+
+Span ranges, depth ratios and FCI bands are labelled rules of thumb.
+
+**14 new PA analysis- and judgment-level items** (q-pa-a01…a14):
+- review status: 9 calc-checked, 1 source (B101 §3.1.2, §5.4), 4 internal;
+- browser-pa recomputes 7 keys;
+- IBC occupant-load factors and the accessory-occupancy test remain internal (IBC not on hand).
+
+**Length cues in my own analysis items, found and fixed.** 28 of the 46 analysis items written in batches 1 and 3 (PA 7, PPD 12, PDD 9) had keys 1.4–3.2× longer than any distractor, which gives the answer away.
+- Each key was cut to the decision, and the reasoning stays in its rationale.
+- Distractors were rewritten with their own plausible reasoning, and every rationale was re-read against its option.
+- Keys and answer positions are unchanged.
+- browser-pa now fails if any analysis-level key is more than 30% longer than every distractor.
+
+**Independent item supply:** 1,030 of 1,470 (PA 179 of 225). Gap 440.
+
+**Next:** PcM (6/12), PjM (12/17) and CE (9/12) objectives under the rule.

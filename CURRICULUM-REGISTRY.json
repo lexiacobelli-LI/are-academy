@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T03:54:17.311Z",
+ "generated": "2026-12-13T04:07:47.128Z",
  "divisions": {
   "pcm": {
    "code": "PcM",
@@ -875,21 +875,20 @@
     "zoning-envelope",
     "site-access"
    ],
-   "standalone": 9,
+   "standalone": 11,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
     "application": 9,
-    "analysis": 0
+    "analysis": 2
    },
    "verification": {
-    "internal": 9
+    "internal": 10,
+    "calc-checked": 1
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pa-2.2",
@@ -930,29 +929,27 @@
     "pa-zoning",
     "pa-existing"
    ],
-   "lessonWords": 1826,
-   "diagrams": 2,
-   "workedExamples": 2,
+   "lessonWords": 2375,
+   "diagrams": 3,
+   "workedExamples": 4,
    "tools": 1,
    "concepts": [
     "local-requirements"
    ],
-   "standalone": 10,
+   "standalone": 12,
    "generatedPractice": 0,
    "caseQuestions": 3,
    "cognitive": {
     "knowledge": 0,
     "application": 13,
-    "analysis": 0
+    "analysis": 2
    },
    "verification": {
-    "internal": 12,
-    "calc-checked": 1
+    "internal": 13,
+    "calc-checked": 2
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pa-3.1",
@@ -972,23 +969,21 @@
     "topography-drainage",
     "site-access"
    ],
-   "standalone": 15,
+   "standalone": 17,
    "generatedPractice": 0,
    "caseQuestions": 2,
    "cognitive": {
     "knowledge": 0,
     "application": 17,
-    "analysis": 0
+    "analysis": 2
    },
    "verification": {
-    "calc-checked": 3,
-    "internal": 11,
+    "calc-checked": 4,
+    "internal": 12,
     "issuer-pub": 3
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pa-3.2",
@@ -1063,9 +1058,9 @@
     "pa-building",
     "pa-existing"
    ],
-   "lessonWords": 1952,
-   "diagrams": 2,
-   "workedExamples": 2,
+   "lessonWords": 3679,
+   "diagrams": 5,
+   "workedExamples": 8,
    "tools": 2,
    "concepts": [
     "program-areas",
@@ -1095,31 +1090,29 @@
     "pa-building",
     "pa-existing"
    ],
-   "lessonWords": 961,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 2688,
+   "diagrams": 3,
+   "workedExamples": 6,
    "tools": 0,
    "concepts": [
     "soils-geotech",
     "existing-buildings"
    ],
-   "standalone": 10,
+   "standalone": 12,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
     "application": 10,
-    "analysis": 0
+    "analysis": 2
    },
    "verification": {
     "internal": 8,
-    "source": 2
+    "source": 3,
+    "calc-checked": 1
    },
-   "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pa-4.3",
@@ -1161,28 +1154,26 @@
     "pa-program",
     "pa-building"
    ],
-   "lessonWords": 1387,
-   "diagrams": 2,
-   "workedExamples": 2,
+   "lessonWords": 2565,
+   "diagrams": 4,
+   "workedExamples": 6,
    "tools": 2,
    "concepts": [
     "adjacency"
    ],
-   "standalone": 10,
+   "standalone": 12,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
     "application": 10,
-    "analysis": 0
+    "analysis": 2
    },
    "verification": {
-    "internal": 10
+    "internal": 12
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pa-4.5",
@@ -1193,9 +1184,9 @@
     "pa-building",
     "pa-budget"
    ],
-   "lessonWords": 1076,
-   "diagrams": 0,
-   "workedExamples": 2,
+   "lessonWords": 2254,
+   "diagrams": 2,
+   "workedExamples": 6,
    "tools": 1,
    "concepts": [
     "budget-feasibility"
@@ -1223,29 +1214,27 @@
    "lessons": [
     "pa-building"
    ],
-   "lessonWords": 396,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 1574,
+   "diagrams": 2,
+   "workedExamples": 4,
    "tools": 0,
    "concepts": [
     "system-alternatives"
    ],
-   "standalone": 10,
+   "standalone": 12,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
     "application": 10,
-    "analysis": 0
+    "analysis": 2
    },
    "verification": {
-    "internal": 10
+    "internal": 11,
+    "calc-checked": 1
    },
-   "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pa-4.7",
@@ -1255,31 +1244,28 @@
    "lessons": [
     "pa-building"
    ],
-   "lessonWords": 396,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 1574,
+   "diagrams": 2,
+   "workedExamples": 4,
    "tools": 0,
    "concepts": [
     "adjacency",
     "site-reports"
    ],
-   "standalone": 6,
+   "standalone": 8,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 1,
     "application": 5,
-    "analysis": 1
+    "analysis": 3
    },
    "verification": {
     "internal": 6,
-    "calc-checked": 1
+    "calc-checked": 3
    },
-   "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
-    "only 6 stand-alone items"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pcm-1.1",

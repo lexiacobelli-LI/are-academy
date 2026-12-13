@@ -167,12 +167,13 @@
     "pdd"
    ],
    "access": "inspected",
-   "verification_use": "50 items source-checked",
+   "verification_use": "51 items source-checked",
    "items": [
     "cs-xbl-1",
     "cs-xbl-2",
     "cs-xbl-3",
     "q-ce-w08",
+    "q-pa-a07",
     "q-pa-w04",
     "q-pa-y05",
     "q-pcm-06",

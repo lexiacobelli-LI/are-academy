@@ -124,7 +124,7 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-pax="$
     assert.deepEqual(bk.keyText, [[2, 'Keep them to shade t'], [1, 'Change of occupancy '], [2, 'Present options to t'], [1, 'No; at $320/sf const'], [3, 'Locating public, hig']], 'rewritten items keep key position and keyed text');
     assert.deepEqual(bk.cue, [], 'no rewritten item keeps a key 30% longer than every distractor');
     assert.ok(bk.whyOk, 'every PA multiple-choice item explains every option');
-    assert.equal(bk.n, 176, '152 reviewed + 24 new stand-alone PA items');
+    assert.equal(bk.n, 190, '152 reviewed + 24 new + 14 analysis-level (q-pa-a01..a14) stand-alone PA items');
     const s3 = await page.evaluate(() => { const Q = (id) => ARE.E.QMAP[id].ans, r = Math.PI / 180;
       return [[Q('q-pa-s15'), 2.5 * 43560 - 0.6 * 43560], [Q('q-pa-s19'), 5 * 2 / 200 * 100], [Q('q-pa-s20'), Math.round(40 / Math.tan((90 - 42 - 23.44) * r))], [Q('q-pa-s22'), 68 - 3 * Math.log2(200 / 50)], [Q('q-pa-s23'), 102 + 0.75], [Q('q-pa-s25'), Math.round(0.9 * 4 * 0.5 * 100) / 100]]; });
     s3.forEach(([k, v]) => assert.equal(k, v, 'section-3 item key recomputed'));
@@ -138,16 +138,40 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-pax="$
     mix.forEach((row, i) => row.forEach((n, j) => assert.ok(Math.abs(n - want[j]) <= 3, `form ${'ABC'[i]} section ${j + 1}: ${n} items vs about ${want[j]}`)));
     console.log('PA forms: stand-alone items per form', bk.real, 'pairwise overlap', bk.ov, 'sibling swaps', bk.swaps, 'section mix', JSON.stringify(mix), 'target', JSON.stringify(want));
     // ---------- accessibility and layouts ----------
-    for (const r of ['#lesson-pa-zoning', '#lesson-pa-site', '#lesson-pa-program', '#lesson-pa-budget', '#case-library']) {
+    for (const r of ['#lesson-pa-zoning', '#lesson-pa-site', '#lesson-pa-program', '#lesson-pa-budget', '#lesson-pa-building', '#lesson-pa-existing', '#case-library']) {
       await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(500);
       await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => null))));
       await page.addScriptTag({ content: AXE });
       const v = await page.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(x => x.id + ': ' + x.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' ; ')));
       assert.deepEqual(v, [], 'axe on ' + r);
     }
+    // ---------- PA instruction batch 1 and analysis items (2026-12-12) ----------
+    for (const [id, anchors, minWx, minSvg] of [['pa-building', ['pax-systems', 'pax-graphics'], 2, 2], ['pa-existing', ['pax-reports'], 1, 1]]) {
+      await page.evaluate((h) => { location.hash = '#lesson-' + h; }, id); await page.waitForTimeout(500);
+      const r = await page.evaluate((a) => ({ missing: a.filter(x => !document.getElementById(x)), wx: document.querySelectorAll('#main .wx').length,
+        svgs: [...document.querySelectorAll('#main figure svg')].filter(s => s.getAttribute('aria-label')).length,
+        badLinks: [...document.querySelectorAll('#main a[href^="#lesson-"]')].map(x => x.getAttribute('href').slice(8)).filter(l => !ARE.E.LMAP[l]) }), anchors);
+      assert.deepEqual(r.missing, [], id + ' sections'); assert.ok(r.wx >= minWx && r.svgs >= minSvg, id + ' depth ' + JSON.stringify(r)); assert.deepEqual(r.badLinks, [], id + ' cross-links');
+    }
+    {
+      const k = await page.evaluate(() => { const o = {}; for (let i = 1; i <= 14; i++) { const id = 'q-pa-a' + String(i).padStart(2, '0'); const q = ARE.E.QMAP[id]; o[id] = { key: q.opts[q.ans], elig: ARE.E.examEligible(q), v: q.verify && q.verify.s, lesson: !!ARE.E.LMAP[q.lesson], lvl: ARE.QLEVEL[id] }; } return o; });
+      Object.entries(k).forEach(([id, v]) => assert.ok(v.elig && v.v && v.lesson && v.lvl, id + ' eligible, reviewed, linked, levelled'));
+      const n = (s) => Number(String(s).replace(/[^0-9.]/g, ''));
+      assert.equal(n(k['q-pa-a01'].key), (30000 - 2400) / 150 + 2400 / 15, 'occupant load recomputed');
+      assert.equal(n(k['q-pa-a04'].key), (612.0 + 2.0 - 610.5) * 12, 'ramp run in ft recomputed');
+      assert.match(k['q-pa-a05'].key, new RegExp('^' + (3 / 80 * 100) + '%'), 'walk slope recomputed');
+      assert.match(k['q-pa-a08'].key, new RegExp('^' + (1.8 / 24.0).toFixed(3) + ', fair'), 'FCI recomputed');
+      assert.equal(k['q-pa-a11'].key, `Wood ${Math.floor(360 / 126)}, concrete ${Math.floor(360 / 116)}`, 'stories under height limit recomputed');
+      assert.equal(k['q-pa-a13'].key, 'Floor 2'); assert.ok(5100 + 3500 > 10000 * 0.8 && 7600 <= 8000 && 4200 + 2900 <= 8000, 'stacking recomputed');
+      assert.equal(n(k['q-pa-a14'].key), Math.round(60 / Math.tan(26 * Math.PI / 180)), 'shadow length recomputed');
+      const fix = await page.evaluate(() => ({ pa: ARE.QFIX_PA2, ppd: ARE.QFIX_PPD2, x: ARE.QFIX_OVERLAP }));
+      const cue = await page.evaluate(() => ARE.Q.filter(q => /^q-(pa|ppd|pdd)-a\d\d$/.test(q.id) && q.type === 'mc').filter(q => q.opts[q.ans].length > 1.3 * Math.max(...q.opts.filter((o, i) => i !== q.ans).map(o => o.length))).map(q => q.id));
+      assert.deepEqual(cue, [], 'no analysis-level key is more than 30% longer than every distractor');
+      assert.deepEqual([fix.pa.applied, fix.pa.missed.length, fix.ppd.applied, fix.ppd.missed.length, fix.x.applied, fix.x.missed.length], [4, 0, 17, 0, 19, 0], 'distractor repairs all applied');
+    }
     for (const [w, h] of [[820, 1180], [390, 844]]) {
       await page.setViewportSize({ width: w, height: h });
-      for (const r of ['#lesson-pa-zoning', '#lesson-pa-site', '#lesson-pa-program', '#lesson-pa-budget']) { await page.evaluate(x => { location.hash = x; }, r); await page.waitForTimeout(500);
+      for (const r of ['#lesson-pa-zoning', '#lesson-pa-site', '#lesson-pa-program', '#lesson-pa-budget', '#lesson-pa-building', '#lesson-pa-existing']) { await page.evaluate(x => { location.hash = x; }, r); await page.waitForTimeout(500);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 4), false, `no sideways page overflow at ${w}px on ${r}`);
         const small = await page.evaluate(() => [...document.querySelectorAll("[data-pax] svg")].map(s => s.getBoundingClientRect().width).filter(x => x < 280));
         assert.deepEqual(small, [], `drawings at least 280 px wide at ${w}px`); }
