@@ -85,6 +85,17 @@ const txt = (page) => page.evaluate(() => document.querySelector('[data-pdx="vie
     const hs = await page.$('#main .hs[data-hs="gap"]'); assert.ok(hs, 'hotspot item cs-rec-5 reachable in the case run');
     await hs.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
     assert.ok(await page.evaluate(() => { const g = document.querySelector('#main .hs[data-hs="gap"]'); return g.classList.contains('sel') || g.getAttribute('aria-pressed') === 'true' || g.classList.contains('on'); }), 'hotspot selectable by keyboard');
+    // ---------- PDD instruction batches 1–2 (2026-12-12) ----------
+    for (const [id, anchors, minWx, minSvg] of [['pdd-sizing', ['pdx-loadpath', 'pdx-mep'], 5, 3], ['pdd-docs', ['pdx-site', 'pdx-changes', 'pdx-access', 'pdx-estimate'], 3, 4], ['pdd-specs', ['pdx-manual', 'pdx-methods', 'pdx-coord'], 2, 2]]) {
+      await page.evaluate((h) => { location.hash = '#lesson-' + h; }, id); await page.waitForTimeout(500);
+      const r = await page.evaluate((a) => ({ missing: a.filter(x => !document.getElementById(x)), wx: document.querySelectorAll('#main .wx').length,
+        svgs: [...document.querySelectorAll('#main figure svg')].filter(s => s.getAttribute('aria-label')).length, unlabeled: [...document.querySelectorAll('#main figure svg')].filter(s => !s.getAttribute('aria-label')).length,
+        badLinks: [...document.querySelectorAll('#main a[href^="#lesson-"]')].map(x => x.getAttribute('href').slice(8)).filter(l => !ARE.E.LMAP[l]) }), anchors);
+      assert.deepEqual(r.missing, [], id + ' sections'); assert.ok(r.wx >= minWx, id + ' worked examples ' + r.wx); assert.ok(r.svgs >= minSvg && r.unlabeled === 0, id + ' labelled diagrams');
+      assert.deepEqual(r.badLinks, [], id + ' cross-links resolve');
+      await page.addScriptTag({ content: AXE });
+      assert.deepEqual(await page.evaluate(async () => (await axe.run(document.querySelector('#main'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(v => v.id + ':' + v.nodes.length)), [], 'axe on ' + id);
+    }
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log('pdd division checks passed');
   } finally { await browser.close(); }

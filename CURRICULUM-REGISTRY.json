@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T19:05:58.164Z",
+ "generated": "2026-12-13T03:18:05.923Z",
  "divisions": {
   "pcm": {
    "code": "PcM",
@@ -52,9 +52,9 @@
     }
    ],
    "formsDiscrete": [
-    43,
-    43,
-    43
+    59,
+    59,
+    59
    ]
   },
   "pjm": {
@@ -120,9 +120,9 @@
     }
    ],
    "formsDiscrete": [
-    63,
-    70,
-    65
+    64,
+    64,
+    64
    ]
   },
   "pa": {
@@ -180,9 +180,9 @@
     }
    ],
    "formsDiscrete": [
-    54,
-    54,
-    54
+    65,
+    65,
+    65
    ]
   },
   "ppd": {
@@ -248,9 +248,9 @@
     }
    ],
    "formsDiscrete": [
-    85,
-    97,
-    94
+    88,
+    88,
+    88
    ]
   },
   "pdd": {
@@ -316,9 +316,9 @@
     }
    ],
    "formsDiscrete": [
-    97,
-    97,
-    97
+    90,
+    90,
+    90
    ]
   },
   "ce": {
@@ -372,9 +372,9 @@
     }
    ],
    "formsDiscrete": [
-    70,
-    70,
-    70
+    61,
+    61,
+    61
    ]
   }
  },
@@ -403,7 +403,8 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 8
+    "source": 6,
+    "internal": 2
    },
    "deficiencies": [
     "no diagram or interactive visual in mapped lessons",
@@ -435,7 +436,8 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 9
+    "source": 3,
+    "internal": 6
    },
    "deficiencies": [
     "no diagram or interactive visual in mapped lessons",
@@ -469,7 +471,8 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 11
+    "source": 9,
+    "internal": 2
    },
    "deficiencies": [],
    "sufficient": true
@@ -493,19 +496,18 @@
    ],
    "standalone": 15,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 1,
     "application": 14,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "unrecorded": 15
+    "source": 12,
+    "internal": 4
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ce-2.2",
@@ -525,19 +527,19 @@
    ],
    "standalone": 11,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
     "application": 11,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "unrecorded": 11
+    "internal": 6,
+    "source": 5,
+    "calc-checked": 1
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ce-2.3",
@@ -557,20 +559,19 @@
    ],
    "standalone": 10,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 1,
     "application": 9,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "calc-checked": 1,
-    "unrecorded": 9
+    "calc-checked": 3,
+    "source": 2,
+    "internal": 6
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ce-3.1",
@@ -591,14 +592,16 @@
    ],
    "standalone": 12,
    "generatedPractice": 0,
-   "caseQuestions": 2,
+   "caseQuestions": 4,
    "cognitive": {
     "knowledge": 1,
-    "application": 12,
-    "analysis": 1
+    "application": 13,
+    "analysis": 2
    },
    "verification": {
-    "unrecorded": 14
+    "source": 12,
+    "internal": 3,
+    "calc-checked": 1
    },
    "deficiencies": [],
    "sufficient": true
@@ -620,19 +623,18 @@
    ],
    "standalone": 15,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 3,
    "cognitive": {
     "knowledge": 0,
-    "application": 15,
-    "analysis": 0
+    "application": 17,
+    "analysis": 1
    },
    "verification": {
-    "unrecorded": 15
+    "source": 14,
+    "internal": 4
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ce-3.3",
@@ -654,15 +656,16 @@
    ],
    "standalone": 22,
    "generatedPractice": 0,
-   "caseQuestions": 2,
+   "caseQuestions": 4,
    "cognitive": {
     "knowledge": 0,
-    "application": 21,
-    "analysis": 3
+    "application": 22,
+    "analysis": 4
    },
    "verification": {
-    "calc-checked": 1,
-    "unrecorded": 23
+    "source": 18,
+    "calc-checked": 6,
+    "internal": 2
    },
    "deficiencies": [],
    "sufficient": true
@@ -686,14 +689,15 @@
    ],
    "standalone": 15,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 0,
     "application": 15,
-    "analysis": 1
+    "analysis": 2
    },
    "verification": {
-    "unrecorded": 16
+    "internal": 2,
+    "source": 15
    },
    "deficiencies": [],
    "sufficient": true
@@ -716,19 +720,19 @@
    ],
    "standalone": 14,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 3,
    "cognitive": {
     "knowledge": 1,
-    "application": 13,
-    "analysis": 0
+    "application": 14,
+    "analysis": 2
    },
    "verification": {
-    "unrecorded": 14
+    "internal": 3,
+    "source": 12,
+    "calc-checked": 2
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ce-4.2",
@@ -748,18 +752,18 @@
    ],
    "standalone": 10,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 1,
-    "application": 9,
-    "analysis": 0
+    "application": 10,
+    "analysis": 1
    },
    "verification": {
-    "unrecorded": 10
+    "internal": 10,
+    "source": 2
    },
    "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
-    "no analysis-level item"
+    "no diagram or interactive visual in mapped lessons"
    ],
    "sufficient": false
   },
@@ -781,15 +785,15 @@
    ],
    "standalone": 10,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 0,
-    "application": 10,
+    "application": 11,
     "analysis": 1
    },
    "verification": {
     "unrecorded": 9,
-    "internal": 2
+    "internal": 3
    },
    "deficiencies": [],
    "sufficient": true
@@ -844,15 +848,16 @@
    ],
    "standalone": 8,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 1,
-    "application": 7,
+    "application": 8,
     "analysis": 1
    },
    "verification": {
     "internal": 2,
-    "unrecorded": 7
+    "unrecorded": 7,
+    "calc-checked": 1
    },
    "deficiencies": [],
    "sufficient": true
@@ -907,14 +912,14 @@
    ],
    "standalone": 14,
    "generatedPractice": 0,
-   "caseQuestions": 4,
+   "caseQuestions": 6,
    "cognitive": {
     "knowledge": 0,
-    "application": 12,
-    "analysis": 6
+    "application": 13,
+    "analysis": 7
    },
    "verification": {
-    "calc-checked": 2,
+    "calc-checked": 4,
     "unrecorded": 8,
     "internal": 8
    },
@@ -939,15 +944,16 @@
    ],
    "standalone": 10,
    "generatedPractice": 0,
-   "caseQuestions": 2,
+   "caseQuestions": 3,
    "cognitive": {
     "knowledge": 0,
-    "application": 12,
+    "application": 13,
     "analysis": 0
    },
    "verification": {
     "unrecorded": 9,
-    "internal": 3
+    "internal": 3,
+    "calc-checked": 1
    },
    "deficiencies": [
     "no analysis-level item"
@@ -1141,14 +1147,14 @@
    ],
    "standalone": 12,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 3,
    "cognitive": {
     "knowledge": 0,
-    "application": 12,
-    "analysis": 1
+    "application": 13,
+    "analysis": 2
    },
    "verification": {
-    "calc-checked": 1,
+    "calc-checked": 3,
     "unrecorded": 8,
     "internal": 4
    },
@@ -1206,14 +1212,14 @@
    ],
    "standalone": 12,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 0,
     "application": 11,
-    "analysis": 2
+    "analysis": 3
    },
    "verification": {
-    "calc-checked": 1,
+    "calc-checked": 2,
     "internal": 4,
     "unrecorded": 8
    },
@@ -1270,20 +1276,20 @@
    ],
    "standalone": 6,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 1,
     "application": 5,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
     "unrecorded": 5,
-    "internal": 1
+    "internal": 1,
+    "calc-checked": 1
    },
    "deficiencies": [
     "no diagram or interactive visual in mapped lessons",
-    "only 6 stand-alone items",
-    "no analysis-level item"
+    "only 6 stand-alone items"
    ],
    "sufficient": false
   },
@@ -1313,8 +1319,9 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 9,
-    "internal": 3
+    "internal": 10,
+    "source": 1,
+    "calc-checked": 1
    },
    "deficiencies": [
     "no analysis-level item"
@@ -1346,8 +1353,8 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 9,
-    "internal": 1
+    "source": 4,
+    "internal": 6
    },
    "deficiencies": [],
    "sufficient": true
@@ -1377,7 +1384,8 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 12
+    "internal": 10,
+    "source": 2
    },
    "deficiencies": [
     "no diagram or interactive visual in mapped lessons",
@@ -1410,8 +1418,8 @@
     "analysis": 4
    },
    "verification": {
-    "unrecorded": 10,
-    "internal": 1
+    "source": 6,
+    "internal": 5
    },
    "deficiencies": [
     "no diagram or interactive visual in mapped lessons"
@@ -1445,9 +1453,9 @@
     "analysis": 5
    },
    "verification": {
-    "calc-checked": 2,
-    "unrecorded": 20,
-    "internal": 5
+    "calc-checked": 5,
+    "internal": 12,
+    "source": 10
    },
    "deficiencies": [],
    "sufficient": true
@@ -1476,7 +1484,9 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 20
+    "source": 17,
+    "calc-checked": 1,
+    "internal": 2
    },
    "deficiencies": [
     "no diagram or interactive visual in mapped lessons",
@@ -1508,8 +1518,8 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 13,
-    "internal": 1
+    "source": 3,
+    "internal": 11
    },
    "deficiencies": [],
    "sufficient": true
@@ -1543,8 +1553,9 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 11,
-    "internal": 4
+    "internal": 13,
+    "source": 1,
+    "calc-checked": 1
    },
    "deficiencies": [
     "no analysis-level item"
@@ -1584,8 +1595,9 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 10,
-    "internal": 12
+    "internal": 20,
+    "source": 1,
+    "calc-checked": 1
    },
    "deficiencies": [],
    "sufficient": true
@@ -1617,8 +1629,8 @@
     "analysis": 7
    },
    "verification": {
-    "unrecorded": 10,
-    "internal": 7
+    "internal": 14,
+    "source": 3
    },
    "deficiencies": [],
    "sufficient": true
@@ -1647,8 +1659,8 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 10,
-    "internal": 1
+    "internal": 4,
+    "source": 7
    },
    "deficiencies": [
     "no diagram or interactive visual in mapped lessons"
@@ -1679,8 +1691,7 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 11,
-    "internal": 2
+    "internal": 13
    },
    "deficiencies": [],
    "sufficient": true
@@ -1694,9 +1705,9 @@
     "pdd-sizing",
     "pdd-roofing"
    ],
-   "lessonWords": 1080,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 2559,
+   "diagrams": 3,
+   "workedExamples": 10,
    "tools": 1,
    "concepts": [
     "control-layers",
@@ -1711,7 +1722,7 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 9
+    "internal": 9
    },
    "deficiencies": [
     "no analysis-level item"
@@ -1727,9 +1738,9 @@
     "pdd-sizing",
     "pdd-mepsizing"
    ],
-   "lessonWords": 943,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 2422,
+   "diagrams": 3,
+   "workedExamples": 10,
    "tools": 0,
    "concepts": [
     "mep-sizing"
@@ -1743,13 +1754,11 @@
     "analysis": 1
    },
    "verification": {
-    "calc-checked": 2,
-    "unrecorded": 10
+    "calc-checked": 11,
+    "internal": 1
    },
-   "deficiencies": [
-    "no diagram or interactive visual in mapped lessons"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pdd-1.3",
@@ -1759,9 +1768,9 @@
    "lessons": [
     "pdd-sizing"
    ],
-   "lessonWords": 483,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 1962,
+   "diagrams": 3,
+   "workedExamples": 10,
    "tools": 0,
    "concepts": [
     "structural-sizing"
@@ -1775,13 +1784,11 @@
     "analysis": 2
    },
    "verification": {
-    "calc-checked": 2,
-    "unrecorded": 9
+    "calc-checked": 7,
+    "internal": 4
    },
-   "deficiencies": [
-    "no diagram or interactive visual in mapped lessons"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pdd-1.4",
@@ -1792,9 +1799,9 @@
     "pdd-sizing",
     "pdd-mepsizing"
    ],
-   "lessonWords": 943,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 2422,
+   "diagrams": 3,
+   "workedExamples": 10,
    "tools": 0,
    "concepts": [
     "specialty-integration"
@@ -1808,10 +1815,10 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 9
+    "internal": 8,
+    "calc-checked": 1
    },
    "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
     "no analysis-level item"
    ],
    "sufficient": false
@@ -1837,14 +1844,14 @@
    ],
    "standalone": 10,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 3,
    "cognitive": {
     "knowledge": 0,
     "application": 9,
-    "analysis": 2
+    "analysis": 4
    },
    "verification": {
-    "unrecorded": 11
+    "internal": 13
    },
    "deficiencies": [],
    "sufficient": true
@@ -1858,9 +1865,9 @@
     "pdd-sizing",
     "pdd-mepsizing"
    ],
-   "lessonWords": 943,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 2422,
+   "diagrams": 3,
+   "workedExamples": 10,
    "tools": 0,
    "concepts": [
     "mep-sizing",
@@ -1868,20 +1875,18 @@
    ],
    "standalone": 9,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 1,
-    "application": 8,
-    "analysis": 0
+    "application": 9,
+    "analysis": 1
    },
    "verification": {
-    "unrecorded": 9
+    "internal": 10,
+    "calc-checked": 1
    },
-   "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pdd-2.1",
@@ -1891,9 +1896,9 @@
    "lessons": [
     "pdd-docs"
    ],
-   "lessonWords": 513,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 2175,
+   "diagrams": 4,
+   "workedExamples": 6,
    "tools": 0,
    "concepts": [
     "drawing-set"
@@ -1907,10 +1912,9 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 9
+    "internal": 9
    },
    "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
     "no analysis-level item"
    ],
    "sufficient": false
@@ -1923,27 +1927,27 @@
    "lessons": [
     "pdd-docs"
    ],
-   "lessonWords": 513,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 2175,
+   "diagrams": 4,
+   "workedExamples": 6,
    "tools": 0,
    "concepts": [
     "drawing-set"
    ],
    "standalone": 7,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 1,
-    "application": 6,
+    "application": 7,
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 6,
-    "calc-checked": 1
+    "internal": 5,
+    "calc-checked": 2,
+    "source": 1
    },
    "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
     "only 7 stand-alone items",
     "no analysis-level item"
    ],
@@ -1969,19 +1973,17 @@
    ],
    "standalone": 10,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 3,
    "cognitive": {
     "knowledge": 1,
     "application": 10,
-    "analysis": 0
+    "analysis": 2
    },
    "verification": {
-    "unrecorded": 11
+    "internal": 13
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pdd-2.4",
@@ -1991,9 +1993,9 @@
    "lessons": [
     "pdd-specs"
    ],
-   "lessonWords": 729,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 1853,
+   "diagrams": 2,
+   "workedExamples": 4,
    "tools": 0,
    "concepts": [
     "drawing-set"
@@ -2007,10 +2009,9 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 7
+    "internal": 7
    },
    "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
     "only 7 stand-alone items",
     "no analysis-level item"
    ],
@@ -2024,29 +2025,27 @@
    "lessons": [
     "pdd-docs"
    ],
-   "lessonWords": 513,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 2175,
+   "diagrams": 4,
+   "workedExamples": 6,
    "tools": 0,
    "concepts": [
     "change-documentation"
    ],
    "standalone": 8,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
     "application": 8,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "unrecorded": 8
+    "internal": 4,
+    "source": 5
    },
-   "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pdd-3.1",
@@ -2056,26 +2055,25 @@
    "lessons": [
     "pdd-specs"
    ],
-   "lessonWords": 729,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 1853,
+   "diagrams": 2,
+   "workedExamples": 4,
    "tools": 0,
    "concepts": [
     "project-manual"
    ],
    "standalone": 8,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 1,
-    "application": 8,
+    "application": 9,
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 9
+    "internal": 10
    },
    "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
     "no analysis-level item"
    ],
    "sufficient": false
@@ -2088,9 +2086,9 @@
    "lessons": [
     "pdd-specs"
    ],
-   "lessonWords": 729,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 1853,
+   "diagrams": 2,
+   "workedExamples": 4,
    "tools": 0,
    "concepts": [
     "project-manual"
@@ -2104,10 +2102,9 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 8
+    "internal": 8
    },
    "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
     "no analysis-level item"
    ],
    "sufficient": false
@@ -2120,28 +2117,26 @@
    "lessons": [
     "pdd-specs"
    ],
-   "lessonWords": 729,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 1853,
+   "diagrams": 2,
+   "workedExamples": 4,
    "tools": 0,
    "concepts": [
     "project-manual"
    ],
    "standalone": 6,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 1,
     "application": 6,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "unrecorded": 7
+    "internal": 8
    },
    "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
-    "only 6 stand-alone items",
-    "no analysis-level item"
+    "only 6 stand-alone items"
    ],
    "sufficient": false
   },
@@ -2164,14 +2159,14 @@
    ],
    "standalone": 13,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
     "application": 12,
-    "analysis": 1
+    "analysis": 2
    },
    "verification": {
-    "unrecorded": 13
+    "internal": 14
    },
    "deficiencies": [],
    "sufficient": true
@@ -2184,9 +2179,9 @@
    "lessons": [
     "pdd-docs"
    ],
-   "lessonWords": 513,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 2175,
+   "diagrams": 4,
+   "workedExamples": 6,
    "tools": 0,
    "concepts": [
     "regulatory-detailing"
@@ -2200,10 +2195,10 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 10
+    "source": 9,
+    "internal": 1
    },
    "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
     "no analysis-level item"
    ],
    "sufficient": false
@@ -2216,27 +2211,27 @@
    "lessons": [
     "pdd-docs"
    ],
-   "lessonWords": 513,
-   "diagrams": 0,
-   "workedExamples": 0,
+   "lessonWords": 2175,
+   "diagrams": 4,
+   "workedExamples": 6,
    "tools": 0,
    "concepts": [
     "cost-alignment"
    ],
    "standalone": 8,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
-    "application": 8,
+    "application": 9,
     "analysis": 0
    },
    "verification": {
-    "calc-checked": 1,
-    "unrecorded": 7
+    "calc-checked": 2,
+    "internal": 5,
+    "source": 2
    },
    "deficiencies": [
-    "no diagram or interactive visual in mapped lessons",
     "no analysis-level item"
    ],
    "sufficient": false
@@ -2256,19 +2251,20 @@
    "concepts": [
     "team-communication"
    ],
-   "standalone": 6,
+   "standalone": 7,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 2,
-    "application": 4,
+    "application": 5,
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 6
+    "internal": 5,
+    "source": 2
    },
    "deficiencies": [
-    "only 6 stand-alone items",
+    "only 7 stand-alone items",
     "no analysis-level item"
    ],
    "sufficient": false
@@ -2297,8 +2293,8 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 5,
-    "calc-checked": 1
+    "internal": 3,
+    "calc-checked": 3
    },
    "deficiencies": [
     "only 6 stand-alone items",
@@ -2324,16 +2320,16 @@
    ],
    "standalone": 10,
    "generatedPractice": 0,
-   "caseQuestions": 2,
+   "caseQuestions": 3,
    "cognitive": {
     "knowledge": 0,
-    "application": 11,
+    "application": 12,
     "analysis": 1
    },
    "verification": {
-    "calc-checked": 1,
-    "unrecorded": 9,
-    "internal": 2
+    "calc-checked": 8,
+    "source": 1,
+    "internal": 4
    },
    "deficiencies": [],
    "sufficient": true
@@ -2355,16 +2351,16 @@
    ],
    "standalone": 12,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 3,
    "cognitive": {
     "knowledge": 0,
-    "application": 10,
-    "analysis": 3
+    "application": 11,
+    "analysis": 4
    },
    "verification": {
-    "calc-checked": 2,
-    "unrecorded": 10,
-    "internal": 1
+    "calc-checked": 7,
+    "internal": 7,
+    "source": 1
    },
    "deficiencies": [],
    "sufficient": true
@@ -2384,21 +2380,20 @@
    "concepts": [
     "team-communication"
    ],
-   "standalone": 9,
+   "standalone": 10,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 1,
     "application": 8,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "unrecorded": 9
+    "internal": 6,
+    "source": 4
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pjm-3.1",
@@ -2410,7 +2405,7 @@
     "pjm-changes",
     "pjm-agreements"
    ],
-   "lessonWords": 2506,
+   "lessonWords": 2850,
    "diagrams": 2,
    "workedExamples": 3,
    "tools": 2,
@@ -2418,17 +2413,17 @@
     "scope-change",
     "oa-agreement"
    ],
-   "standalone": 14,
+   "standalone": 16,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 1,
-    "application": 13,
-    "analysis": 1
+    "application": 14,
+    "analysis": 3
    },
    "verification": {
-    "unrecorded": 14,
-    "internal": 1
+    "source": 15,
+    "internal": 3
    },
    "deficiencies": [],
    "sufficient": true
@@ -2442,7 +2437,7 @@
     "pjm-contracts",
     "pjm-agreements"
    ],
-   "lessonWords": 1421,
+   "lessonWords": 1765,
    "diagrams": 1,
    "workedExamples": 0,
    "tools": 2,
@@ -2458,7 +2453,8 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 9
+    "source": 8,
+    "internal": 1
    },
    "deficiencies": [],
    "sufficient": true
@@ -2472,7 +2468,7 @@
     "pjm-contracts",
     "pjm-agreements"
    ],
-   "lessonWords": 1421,
+   "lessonWords": 1765,
    "diagrams": 1,
    "workedExamples": 0,
    "tools": 2,
@@ -2480,21 +2476,20 @@
     "gmp",
     "oc-agreement"
    ],
-   "standalone": 13,
+   "standalone": 15,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 1,
-    "application": 12,
-    "analysis": 0
+    "application": 13,
+    "analysis": 1
    },
    "verification": {
-    "unrecorded": 13
+    "source": 14,
+    "internal": 1
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pjm-3.4",
@@ -2511,16 +2506,16 @@
    "concepts": [
     "oa-agreement"
    ],
-   "standalone": 9,
+   "standalone": 10,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 0,
-    "application": 9,
-    "analysis": 1
+    "application": 10,
+    "analysis": 2
    },
    "verification": {
-    "unrecorded": 9,
+    "source": 11,
     "internal": 1
    },
    "deficiencies": [],
@@ -2544,16 +2539,15 @@
    ],
    "standalone": 8,
    "generatedPractice": 0,
-   "caseQuestions": 3,
+   "caseQuestions": 4,
    "cognitive": {
     "knowledge": 1,
     "application": 7,
-    "analysis": 3
+    "analysis": 4
    },
    "verification": {
-    "calc-checked": 1,
-    "unrecorded": 7,
-    "internal": 3
+    "calc-checked": 4,
+    "internal": 8
    },
    "deficiencies": [],
    "sufficient": true
@@ -2567,7 +2561,7 @@
     "pjm-contracts",
     "pjm-changes"
    ],
-   "lessonWords": 1904,
+   "lessonWords": 2248,
    "diagrams": 2,
    "workedExamples": 3,
    "tools": 1,
@@ -2576,15 +2570,15 @@
    ],
    "standalone": 7,
    "generatedPractice": 0,
-   "caseQuestions": 2,
+   "caseQuestions": 3,
    "cognitive": {
     "knowledge": 0,
     "application": 8,
-    "analysis": 1
+    "analysis": 2
    },
    "verification": {
-    "unrecorded": 7,
-    "internal": 2
+    "source": 6,
+    "internal": 4
    },
    "deficiencies": [
     "only 7 stand-alone items"
@@ -2606,16 +2600,17 @@
    "concepts": [
     "delivery-docs"
    ],
-   "standalone": 8,
+   "standalone": 10,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 1,
     "application": 6,
-    "analysis": 1
+    "analysis": 3
    },
    "verification": {
-    "unrecorded": 8
+    "internal": 8,
+    "source": 2
    },
    "deficiencies": [],
    "sufficient": true
@@ -2638,19 +2633,18 @@
    ],
    "standalone": 10,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 1,
     "application": 9,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "unrecorded": 10
+    "internal": 9,
+    "source": 2
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pjm-5.1",
@@ -2669,19 +2663,18 @@
    ],
    "standalone": 8,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
     "application": 8,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "unrecorded": 8
+    "internal": 6,
+    "source": 3
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "pjm-5.2",
@@ -2707,8 +2700,7 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 8,
-    "internal": 1
+    "internal": 9
    },
    "deficiencies": [
     "no analysis-level item"
@@ -2739,8 +2731,7 @@
     "analysis": 2
    },
    "verification": {
-    "unrecorded": 8,
-    "internal": 1
+    "internal": 9
    },
    "deficiencies": [],
    "sufficient": true
@@ -2769,7 +2760,7 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 7
+    "internal": 7
    },
    "deficiencies": [
     "only 7 stand-alone items"
@@ -2794,18 +2785,19 @@
    ],
    "standalone": 6,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
     "application": 6,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "unrecorded": 6
+    "unrecorded": 4,
+    "internal": 2,
+    "calc-checked": 1
    },
    "deficiencies": [
-    "only 6 stand-alone items",
-    "no analysis-level item"
+    "only 6 stand-alone items"
    ],
    "sufficient": false
   },
@@ -2835,7 +2827,8 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 7
+    "unrecorded": 5,
+    "internal": 2
    },
    "deficiencies": [
     "only 7 stand-alone items",
@@ -2867,7 +2860,8 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 7
+    "unrecorded": 5,
+    "internal": 2
    },
    "deficiencies": [
     "only 7 stand-alone items",
@@ -2899,7 +2893,9 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 7
+    "unrecorded": 5,
+    "calc-checked": 1,
+    "internal": 1
    },
    "deficiencies": [
     "only 7 stand-alone items",
@@ -2929,17 +2925,17 @@
    ],
    "standalone": 22,
    "generatedPractice": 0,
-   "caseQuestions": 3,
+   "caseQuestions": 4,
    "cognitive": {
     "knowledge": 0,
-    "application": 20,
+    "application": 21,
     "analysis": 5
    },
    "verification": {
     "issuer-pub": 9,
-    "calc-checked": 1,
-    "unrecorded": 14,
-    "internal": 1
+    "calc-checked": 2,
+    "unrecorded": 13,
+    "internal": 2
    },
    "deficiencies": [
     "no diagram or interactive visual in mapped lessons"
@@ -2969,14 +2965,16 @@
    ],
    "standalone": 13,
    "generatedPractice": 0,
-   "caseQuestions": 1,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 2,
-    "application": 9,
+    "application": 10,
     "analysis": 3
    },
    "verification": {
-    "unrecorded": 14
+    "unrecorded": 12,
+    "internal": 2,
+    "calc-checked": 1
    },
    "deficiencies": [
     "no diagram or interactive visual in mapped lessons"
@@ -3007,7 +3005,8 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 9
+    "unrecorded": 7,
+    "internal": 2
    },
    "deficiencies": [
     "no analysis-level item"
@@ -3032,15 +3031,16 @@
    ],
    "standalone": 8,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
-    "application": 7,
+    "application": 8,
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 7,
-    "calc-checked": 1
+    "unrecorded": 5,
+    "calc-checked": 2,
+    "internal": 2
    },
    "deficiencies": [],
    "sufficient": true
@@ -3069,7 +3069,8 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 9
+    "unrecorded": 7,
+    "internal": 2
    },
    "deficiencies": [
     "no analysis-level item"
@@ -3095,15 +3096,16 @@
    ],
    "standalone": 10,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
-    "application": 10,
+    "application": 11,
     "analysis": 0
    },
    "verification": {
-    "calc-checked": 2,
-    "unrecorded": 8
+    "calc-checked": 3,
+    "unrecorded": 6,
+    "internal": 2
    },
    "deficiencies": [
     "no analysis-level item"
@@ -3134,7 +3136,8 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 10
+    "unrecorded": 8,
+    "internal": 2
    },
    "deficiencies": [
     "no analysis-level item"
@@ -3159,19 +3162,19 @@
    ],
    "standalone": 8,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
     "application": 8,
-    "analysis": 0
+    "analysis": 1
    },
    "verification": {
-    "unrecorded": 8
+    "unrecorded": 6,
+    "internal": 1,
+    "calc-checked": 2
    },
-   "deficiencies": [
-    "no analysis-level item"
-   ],
-   "sufficient": false
+   "deficiencies": [],
+   "sufficient": true
   },
   {
    "id": "ppd-4.3",
@@ -3199,7 +3202,8 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 9
+    "unrecorded": 7,
+    "internal": 2
    },
    "deficiencies": [
     "no diagram or interactive visual in mapped lessons",
@@ -3231,7 +3235,8 @@
     "analysis": 0
    },
    "verification": {
-    "unrecorded": 9
+    "unrecorded": 7,
+    "internal": 2
    },
    "deficiencies": [
     "no analysis-level item"
@@ -3256,19 +3261,20 @@
    ],
    "standalone": 6,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 2,
    "cognitive": {
     "knowledge": 0,
     "application": 6,
-    "analysis": 0
+    "analysis": 2
    },
    "verification": {
-    "unrecorded": 6
+    "unrecorded": 4,
+    "internal": 3,
+    "calc-checked": 1
    },
    "deficiencies": [
     "no diagram or interactive visual in mapped lessons",
-    "only 6 stand-alone items",
-    "no analysis-level item"
+    "only 6 stand-alone items"
    ],
    "sufficient": false
   },
@@ -3296,7 +3302,8 @@
     "analysis": 1
    },
    "verification": {
-    "unrecorded": 8
+    "unrecorded": 6,
+    "internal": 2
    },
    "deficiencies": [
     "no diagram or interactive visual in mapped lessons",
@@ -3323,15 +3330,16 @@
    ],
    "standalone": 7,
    "generatedPractice": 0,
-   "caseQuestions": 0,
+   "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
-    "application": 6,
+    "application": 7,
     "analysis": 1
    },
    "verification": {
-    "calc-checked": 1,
-    "unrecorded": 6
+    "calc-checked": 2,
+    "unrecorded": 4,
+    "internal": 2
    },
    "deficiencies": [
     "only 7 stand-alone items"
