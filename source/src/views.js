@@ -32,6 +32,7 @@ const IC = {
   sims: '<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/>',
   readiness: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
   reference: '<path d="M5 3h11l3 3v15H5zM9 9h6M9 13h6M9 17h3"/>',
+  guide: '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>',
   planner: '<path d="M4 5h16v16H4zM4 10h16M9 3v4M15 3v4"/>',
   notes: '<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>',
   data: '<path d="M12 3v12M7 10l5 5 5-5M4 19h16"/>',
@@ -55,7 +56,7 @@ const NAV = [["dashboard", "Home"], ["today", "Today's Study Plan"], ["library",
 /* ---------- shell ---------- */
 /* nav groups: [title, [[route, label], ...]] — order = priority */
 const NAVG = [
-  [null, [["dashboard", "Home"], ["today", "Today's Plan"]]],
+  [null, [["dashboard", "Home"], ["today", "Today's Plan"], ["guide", "Getting Started"]]],
   ["Learn", [["divisions", "Divisions & Lessons"], ["flashcards", "Flashcards"], ["podcast", "Podcast"], ["reference", "Reference Library"]]],
   ["Practice", [["exams", "Practice Exams"], ["sims", "Simulations"], ["cases", "Case Studies"]]],
   ["Review", [["lnotes", "Notes"], ["readiness", "Progress"], ["planner", "Study Planner"]]]

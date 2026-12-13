@@ -546,3 +546,19 @@ Four new cases (`lx-case-xb2.js`), each with one or two resources and three inde
 **Defect found:** the new corridor case reused the IDs cs-xbe-1…3 of case-xb-hall and silently replaced its items in the forms. It was renamed cs-xbk. browser-pdd now fails if any question ID appears twice across the bank and the cases.
 
 **Supply:** exam-format case items PDD 10 → 19, PPD 12 → 15. Family-independent supply 960 → **972** (gap 498).
+
+## Final readiness sprint, batch 1: baseline verified; Getting Started guide (Claude, 2026-12-13)
+
+**Baseline re-measured, not assumed:**
+- CI green on 8622c4c.
+- Locally: 22 of 22 browser tests and 5 of 5 unit tests passed. browser-pwa runs in CI only.
+- Coverage rule 91 / 91; family-independent supply 972 / 1,470 (gap 498).
+- No new ChatGPT reports.
+
+**Getting Started guide (`guide.js`, route `#guide`):**
+- A "Getting Started" entry in the main navigation, plus a link from the dashboard's study-path panel.
+- Twelve sections: first week (planner → diagnostic → readiness → Today's Plan), division order and why, a normal study day, using lessons and interactive tools, when to practise, reviewing mistakes, when to take full-length forms, reading the readiness indicators, reference documents and the tutor, backups, studying while working full time (light, steady and intensive weeks), and the content's limits.
+- Every step links to the real screen; it does not duplicate one. The division order and weekly minutes come from your own planner.
+- Checked against the app before writing: the tutor mode names, the interactive tool names, PDF reading in the browser, excerpt authorization, document removal, and offline use.
+- browser-pathway checks: 12 sections, the navigation entry, links only to real screens, and that the guide's diagnostic button starts a real session.
+- Renders without overflow at 1280, 820 and 390 px.

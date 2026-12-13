@@ -165,7 +165,7 @@ ${carry.length ? `<p style="margin:2px 0 0;font-size:var(--t-sm)"><b>Already dem
 <div class="row"><a class="btn primary" href="#today">Open today's plan</a><a class="btn ghost" href="#planner">Change days, minutes or exam dates</a></div></section>`; };
 
 PW.compactPanel = () => { const O = PW.order(), focus = PW.focus(), W = PW.week(), carry = PW.carry(focus), cls = (k) => k === "check" ? "st-applied" : k === "develop" ? "st-recall" : "st-thin";
-  return `<section class="panel stack d-path" id="pwpath" aria-labelledby="pwpathH"><div class="row between"><h2 id="pwpathH">Your study path</h2><a class="btn ghost small" href="#planner">Reorder or change time</a></div>
+  return `<section class="panel stack d-path" id="pwpath" aria-labelledby="pwpathH"><div class="row between"><h2 id="pwpathH">Your study path</h2><span class="row" style="gap:6px"><a class="btn ghost small" href="#guide">Getting started</a><a class="btn ghost small" href="#planner">Reorder or change time</a></span></div>
 <ol class="row" style="list-style:none;margin:0;padding:0;gap:6px">${O.list.map((d, i) => { const c = PW.check(d); return `<li><a class="chip${d === focus ? " on" : ""}" href="#readiness-${d}" title="${esc(c.stage.t)}">${i + 1}. ${esc(ARE.DIV[d].code)} · <span class="st-pill ${cls(c.stage.k)}">${esc(c.stage.t)}</span></a></li>`; }).join("")}</ol>
 <p style="margin:0"><b>Focus: ${esc(ARE.DIV[focus].code)}.</b> ${esc(PW.WHY[focus])}${O.custom ? "" : " (Recommended order; open the planner to make it yours.)"}</p>
 ${carry.length ? `<p class="muted" style="margin:0;font-size:var(--t-sm)">Already demonstrated in another division: ${carry.map(g => esc(g.name)).join("; ")}. The recommendations confirm these with practice instead of re-teaching them.</p>` : ""}

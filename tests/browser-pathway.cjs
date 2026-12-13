@@ -69,6 +69,14 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
     // ---------- tutor context ----------
     await go('#readiness-ce'); r = await page.evaluate(() => (ARE.AI.context().parts.find(x => x.startsWith('STUDY PATH')) || ''));
     assert.match(r, /CE stage: /, 'the tutor sees the readiness check for the division in view'); assert.match(r, /not an NCARB score/);
+    // ---------- Getting Started guide ----------
+    await go('#guide');
+    r = await page.evaluate(() => ({ secs: document.querySelectorAll('#main section[id^="gs-"]').length, nav: !!document.querySelector('[data-nav="guide"]'), order: [...document.querySelectorAll('#gs-order li b')].map(b => b.textContent.trim()),
+      links: [...document.querySelectorAll('#main a[href^="#"]')].map(a => a.getAttribute('href')).filter(x => !/^#(guide|planner|today|reference|data|dashboard|readiness-[a-z]+)$/.test(x)) }));
+    assert.equal(r.secs, 12, 'twelve guide sections'); assert.ok(r.nav, 'guide in the main navigation'); assert.deepEqual(r.links, [], 'guide links only to real screens'); assert.equal(r.order.length, 6, 'guide lists the six divisions in the current order');
+    await page.click('#gs-start [data-act="diagnostic"]'); await page.waitForTimeout(500);
+    assert.equal(await page.evaluate(() => location.hash), '#quiz', 'the guide starts a real diagnostic session');
+    assert.ok(await page.evaluate(() => document.querySelectorAll('#main [data-act="answer"], #main .opt, #main input[type="radio"], #main button.choice').length > 0), 'a question is on screen');
     // ---------- 6. layouts ----------
     for (const [w, h] of [[820, 1180], [390, 844]]) { await page.setViewportSize({ width: w, height: h });
       for (const x of ['#dashboard', '#planner', '#readiness-ce']) { await go(x); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 4), false, `no sideways overflow at ${w}px on ${x}`); } }
