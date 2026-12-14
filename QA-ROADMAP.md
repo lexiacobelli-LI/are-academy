@@ -595,3 +595,26 @@ Four new cases (`lx-case-xb2.js`), each with one or two resources and three inde
 - **Usability:** a Getting Started guide, a study path, Today's Plan and readiness checks, all in existing screens.
 - **Reliability:** the full browser suite and unit tests pass locally, and CI is green.
 - **Remaining development:** 452 more items for fully separate forms; checking the Secretary's Standards and the NCARB Model Rules; licensed references (see DOCUMENTS-NEEDED.md); the personal acceptance test, including the live tutor.
+
+## Release candidate (Claude, 2026-12-13)
+
+**Baseline verified:** run #109 green on 46fd50c; 91 / 91; 1,018 / 1,470 (gap 452); 36 exam-format cases with 78 items.
+
+**Release-candidate checks:**
+- `browser-pwa` now also run locally (offline use, update notice, single exam tab): passed.
+- Legacy-save migration: passed (`browser-data`).
+- `main` and this branch use the same storage keys.
+- A trial merge into `main` is clean, and the result equals this branch.
+- The build was scanned for credential patterns and development markers: none found. The local-model provider's default `localhost` address is intended.
+
+**Fixes and additions:**
+- **Build identifier.** The build stamps `<meta name="are-build">`, and Backup & data shows "App build …", so the running version can be confirmed after a deployment or rollback.
+- **Provider errors.** Rejected keys (401/403) and server errors (5xx) now have specific messages. Any key that a provider echoes back in an error is masked. `browser-tutor` covers these messages, and checks that the key is never in browser storage or in saved progress or backups.
+- **Getting Started §11.** Rewritten for 5, 10 and 15 hours a week: planner settings, a per-division minimum-hours table computed from the app's own content (labelled as a floor, not a forecast or an NCARB estimate), milestones (learn about 60%, consolidate about 25%, exam preparation about 15%), and review frequency. Covered by browser-pathway.
+- **DOCUMENTS-NEEDED.md** now shows a priority, the divisions affected, and any free authoritative alternative for each document.
+- **New documents:**
+  - `DEPLOYMENT.md`: what to deploy, the checks already done, deployment steps, and three rollback paths.
+  - `ACCEPTANCE-CHECKLIST.md`, simplified: what the automated tests already cover, versus about 75 minutes of personal checks, including exact live-tutor steps.
+  - `MAINTENANCE.md`: the six maintenance streams; feature development frozen.
+
+**Not done in this session:** new questions. The gap remains 452.

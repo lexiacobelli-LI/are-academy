@@ -6,6 +6,11 @@
 (function () {
 const E = ARE.E, H = ARE.H, esc = H.esc;
 const sec = (id, title, body) => `<section class="panel stack" id="${id}" aria-labelledby="${id}H"><h2 id="${id}H">${title}</h2>${body}</section>`;
+/* rough hours per division from the app's own content (see section 11 for the formula) */
+const mins = (t) => { const m = /(\d+)\s*h\s*(\d+)?/.exec(String(t || "")); return m ? +m[1] * 60 + (+m[2] || 0) : 180; };
+const estimate = () => { const r = {}; Object.keys(ARE.DIV).forEach(d => {
+  const lm = (ARE.LESSONS || []).filter(l => l.div === d).reduce((s, l) => s + (+l.minutes || 0), 0), q = E.questions.filter(q => q.div === d).length, c = (ARE.CASES || []).filter(x => (x.divs || []).includes(d)).length;
+  r[d] = { h: Math.round((lm * 1.5 + q * 2 + c * 20 + mins(ARE.DIV[d].time)) * 1.25 / 60), lm, q, c }; }); return r; };
 ARE.vGuide = () => {
   const PW = ARE.PATH, O = PW ? PW.order() : { list: ["pcm", "pjm", "ce", "pa", "ppd", "pdd"], custom: false }, focus = PW ? PW.focus() : O.list[0];
   const P = E.S.planner || {}, days = +P.days || 5, mins = +P.mins || 30, code = ARE.DIV[focus].code;
@@ -60,22 +65,41 @@ ${sec("gs-backup", "10. Keeping your progress safe", `<ul><li>Progress saves aut
 <li><b>Export a backup once a week</b> and after any timed exam, and keep the file somewhere safe. Clearing browser data or changing devices without a backup loses progress.</li>
 <li>To move devices, export here and import on the other device. <a class="btn small" href="#data">Backup and data</a></li>
 <li>Once loaded, the app works offline; reference documents and the tutor need the documents and a connection respectively.</li></ul>`)}
-${sec("gs-work", "11. Studying while working full time", `<p>Choose a commitment you can keep for months, then adjust it in the planner whenever your work changes. The plan, the weekly split and the focus division all recalculate.</p>
-<div class="scroll"><table class="tbl"><thead><tr><th>Commitment</th><th>Example week</th><th>Hours</th><th>Good for</th></tr></thead><tbody>
-<tr><td>Light</td><td>4 weekdays × 30 min + one 60 min weekend block</td><td>3</td><td>Busy project phases; keeps review going</td></tr>
-<tr><td>Steady</td><td>5 weekdays × 45 min + one 90 min weekend block</td><td>about 5</td><td>Most weeks</td></tr>
-<tr><td>Intensive</td><td>5 weekdays × 60 min + two 2-hour weekend blocks</td><td>9</td><td>The last month before an exam</td></tr></tbody></table></div>
-<ul><li>Put timed forms and case studies in weekend blocks; weekday sessions suit lessons and short sets.</li>
-<li>In a week with deadlines, keep only the 10-minute spaced review. A short review is far better than a week off, which means re-learning.</li>
-<li>After a break, start with the review the plan schedules; the app lowers stale objectives so you see what has faded.</li>
-<li>Book an exam date once the readiness check shows "Developing toward readiness"; a date makes the plan shift toward timed practice at the right time.</li></ul>`)}
+${sec("gs-work", "11. Studying while working full time", (() => {
+  const W = [5, 10, 15], est = estimate(), tot = O.list.reduce((t, d) => t + est[d].h, 0);
+  const plan = { 5: "5 weekdays × 45 min, plus a 75-minute weekend block", 10: "5 weekdays × 75 min, plus a 2½-hour weekend block (or two shorter ones)", 15: "5 weekdays × 2 h, plus two 2½-hour weekend blocks" };
+  return `<p>Pick a weekly commitment you can keep, then enter it in the <a href="#planner">Study Planner</a> as days per week and minutes per day. The plan, the weekly split and the focus division recalculate whenever you change it, and as your results show what you already know or still need.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Weekly hours</th><th>Example week</th><th>Planner setting</th></tr></thead><tbody>
+${W.map(h => `<tr><td><b>${h} h</b></td><td>${plan[h]}</td><td class="mono">${{ 5: "5 days × 60 min", 10: "6 days × 100 min", 15: "6 days × 150 min" }[h]}</td></tr>`).join("")}</tbody></table></div>
+<h3>Minimum time to work through each division once</h3>
+<p class="muted">Calculated from this app's content: lesson time × 1.5 (worked examples, tools, notes), every question once at 2 minutes including review, 20 minutes per case study and one full-length form, plus 25%. This is a <b>floor</b>, not a forecast. Most candidates need more, because weak objectives are re-studied and earlier material is reviewed repeatedly, and some will also read outside sources. A division you already know well can take less. Use the readiness check, not this table, to decide when you are ready; it is not an NCARB estimate.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Division (your order)</th><th>Hours (minimum)</th>${W.map(h => `<th>Weeks at ${h} h</th>`).join("")}</tr></thead><tbody>
+${O.list.map(d => `<tr><td><b>${esc(ARE.DIV[d].code)}</b></td><td class="mono">${est[d].h}</td>${W.map(h => `<td class="mono">${Math.ceil(est[d].h / h)}</td>`).join("")}</tr>`).join("")}
+<tr><td><b>All six</b></td><td class="mono">${tot}</td>${W.map(h => `<td class="mono">${Math.ceil(tot / h)}</td>`).join("")}</tr></tbody></table></div>
+<h3>Milestones within each division</h3>
+<ol><li><b>Learn (about 60% of the weeks):</b> lessons in section order, each followed by its questions; diagnostic gaps first.</li>
+<li><b>Consolidate (about 25%):</b> mixed questions across sections, case studies, and remediation of anything at "Developing" or "Needs remediation". Book the exam when the readiness check reaches "Developing toward readiness".</li>
+<li><b>Exam preparation (about 15%):</b> Form A timed, one to two weeks of its remediation, Form B timed, then NCARB's practice exam as the final check.</li></ol>
+<h3>Review frequency</h3>
+<ul><li><b>Every study day:</b> 10–15 minutes of spaced review first (questions and flashcards due today).</li>
+<li><b>Every week:</b> one mixed set across the division's sections, and one case study once you are in the consolidation stage.</li>
+<li><b>Across divisions:</b> about 15% of each week goes to earlier divisions, so they are kept, not re-learned. Overlapping topics (contracts across PcM, PjM and CE; codes across PA, PPD and PDD) are recommended as short confirmation sets.</li>
+<li><b>Busy weeks:</b> keep the daily review even if nothing else happens; after a break, start with the review the plan schedules.</li></ul>`; })())}
 ${sec("gs-limits", "12. What to know about the content", `<ul>
 <li>Every lesson objective is covered, and every question has been reviewed. Each question shows how it was checked: against a source document, by recomputing the arithmetic, or by internal review. Some code-based questions rely on internal review because the IBC and other licensed references are not in the app; treat those values as "check against your code".</li>
 <li>The question bank is still growing toward three fully separate exams per division. You can start studying now; the forms report any overlap.</li>
 <li>Code values in case-study exhibits are the case's own fictional adopted text; answer from the exhibit, as on the ARE.</li></ul>`)}
 <p class="muted" style="text-align:center"><a href="#dashboard">Back to the dashboard</a></p></div>`;
 };
+/* build identifier on the Backup and data page, to confirm which version is running after a deployment or rollback */
+const prevAfterG = ARE.AFTER;
+ARE.AFTER = (h) => { if (prevAfterG) prevAfterG(h);
+  if (h !== "data" || document.getElementById("buildId")) return; const m = document.querySelector('meta[name="are-build"]'), main = document.getElementById("main"); if (!m || !main) return;
+  const p = document.createElement("p"); p.id = "buildId"; p.className = "muted"; p.style.cssText = "font-size:var(--t-xs);text-align:center;margin:24px 0 8px";
+  p.textContent = "App build " + m.content + ". Note this before and after an update or rollback."; (main.querySelector(".wrap") || main).appendChild(p); };
+ARE.vGuide.estimate = estimate;
 const prevRoute = ARE.ROUTE;
 ARE.ROUTE = (h) => h === "guide" ? ARE.vGuide() : prevRoute(h);
 document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("[data-jump]"); if (!a) return; e.preventDefault(); const el = document.getElementById(a.dataset.jump); if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); } });
 })();
+

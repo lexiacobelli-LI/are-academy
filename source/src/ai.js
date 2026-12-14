@@ -107,8 +107,13 @@ AI.errText = (e) => {
   if (c === "cancelled") return "Stopped.";
   if (c === "refused") return "The model declined that request. Try rephrasing.";
   if (c === "invalid_json") return "The model's reply wasn't in the expected format. Try again.";
+  if (c === "http_401" || c === "http_403") return "The AI provider rejected the key (" + c.slice(5) + "). Check or re-enter it in Settings → AI tutor; it is kept only for this browser session.";
+  if (/^http_5\d\d$/.test(c || "")) return "The AI provider had a server error (" + c.slice(5) + "). Try again in a few minutes; nothing was lost.";
   if (e instanceof TypeError || (e && /fetch|network|Load failed/i.test(e.message || ""))) return "Couldn't reach the AI service (network, CORS or offline). Live AI needs a connection; everything else works offline.";
-  return "The AI request failed" + (e && e.message ? ": " + String(e.message).slice(0, 160) : ".");
+  /* never show a key, even if a provider echoes it back in an error body */
+  const keys = [AI.cfg && AI.cfg.gemini && AI.cfg.gemini.key, AI.cfg && AI.cfg.openai && AI.cfg.openai.key].filter(k => k && k.length >= 8);
+  let msg = e && e.message ? String(e.message).slice(0, 160) : ""; keys.forEach(k => { msg = msg.split(k).join("[key hidden]"); }); msg = msg.replace(/\b(sk-[A-Za-z0-9_-]{8,}|AIza[0-9A-Za-z_-]{20,})/g, "[key hidden]");
+  return "The AI request failed" + (msg ? ": " + msg : ".");
 };
 
 /* ---------- grounding: what the tutor knows about the current page and the learner ---------- */

@@ -13,18 +13,18 @@ Material that depends on a missing document is still usable for study: those que
 
 ## Please supply (ranked by internal records each would resolve)
 
-| # | Document and edition | Parts needed | Access | Internal records | Lessons that rely on it |
-|---|---|---|---|---|---|
-| 1 | ICC International Building Code, 2021 edition | Chapters 3 (occupancy), 5 (heights and areas), 6 (construction types), 7 (fire-resistance), 10 (means of egress), 11 (accessibility), 16 and 18 (structural, soils), §2603 (foam plastic) | licensed (ICC; free read-only view online, but not quotable here) | 65 | pa-zoning, ppd-egress, pdd-specs, ppd-siting, ppd-systems, ppd-integration, pdd-sizing, pa-site, pa-building, pjm-delivery-docs, pa-existing, ppd-heightarea, pdd-firerated, ppd-access, pdd-roofing, pdd-mepsizing |
-| 2 | CSI MasterFormat (2020 or later) and CSI SectionFormat / PageFormat | division and section numbers; three-part format | licensed (CSI) | 19 | pdd-specs, ce-admin, ce-payment, ce-observation, pa-budget |
-| 3 | NFPA 13, Standard for the Installation of Sprinkler Systems (edition referenced by the 2021 IBC) | system types; hazard classification | licensed (NFPA) | 14 | ppd-egress, ce-admin, ppd-siting, ppd-systems, ppd-integration, pdd-sizing, ppd-heightarea |
-| 4 | ICC International Existing Building Code, 2021 edition | work-area method (alteration levels), change of occupancy | licensed (ICC) | 4 | pa-building, pa-existing |
-| 5 | U.S. National CAD Standard (current version) | sheet identification, drawing conventions | licensed (NIBS) | 4 | pdd-specs |
-| 6 | IECC 2021 or ASHRAE/IES 90.1 (edition your jurisdiction adopts) | envelope, vestibules, fenestration | licensed (ICC / ASHRAE) | 4 | ppd-envelope, ppd-integration, pjm-delivery-docs |
-| 7 | ASTM E1527-21 and ASTM E1903 | scope of Phase I and Phase II environmental site assessments | licensed (ASTM) | 3 | pa-site, pa-existing |
-| 8 | AIA C401, A401, B133 and B143 (current editions) | architect–consultant, contractor–subcontractor and CM agreements | licensed (AIA) | 2 | pcm-delivery, pjm-contracts |
-| 9 | ICC International Plumbing Code, 2021 edition | drainage slopes, fixture counts | licensed (ICC) | 1 | ppd-integration, pdd-sizing, pdd-roofing, pdd-mepsizing |
-| 10 | NFPA 70, National Electrical Code (edition your jurisdiction adopts) | continuous loads, branch circuits | licensed (NFPA) | 1 | pdd-sizing, pdd-mepsizing |
+| Priority | Document and edition | Parts needed | Access | Free authoritative alternative | Divisions (internal records) | Lessons that rely on it |
+|---|---|---|---|---|---|---|
+| 1. High | ICC International Building Code, 2021 edition | Chapters 3 (occupancy), 5 (heights and areas), 6 (construction types), 7 (fire-resistance), 10 (means of egress), 11 (accessibility), 16 and 18 (structural, soils), §2603 (foam plastic) | licensed (ICC; free read-only view online, but not quotable here) | ICC offers a free read-only online view (check current terms). It cannot be fetched or quoted here, so send PDF or printed excerpts of the chapters. | PDD 25, PPD 24, PA 10, PJM 3, PCM 2, CE 1 (total 65) | pa-zoning, ppd-egress, pdd-specs, ppd-siting, ppd-systems, ppd-integration, pdd-sizing, pa-site, pa-building, pjm-delivery-docs, pa-existing, ppd-heightarea, pdd-firerated, ppd-access, pdd-roofing, pdd-mepsizing |
+| 2. High | CSI MasterFormat (2020 or later) and CSI SectionFormat / PageFormat | division and section numbers; three-part format | licensed (CSI) | None known that is authoritative; licensed from CSI. | PDD 19 (total 19) | pdd-specs, ce-admin, ce-payment, ce-observation, pa-budget |
+| 3. High | NFPA 13, Standard for the Installation of Sprinkler Systems (edition referenced by the 2021 IBC) | system types; hazard classification | licensed (NFPA) | NFPA offers free read-only online access after registration (check current terms). Send excerpts. | PPD 6, PDD 3, PJM 2, PA 2, PCM 1 (total 14) | ppd-egress, ce-admin, ppd-siting, ppd-systems, ppd-integration, pdd-sizing, ppd-heightarea |
+| 4. Medium | ICC International Existing Building Code, 2021 edition | work-area method (alteration levels), change of occupancy | licensed (ICC) | ICC free read-only online view (as for the IBC). | PA 4 (total 4) | pa-building, pa-existing |
+| 5. Medium | U.S. National CAD Standard (current version) | sheet identification, drawing conventions | licensed (NIBS) | None known; licensed from NIBS. | PDD 4 (total 4) | pdd-specs |
+| 6. Medium | IECC 2021 or ASHRAE/IES 90.1 (edition your jurisdiction adopts) | envelope, vestibules, fenestration | licensed (ICC / ASHRAE) | ICC free read-only view (IECC); ASHRAE has offered a read-only view of 90.1 (check current terms). | PPD 3, PA 1 (total 4) | ppd-envelope, ppd-integration, pjm-delivery-docs |
+| 7. Medium | ASTM E1527-21 and ASTM E1903 | scope of Phase I and Phase II environmental site assessments | licensed (ASTM) | None; licensed from ASTM. EPA's All Appropriate Inquiries rule (public) covers part of the scope. | PA 3 (total 3) | pa-site, pa-existing |
+| 8. Low | AIA C401, A401, B133 and B143 (current editions) | architect–consultant, contractor–subcontractor and CM agreements | licensed (AIA) | AIA publishes free sample PDFs of its contract documents, which are enough to check clause wording. | PJM 2 (total 2) | pcm-delivery, pjm-contracts |
+| 9. Low | ICC International Plumbing Code, 2021 edition | drainage slopes, fixture counts | licensed (ICC) | ICC free read-only online view. | PPD 1 (total 1) | ppd-integration, pdd-sizing, pdd-roofing, pdd-mepsizing |
+| 10. Low | NFPA 70, National Electrical Code (edition your jurisdiction adopts) | continuous loads, branch circuits | licensed (NFPA) | NFPA free read-only online access after registration. | PDD 1 (total 1) | pdd-sizing, pdd-mepsizing |
 
 ## Public documents Claude can check without your help
 

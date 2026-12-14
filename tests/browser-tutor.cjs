@@ -178,6 +178,17 @@ const PDFJS = path.dirname(require.resolve('pdfjs-dist/package.json')) + '/build
     await page.evaluate(() => { ARE.TUTOR.ask('give me the answer'); ARE.ACTS.r6ask({ dataset: { d: 'x', i: '0' } }); });
     await page.waitForTimeout(200);
     assert.equal(await page.evaluate(() => window.__calls.length), nCalls, 'no tutor request during an exam');
+        // ---------- provider errors and credential protection (2026-12-13) ----------
+    {
+      const r = await page.evaluate(() => { const AI = ARE.AI, K = 'AIzaTESTKEY_0123456789abcdefghij'; const prev = AI.cfg.gemini.key; AI.cfg.gemini.key = K; AI.saveCfg();
+        const out = { e401: AI.errText({ code: 'http_401', message: 'API key not valid: ' + K }), e403: AI.errText({ code: 'http_403' }), e500: AI.errText({ code: 'http_503', message: 'unavailable' }), e429: AI.errText({ code: 'rate_limited' }),
+          echo: AI.errText({ code: 'http_400', message: 'bad request for key ' + K + ' and sk-abcdefgh12345678' }), net: AI.errText(new TypeError('Failed to fetch')),
+          stored: Object.keys(localStorage).some(k => (localStorage.getItem(k) || '').includes(K)), state: JSON.stringify(ARE.E.S).includes(K) };
+        AI.cfg.gemini.key = prev; AI.saveCfg(); return out; });
+      assert.match(r.e401, /rejected the key \(401\)/); assert.match(r.e403, /rejected the key \(403\)/); assert.match(r.e500, /server error \(503\)/); assert.match(r.e429, /rate-limiting/); assert.match(r.net, /Couldn't reach/);
+      [r.e401, r.echo].forEach(t => { assert.ok(!t.includes('AIzaTESTKEY') && !t.includes('sk-abcdefgh'), 'a key is never shown: ' + t); });
+      assert.equal(r.stored, false, 'the key is never written to browser storage'); assert.equal(r.state, false, 'the key is never in saved progress or backups');
+    }
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log('tutor and reference checks passed');
   } finally { await browser.close(); }

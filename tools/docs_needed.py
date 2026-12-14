@@ -39,16 +39,20 @@ out = [f"# Reference documents to supply\n\nGenerated {datetime.date.today().iso
  "- **Unverified:** no question in the bank is unverified; every item has one of the records above.\n",
  "Material that depends on a missing document is still usable for study: those questions say so in their review record, and the values are standard professional knowledge. Treat them as 'check against your code or standard'.\n",
  "## Please supply (ranked by internal records each would resolve)\n",
- "| # | Document and edition | Parts needed | Access | Internal records | Lessons that rely on it |", "|---|---|---|---|---|---|"]
+ "| Priority | Document and edition | Parts needed | Access | Free authoritative alternative | Divisions (internal records) | Lessons that rely on it |", "|---|---|---|---|---|---|---|"]
 details = []
 rank = []
 for name, parts, acc, rx in DOCS:
     hit, les = match(rx); rank.append((len(hit), name, parts, acc, hit, les))
 rank.sort(key=lambda r: -r[0])
+ALT = {'ICC International Building Code': 'ICC offers a free read-only online view (check current terms). It cannot be fetched or quoted here, so send PDF or printed excerpts of the chapters.', 'NFPA 13': 'NFPA offers free read-only online access after registration (check current terms). Send excerpts.', 'CSI MasterFormat': 'None known that is authoritative; licensed from CSI.', 'ICC International Existing Building Code': 'ICC free read-only online view (as for the IBC).', 'U.S. National CAD Standard': 'None known; licensed from NIBS.', 'IECC 2021': 'ICC free read-only view (IECC); ASHRAE has offered a read-only view of 90.1 (check current terms).', 'ASTM E1527': "None; licensed from ASTM. EPA's All Appropriate Inquiries rule (public) covers part of the scope.", 'ICC International Plumbing Code': 'ICC free read-only online view.', 'NFPA 70': 'NFPA free read-only online access after registration.', 'AIA C401': 'AIA publishes free sample PDFs of its contract documents, which are enough to check clause wording.'}
 for i, (n, name, parts, acc, hit, les) in enumerate(rank, 1):
-    out.append(f"| {i} | {name} | {parts} | {acc} | {n} | {', '.join(l['id'] for l in les) or '—'} |")
     by = {}
     for c in hit: by.setdefault((c.get('objective') or '?').split('-')[0], []).append(c['item'])
+    alt = next((v for k, v in ALT.items() if name.startswith(k) or k in name), '—')
+    pri = 'High' if n >= 10 else 'Medium' if n >= 3 else 'Low'
+    divs = ', '.join(f"{d.upper()} {len(v)}" for d, v in sorted(by.items(), key=lambda kv: -len(kv[1])))
+    out.append(f"| {i}. {pri} | {name} | {parts} | {acc} | {alt} | {divs} (total {n}) | {', '.join(l['id'] for l in les) or '—'} |")
     details.append(f"### {i}. {name}\n\nQuestions with internal records that refer to it ({n}): " + '; '.join(f"**{d.upper()}** {', '.join(sorted(v))}" for d, v in sorted(by.items())) + "\n")
 out.append("\n## Public documents Claude can check without your help\n")
 out.append("| Document | Internal records still referring to it | Lessons |"); out.append("|---|---|---|")

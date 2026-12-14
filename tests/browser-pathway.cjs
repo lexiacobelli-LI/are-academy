@@ -77,6 +77,11 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
     await page.click('#gs-start [data-act="diagnostic"]'); await page.waitForTimeout(500);
     assert.equal(await page.evaluate(() => location.hash), '#quiz', 'the guide starts a real diagnostic session');
     assert.ok(await page.evaluate(() => document.querySelectorAll('#main [data-act="answer"], #main .opt, #main input[type="radio"], #main button.choice').length > 0), 'a question is on screen');
+    // ---------- guide time estimates and build identifier ----------
+    await go('#guide'); r = await page.evaluate(() => ({ rows: document.querySelectorAll('#gs-work table')[1].querySelectorAll('tbody tr').length, floor: /floor/.test(document.getElementById('gs-work').textContent), est: ARE.vGuide.estimate() }));
+    assert.equal(r.rows, 7, 'six divisions plus the total'); assert.ok(r.floor, 'estimates are labelled as a minimum'); assert.ok(Object.values(r.est).every(x => x.h > 0));
+    await go('#data'); r = await page.evaluate(() => ({ id: (document.getElementById('buildId') || {}).textContent || '', meta: (document.querySelector('meta[name="are-build"]') || {}).content }));
+    assert.ok(r.meta && r.id.includes(r.meta), 'the Backup and data page shows the running build');
     // ---------- 6. layouts ----------
     for (const [w, h] of [[820, 1180], [390, 844]]) { await page.setViewportSize({ width: w, height: h });
       for (const x of ['#dashboard', '#planner', '#readiness-ce']) { await go(x); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 4), false, `no sideways overflow at ${w}px on ${x}`); } }
