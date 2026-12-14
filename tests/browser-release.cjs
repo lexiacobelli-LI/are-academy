@@ -17,7 +17,7 @@ const ready = (p) => p.waitForFunction(() => window.ARE && ARE.E && ARE.E.questi
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
       const lessonTab = await ctx.newPage(); await lessonTab.goto(BASE + '#lesson-pcm-finance'); await ready(lessonTab);
       const p = await ctx.newPage(); const errors = []; p.on('pageerror', e => errors.push(e.message));
-      await p.goto(BASE + '#exams'); await ready(p); await p.waitForTimeout(300);
+      await p.goto(BASE + '#exams-full'); await ready(p); await p.waitForTimeout(300);
       const t0 = Date.now(); await p.evaluate(() => document.querySelector('[data-act="form"][data-div="pjm"][data-form="A"]').click()); await p.waitForTimeout(300); timings.examStartMs = Date.now() - t0;
       // answer item 1, flag item 2, move to item 4
       await p.evaluate(() => { const s = ARE.H.session(), q = ARE.E.QMAP[s.qids[0]]; s.resp[q.id] = q.type === 'mc' ? q.ans : q.ans; ARE.E.saveSession(s); });
@@ -71,7 +71,7 @@ const ready = (p) => p.waitForFunction(() => window.ARE && ARE.E && ARE.E.questi
     }
     // ---------- 1b. the exams page discloses how much the forms overlap ----------
     {
-      const p = await browser.newPage(); await p.goto(BASE + '#exams'); await ready(p); await p.waitForTimeout(300);
+      const p = await browser.newPage(); await p.goto(BASE + '#exams-full'); await ready(p); await p.waitForTimeout(300);
       const t = await p.locator('#px-forms').innerText();
       assert.match(t, /forms share some questions/); assert.equal((t.match(/Shared stand-alone questions|share no stand-alone questions/g) || []).length, 6, 'each division card states its overlap');
       assert.doesNotMatch(t, /Retake any form as often as you like/);
@@ -111,7 +111,7 @@ const ready = (p) => p.waitForFunction(() => window.ARE && ARE.E && ARE.E.questi
           const o = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
           assert.ok(o <= 2, `${hh} at ${w}px overflows by ${o}px`); }
         // exam item at this width
-        await p.evaluate(() => { location.hash = '#exams'; }); await p.waitForTimeout(200);
+        await p.evaluate(() => { location.hash = '#exams-full'; }); await p.waitForTimeout(200);
         await p.evaluate(() => document.querySelector('[data-act="form"][data-div="ce"][data-form="A"]').click()); await p.waitForTimeout(300);
         assert.ok(await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) <= 2, `exam item at ${w}px overflows`);
         await p.evaluate(() => { const b = document.createElement('button'); b.dataset.act = 'quit'; document.body.appendChild(b); b.click(); b.remove(); }); await p.waitForTimeout(150);
@@ -136,7 +136,7 @@ const ready = (p) => p.waitForFunction(() => window.ARE && ARE.E && ARE.E.questi
         const v = await p.evaluate(async () => (await axe.run(document.getElementById('main'), { resultTypes: ['violations'] })).violations.filter(x => ['critical', 'serious'].includes(x.impact)).map(x => x.id + ' (' + x.nodes.length + ')'));
         assert.deepEqual(v, [], 'axe ' + h + ': ' + v);
       }
-      await p.evaluate(() => { location.hash = '#exams'; }); await p.waitForTimeout(200);
+      await p.evaluate(() => { location.hash = '#exams-full'; }); await p.waitForTimeout(200);
       await p.evaluate(() => document.querySelector('[data-act="form"][data-div="pa"][data-form="A"]').click()); await p.waitForTimeout(400);
       const v = await p.evaluate(async () => (await axe.run(document.getElementById('main') || document.body, { resultTypes: ['violations'] })).violations.filter(x => ['critical', 'serious'].includes(x.impact)).map(x => x.id + ' (' + x.nodes.length + ')'));
       assert.deepEqual(v, [], 'axe exam item: ' + v);

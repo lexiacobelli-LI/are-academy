@@ -30,7 +30,7 @@ const BASE = 'http://127.0.0.1:8765/';
     const dur = await page.evaluate(() => ({ f: ['2 h 40 min', '3 h 00 min', '4 h 05 min', '45 min'].map(ARE.fmtDur), m: ARE.DIVISIONS.map(d => ARE.durMin(d.time)) }));
     assert.deepEqual(dur.f, ['2 hr 40 min', '3 hr', '4 hr 5 min', '45 min']);
     assert.deepEqual(dur.m, [160, 180, 180, 245, 245, 180], 'NCARB test durations (ARE 5.0 Guidelines) in minutes');
-    for (const h of ['#exams', '#divisions', '#div-pjm']) { await page.evaluate(x => { location.hash = x; }, h); await page.waitForTimeout(400);
+    for (const h of ['#exams-full', '#divisions', '#div-pjm']) { await page.evaluate(x => { location.hash = x; }, h); await page.waitForTimeout(400);
       const t = await page.evaluate(() => document.getElementById('main').innerText); assert.ok(!/\b\d+ h h\b/.test(t), h + ' shows no "h h"'); }
     const links = await page.evaluate(() => [...document.querySelectorAll('#main a[href^="https://www.ncarb.org/"]')].map(a => a.href));
     assert.ok(links.some(u => /project-management$/.test(u)) && links.some(u => /ARE-5-Guidelines\.pdf$/.test(u)), 'official NCARB links on the division page');

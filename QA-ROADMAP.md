@@ -697,3 +697,10 @@ Branch `phases-1-6-qa`, starting from 6f9e968. The owner's new program brief end
 - **Tests updated.** Two countdown assertions now read the title block; the new `browser-home` test is in CI.
 - **Contrast fixed** in three places, found by axe.
 - **Tests:** 27/27 browser and 5/5 unit tests passed locally. Two packages missing from the local environment (axe-core, pdfjs-dist) were reinstalled; that was not an app issue.
+
+## 2026-12-14: Phase 2A Practice hub (Claude)
+
+- **Five views.** Practice Exams is now Adaptive practice, Custom practice, Full-length exams, Coverage and History, each at its own `#exams-…` address.
+- **One builder.** Build a quiz and Custom practice set are merged into one Custom practice builder that keeps every option of both, plus section and estimated difficulty.
+- **Full-length cards** show attempts, last score, best first sitting and the share of each form already seen. Coverage adds items per objective and how many you've seen; History lists every session.
+- **Tests.** New `browser-practice-hub` test in CI; seven tests that start forms now open `#exams-full`. 28/28 browser and 5/5 unit tests passed locally.

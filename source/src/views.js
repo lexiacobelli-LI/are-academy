@@ -118,8 +118,9 @@ E.onSync = (reloaded) => { updateSync(); if (reloaded) { toast("Progress loaded 
 
 /* ---------- routing ---------- */
 /* Pages that share one navigation item are shown with tabs. */
-const PTABS = { divisions: [["divisions", "By division"], ["library", "All lessons"]], lnotes: [["lnotes", "Learning notes"], ["notes", "My notes & bookmarks"]], readiness: [["readiness", "Readiness"], ["tracker", "Competency"], ["analytics", "Analytics"]] };
-const PTAB_OF = { divisions: "divisions", library: "divisions", lnotes: "lnotes", notes: "lnotes", readiness: "readiness", tracker: "readiness", analytics: "readiness" };
+const PTABS = { divisions: [["divisions", "By division"], ["library", "All lessons"]], lnotes: [["lnotes", "Learning notes"], ["notes", "My notes & bookmarks"]], readiness: [["readiness", "Readiness"], ["tracker", "Competency"], ["analytics", "Analytics"]],
+  exams: [["exams", "Adaptive practice"], ["exams-custom", "Custom practice"], ["exams-full", "Full-length exams"], ["exams-coverage", "Coverage"], ["exams-history", "History"]] };
+const PTAB_OF = { divisions: "divisions", library: "divisions", lnotes: "lnotes", notes: "lnotes", readiness: "readiness", tracker: "readiness", analytics: "readiness", exams: "exams", "exams-custom": "exams", "exams-full": "exams", "exams-coverage": "exams", "exams-history": "exams" };
 function ptabs(h) { const g = PTAB_OF[h]; if (!g) return ""; return `<nav class="ptabs" aria-label="Section">${PTABS[g].map(([k, t]) => `<a href="#${k}" class="${k === h ? "on" : ""}" ${k === h ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`; }
 function navKey(h) {
   if (PTAB_OF[h]) return PTAB_OF[h];
@@ -141,7 +142,7 @@ function route() {
   else if (h === "divisions") html = vDivisions();
   else if (h.startsWith("div-") && ARE.DIV[h.slice(4)]) html = vDivision(h.slice(4));
   else if (h.startsWith("lesson-") && E.LMAP[h.slice(7)]) { html = vLesson(h.slice(7)); startActivity("lesson", E.LMAP[h.slice(7)].div); markViewed(h.slice(7)); }
-  else if (h === "exams") html = vExams();
+  else if (h === "exams" || h.startsWith("exams-")) { if (h !== "exams" && !PTAB_OF[h]) { location.replace("#exams"); return; } html = vExams(h); }
   else if (h === "quiz") { SESSION = SESSION || E.loadSession(); if (!SESSION) { location.hash = "#exams"; return; } SESSION.qids.forEach(id => E.ensureQ(id)); Object.assign(SESSION, { strike: SESSION.strike || {}, hl: SESSION.hl || {}, view: SESSION.view || "item" }); html = vQuiz(); if (!SESSION.done) startActivity("quiz", SESSION.div); }
   else if (h === "cases") html = vCases();
   else if (h.startsWith("case-") && ARE.CASES.find(c => c.id === h)) { html = vCaseIntro(h); }
@@ -162,6 +163,7 @@ function route() {
   { const bk = ["dashboard", "today", "exams"].includes(nk) ? nk : ["divisions", "podcast", "flashcards", "reference"].includes(nk) ? "library" : nk === "cases" ? "exams" : "more"; $$("#bottomNav a").forEach(a => { const on = a.dataset.bn === bk; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); }
   if (h !== "quiz" && ARE.UI) ARE.UI.hideTools();
   main.innerHTML = `<div class="wrap${h === "quiz" && SESSION && SESSION.mode === "exam" && !SESSION.done ? " wide" : ""}">${ptabs(h)}${html}</div>`;
+  { const pt = main.querySelector(".ptabs"), on = pt && pt.querySelector("a.on"); if (on && pt.scrollWidth > pt.clientWidth) pt.scrollLeft = Math.max(0, on.offsetLeft - pt.offsetLeft - 16); }
   const due = E.dueIds().length; const b = $("#dueBadge"); if (b) b.textContent = due ? String(due) : ""; const bd = $("#bnDue"); if (bd) bd.hidden = !due;
   const fcd = fcDue().length; const fb = $("#fcBadge"); if (fb) fb.textContent = fcd ? String(fcd) : "";
   const lnb = $("#lnBadge"); if (lnb) { const n = ARE.L.activeNotes().length; lnb.textContent = n ? String(n) : ""; }
@@ -407,7 +409,7 @@ ${recs3.length ? `<section class="panel d-recs" aria-labelledby="recH"><div clas
 <button class="btn" data-act="quick5">5-minute review</button>
 <button class="btn" data-act="review-due" ${dueQ ? "" : "disabled"}>Due questions (${dueQ})</button>
 <a class="btn" href="#lnotes">Learning notes (${notes.length})</a>
-<a class="btn" href="#exams">Exam history (${exams.length})</a>
+<a class="btn" href="#exams-history">Exam history (${exams.length})</a>
 <a class="btn" href="#readiness">Readiness report</a>
 </nav>
 </div>`;
@@ -619,40 +621,68 @@ ${lessonNav(l)}
 /* ============================================================
    PRACTICE EXAMS
    ============================================================ */
-function vExams() {
-  const due = E.dueIds(), missed = E.missedIds(), flagged = Object.keys(E.S.flags).filter(k => E.S.flags[k] && E.QMAP[k]);
+/* Practice Exams: one hub with five views (Platform Refinement 2A). The tabs come from PTABS.exams. */
+const PX_MODE = { practice: "Practice", exam: "Timed", review: "Review", check: "Knowledge check", case: "Case study", official: "NCARB official", diag: "Diagnostic" };
+function vExams(h) {
+  const view = (h || "exams").replace(/^exams-?/, "") || "adaptive";
   const resume = E.loadSession();
-  const byType = {}; E.S.attempts.forEach(a => { const q = E.QMAP[a.q]; if (!q) return; const t = q.case ? "case" : q.type; byType[t] = byType[t] || [0, 0]; byType[t][0]++; if (a.ok) byType[t][1]++; });
-  const typeName = { mc: "Multiple choice", ms: "Check all that apply", calc: "Calculation", order: "Sequencing drill", match: "Matching drill", hot: "Hotspot", case: "Case study items" };
-  const bankCount = (id) => E.questions.filter(q => !q.case && q.div === id && !isDrill(q)).length + ARE.CASES.filter(c => c.divs[0] === id).reduce((s, c) => s + c.questions.filter(q => !isDrill(q)).length, 0);
-  return `
-<div class="stack" style="gap:6px"><span class="eyebrow">${(() => { const sa = E.questions.filter(q => !E.generated(q)).length, ci = ARE.CASES.reduce((s, c) => s + c.questions.length, 0); return `${(sa + ci).toLocaleString()} original items in the bank (${sa.toLocaleString()} stand-alone + ${ci} in case studies)`; })()}</span><h1>Practice Exams</h1></div>
-${resume && !resume.done ? `<div class="panel row between"><span><b>Unfinished: ${esc(resume.title)}</b><br><span class="muted">${Object.keys(resume.resp).length} of ${resume.qids.length} answered</span></span><span class="row"><a class="btn primary" href="#quiz">Resume</a><button class="btn small" data-act="discard">Discard</button></span></div>` : ""}
-<nav class="row pjump" aria-label="Jump to">${[["px-quick", "Quick start"], ["px-build", "Build a quiz"], ["px-forms", "Full exams"], ["px-custom", "Custom set"], ["px-coverage", "Coverage"], ["cases", "Case studies"], ["px-ncarb", "NCARB official"], ["px-hist", "History"]].map(([k, t]) => k === "cases" ? `<a class="chip" href="#cases">${t}</a>` : `<a class="chip" href="#exams" data-act="toc" data-target="${k}">${t}</a>`).join("")}</nav>
-<section class="panel stack" id="px-quick"><div class="sec-h"><h2>Quick start</h2><span class="muted" style="font-size:var(--t-xs)">Original ARE Academy questions</span></div>
+  const head = `<div class="stack" style="gap:6px"><span class="eyebrow">${(() => { const sa = E.questions.filter(q => !E.generated(q)).length, ci = ARE.CASES.reduce((s, c) => s + c.questions.length, 0); return `${(sa + ci).toLocaleString()} original items in the bank (${sa.toLocaleString()} stand-alone + ${ci} in case studies)`; })()}</span><h1>Practice Exams</h1></div>
+${resume && !resume.done ? `<div class="panel row between"><span><b>Unfinished: ${esc(resume.title)}</b><br><span class="muted">${Object.keys(resume.resp).length} of ${resume.qids.length} answered</span></span><span class="row"><a class="btn primary" href="#quiz">Resume</a><button class="btn small" data-act="discard">Discard</button></span></div>` : ""}`;
+  const body = view === "custom" ? (ARE.P5 ? ARE.P5.builder() : "")
+    : view === "full" ? pxFull()
+    : view === "coverage" ? (ARE.P5 ? ARE.P5.coverage() + ARE.P5.objCoverage() : "")
+    : view === "history" ? pxHistory()
+    : pxAdaptive();
+  return head + body;
+}
+document.addEventListener("change", (e) => { if (e.target && e.target.id === "pxAdaptDiv") UI.adaptDiv = e.target.value; });
+function pxAdaptive() {
+  const due = E.dueIds(), missed = E.missedIds(), flagged = Object.keys(E.S.flags).filter(k => E.S.flags[k] && E.QMAP[k]);
+  const focus = (ARE.PATH && ARE.PATH.focus && ARE.PATH.focus()) || ARE.DIVISIONS[0].id;
+  const div = ARE.DIV[UI.adaptDiv] ? UI.adaptDiv : focus;
+  return `<section class="panel stack" id="px-quick"><div class="sec-h"><h2>Start from your record</h2><span class="muted" style="font-size:var(--t-xs)">Original ARE Academy questions</span></div>
 <div class="qstart">
   ${(() => { const t = ARE.A ? ARE.A.targetedSummary() : { n: 0, c: {} }; return `<button class="qs on qs-t" data-act="targeted" ${t.n ? "" : "disabled"}><b>${t.n}</b><span>Targeted practice</span><small>${Object.entries(t.c).map(([k, v]) => v + " · " + esc(k.toLowerCase())).join("; ") || "Answer some questions first"}</small></button>`; })()}
-  <button class="qs ${due.length ? "" : ""}" data-act="review-due" ${due.length ? "" : "disabled"}><b>${due.length}</b><span>Due for review</span><small>Spaced repetition (SM-2)</small></button>
+  <button class="qs" data-act="review-due" ${due.length ? "" : "disabled"}><b>${due.length}</b><span>Due for review</span><small>Spaced repetition (SM-2)</small></button>
   <button class="qs" data-act="review-missed" ${missed.length ? "" : "disabled"}><b>${missed.length}</b><span>Previously missed</span><small>Latest answer was wrong</small></button>
   <button class="qs" data-act="review-flagged" ${flagged.length ? "" : "disabled"}><b>${flagged.length}</b><span>Flagged</span><small>Flag any question in a quiz</small></button>
 </div></section>
-<section class="panel stack" id="px-build"><h2>Build a quiz</h2>
-<div class="row" style="align-items:flex-end">
-<label class="f">Division<select id="exDiv"><option value="all">All divisions (random)</option>${ARE.DIVISIONS.map(d => `<option value="${d.id}" ${UI.examDiv === d.id ? "selected" : ""}>${d.code} ${d.name}</option>`).join("")}</select></label>
-<label class="f">Objective<select id="exObj"><option value="">Any objective</option>${(UI.examDiv !== "all" ? ARE.DIV[UI.examDiv].objectives : []).map(o => `<option value="${o.key}">${o.code} ${esc(o.title.slice(0, 60))}</option>`).join("")}</select></label>
-<label class="f">Questions<input type="number" id="exN" min="3" max="100" value="${UI.examN}" style="width:90px"></label>
-<label class="f">Selection<select id="exSel"><option value="adaptive">Adaptive (weak and due first)</option><option value="random">Random</option></select></label>
-<label class="f" style="flex-direction:row;display:flex;gap:8px;align-items:center;padding-bottom:8px"><input type="checkbox" id="exTimed" ${UI.examTimed ? "checked" : ""}> Timed (NCARB pace)</label>
-<button class="btn primary" data-act="build">Start</button></div>
-<p class="muted" style="font-size:.85rem">Practice mode shows feedback after each answer and includes matching and sequencing drills. Timed mode works like the exam: only multiple choice, check-all-that-apply and hotspot items, calculations shown as multiple choice, no feedback until you submit, and time per item matched to the division's real pace.</p></section>
-<section class="stack" id="px-forms"><h2>Full-length practice exams</h2><p class="muted" style="max-width:75ch">Every division has three fixed forms (A, B, C) plus a randomized form that changes every time. Each form has the real exam's item count, uses only original questions from this bank, follows NCARB's section weights, and runs in the NCARB-style testing screen (calculator, whiteboard, highlight, strike-through, flag, review screen, optional break) at the real pace. Forms use only NCARB's current item types (multiple choice, check-all-that-apply, hotspot). The bank isn't yet large enough for three fully separate forms in every division, so forms share some questions; each card shows how many. A second attempt at a form you've taken mostly measures recall of those items, so prefer a form you haven't taken.</p>
-<div class="grid g3">${ARE.DIVISIONS.map(d => { const last = E.S.results.filter(r => r.mode === "exam" && r.div === d.id).slice(-1)[0]; return `<div class="panel stack"><div class="row between"><h3>${d.code}</h3><span class="chip code">real: ${d.items} items · ${ARE.fmtDur(d.time)}</span></div><p class="muted" style="font-size:.88rem">${d.name}${last ? `<br>Last: ${last.correct}/${last.n} (${pct(last.correct / last.n)}) on ${fmtDate(last.t)}` : ""}<br>${formOverlapNote(d.id)}</p><div class="row">${formButtons(d.id, true)}</div></div>`; }).join("")}</div>
+<section class="panel stack" id="px-adaptive"><h2>Adaptive set</h2>
+<p class="muted" style="max-width:70ch;margin:0">Questions you missed or that are due come first, then ones you haven't answered, at a difficulty matched to your current level in each objective. Feedback after each answer.</p>
+<div class="row" style="align-items:flex-end"><label class="f">Division<select id="pxAdaptDiv">${ARE.DIVISIONS.map(d => `<option value="${d.id}" ${d.id === div ? "selected" : ""}>${d.code} ${esc(d.name)}</option>`).join("")}</select></label>
+<button class="btn primary" data-act="adaptset" data-n="10">Start 10 questions</button><button class="btn" data-act="adaptset" data-n="25">25 questions</button></div>
+<p class="muted" style="margin:0;font-size:var(--t-sm)">To choose sections, objectives, level, difficulty or a timed set, use <a href="#exams-custom">Custom practice</a>.</p></section>`;
+}
+function pxFull() {
+  const seen = new Set(E.S.attempts.map(a => a.q));
+  const card = (d) => {
+    const logs = E.S.results.filter(r => r.mode === "exam" && r.div === d.id && r.form);
+    const firsts = ["A", "B", "C"].map(f => logs.find(r => r.form === f)).filter(Boolean);
+    const sc = (r) => r ? `${pct(r.correct / r.n)}` : "—";
+    const last = logs[logs.length - 1], best = firsts.slice().sort((a, b) => b.correct / b.n - a.correct / a.n)[0];
+    const rows = ["A", "B", "C", "R"].map(f => {
+      const n = logs.filter(r => r.form === f).length;
+      let sh = "Varies";
+      if (f !== "R") { const F = E.buildForm(d.id, f); sh = pct(F.ids.filter(id => seen.has(id)).length / F.ids.length); }
+      return `<tr><th scope="row">${f === "R" ? "Randomized" : "Form " + f}</th><td class="mono">${sh}</td><td class="mono">${n || "—"}</td><td><button class="btn small" data-act="form" data-div="${d.id}" data-form="${f}" title="${f === "R" ? "New random form each time" : "Fixed form " + f}">Start</button></td></tr>`; }).join("");
+    return `<div class="panel stack fx-card"><div class="row between"><h3>${d.code} <span class="muted" style="font-weight:500;font-size:var(--t-sm)">${esc(d.name)}</span></h3><span class="chip code">real: ${d.items} items · ${ARE.fmtDur(d.time)}</span></div>
+<dl class="fx-sum"><div><dt>Attempts</dt><dd>${logs.length}</dd></div><div><dt>Last</dt><dd>${sc(last)}</dd>${last ? `<small>${fmtDate(last.t)}</small>` : ""}</div><div><dt>Best first sitting</dt><dd>${sc(best)}</dd>${best ? `<small>Form ${best.form}</small>` : ""}</div></dl>
+<table class="tbl fx-forms"><thead><tr><th scope="col">Form</th><th scope="col">Already seen</th><th scope="col">Attempts</th><th scope="col"><span class="sr-only">Start</span></th></tr></thead><tbody>${rows}</tbody></table>
+<p class="muted" style="font-size:var(--t-xs);margin:0">${formOverlapNote(d.id)}</p></div>`;
+  };
+  return `<section class="stack" id="px-forms"><h2>Full-length practice exams</h2><p class="muted" style="max-width:75ch;margin:0">Three fixed forms (A, B, C) and a randomized form per division, at the real exam's item count, section weights and pace, in the NCARB-style testing screen. Only original multiple-choice, check-all-that-apply and hotspot questions are used. The bank isn't yet large enough for fully separate forms, so forms share some questions.</p>
+<p class="muted" style="max-width:75ch;margin:0;font-size:var(--t-sm)"><b>Already seen</b> is the share of a form's questions you have answered before; the higher it is, the more the score measures recall of those questions. <b>Best first sitting</b> counts only your first attempt at Forms A, B and C.</p>
+<div class="fx-grid">${ARE.DIVISIONS.map(card).join("")}</div>
 <div class="panel stack"><h3>Learn the testing screen first</h3><p class="muted" style="font-size:.9rem">Open the calculator and whiteboard now to get used to them. In an exam they sit in the top bar. Drag either panel by its title bar.</p><div class="row"><button class="btn" data-act="tool-calc">Open calculator</button><button class="btn" data-act="tool-board">Open whiteboard</button><button class="btn" data-act="tutorial">5-item interface tutorial</button></div></div></section>
-${ARE.P5 ? ARE.P5.builder() + ARE.P5.coverage() : ""}
-<section class="stack" id="px-ncarb"><h2>NCARB official practice exams <small class="muted" style="font-weight:400">kept separate · taken on NCARB\'s site</small></h2><p class="muted" style="max-width:75ch">${esc(ARE.NCARB_PE.note)} A logged result counts like a timed simulation toward that division's readiness for 30 days.</p>
-<div class="grid g3">${ARE.DIVISIONS.map(d => officialCard(d.id)).join("")}</div></section>
-<section class="panel stack"><h2>Accuracy by question type</h2>${Object.keys(byType).length ? `<div class="list">${Object.entries(byType).map(([t, [n, ok]]) => `<div class="row between"><span>${typeName[t] || t}</span><span class="row"><span class="muted mono">${ok}/${n}</span><b class="mono" style="width:56px;text-align:right">${pct(ok / n)}</b></span></div>`).join("")}</div>` : '<div class="empty">No answers yet.</div>'}</section>
-<section class="panel stack" id="px-hist"><h2>History</h2>${E.S.results.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th>Session</th><th>Mode</th><th>Score</th><th>Time</th></tr></thead><tbody>${E.S.results.slice(-25).reverse().map(r => `<tr><td class="mono">${fmtDate(r.t)}</td><td>${esc(r.title)}</td><td>${r.mode}</td><td class="mono">${r.correct}/${r.n} (${pct(r.correct / r.n)})</td><td class="mono">${fmtMin(r.dur / 60000)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">Completed quizzes appear here.</div>'}</section>`;
+<section class="stack" id="px-ncarb"><h2>NCARB official practice exams <small class="muted" style="font-weight:400">kept separate · taken on NCARB's site</small></h2><p class="muted" style="max-width:75ch">${esc(ARE.NCARB_PE.note)} A logged result counts like a timed simulation toward that division's readiness for 30 days.</p>
+<div class="grid g3">${ARE.DIVISIONS.map(d => officialCard(d.id)).join("")}</div></section>`;
+}
+function pxHistory() {
+  const byType = {}; E.S.attempts.forEach(a => { const q = E.QMAP[a.q]; if (!q) return; const t = q.case ? "case" : q.type; byType[t] = byType[t] || [0, 0]; byType[t][0]++; if (a.ok) byType[t][1]++; });
+  const typeName = { mc: "Multiple choice", ms: "Check all that apply", calc: "Calculation", order: "Sequencing drill", match: "Matching drill", hot: "Hotspot", case: "Case study items" };
+  const R = E.S.results.slice().reverse();
+  return `<section class="panel stack" id="px-hist"><h2>History <span class="muted" style="font-weight:500;font-size:var(--t-sm)">${R.length} session${R.length === 1 ? "" : "s"}</span></h2>${R.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th>Session</th><th>Mode</th><th>Score</th><th>Time</th></tr></thead><tbody>${R.map(r => `<tr><td class="mono">${fmtDate(r.t)}</td><td>${esc(r.title || "")}</td><td>${PX_MODE[r.mode] || esc(r.mode || "")}</td><td class="mono">${r.n ? `${r.correct}/${r.n} (${pct(r.correct / r.n)})` : "—"}</td><td class="mono">${r.dur ? fmtMin(r.dur / 60000) : "—"}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">Completed sessions appear here.</div>'}</section>
+<section class="panel stack"><h2>Accuracy by question type</h2>${Object.keys(byType).length ? `<div class="list">${Object.entries(byType).map(([t, [n, ok]]) => `<div class="row between"><span>${typeName[t] || t}</span><span class="row"><span class="muted mono">${ok}/${n}</span><b class="mono" style="width:56px;text-align:right">${pct(ok / n)}</b></span></div>`).join("")}</div>` : '<div class="empty">No answers yet.</div>'}</section>`;
 }
 function formOverlapNote(div) {
   const F = ["A", "B", "C"].map(f => E.buildForm(div, f)), S = F.map(x => new Set(x.ids.slice(0, x.discrete)));
@@ -1347,11 +1377,7 @@ document.addEventListener("click", (e) => {
     case "qset": startSession({ qids: E.shuffle(t.dataset.ids.split(",")).slice(0, 25), mode: "practice", title: "Search results quiz" }); break;
     case "check": { const l = E.LMAP[t.dataset.id]; startSession({ qids: checkSet(l), mode: "check", title: "Knowledge check: " + l.title, lessonId: l.id, div: l.div }); break; }
     case "gosec": { const id = t.dataset.lesson, sec = t.dataset.sec; UI.pendingSec = sec; if (location.hash !== "#lesson-" + id) location.hash = "#lesson-" + id; else goSec(); break; }
-    case "build": {
-      const div = $("#exDiv").value, obj = $("#exObj").value, n = Math.max(3, Math.min(100, +$("#exN").value || 10));
-      UI.examN = n; UI.examTimed = $("#exTimed").checked;
-      startQuiz({ div, obj: obj || null, n, adaptive: $("#exSel").value === "adaptive", timed: UI.examTimed }); break;
-    }
+    case "adaptset": { const div = ($("#pxAdaptDiv") || {}).value || (ARE.PATH && ARE.PATH.focus && ARE.PATH.focus()); startQuiz({ div, n: +t.dataset.n || 10, adaptive: true }); break; }
     case "discard": E.saveSession(null); SESSION = null; rerender(); break;
     case "casestart": { const c = ARE.CASES.find(x => x.id === t.dataset.id); const timed = t.dataset.timed === "1"; startSession({ qids: c.questions.map(q => q.id), mode: timed ? "exam" : "case", title: c.title, caseId: c.id, div: c.divs[0], limit: timed ? c.questions.length * 3 * 60000 : 0 }); break; }
     case "xcasestart": { ARE.examCases(); const x = ARE.examCase(t.dataset.id); if (!x) break; const timed = t.dataset.timed === "1"; const d = ARE.DIV[x.divs[0]]; startSession({ qids: x.qs.map(q => q.id), mode: timed ? "exam" : "case", title: x.title, caseId: x.parent, xcase: x.id, div: x.divs[0], back: "#" + x.parent, limit: timed ? Math.round(parseMin(d.time) / d.items * x.qs.length * 60000) : 0 }); break; }
@@ -1499,7 +1525,6 @@ document.addEventListener("input", (e) => {
 document.addEventListener("change", (e) => {
   const t = e.target;
   if (t.id === "gcat") { UI.gcat = t.value; rerender(); }
-  if (t.id === "exDiv") { UI.examDiv = t.value; rerender(); }
   if (t.id === "plDate") { E.S.planner.examDate = t.value; E.save(); rerender(); }
   if (t.id && t.id.indexOf("pld-") === 0) {
     const P = E.S.planner, div = t.id.slice(4);

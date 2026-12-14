@@ -40,6 +40,7 @@ jobs:
           node tests/browser-month.cjs
           node tests/browser-reliability.cjs
           node tests/browser-home.cjs
+          node tests/browser-practice-hub.cjs
           node tests/browser-data.cjs
           node tests/browser-pjm.cjs
           node tests/browser-pa.cjs

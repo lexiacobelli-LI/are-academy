@@ -25,7 +25,7 @@ const BASE = (process.env.PWA_BASE || 'http://localhost:8765/');
     await ctx.setOffline(false); await a.evaluate(() => window.dispatchEvent(new Event('online'))); await a.waitForTimeout(200);
     assert.equal(await a.locator('#pwaNet').count(), 0, 'notice clears when back online');
     // ---------- update notice: not during an exam, offered after ----------
-    await a.evaluate(() => { location.hash = '#exams'; }); await a.waitForTimeout(300);
+    await a.evaluate(() => { location.hash = '#exams-full'; }); await a.waitForTimeout(300);
     await a.evaluate(() => document.querySelector('[data-act="form"][data-div="pcm"][data-form="A"]').click()); await a.waitForTimeout(500);
     const url0 = a.url();
     await a.evaluate(() => ARE.PWA.showUpdate()); await a.waitForTimeout(200);

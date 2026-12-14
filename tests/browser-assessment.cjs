@@ -10,7 +10,7 @@ const BASE = 'http://127.0.0.1:8765/';
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const page = await ctx.newPage();
     const errors = []; page.on('pageerror', e => errors.push(e.message));
-    await page.goto(BASE + '#exams');
+    await page.goto(BASE + '#exams-full');
     await page.waitForFunction(() => window.ARE && ARE.E && ARE.E.questions && ARE.EXAMLOCK);
     // 1. every timed form uses only MC, check-all-that-apply and hotspot; no generated items; full length
     const forms = await page.evaluate(() => { const E = ARE.E; return Object.keys(ARE.DIV).flatMap(d => ['A', 'B', 'C'].map(f => { const F = E.buildForm(d, f), G = E.buildForm(d, f);

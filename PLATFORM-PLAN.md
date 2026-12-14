@@ -13,7 +13,7 @@ Owner's brief: "ARE Academy — Platform Refinement and Educational Integration 
 | Phase | Status |
 |---|---|
 | 1. Reliability audit | **Done 2026-12-14.** See PHASE1-RELIABILITY.md. |
-| 2. Interface and information architecture | **In progress.** New visual identity done; 2C Home done (2026-12-14). |
+| 2. Interface and information architecture | **In progress.** New visual identity done; 2A Practice hub and 2C Home done (2026-12-14). |
 | 3. Educational quality | Planned |
 | 4. Learning integration | Planned |
 | 5. Project-based learning | Planned |
@@ -111,3 +111,41 @@ Lexy asked for a fun, engaging identity and new fonts, and chose this direction 
 - The markup red was darkened so it reaches 4.5:1 on its tint.
 - The page title in the phone top bar is now white.
 - The minutes on the current step stay dark in dark mode.
+
+### 2A Practice hub: done (2026-12-14)
+
+Practice Exams is now one hub with five views, each with its own address, shown as tabs:
+
+| View | Address | What it holds |
+|---|---|---|
+| Adaptive practice | `#exams` | Targeted, due, missed and flagged sets; a one-click adaptive set of 10 or 25 in a chosen division |
+| Custom practice | `#exams-custom` | The single builder (below) |
+| Full-length exams | `#exams-full` | A card per division; the testing-screen tutorial; NCARB official practice exams |
+| Coverage | `#exams-coverage` | Bank against NCARB section weights; items per objective and how many you have seen |
+| History | `#exams-history` | Every session with its score, and accuracy by question type |
+
+**One builder.** "Build a quiz" and "Custom practice set" are merged. Every option of both is kept:
+- division, including all divisions mixed;
+- objective;
+- any count from 3 to 100;
+- adaptive or random order;
+- not yet answered, previously missed, or flagged;
+- cognitive level;
+- feedback after each question, or at the end, timed at NCARB pace;
+- matching and sequencing drills in practice.
+
+Two options are new: a whole NCARB section, and estimated difficulty. The choices are remembered; an older saved custom-set choice is carried over. Timed sets never include drills or generated items.
+
+**Full-length cards** show attempts, last score, best first-sitting score and, for each of Forms A to C, the share of its questions already answered. A first sitting is the first attempt at Forms A, B or C; retakes and randomized forms are excluded because they repeat questions. Each card still states how much the forms overlap.
+
+**Links.** Home's "Exam history" opens History. An unknown or older view address opens the hub. During a timed exam only the first view stays open, to resume or discard, as before.
+
+**Acceptance results (`tests/browser-practice-hub.cjs`, in CI)**
+- **Views:** five views, each with its tab marked current.
+- **Builder:** exactly one, and the old builders are gone. Every option is checked against the questions it selects. Timed and practice sessions start from the interface (a 12-item timed section set, a 37-item mixed adaptive set).
+- **Adaptive set:** starts in the chosen division.
+- **Card figures:** checked against seeded attempts, which confirms that a retake doesn't count as a first sitting.
+- **Coverage:** one row per objective, with seen items counted.
+- **History:** all 40 seeded sessions listed.
+- **Contrast and layout:** no axe contrast violations in any view at 1280 and 390, light and dark; no sideways scrolling on a phone.
+- **Existing tests:** seven that start full-length forms now open `#exams-full`.
