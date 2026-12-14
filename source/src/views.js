@@ -84,7 +84,7 @@ function shell() {
     <div class="rail-head"><a class="brand" href="#dashboard" aria-label="ARE Academy home"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-t"><b>ARE Academy</b><small>ARE 5.0 study</small></span></a>
       <button class="icon-btn rail-toggle" id="railToggle" aria-label="${railPref.mini ? "Expand" : "Collapse"} sidebar" aria-expanded="${!railPref.mini}">${icon("collapse")}</button></div>
     <div class="rail-search"><div class="searchbox">${icon("search")}<input id="gsearch" type="search" placeholder="Search" aria-label="Search lessons, terms and questions"></div><button class="rail-tutor" data-tutor-open aria-label="Open AI tutor"><span aria-hidden="true">✦</span><span class="rt-t">AI Tutor</span></button></div>
-    <nav class="nav" id="nav">${NAVG.map(([g, items], gi) => g ? `<div class="ngroup ${railPref.closed[g] ? "closed" : ""}" data-g="${g}"><button class="ng-h" data-ng="${g}" aria-expanded="${!railPref.closed[g]}"><span>${g}</span>${icon("chev")}</button><div class="ng-items">${items.map(([k, l]) => navLink(k, l)).join("")}</div></div>` : `<div class="ngroup top">${items.map(([k, l]) => navLink(k, l)).join("")}</div>`).join("")}</nav>
+    <nav class="nav" id="nav">${NAVG.map(([g, items], gi) => g ? `<div class="ngroup ${railPref.closed[g] ? "closed" : ""}" data-g="${g}"><button class="ng-h" data-ng="${g}" aria-expanded="${!railPref.closed[g]}" aria-label="${g}"><span>${g}</span>${icon("chev")}</button><div class="ng-items">${items.map(([k, l]) => navLink(k, l)).join("")}</div></div>` : `<div class="ngroup top">${items.map(([k, l]) => navLink(k, l)).join("")}</div>`).join("")}</nav>
     <div class="rail-foot">${navLink("settings", "Settings")}${navLink("data", "Backup & data")}<div class="sync" id="sync"><i></i><span>Saved on this device</span></div></div>
   </aside>
   <div class="content" id="scroller">
@@ -1028,9 +1028,16 @@ ${missed.length ? `<section class="panel stack"><h2>Close the gaps</h2><p class=
 /* ============================================================
    CASE STUDIES
    ============================================================ */
+/* 2F: a case card previews the case's own first drawn exhibit (an SVG already in its documents); nothing is drawn for it.
+   Ids inside the drawing are prefixed so the copy can't clash with the exhibit itself. */
+function casePreview(c) {
+  const r = c.resources.find(x => /<svg[\s>]/.test(x.html || "")); if (!r) return "";
+  const svg = r.html.match(/<svg[\s\S]*?<\/svg>/)[0].replace(/\sid="([^"]+)"/g, ' id="pv-$1"').replace(/url\(#([^)]+)\)/g, "url(#pv-$1)").replace(/href="#([^"]+)"/g, 'href="#pv-$1"').replace(/\srole="img"/, "").replace(/\saria-label="[^"]*"/, "").replace(/\stabindex="[^"]*"/g, "");
+  return `<figure class="case-pv" aria-hidden="true" inert><div class="case-pv-d">${svg}</div><figcaption>${esc(r.id || "")} · ${esc(r.name)}</figcaption></figure>`;
+}
 function caseCard(c) {
   const last = E.S.results.filter(r => r.title === c.title).slice(-1)[0];
-  return `<a class="lessoncard" href="#${c.id}"><div class="row between"><span class="row" style="gap:6px">${c.divs.map(d => `<span class="chip code">${divCode(d)}</span>`).join("")}</span><span class="status">${["", "Level 1 · Introductory", "Level 2 · Intermediate", "Level 3 · Advanced"][c.level]}</span></div><h3>${esc(c.title)}</h3><p class="muted" style="font-size:.9rem">${esc(c.brief)}</p><span class="muted mono" style="font-size:0.8125rem">${c.resources.length} resources · ${c.questions.length} items${last ? ` · last ${last.correct}/${last.n}` : ""}</span></a>`;
+  return `<a class="lessoncard" href="#${c.id}">${casePreview(c)}<div class="row between"><span class="row" style="gap:6px">${c.divs.map(d => `<span class="chip code">${divCode(d)}</span>`).join("")}</span><span class="status">${["", "Level 1 · Introductory", "Level 2 · Intermediate", "Level 3 · Advanced"][c.level]}</span></div><h3>${esc(c.title)}</h3><p class="muted" style="font-size:.9rem">${esc(c.brief)}</p><span class="muted mono" style="font-size:0.8125rem">${c.resources.length} resources · ${c.questions.length} items${last ? ` · last ${last.correct}/${last.n}` : ""}</span></a>`;
 }
 function vCases() {
   return `<div class="stack" style="gap:6px"><span class="eyebrow">Case study training</span><h1>Case Studies</h1><p class="muted" style="max-width:72ch">Each case gives you project documents and asks you to find information, calculate and decide. Each project keeps its full document set for study. For timed practice it is divided into exam-format case studies of one or two resources, as NCARB's April 2026 format uses. Cases run untimed by default; the division simulations include them under time.</p></div>
@@ -1262,7 +1269,7 @@ function planCal() {
 <div class="cal-m">${d.study ? (d.when === "future" ? `${d.planned} min` : `${d.studied} of ${d.planned} min`) : d.studied ? `${d.studied} min` : "&nbsp;"}</div>
 ${CAL_ST[d.status] ? `<span class="cal-st">${CAL_ST[d.status]}</span>` : ""}
 ${d.items.length ? `<ul class="cal-i">${d.items.map(calItem).join("")}</ul>` : ""}
-${d.when === "today" && d.study ? `<a class="btn small primary" href="#today">Open today's plan</a>` : ""}</li>`).join("")}</ol>
+${d.when === "today" && d.study ? `<a class="btn small" href="#today">Open today's plan</a>` : ""}</li>`).join("")}</ol>
 ${!C.items ? `<p class="muted" style="margin:0;font-size:var(--t-sm)">Add a division and an exam date to fill these days with specific work. Each day's session is built in Today's plan.</p>` : ""}
 ${C.moved ? `<p class="muted" style="margin:0;font-size:var(--t-sm)">Work left from missed or short days has moved to the next study days with room. No day goes over ${C.weekly.mins} min.</p>` : ""}
 ${C.carryMin ? `<p class="cap-warn" style="margin:0"><b>${C.carryMin} min doesn't fit this week</b> and carries over to next week: ${C.carry.map(x => `${esc(calLabel(x))} (${x.min} min)`).join("; ")}.</p>` : ""}
@@ -1273,7 +1280,7 @@ function planTask(t) {
   if (t.kind === "official") return `<div class="row between"><span><b>NCARB practice exam: ${ARE.DIV[t.div].name}</b> <span class="muted" style="font-size:.85rem">· full length, timed; then log it</span></span><span class="row"><span class="mono muted">${t.hours} h · separate sitting</span><a class="btn small" href="${ARE.NCARB_PE.exams[t.div].url}" target="_blank" rel="noopener">Open ↗</a></span></div>`;
   if (t.kind === "review") return `<div class="row between"><span><b>Clear the review queue and missed questions</b></span><span class="row"><span class="mono muted">${t.hours} h</span><button class="btn small" data-act="review-due">Start</button></span></div>`;
   const o = ARE.OBJ[t.obj];
-  return `<div class="row between" style="flex-wrap:nowrap"><span style="min-width:0"><span class="chip code">${objLabel(t.obj)}</span> ${t.kind === "lesson" ? `Lesson “${esc(E.LMAP[t.lesson].title)}”, then quiz` : t.cont ? "Continue: practice and review" : "Practice quiz"} <span class="muted" style="font-size:.85rem">· ${esc(o.title)}</span></span><span class="row" style="flex-wrap:nowrap">${lvPill(t.level)}<span class="mono muted">${t.hours} h</span>${t.kind === "lesson" ? `<a class="btn small" href="#lesson-${t.lesson}">Open</a>` : E.objQ[t.obj].length ? `<button class="btn small" data-act="quiz" data-obj="${t.obj}">Start</button>` : `<span class="muted" style="font-size:0.8125rem">Read Handbook</span>`}</span></div>`;
+  return `<div class="row between ptask"><span style="min-width:0"><span class="chip code">${objLabel(t.obj)}</span> ${t.kind === "lesson" ? `Lesson “${esc(E.LMAP[t.lesson].title)}”, then quiz` : t.cont ? "Continue: practice and review" : "Practice quiz"} <span class="muted" style="font-size:.85rem">· ${esc(o.title)}</span></span><span class="row ptask-r">${lvPill(t.level)}<span class="mono muted">${t.hours} h</span>${t.kind === "lesson" ? `<a class="btn small" href="#lesson-${t.lesson}">Open</a>` : E.objQ[t.obj].length ? `<button class="btn small" data-act="quiz" data-obj="${t.obj}">Start</button>` : `<span class="muted" style="font-size:0.8125rem">Read Handbook</span>`}</span></div>`;
 }
 
 /* ============================================================

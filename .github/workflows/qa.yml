@@ -44,6 +44,7 @@ jobs:
           node tests/browser-divfilter.cjs
           node tests/browser-calendar.cjs
           node tests/browser-milestones.cjs
+          SHOTS=screenshots-2f node tests/browser-a11y.cjs
           node tests/browser-data.cjs
           node tests/browser-pjm.cjs
           node tests/browser-pa.cjs
@@ -62,3 +63,9 @@ jobs:
         with:
           name: qa-preview
           path: source/pwa/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-2f
+          path: screenshots-2f/
+          if-no-files-found: ignore

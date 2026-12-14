@@ -13,7 +13,7 @@ Owner's brief: "ARE Academy — Platform Refinement and Educational Integration 
 | Phase | Status |
 |---|---|
 | 1. Reliability audit | **Done 2026-12-14.** See PHASE1-RELIABILITY.md. |
-| 2. Interface and information architecture | **In progress.** New visual identity done; 2A to 2E done (2026-12-14). Next: 2F. |
+| 2. Interface and information architecture | **Interface work done (2A–2F, 2026-12-14)**, pending Lexy's review of the preview. Next: Phase 3 gap analysis of the 91 objectives. |
 | 3. Educational quality | Planned |
 | 4. Learning integration | Planned |
 | 5. Project-based learning | Planned |
@@ -249,3 +249,25 @@ Two options are new: a whole NCARB section, and estimated difficulty. The choice
   - repeats within a week.
 - **Report:** five milestones, named evidence, working next actions (the "Sit Form B" button opens Form B), and no pass-probability wording.
 - **Overview and accessibility:** the overview counts milestones for all six divisions, and axe finds no contrast or list violations in light and dark.
+
+### 2F Visual and accessibility: done (2026-12-14)
+
+**What the audit found and what was fixed**
+- **Tablet layout broken (761–1,100 px).** An old Home stat-tile rule (`.mini`) also matched the collapsed sidebar shell (`.app.mini`). It turned the shell into a column, so the sidebar stacked above the page on tablets. The rule now applies only to the tiles. This bug was also in the earlier build.
+- **Unnamed buttons.** The sidebar group buttons ("Learn", "Practice", "Review") had no accessible name when the sidebar was collapsed to icons. They now carry the group name.
+- **Tap targets.** Buttons, chips, the division filter, tabs, form fields, summaries and top-bar icons were 32–40 px on phones. There is now a 44 × 44 px floor up to 760 px wide. Links inside sentences are exempt, as in WCAG 2.5.5, and a checkbox's target is its label. Tab strips no longer shrink below their text; the reference library's tabs had been overlapping at 360 px.
+- **Today's Plan.** Each step is now a two-column grid: icon, then content with its items and buttons underneath. Before, steps were squeezed into a one-word-wide column at 768 px and wasted space at 1280 px.
+- **Study plan rows** wrap on phones instead of crushing the text.
+- **Button hierarchy.** Each view has one primary (yellow) button. The calendar's "Open today's plan" is now secondary because the study path above it already has the primary one. The lesson page repeats its single action ("Knowledge check") at the top and bottom.
+
+**Case previews.** A case card shows the case's own first drawn exhibit, as an inert, hidden-from-assistive-technology copy with its exhibit number and name. Three cases have one: case-library EX-04, case-rec EX-02 and case-firehall EX-07. The other 16 have no drawing, and nothing is drawn for them.
+
+**Acceptance results (`tests/browser-a11y.cjs`, in CI)**
+- **Coverage:** 13 views at 360, 768 and 1280 px, in light and dark (78 page checks).
+- **axe:** no serious or critical violations.
+- **At 360 px:** every tap target is at least 44 × 44 px, and no controls overlap.
+- **Sideways scrolling:** none at 360 or 768 px.
+- **Case previews:** each one, parsed by the browser, matches its exhibit drawing and is captioned with that exhibit.
+- **Screenshots:** CI uploads the full set as the `screenshots-2f` artifact; a reviewed set of 39 is in `docs/screenshots/2f/`.
+
+The test waits for transitions and the short celebration popup to clear before measuring colour, so contrast is measured on the settled page.

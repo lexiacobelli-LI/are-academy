@@ -341,3 +341,35 @@ h3, h4{font-family:var(--f-body); font-weight:700; font-size:1.04rem; letter-spa
 .met .ms-bar i{background:var(--ok)}
 .ms-b p{margin:0; font-size:var(--t-sm); color:var(--ink2); max-width:80ch}
 .ms-b .btn.small{justify-self:start}
+
+/* ---------- 2F: touch targets of at least 44 × 44 px on phone and tablet layouts ----------
+   A floor, not a style: min-height only takes effect on block and inline-block controls, so links inside sentences
+   (inline, exempt under WCAG 2.5.5) keep their line height. !important because older layout rules set 34–40 px. */
+@media (max-width:760px){
+  .wrap button, .wrap a[href], .wrap summary, .wrap select, .wrap input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),
+  .topbar button, .topbar a[href], .bottomnav a, .bottomnav button, .divf-b { min-height:44px !important }
+  .wrap button, .wrap .btn, .wrap .chip, .topbar button, .topbar a[href], .icon-btn, .divf-b { min-width:44px }
+  .btn, .chip, .divf-b { display:inline-flex; align-items:center; justify-content:center }
+  .topbar .brand { display:inline-flex; align-items:center }
+  .lesson-toc a, .pjump a { display:flex; align-items:center }
+  .tabs button, .ptabs a, .divf-b, .pjump a, .lesson-toc a, .cal-wd button { flex-shrink:0 }
+  .cal-wd{flex-wrap:wrap; gap:6px} .cal-wd button{width:44px; height:44px}
+  .wrap label:has(> input[type=checkbox]), .wrap label:has(> input[type=radio]) { min-height:44px; display:flex; align-items:center }
+  .wrap summary { display:flex; align-items:center }
+}
+.ptask, .ptask-r{flex-wrap:nowrap}
+@media (max-width:560px){ .ptask{flex-wrap:wrap; row-gap:8px} .ptask > span:first-child{flex-basis:100%} .ptask-r{flex-wrap:wrap; margin-left:auto} }
+
+/* ---------- 2F: case cards preview the case's own exhibit drawing ---------- */
+.case-pv{margin:-4px -4px 6px; display:grid; gap:4px}
+.case-pv-d{height:150px; border-radius:8px; background:var(--surface2); border:1px solid var(--line); color:var(--ink); padding:8px; overflow:hidden; display:grid; place-items:center}
+.case-pv-d svg{width:100%; height:100%; max-height:134px}
+.case-pv figcaption{font-size:var(--t-xs); color:var(--muted); font-weight:600}
+@media (max-width:560px){ .case-pv-d{height:120px} .case-pv-d svg{max-height:104px} }
+
+/* ---------- 2F: Today's plan steps: icon, then content with its items and actions underneath (no squeezed columns) ---------- */
+.pstep{display:grid; grid-template-columns:40px minmax(0,1fr); column-gap:14px; row-gap:8px; align-items:start}
+.pstep > :not(.ps-i){grid-column:2; max-width:75ch}
+.pstep .ps-items{margin:0}
+.pstep .ps-a{margin-top:2px}
+@media (max-width:560px){ .pstep{grid-template-columns:32px minmax(0,1fr); column-gap:10px; padding:12px} .pstep .ps-i{width:32px; height:32px; font-size:1rem} }

@@ -724,3 +724,16 @@ Branch `phases-1-6-qa`, starting from 6f9e968. The owner's new program brief end
 - **One readiness panel.** The milestones replace the overlapping checks in the readiness check; the remaining factors are listed as "Other signals". "Ready for a final check" now also needs all five.
 - **Case items.** The requirement is capped at the bank's size where it is smaller than the exam's (PcM 10 of 14, PPD 18 of 20), and the evidence says so.
 - **Tests.** New `browser-milestones` test (15 synthetic histories) in CI. The `browser-pathway` strong learner now answers 16 CE case items. 31/31 browser and 5/5 unit tests passed locally.
+
+## 2026-12-14: Phase 2F Visual and accessibility (Claude)
+
+- **Fixed: tablet layout.** A leftover `.mini` rule stacked the sidebar above the page at 761–1,100 px; this bug was also in the earlier build.
+- **Fixed: accessibility and layout.**
+  - The sidebar group buttons had no name when collapsed.
+  - Tap targets now have a 44 px floor up to 760 px, so they're usable on phones.
+  - The reference tabs overlapped at 360 px.
+  - Today's Plan steps were cramped.
+  - Study-plan rows didn't wrap on phones.
+- **Case cards** preview each case's own exhibit drawing (3 of 19 cases have one).
+- **Tests.** New `browser-a11y` test in CI: 13 views × 3 widths × 2 themes, with screenshots uploaded as an artifact and a review set in `docs/screenshots/2f/`. 32/32 browser and 5/5 unit tests passed locally.
+- **Phase 2 (interface) is complete** pending Lexy's review. Phase 3 (educational gap analysis) is next.
