@@ -68,3 +68,6 @@
 See DEPLOYMENT.md for the hosting recommendation, the steps and the rollback paths. Nothing has been merged or deployed for this candidate.
 
 ## Record
+- **Release candidate: `9e31fd4`** (https://github.com/lexiacobelli-LI/are-academy/commit/9e31fd4). CI "Development QA" run 49211165444 passed: https://github.com/lexiacobelli-LI/are-academy/actions/runs/49211165444. Recorded 2026-12-13.
+- **Build:** `python3 source/build.py` at that commit. The app build ID is shown under Backup & data.
+- **Not merged, not deployed.** The live private artifact still serves the earlier build, 8d970b5. That build does not include the q-ppd-y04 key correction or the plan-time fix.
