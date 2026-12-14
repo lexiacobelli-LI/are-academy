@@ -23,8 +23,8 @@ PcM goes first for three reasons: it can be written to a primary-source standard
 
 | Batch | What it does | Done when |
 |---|---|---|
-| **PcM-1. Textbook structure** | Define the chapter template: concept, definitions, principles, worked examples, diagrams, practical scenario, misconceptions, exam application, references, knowledge check and remediation. Build a PcM textbook view with one chapter per objective. Existing lesson sections keep their IDs, so progress, notes and bookmarks carry over. Add a claim-register format to each section. | Every PcM objective has a chapter; a browser test confirms progress and notes survive; a claim-register template exists |
-| **PcM-2. Teach before test** | Write the missing instruction behind the nine items: firm standards, QA/QC, BIM execution plans and lessons-learned reviews (4.2); how the standard of care is applied in a dispute, and expert witnesses (1.4); staff development and succession of key people (1.1). | Teach-before-test audit for PcM: 0 exceptions |
+| **PcM-1. Textbook structure** (done 2026-12-14) | Define the chapter template: concept, definitions, principles, worked examples, diagrams, practical scenario, misconceptions, exam application, references, knowledge check and remediation. Build a PcM textbook view with one chapter per objective. Existing lesson sections keep their IDs, so progress, notes and bookmarks carry over. Add a claim-register format to each section. | Every PcM objective has a chapter; a browser test confirms progress and notes survive; a claim-register template exists |
+| **PcM-2. Teach before test** (done 2026-12-14) | Write the missing instruction behind the nine items: firm standards, QA/QC, BIM execution plans and lessons-learned reviews (4.2); how the standard of care is applied in a dispute, and expert witnesses (1.4); staff development and succession of key people (1.1). | Teach-before-test audit for PcM: 0 exceptions |
 | **PcM-3. Heaviest objectives** | Chapters 2.1 (13%), 2.2 (12%) and 3.2 (12%). Fill every P and A topic; record claim registers against the Handbook and B101. | Those topics all graded T; claims 100% `source` or `calc-checked` |
 | **PcM-4** | Chapters 1.1, 4.1 and 4.2 (10% each). | Same |
 | **PcM-5** | Chapters 3.3, 2.3 and 1.2. | Same |
@@ -61,3 +61,15 @@ Each division starts with its own topic matrix and teach-before-test audit, the 
 - **ChatGPT review lanes.** Run them (PA report pending; PcM next).
 - **Sources.** Supply IBC 2021 chapters and a building-systems text before PA, PPD and PDD.
 - **Approvals.** Approve the PcM framework (PcM-10) before it is replicated, and approve any merge or deployment.
+
+## Progress log
+
+**2026-12-14, PcM-1 and PcM-2 done.**
+- **Textbook.** Textbooks → PcM has 12 chapters, one per objective. Each assembles the existing lesson sections by reference, so progress, notes and bookmarks are unchanged.
+- **Three new sections**, about 900–1,150 words each, with a worked example, misconceptions, exam application and a list of every claim checked against its Handbook page (42 page-cited statements):
+  - 1.4, how the standard of care is applied in a claim;
+  - 4.2, firm standards and quality management;
+  - 1.1, developing people.
+- **Teach-before-test.** All nine PcM exceptions are resolved.
+- **Topic grades:** 59 taught, 29 partly taught, 21 absent (were 54, 24 and 31).
+- **Also fixed:** dark-mode styles added since the new identity did not apply when dark mode came from the device setting.

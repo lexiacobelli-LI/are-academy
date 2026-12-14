@@ -1,5 +1,5 @@
 {
- "about": "PcM topic matrix, first version 2026-12-14 (Claude). Topics drafted from each NCARB objective statement (ARE 5.0 Guidelines, Oct 2026) and the sections of the Architect's Handbook of Professional Practice, 15th ed. (AHPP), that the app's NCARB crosswalk maps to it (ARE.HB_OBJ); section numbers and pages are from the Handbook's own table of contents held in ARE.HB_SEC. 'taught' is Claude's reading of the full PcM lesson text (body, deep sections, worked examples, mistakes) on 2026-12-14: T = explained with enough depth to answer an unfamiliar question; P = partly explained or only as a passing mention; A = absent. 'kw' is a keyword screen used to count assessment items that touch the topic; a hit is not proof the item tests the topic. 'src' is the authoritative source the topic needs; 'have' says whether it is on hand. Needs review by a licensed architect before it is used to declare coverage.",
+ "about": "PcM topic matrix, first version 2026-12-14 (Claude). Topics drafted from each NCARB objective statement (ARE 5.0 Guidelines, Oct 2026) and the sections of the Architect's Handbook of Professional Practice, 15th ed. (AHPP), that the app's NCARB crosswalk maps to it (ARE.HB_OBJ); section numbers and pages are from the Handbook's own table of contents held in ARE.HB_SEC. 'taught' is Claude's reading of the full PcM lesson text (body, deep sections, worked examples, mistakes) on 2026-12-14: T = explained with enough depth to answer an unfamiliar question; P = partly explained or only as a passing mention; A = absent. 'kw' is a keyword screen used to count assessment items that touch the topic; a hit is not proof the item tests the topic. 'src' is the authoritative source the topic needs; 'have' says whether it is on hand. Needs review by a licensed architect before it is used to declare coverage. Updated 2026-12-14 (PcM-2): grades raised for the topics taught by the three new textbook sections (tx-pcm-14-dispute, tx-pcm-42-quality, tx-pcm-11-people), after rereading them against each topic. Topics they only touch stay P.",
  "dims": {
   "F": "foundational knowledge",
   "X": "advanced technical knowledge",
@@ -46,7 +46,7 @@
    "pcm-1.1",
    "Professional development, mentoring, AXP supervision and continuing education",
    "F R",
-   "A",
+   "P",
    "mentor|AXP|continuing education|training|supervisor",
    "AHPP 15th §8.4 (p. 487); §3.2 (p. 68); §3.4 (p. 93); NCARB AXP Guidelines",
    "on hand"
@@ -55,7 +55,7 @@
    "pcm-1.1",
    "Performance appraisal and staff evaluation",
    "F",
-   "A",
+   "T",
    "apprais|performance review|evaluation",
    "AHPP 15th §8.4 (p. 498)",
    "on hand"
@@ -298,7 +298,7 @@
    "pcm-1.4",
    "Elements of negligence: duty, breach, causation, damages",
    "F P",
-   "A",
+   "T",
    "negligen|causation|breach|damages",
    "AHPP 15th §5.1 (p. 168)",
    "on hand"
@@ -307,7 +307,7 @@
    "pcm-1.4",
    "How the standard is proved in a dispute (expert testimony, similar circumstances)",
    "F P",
-   "A",
+   "T",
    "expert|testimony|similar circumstances|locality",
    "AHPP 15th §5.1 or §17.1 (section to be located)",
    "on hand"
@@ -316,7 +316,7 @@
    "pcm-1.4",
    "Betterment, owner's responsibilities and comparative fault",
    "P M",
-   "A",
+   "P",
    "betterment|comparative|contributory",
    "AHPP 15th §5.1 (section to be located)",
    "on hand"
@@ -496,7 +496,7 @@
    "pcm-2.2",
    "Contract law basics: offer, acceptance, consideration, privity, breach, third-party beneficiaries",
    "F P T",
-   "A",
+   "P",
    "privity|consideration|breach of contract|third-party beneficiar",
    "AHPP 15th §17.1 (p. 1041–1043); §5.1",
    "on hand"
@@ -937,7 +937,7 @@
    "pcm-4.2",
    "Office standards: CAD and BIM standards, US National CAD Standard, templates",
    "F T",
-   "A",
+   "P",
    "CAD standard|National CAD|template|office standard",
    "NIBS US National CAD Standard; AHPP 15th §11.1 (p. 745–749)",
    "NIBS standard not on hand (paid); AHPP on hand"
@@ -946,7 +946,7 @@
    "pcm-4.2",
    "Quality management: QA/QC procedures, checklists, peer review",
    "F R",
-   "A",
+   "T",
    "quality control|QA|QC|peer review|checklist",
    "AHPP 15th §12.1 (p. 810); §12.3 (p. 833)",
    "on hand"
@@ -955,7 +955,7 @@
    "pcm-4.2",
    "BIM execution planning, levels of development, collaboration platforms",
    "F X",
-   "A",
+   "P",
    "BIM|LOD|level of development|execution plan",
    "AHPP 15th §10.4 (p. 641); §11.2 (p. 754); AIA E203, G202",
    "AHPP on hand; E203, G202 not on hand"
@@ -964,7 +964,7 @@
    "pcm-4.2",
    "Knowledge management: master specifications, lessons learned, standard details",
    "F",
-   "A",
+   "T",
    "master spec|lessons learned|standard detail",
    "AHPP 15th §5.11 (p. 308)",
    "on hand"

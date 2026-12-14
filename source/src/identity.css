@@ -373,3 +373,63 @@ h3, h4{font-family:var(--f-body); font-weight:700; font-size:1.04rem; letter-spa
 .pstep .ps-items{margin:0}
 .pstep .ps-a{margin-top:2px}
 @media (max-width:560px){ .pstep{grid-template-columns:32px minmax(0,1fr); column-gap:10px; padding:12px} .pstep .ps-i{width:32px; height:32px; font-size:1rem} }
+
+/* ---------- textbooks (standalone curriculum program, PcM-1) ---------- */
+.tx-card{text-decoration:none; color:inherit; gap:6px}
+a.tx-card:hover{border-color:var(--bp)}
+.tx-card.off{background:transparent; border-style:dashed}
+.tx-toc{list-style:none; margin:0; padding:0; display:grid; gap:2px}
+.tx-toc li{display:grid; gap:2px; padding:10px 0; border-top:1px solid var(--line)}
+.tx-toc li:first-child{border-top:0}
+.tx-toc a, .tx-toc a:visited{font-weight:600; color:var(--ink); text-decoration:none}
+:root[data-theme="dark"] .tx-toc a:hover{color:#AFC1FF}
+.tx-toc a:hover{color:var(--bp); text-decoration:underline}
+.tx-toc .muted{font-size:var(--t-sm)}
+.tx-facts{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.tx-facts > div{background:var(--surface2); border-radius:8px; padding:8px 12px}
+.tx-facts small{display:block; font-size:var(--t-xs); color:var(--muted); font-weight:600}
+.tx-facts b{font:700 1.05rem/1.25 var(--f-display); color:var(--ink)}
+.tx-in ol{margin:4px 0 0; padding-left:20px; display:grid; gap:2px}
+.tx-part{background:var(--surface); border:1.5px solid var(--line); border-radius:16px; padding:22px 26px; max-width:none}
+.tx-part > *{max-width:75ch}
+.tx-part > .tbl, .tx-part table, .tx-part .scroll, .tx-part svg, .tx-part .ix, .tx-part .tx-claims{max-width:none}
+.tx-part h2{margin:6px 0 10px}
+.tx-part h4{margin:18px 0 6px; font:700 1.02rem/1.3 var(--f-body); color:var(--ink)}
+.tx-is-new{border-color:var(--bp)}
+.tx-src{font-size:var(--t-xs); color:var(--muted); font-weight:600; display:flex; gap:6px; align-items:center; flex-wrap:wrap}
+.tx-new{display:inline-block; background:var(--hi); color:var(--navy); font-weight:800; font-size:var(--t-xs); padding:2px 8px; border-radius:999px}
+.tx-example, .tx-mis, .tx-exam{margin-top:16px; padding:14px 16px; border-radius:12px; background:var(--surface2)}
+.tx-example h3, .tx-mis h3, .tx-exam h3{margin:0 0 6px; font:700 1rem/1.3 var(--f-body)}
+.tx-claims{margin-top:16px}
+.tx-claims summary{cursor:pointer; font-weight:700; font-size:var(--t-sm); color:var(--ink2)}
+.tx-claims td{font-size:var(--t-sm); vertical-align:top}
+.tx-cls{display:inline-block; font-size:var(--t-xs); font-weight:700; padding:2px 8px; border-radius:999px; white-space:nowrap}
+.tx-cls.source{background:#DDF3E8; color:#0B5E3C}
+.tx-cls.internal{background:#FFF2C2; color:#6E4800}
+:root[data-theme="dark"] .tx-cls.source{background:#123D2C; color:#9BE3C0}
+:root[data-theme="dark"] .tx-cls.internal{background:#3A3315; color:#FFE27A}
+.tx-gaps{border-style:dashed}
+.linkish{background:none; border:0; padding:0; font:inherit; color:var(--bp); text-decoration:underline; cursor:pointer}
+:root[data-theme="dark"] .linkish{color:#AFC1FF}
+.tx-read{margin:8px 0 0}
+.tx-read .eyebrow{margin-right:8px}
+@media (max-width:560px){ .tx-part{padding:16px} .tx-facts{grid-template-columns:1fr 1fr} }
+
+/* Dark-only rules, repeated for dark mode chosen by the device setting (no data-theme attribute). Found 2026-12-14:
+   the rules above applied only when dark was chosen in Settings. Keep both lists in step (tests/browser-textbook.cjs checks). */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .btn.primary{box-shadow:0 3px 0 #04081F}
+  :root:not([data-theme="light"]) .chip.on{color:#0B1033; background:var(--accent); border-color:var(--accent)}
+  :root:not([data-theme="light"]) .d-sheet{background-color:#1B2B9C; border-color:#04081F; box-shadow:0 4px 0 #04081F}
+  :root:not([data-theme="light"]) .st-thin{background:#1E2A6B; color:#C9D5FF} :root:not([data-theme="light"]) .st-recall{background:#3A3315; color:#FFD84D}
+  :root:not([data-theme="light"]) .divf-b.on{background:var(--hi); border-color:var(--hi); color:#14205E}
+  :root:not([data-theme="light"]) .cal-wd button.on{background:var(--hi); border-color:var(--hi); color:#14205E}
+  :root:not([data-theme="light"]) .st-done .cal-st{background:#123D2C; color:#9BE3C0}
+  :root:not([data-theme="light"]) .st-partial .cal-st, :root:not([data-theme="light"]) .st-today .cal-st{background:#3A3315; color:#FFE27A}
+  :root:not([data-theme="light"]) .st-missed .cal-st{background:#4A1A12; color:#FFB6A3}
+  :root:not([data-theme="light"]) .ms-list > li.met{border-color:#1E6B4A; background:#0F2A20}
+  :root:not([data-theme="light"]) .tx-toc a:hover{color:#AFC1FF}
+  :root:not([data-theme="light"]) .tx-cls.source{background:#123D2C; color:#9BE3C0}
+  :root:not([data-theme="light"]) .tx-cls.internal{background:#3A3315; color:#FFE27A}
+  :root:not([data-theme="light"]) .linkish{color:#AFC1FF}
+}

@@ -47,6 +47,8 @@ const TOPICS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirn
         rows.push({
           div: d.code, key: o.key, code: o.code, sec: o.sec, secName: o.secName, title: o.title, ncarbLevel: o.lvl, weight: o.pct ? o.pct.join('–') + '%' : 'not published', w: o.w || 0,
           lessons: L.map(l => l.id), primaryLessons: Lp.map(l => l.id), lessonWordsApportioned: apWords,
+          textbookNewWords: Object.values(((ARE.TEXT || {})[d0.id] || {}).NEW || {}).filter(n => n.obj === o.key).reduce((s, n) => s + words(n.html) + words((n.example || {}).html), 0),
+          textbookNewClaims: Object.values(((ARE.TEXT || {})[d0.id] || {}).NEW || {}).filter(n => n.obj === o.key).reduce((s, n) => s + n.claims.filter(c => c.cls === 'source').length, 0),
           deepSections: L.reduce((s, l) => s + ((ARE.DEEP[l.id] || {}).sections || []).length, 0),
           workedExamples: L.filter(l => l.example && strip(l.example.html).length > 100).length, scenarios: L.filter(l => l.scenario).length,
           formulas: L.reduce((s, l) => s + (l.formulas || []).length, 0), misconceptionsInLessons: L.reduce((s, l) => s + (l.mistakes || []).length, 0),

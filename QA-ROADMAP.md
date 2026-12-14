@@ -747,3 +747,20 @@ Branch `phases-1-6-qa`, starting from 6f9e968. The owner's new program brief end
 - **Correction.** NCARB cognitive levels and weight ranges added for the 74 objectives that lacked them (ARE 5.0 Guidelines, Oct 2026, read via web extraction, so recorded as an issuer-publication check). They match the 17 objectives already recorded, and all 27 section sums fall inside NCARB's ranges. A new check in `browser-reliability` keeps this in place.
 - **New documents.** CURRICULUM-ACCEPTANCE.md (the brief's §10 gates made checkable), CURRICULUM-ROADMAP.md (PcM first, in 10 batches), and the textbook section of SOURCE-REQUIREMENTS.md.
 - **Tests.** 32/32 browser and 5/5 unit tests passed locally with the corrected weights.
+
+## 2026-12-14: PcM textbook, batches PcM-1 and PcM-2 (Claude)
+
+- **Textbooks (PcM-1).** A new Textbooks tab under Divisions & Lessons. The PcM textbook has 12 chapters, one per NCARB objective, each showing:
+  - the objective's cognitive level, exam share and question count;
+  - its sections, drawn from the lessons by reference, so lesson progress, notes, bookmarks and IDs are unchanged and interactive exercises still work;
+  - misconceptions, an exam-application note, references and a practice button;
+  - the topics not yet written, from the topic review.
+- **Teach before test (PcM-2).** Three new sections, 882–1,152 words each, written from Handbook pages read for this batch:
+  - 1.4, how the standard of care is applied in a claim (§5.1);
+  - 4.2, firm standards and quality management (§5.11, §10.4, §12.1–12.4);
+  - 1.1, developing people (§8.4).
+
+  Each lists its 42 page-cited claims in total, and marks the few that are Claude's own synthesis or illustration as "not source-checked". The nine items that tested untaught material now link to these sections from their feedback.
+- **Topic grades.** PcM is now 59 taught, 29 partly taught and 21 absent.
+- **Fixed.** Fourteen dark-mode rules applied only when dark mode was chosen in Settings, not when it came from the device setting. They are now mirrored, with a check in CI.
+- **Tests.** New `browser-textbook` test in CI.

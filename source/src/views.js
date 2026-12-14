@@ -127,13 +127,13 @@ E.onSync = (reloaded) => { updateSync(); if (reloaded) { toast("Progress loaded 
 
 /* ---------- routing ---------- */
 /* Pages that share one navigation item are shown with tabs. */
-const PTABS = { divisions: [["divisions", "By division"], ["library", "All lessons"]], lnotes: [["lnotes", "Learning notes"], ["notes", "My notes & bookmarks"]], readiness: [["readiness", "Readiness"], ["tracker", "Competency"], ["analytics", "Analytics"]],
+const PTABS = { divisions: [["divisions", "By division"], ["library", "All lessons"], ["text", "Textbooks"]], lnotes: [["lnotes", "Learning notes"], ["notes", "My notes & bookmarks"]], readiness: [["readiness", "Readiness"], ["tracker", "Competency"], ["analytics", "Analytics"]],
   exams: [["exams", "Adaptive practice"], ["exams-custom", "Custom practice"], ["exams-full", "Full-length exams"], ["exams-coverage", "Coverage"], ["exams-history", "History"]] };
-const PTAB_OF = { divisions: "divisions", library: "divisions", lnotes: "lnotes", notes: "lnotes", readiness: "readiness", tracker: "readiness", analytics: "readiness", exams: "exams", "exams-custom": "exams", "exams-full": "exams", "exams-coverage": "exams", "exams-history": "exams" };
+const PTAB_OF = { divisions: "divisions", library: "divisions", text: "divisions", lnotes: "lnotes", notes: "lnotes", readiness: "readiness", tracker: "readiness", analytics: "readiness", exams: "exams", "exams-custom": "exams", "exams-full": "exams", "exams-coverage": "exams", "exams-history": "exams" };
 function ptabs(h) { const g = PTAB_OF[h]; if (!g) return ""; return `<nav class="ptabs" aria-label="Section">${PTABS[g].map(([k, t]) => `<a href="#${k}" class="${k === h ? "on" : ""}" ${k === h ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`; }
 function navKey(h) {
   if (PTAB_OF[h]) return PTAB_OF[h];
-  if (h.startsWith("div-")) return "divisions"; if (h.startsWith("lesson-")) return "divisions"; if (h.startsWith("note-")) return "lnotes"; if (h.startsWith("readiness-")) return "readiness"; if (h.startsWith("sim-")) return "sims";
+  if (h.startsWith("div-")) return "divisions"; if (h.startsWith("lesson-")) return "divisions"; if (h.startsWith("text-")) return "divisions"; if (h.startsWith("note-")) return "lnotes"; if (h.startsWith("readiness-")) return "readiness"; if (h.startsWith("sim-")) return "sims";
   if (h.startsWith("case-")) return "cases"; if (h === "quiz") return SESSION && SESSION.caseId ? "cases" : "exams"; return h;
 }
 function route() {
@@ -911,6 +911,7 @@ function feedback(q, r, s) {
   const choices = (q.type === "mc" || q.type === "ms") && Array.isArray(q.opts) && q.why ? `<div class="fb-choices"><span class="eyebrow">Why each choice is right or wrong</span>${q.opts.map((o, i) => { const k = keys.includes(i), me = picked.includes(i); return `<div class="fbc ${k ? "is-key" : ""} ${me ? "is-me" : ""}"><span class="fbc-mk">${k ? "✓" : String.fromCharCode(65 + i)}</span><div><b>${String.fromCharCode(65 + i)}. ${o}</b>${k ? ` <span class="fbc-tag">correct answer</span>` : me ? ` <span class="fbc-tag">your answer</span>` : ""}<p>${String(q.why[i] || "").replace(/^Correct\.?\s*/, "")}</p></div></div>`; }).join("")}</div>` : "";
   return `<div class="feedback ${ok ? "good" : "bad"}" role="status"><h3>${ok ? "✓ Correct" : "✕ Not quite"}</h3>${cal}
 <div class="fb-key"><span class="eyebrow">Key idea</span><p>${q.explain}</p></div>
+${ARE.TX ? ARE.TX.readLink(q) : ""}
 ${choices}${ARE.A ? ARE.A.explainPlus(q) : ""}
 ${!ok && s && s.mode !== "exam" && s.mode !== "case" && ARE.A ? ARE.A.mistakeBox(q) : ""}
 ${!ok && s && (s.mode === "practice" || s.mode === "review") && !s.done && s.qids[s.i] === q.id ? `<div class="row"><button class="btn small" data-act="qretry">Try again</button><span class="muted" style="font-size:var(--t-xs)">A retry is saved as an assisted answer.</span></div>` : ""}

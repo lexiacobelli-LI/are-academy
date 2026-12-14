@@ -38,7 +38,7 @@ Per division:
 | CE | 12 | 6 | 6,164 | 48,000 | 179 | 538 | 72% | 28% |
 
 Item counts per objective include case items and any item whose secondary objective is the objective, so division sums can exceed the bank figure.
-Instruction words are apportioned: a lesson mapped to three objectives gives a third of its words to each.
+Instruction words are apportioned: a lesson mapped to three objectives gives a third of its words to each. New textbook sections (PcM so far) count in full toward their own objective.
 
 ## 2. Objective matrix
 
@@ -57,10 +57,10 @@ Gap codes, each measured against CURRICULUM-ACCEPTANCE.md:
 
 | Objective | NCARB level · weight | Words / target | Primary lesson | Diagrams (reg. / in lessons) | Items / target | Analysis + judgment | Drawing · calc · case items | Non-internal verif. | All fields | Gaps |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **PCM 1.1** Assess resources within the practice | A/E · 8–12% | 1,539 / 4,500 | pcm-firm | 3 / 4 | 13 / 46 | 23% (target 40%) | 0 · 4 · 2 | 23% | 6/13 | WQHVF |
+| **PCM 1.1** Assess resources within the practice | A/E · 8–12% | 2,421 / 4,500 | pcm-firm | 3 / 4 | 13 / 46 | 23% (target 40%) | 0 · 4 · 2 | 23% | 6/13 | WQHVF |
 | **PCM 1.2** Apply the regulations and requirements governing the work environment | U/A · 4–8% | 737 / 3,300 | pcm-ethics | 1 / 2 | 10 / 28 | 10% (target 20%) | 0 · 0 · 0 | 40% | 5/10 | WQHVFC |
 | **PCM 1.3** Apply ethical standards to comply with accepted principles within a given situation | U/A · 2–6% | 1,015 / 2,700 | pcm-risk | 1 / 3 | 13 / 19 | 46% (target 20%) | 0 · 0 · 0 | 15% | 3/13 | WQVFC |
-| **PCM 1.4** Apply appropriate Standard of Care within a given situation | U/A · 1–5% | 1,015 / 2,400 | — | 1 / 3 | 11 / 14 | 9% (target 20%) | 0 · 0 · 0 | 55% | 5/11 | WLQHVFC |
+| **PCM 1.4** Apply appropriate Standard of Care within a given situation | U/A · 1–5% | 2,167 / 2,400 | — | 1 / 3 | 11 / 14 | 9% (target 20%) | 0 · 0 · 0 | 55% | 5/11 | WLQHVFC |
 | **PCM 2.1** Evaluate the financial well-being of the practice | A/E · 11–15% | 1,484 / 5,400 | pcm-finance | 3 / 3 | 27 / 60 | 7% (target 40%) | 0 · 6 · 5 | 56% | 7/27 | WQHVF |
 | **PCM 2.2** Identify practice policies and methodologies for risk, legal exposures, and resolutions | U/A · 10–14% | 745 / 5,100 | — | 1 / 3 | 22 / 56 | 23% (target 20%) | 0 · 1 · 0 | 91% | 8/22 | WLQFC |
 | **PCM 2.3** Select and apply practice strategies for a given business situation and policy | U/A · 5–9% | 466 / 3,600 | — | 2 / 2 | 14 / 32 | 29% (target 20%) | 0 · 1 · 0 | 21% | 3/14 | WLQVFC |
@@ -68,7 +68,7 @@ Gap codes, each measured against CURRICULUM-ACCEPTANCE.md:
 | **PCM 3.2** Analyze applicability of contract types and delivery methods | A/E · 10–14% | 1,060 / 5,100 | pcm-delivery | 0 / 1 | 22 / 56 | 9% (target 40%) | 9 · 1 · 0 | 9% | 0/22 | WQHVFGC |
 | **PCM 3.3** Understand potential project risks and how a practice can mitigate those risks | A/E · 6–10% | 649 / 3,900 | — | 0 / 0 | 17 / 37 | 47% (target 40%) | 4 · 3 · 2 | 18% | 2/17 | WLQVFG |
 | **PCM 4.1** Identify and compare practice and business structures relevant to an architectural practice | A/E · 8–12% | 745 / 4,500 | — | 1 / 3 | 11 / 46 | 9% (target 40%) | 0 · 0 · 0 | 64% | 6/11 | WLQHVFC |
-| **PCM 4.2** Identify and compare processes, policies, and resources used in the design, coordination, and documentation of different project types | A/E · 8–12% | 466 / 4,500 | — | 1 / 2 | 13 / 46 | 8% (target 40%) | 0 · 0 · 0 | 0% | 3/13 | WLQHVFC |
+| **PCM 4.2** Identify and compare processes, policies, and resources used in the design, coordination, and documentation of different project types | A/E · 8–12% | 1,567 / 4,500 | — | 1 / 2 | 13 / 46 | 8% (target 40%) | 0 · 0 · 0 | 0% | 3/13 | WLQHVFC |
 
 ### PjM
 
@@ -186,7 +186,7 @@ Each topic is graded on how well the PcM lessons teach it, from Claude's reading
 The "Dimensions" column uses these codes: F foundational, X advanced technical, T terminology, P principles, C codes and regulations, R professional responsibility, K calculations, D drawing interpretation, I system integration, J decision-making, M misconceptions, E exam application.
 This list needs review by a licensed architect before it is used to declare coverage.
 
-**109 topics: 54 taught, 24 partly taught, 31 absent.** 20 topics have no item in their objective that even mentions them.
+**109 topics: 59 taught, 29 partly taught, 21 absent.** 20 topics have no item in their objective that even mentions them.
 
 **PCM 1.1 Assess resources within the practice** (A/E, 8–12%)
 
@@ -195,8 +195,8 @@ This list needs review by a licensed architect before it is used to declare cove
 | Staffing capacity and resource planning against backlog | F J K | P | 11 / 24 | AHPP 15th §10.3 (p. 621); §7.4 (p. 428) | on hand |
 | Staff roles and organizational structures (departmental, studio, matrix) | F T | T | 1 / 2 | AHPP 15th §5.4 (p. 216) | on hand |
 | Recruiting, retention, compensation and benefits programs | F R | A | 0 / 5 | AHPP 15th §8.2 (p. 461); §8.3 (p. 475) | on hand |
-| Professional development, mentoring, AXP supervision and continuing education | F R | A | 1 / 3 | AHPP 15th §8.4 (p. 487); §3.2 (p. 68); §3.4 (p. 93); NCARB AXP Guidelines | on hand |
-| Performance appraisal and staff evaluation | F | A | 0 / 3 | AHPP 15th §8.4 (p. 498) | on hand |
+| Professional development, mentoring, AXP supervision and continuing education | F R | P | 1 / 3 | AHPP 15th §8.4 (p. 487); §3.2 (p. 68); §3.4 (p. 93); NCARB AXP Guidelines | on hand |
+| Performance appraisal and staff evaluation | F | T | 0 / 3 | AHPP 15th §8.4 (p. 498) | on hand |
 | Technology resources: software, BIM and CAD licensing, IT security, data backup | F X | A | 5 / 103 | AHPP 15th §11.1 (p. 740); §11.5 (p. 785); §5.12 (p. 321) | on hand |
 | Capital spending: equipment, space, lease versus buy, payback | F K J | A | 1 / 12 | AHPP 15th ch. 7 (section to be located) | on hand |
 | Office facilities as a practice resource | F | A | 5 / 15 | AHPP 15th §5.10 (p. 291) | on hand |
@@ -238,9 +238,9 @@ This list needs review by a licensed architect before it is used to declare cove
 |---|---|---|---|---|---|
 | Definition of the standard of care (B101–2017 §2.2) | F T | T | 9 / 15 | AIA B101–2017 §2.2; AHPP 15th §17.1 (p. 1041–1043) | on hand |
 | Contract language that raises the standard (warrant, guarantee, highest standard) | R M J | T | 5 / 21 | AHPP 15th §16.1 (p. 990–992) | on hand |
-| Elements of negligence: duty, breach, causation, damages | F P | A | 5 / 22 | AHPP 15th §5.1 (p. 168) | on hand |
-| How the standard is proved in a dispute (expert testimony, similar circumstances) | F P | A | 5 / 8 | AHPP 15th §5.1 or §17.1 (section to be located) | on hand |
-| Betterment, owner's responsibilities and comparative fault | P M | A | 0 / 0 | AHPP 15th §5.1 (section to be located) | on hand |
+| Elements of negligence: duty, breach, causation, damages | F P | T | 5 / 22 | AHPP 15th §5.1 (p. 168) | on hand |
+| How the standard is proved in a dispute (expert testimony, similar circumstances) | F P | T | 5 / 8 | AHPP 15th §5.1 or §17.1 (section to be located) | on hand |
+| Betterment, owner's responsibilities and comparative fault | P M | P | 0 / 0 | AHPP 15th §5.1 (section to be located) | on hand |
 | Practicing within competence; using consultants | R J | T | 1 / 25 | NCARB Model Rules; AIA Code | free online; not yet read for this program |
 | Documentation practices that show care was taken | R | P | 3 / 34 | AHPP 15th §5.1 (p. 177–178) | on hand |
 | Standard of care and code compliance (codes as a minimum, AHJ interpretation) | C M | P | 5 / 17 | AIA B101–2017 (section to be located) | on hand |
@@ -270,7 +270,7 @@ This list needs review by a licensed architect before it is used to declare cove
 | Limitation of liability and waiver of consequential damages | F R | T | 1 / 2 | AHPP 15th §16.1 (p. 994); AIA B101–2017 §8.1.3 | on hand |
 | Statutes of limitation and repose | F C T | T | 3 / 4 | AHPP 15th §5.1 (p. 168); AIA B101–2017 §8.1.1 | on hand |
 | Dispute resolution process: negotiation, mediation, arbitration, litigation | F T J | P | 2 / 9 | AHPP 15th §16.4 (p. 1030); AIA B101–2017 Art. 8 | on hand |
-| Contract law basics: offer, acceptance, consideration, privity, breach, third-party beneficiaries | F P T | A | 0 / 0 | AHPP 15th §17.1 (p. 1041–1043); §5.1 | on hand |
+| Contract law basics: offer, acceptance, consideration, privity, breach, third-party beneficiaries | F P T | P | 0 / 0 | AHPP 15th §17.1 (p. 1041–1043); §5.1 | on hand |
 | Tort and contract liability; vicarious liability | F P | P | 1 / 2 | AHPP 15th §5.1 (p. 173) | on hand |
 | Copyright and instruments of service | F R | T | 0 / 14 | AIA B101–2017 Art. 7; AHPP 15th §5.1 (p. 180); 17 U.S.C. §102(a)(8) | on hand |
 | Claims handling: notice, documentation, not admitting liability | R J | T | 14 / 33 | AHPP 15th §16.1–16.2 | on hand |
@@ -349,29 +349,27 @@ This list needs review by a licensed architect before it is used to declare cove
 | Topic | Dimensions | Taught | Items mentioning it (objective / division) | Source needed | On hand |
 |---|---|---|---|---|---|
 | How the process changes by project type | F J | T | 3 / 19 | AHPP 15th §10.5 (p. 654); §12.1 (p. 810) | on hand |
-| Office standards: CAD and BIM standards, US National CAD Standard, templates | F T | A | 3 / 3 | NIBS US National CAD Standard; AHPP 15th §11.1 (p. 745–749) | NIBS standard not on hand (paid); AHPP on hand |
-| Quality management: QA/QC procedures, checklists, peer review | F R | A | 6 / 7 | AHPP 15th §12.1 (p. 810); §12.3 (p. 833) | on hand |
-| BIM execution planning, levels of development, collaboration platforms | F X | A | 3 / 3 | AHPP 15th §10.4 (p. 641); §11.2 (p. 754); AIA E203, G202 | AHPP on hand; E203, G202 not on hand |
-| Knowledge management: master specifications, lessons learned, standard details | F | A | 5 / 5 | AHPP 15th §5.11 (p. 308) | on hand |
+| Office standards: CAD and BIM standards, US National CAD Standard, templates | F T | P | 3 / 3 | NIBS US National CAD Standard; AHPP 15th §11.1 (p. 745–749) | NIBS standard not on hand (paid); AHPP on hand |
+| Quality management: QA/QC procedures, checklists, peer review | F R | T | 6 / 7 | AHPP 15th §12.1 (p. 810); §12.3 (p. 833) | on hand |
+| BIM execution planning, levels of development, collaboration platforms | F X | P | 3 / 3 | AHPP 15th §10.4 (p. 641); §11.2 (p. 754); AIA E203, G202 | AHPP on hand; E203, G202 not on hand |
+| Knowledge management: master specifications, lessons learned, standard details | F | T | 5 / 5 | AHPP 15th §5.11 (p. 308) | on hand |
 | Consultant selection and coordination by project type | I J | P | 4 / 25 | AHPP 15th §10.2 (p. 603); AIA C401 | on hand |
 | Phase deliverables and project delivery policies | F | A | 1 / 7 | AHPP 15th §10.5 (p. 654); AIA B101–2017 Art. 3 | on hand |
 | Document control and records retention | F R | A | 1 / 1 | AHPP 15th §5.10 (p. 291) or §5.12 (section to be located) | on hand |
 
-## 4. Questions that test material the lessons do not teach (confirmed by reading)
+## 4. Questions that test material the lessons do not teach
 
-The brief requires that lessons provide the knowledge the assessments need. Reading the PcM items that the keyword screen linked to absent topics found:
+The brief requires that lessons provide the knowledge the assessments need. The first PcM audit, done by reading the items the keyword screen linked to absent topics, found nine. **All nine were resolved on 2026-12-14 (PcM-2)** by writing the missing instruction, not by removing the items:
 
-**PcM 4.2: six items on firm standards and quality management.** Their mapped lesson (pcm-firm) has a table of project types but no instruction on QA/QC plans, CAD/BIM standards, BIM execution plans or lessons-learned reviews.
-- q-pcm-27, q-pcm-28 and q-pcm-x24 test QA procedures, BIM policies and the BIM execution plan.
-- q-pcm-y20, q-pcm-w22 and q-pcm-v29 test lessons-learned reviews, firm standards and the quality management plan.
+| Items | What they test | Now taught in |
+|---|---|---|
+| q-pcm-27, q-pcm-28, q-pcm-x24, q-pcm-y20, q-pcm-w22, q-pcm-v29 | Firm standards, QA/QC, BIM execution plans, lessons learned, quality management plans | PcM textbook 4.2, *Firm standards and quality management* (14 statements checked against AHPP §5.11, §10.4, §12.1–12.4) |
+| q-pcm-y06, q-pcm-w21 | How a court decides the standard of care; expert witnesses | PcM textbook 1.4, *When a claim is made: how the standard of care is applied* (15 statements checked against AHPP §5.1) |
+| q-pcm-17 | Developing staff before key people leave | PcM textbook 1.1, *Developing people: training, mentoring, appraisal and succession* (13 statements checked against AHPP §8.4) |
 
-**PcM 1.4: two items on how negligence is decided.** The lessons define the standard of care but do not explain how a court applies it, or the role of expert witnesses.
-- q-pcm-y06 asks how a court decides whether the standard of care was met.
-- q-pcm-w21 asks about expert witnesses.
+A missed answer on any of these items now links straight to its section. `tests/browser-textbook.cjs` checks that each section teaches what its items test.
 
-**PcM 1.1: one item on succession and development planning.** q-pcm-17 asks about a development plan for retiring staff. Staff development is not taught; succession appears only as ownership transition.
-
-These items are not wrong, but a candidate who studies only ARE Academy meets them untaught. They stay in practice, and are written up as the first PcM content batch: the missing instruction will be written rather than the items removed. The other five divisions have not been screened this way yet.
+**Still to do.** The other five divisions have not been screened this way yet (CURRICULUM-ROADMAP.md, X3). Three of the nine PcM items also have implausible wrong options, such as "Only staff photos" in q-pcm-v29 and "Individual preferences" in q-pcm-w22. They are listed for revision in PcM-7.
 
 ## 5. What this matrix cannot tell you
 
