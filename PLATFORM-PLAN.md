@@ -271,3 +271,11 @@ Two options are new: a whole NCARB section, and estimated difficulty. The choice
 - **Screenshots:** CI uploads the full set as the `screenshots-2f` artifact; a reviewed set of 39 is in `docs/screenshots/2f/`.
 
 The test waits for transitions and the short celebration popup to clear before measuring colour, so contrast is measured on the settled page.
+
+## Superseded by the standalone curriculum program (2026-12-14)
+
+Lexy's brief *Comprehensive Standalone ARE Preparation Development Program* supersedes this plan's Phases 3–5. The interface work above (Phases 1–2) stands. Curriculum work now follows:
+- CURRICULUM-ROADMAP.md (the plan);
+- CURRICULUM-MATRIX.md (the measured gaps);
+- CURRICULUM-ACCEPTANCE.md (the gates);
+- the textbook section of SOURCE-REQUIREMENTS.md.

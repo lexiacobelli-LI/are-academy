@@ -58,3 +58,44 @@ Ranked by the number of unverified claims each would resolve.
 - IBC 2021 Table 506.3.3 values (q-ppd-y04, case-cedar): confirmed from ICC update slides and adopted-edition excerpts; a copy of the model 2021 table would make them `source`.
 - NFPA 13: q-pdd-19. NEC: q-pdd-v05. IPC: q-pdd-16.
 - ADA §604.2 centerline range: q-pdd-31. The retrieved ADA excerpt did not show it.
+
+## Standalone textbook program: sources by division (added 2026-12-14)
+
+The new program brief asks for textbook-quality instruction that a candidate can rely on alone. This section adds what the *lessons* need. The tables above, and DOCUMENTS-NEEDED.md, already rank what the *questions* need, and are not repeated here.
+
+**Copyright and licensing.** Every source is used to check and inform original writing, never copied. Licensed documents the owner supplies are read for verification and are not committed to the public repository. The topic-level source for each PcM topic is in `curriculum/pcm-topics.json` and CURRICULUM-MATRIX.md §3.
+
+### Verification categories (brief §6) and how they map to the classes in use
+
+| Brief's category | Class recorded today | Meaning in this project |
+|---|---|---|
+| Primary-source verification | `source` | Checked against the text of the named document; the record gives edition and section or page. |
+| Issuer publication verification | `issuer-pub` | Compared with a publication of the issuing body, or with code text seen only as an excerpt. |
+| Secondary-source corroboration | *not yet used* | Agrees with a reputable secondary text (a textbook, or a university or agency guide), but not the primary. Will be recorded as `secondary`; never enough on its own for a code or contract claim. |
+| Independent calculation verification | `calc-checked` | Arithmetic and method recomputed by script or by a second reviewer; inputs not source-checked unless also `source`. |
+| Internal consistency review | `internal` | Claude read and judged it. This is not independent review and is not enough for completion. |
+| Unverified | *none recorded for items*; most lesson claims are not yet in a claim register | Lesson claims will get claim-level records as each division is rewritten (CURRICULUM-ROADMAP.md, PcM-3). |
+
+### NCARB objective levels and weights (corrected 2026-12-14)
+
+- **The gap.** Until today the app had NCARB's cognitive level and weight range for only 17 of 91 objectives (PcM, and PjM 1.1–2.3). It split each section's weight equally across the other objectives.
+- **The source.** The levels and ranges for all 74 others were read from the *ARE 5.0 Guidelines* (October 2026, effective October 1, 2026; the Exam Content pages).
+- **The method.** The Guidelines were read through the web-fetch tool, which returns a model-extracted summary of the PDF rather than its text, so this is recorded as an **issuer publication** check, not a primary-source read.
+- **Cross-checks** that passed:
+  - The levels already recorded for all 17 PjM objectives match.
+  - The 17 objectives with recorded weights (PcM, PjM 1.1–2.3) match.
+  - In every one of the 27 sections across the six divisions, the objective midpoints sum to a figure inside NCARB's published section range (checked by script).
+- **Still to do.** Confirm against the PDF text directly (one page per division).
+
+### What each division's textbook needs
+
+| Division | On hand | Free, not yet read for this program | Licensed, not on hand |
+|---|---|---|---|
+| PcM | AHPP 15th ed. (full text); AIA B101, A201, A101, A133, A141, C401 (2017) | NCARB Model Rules of Conduct; NCARB Model Law; AIA Code of Ethics (current); US DOL, EEOC, OSHA and IRS employer guidance; Brooks Act (40 U.S.C. §§1101–1104); AIA sample PDFs of C101, E203, G202 | NIBS US National CAD Standard |
+| PjM | AHPP 15th ed. (ch. 10, 15–17 are central); AIA B101, C401, A201, A101, A133 | AIA sample PDFs of G-series and B133, B143 | — |
+| PA | 2010 ADA Standards (public); 2016 MasterFormat list | Secretary of the Interior's Standards; EPA All Appropriate Inquiries rule; FEMA flood maps guidance; USDA soil survey guidance | IBC 2021 and IEBC 2021 chapters (free to read online, not fetchable here: see DOCUMENTS-NEEDED.md #1, #4); ASTM E1527-21 |
+| PPD | 2010 ADA Standards; ICC 2021 update slides | ASHRAE read-only viewer (90.1, 62.1) where offered | IBC 2021; IECC 2021 or ASHRAE 90.1; ASCE 7-16; NFPA 13 and 101; IPC 2021; a building-systems text such as *Mechanical and Electrical Equipment for Buildings* |
+| PDD | 2010 ADA Standards; 2016 MasterFormat list; AIA A201 | NFPA free read access (13, 70, 72) | IBC 2021; US National CAD Standard; CSI SectionFormat; a construction text such as *Fundamentals of Building Construction* or *Building Construction Illustrated* |
+| CE | AIA A201, A101, A701, G701, G702, G704 (on hand); AHPP 15th ed. §10.8–10.10 | AIA sample PDFs of G707, G710, G714, A310, A312 | — |
+
+**The two that would unblock the most textbook writing:** IBC 2021 chapters (PA, PPD and PDD all depend on them) and a building-systems text (PPD, PDD). PcM and CE can be written to a primary-source standard from what is on hand now, which is one reason PcM is the model division.

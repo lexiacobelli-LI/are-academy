@@ -737,3 +737,13 @@ Branch `phases-1-6-qa`, starting from 6f9e968. The owner's new program brief end
 - **Case cards** preview each case's own exhibit drawing (3 of 19 cases have one).
 - **Tests.** New `browser-a11y` test in CI: 13 views × 3 widths × 2 themes, with screenshots uploaded as an artifact and a review set in `docs/screenshots/2f/`. 32/32 browser and 5/5 unit tests passed locally.
 - **Phase 2 (interface) is complete** pending Lexy's review. Phase 3 (educational gap analysis) is next.
+
+## 2026-12-14: Standalone curriculum program, Stage 0 baseline (Claude)
+
+- **New brief.** Lexy's *Comprehensive Standalone ARE Preparation Development Program* supersedes Phases 3–5 of the platform plan.
+- **Baseline and gap matrix.** `tools/curriculum_matrix.cjs` and `.py` measure all 91 objectives (CURRICULUM-MATRIX.md, `curriculum/matrix.csv`). No objective meets the completion gates. Instruction is about 52,000 words against a provisional ~317,000. 32% of items carry every field the brief requires.
+- **PcM topic matrix.** 109 required topics, each graded from a full reading of the PcM lessons: 54 taught, 24 partly taught, 31 absent. Handbook sections are taken from the recorded crosswalk, not from memory.
+- **Teach-before-test.** Nine PcM questions test material the lessons don't teach (PcM 4.2, 1.4, 1.1). Confirmed by reading; they are the subject of the first content batch.
+- **Correction.** NCARB cognitive levels and weight ranges added for the 74 objectives that lacked them (ARE 5.0 Guidelines, Oct 2026, read via web extraction, so recorded as an issuer-publication check). They match the 17 objectives already recorded, and all 27 section sums fall inside NCARB's ranges. A new check in `browser-reliability` keeps this in place.
+- **New documents.** CURRICULUM-ACCEPTANCE.md (the brief's §10 gates made checkable), CURRICULUM-ROADMAP.md (PcM first, in 10 batches), and the textbook section of SOURCE-REQUIREMENTS.md.
+- **Tests.** 32/32 browser and 5/5 unit tests passed locally with the corrected weights.

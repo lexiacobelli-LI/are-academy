@@ -35,6 +35,13 @@ const BASE = 'http://127.0.0.1:8765/';
     const links = await page.evaluate(() => [...document.querySelectorAll('#main a[href^="https://www.ncarb.org/"]')].map(a => a.href));
     assert.ok(links.some(u => /project-management$/.test(u)) && links.some(u => /ARE-5-Guidelines\.pdf$/.test(u)), 'official NCARB links on the division page');
 
+    // 3b. NCARB cognitive level and weight range recorded for every objective (ARE 5.0 Guidelines, Oct 2026; added 2026-12-14),
+    //     and in every section the objective midpoints fall inside the published section range
+    const ncarb = await page.evaluate(() => { const out = { n: 0, missing: [], bad: [] }; ARE.DIVISIONS.forEach(d0 => { const d = ARE.DIV[d0.id];
+      d.objectives.forEach(o => { out.n++; if (!o.pct || !/^(U\/A|A\/E)$/.test(o.lvl || '')) out.missing.push(o.key); });
+      d.sections.forEach(s => { const sum = d.objectives.filter(o => o.sec === s.n && o.pct).reduce((a, o) => a + (o.pct[0] + o.pct[1]) / 2, 0); if (sum < s.w[0] || sum > s.w[1]) out.bad.push(d.code + ' ' + s.n + ': ' + sum); }); }); return out; });
+    assert.equal(ncarb.n, 91); assert.deepEqual(ncarb.missing, [], 'every objective has an NCARB level and weight'); assert.deepEqual(ncarb.bad, [], 'objective weights agree with section weights');
+
     // 4. Question counts: one set for "seen" and the total, matching the bank figure (stand-alone + case items)
     const cnt = await page.evaluate(() => { const tot = ARE.DIVISIONS.reduce((s, d) => s + ARE.R.div(d.id).progress.questions[1], 0);
       const bank = ARE.E.questions.filter(q => !ARE.E.generated(q)).length + ARE.CASES.reduce((s, c) => s + c.questions.length, 0); return { tot, bank }; });
