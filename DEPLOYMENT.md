@@ -35,11 +35,17 @@ ARE Academy is a static web app: no server, no database, no accounts. Progress l
 5. **Open the app.** When the "update available" notice appears, accept it (it never appears during a timed exam). The new service worker activates and removes the old cache.
 6. **Verify:** Backup & data shows the new build ID; your progress, the dashboard, a lesson, a question and a readiness page all open. Re-enter your AI key if you use the tutor, since keys are never stored.
 
+## Where it is deployed (chosen 2026-12-13: both)
+
+- **Private Claude artifact:** the existing preview, updated by publishing `are-academy.html`. Online only; only you can open it.
+- **GitHub Pages:** `.github/workflows/pages.yml` builds from `main` and publishes `source/pwa/` on every push to `main`, at `https://lexiacobelli-li.github.io/are-academy/`. Installable and works offline. The address is public, but it holds only the app; your progress stays in your own browser. Progress does not move between the two automatically: export a backup from one and import it in the other.
+- Each Pages run keeps `ARE-Academy-app-<commit>` (the zipped build) as a workflow artifact for 90 days; it is a rollback copy.
+
 ## Rolling back
 
 Choose the smallest step that fixes the problem:
 
-1. **Wrong build published:** re-upload the previous archived zip's contents. The service worker treats it as a new version and offers the update; accept it, then confirm the build ID.
+1. **Wrong build published:** on GitHub Pages, re-run the "Deploy to GitHub Pages" workflow for the previous `main` commit (Actions → the earlier run → Re-run), or re-upload a previous archived zip to another host. The service worker treats it as a new version and offers the update; accept it, then confirm the build ID.
 2. **Problem traced to the merge:** on `main`, run `git revert -m 1 <merge commit>`, push, rebuild, and publish as in step 4.
 3. **Progress looks wrong:** Backup & data → import the backup you exported in step 1. Storage keys did not change, so a rollback by itself does not touch progress.
 
