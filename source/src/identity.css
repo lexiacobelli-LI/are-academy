@@ -123,9 +123,8 @@ h3, h4{font-family:var(--f-body); font-weight:700; font-size:1.04rem; letter-spa
 
 /* ---------- Home (Platform Refinement 2C) ---------- */
 .dash > .d-sheet, .dash > .d-path, .dash > .d-recs, .dash > .d-quick{grid-column:1 / -1; grid-row:auto}
-/* the session sheet: a blueprint drawing with its title block */
-.d-sheet{display:grid; grid-template-columns:minmax(0,1fr) 248px; gap:0; padding:0; overflow:hidden; background:var(--bp); color:#fff; border:2px solid var(--navy); box-shadow:0 4px 0 var(--navy);
-  background-image:linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px); background-size:24px 24px}
+/* the session sheet: solid blueprint blue with its title block (no grid on blue, per Lexy 12-14) */
+.d-sheet{display:grid; grid-template-columns:minmax(0,1fr) 248px; gap:0; padding:0; overflow:hidden; background:var(--bp); color:#fff; border:2px solid var(--navy); box-shadow:0 4px 0 var(--navy)}
 :root[data-theme="dark"] .d-sheet{background-color:#1B2B9C; border-color:#04081F; box-shadow:0 4px 0 #04081F}
 .sh-main{display:grid; gap:12px; align-content:start; padding:24px 26px 26px}
 .sh-kick{margin:0; font-weight:700; font-size:var(--t-sm); color:#D6E0FF}
