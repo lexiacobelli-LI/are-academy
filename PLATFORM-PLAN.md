@@ -13,7 +13,7 @@ Owner's brief: "ARE Academy — Platform Refinement and Educational Integration 
 | Phase | Status |
 |---|---|
 | 1. Reliability audit | **Done 2026-12-14.** See PHASE1-RELIABILITY.md. |
-| 2. Interface and information architecture | Next |
+| 2. Interface and information architecture | **In progress.** New visual identity done; 2C Home done (2026-12-14). |
 | 3. Educational quality | Planned |
 | 4. Learning integration | Planned |
 | 5. Project-based learning | Planned |
@@ -60,3 +60,54 @@ Owner's brief: "ARE Academy — Platform Refinement and Educational Integration 
 ## Order and reporting
 - Phase 2 starts with batch 2A, then 2B, 2C, 2D, 2E and 2F.
 - After each batch: run the tests (regression, accessibility, responsive and the 75-day journey), commit, check CI, update the private preview, and report what was done, the test results and the limitations.
+
+## Visual identity: "Blueprint arcade" (chosen by Lexy, 2026-12-14)
+
+Lexy asked for a fun, engaging identity and new fonts, and chose this direction from three proposals. It replaces the earlier warm-paper look across the whole app.
+
+**Colours**
+- **Blueprint blue** `#2346D6`: the navigation rail and the session sheet.
+- **Navy** `#14205E`: text.
+- **Highlighter yellow** `#FFD84D`: primary buttons, which have a pressable navy edge.
+- **Markup red** `#FF5B3A`, shown as `#AE2C12` where it is text: the current step and alerts.
+- **Grid**: a faint blueprint grid on the page.
+- **Dark mode**: a navy night version of the same palette.
+
+**Type**
+- **Unbounded** for page and section titles and key figures.
+- **Figtree** for everything else, including lessons.
+- The Easy-read option (Atkinson Hyperlegible) is unchanged.
+- Labels are in sentence case; the all-caps monospace labels are gone.
+
+**Implementation**
+- A new last style layer, `source/src/identity.css`. The older `style.css` and `design.css` stay underneath for layout.
+- The fonts are loaded from Google Fonts in `build.py`.
+
+### 2C Home: done (2026-12-14)
+
+**New layout**
+- **Session sheet:** today's steps, numbered, each with its minutes, and one primary Start or Continue button.
+- **Title block:** focus division, exam countdown, session length, this week's minutes against the target, and reviews due.
+- **Where you stand:** one table of the six divisions in study order, each with its stage, objectives by level, coverage and exam date. The six required measures sit beneath it.
+- **Also worth doing:** three recommendations, one line each.
+- **Quick actions:** 5-minute review, due questions, notes, exam history and the readiness report.
+
+**Removed from Home (still one click away)**
+- The study-path chips.
+- The "Six divisions" and "Your ARE preparation" panels, now merged into Where you stand.
+- The mini-stat tiles and the "Needs review" list.
+- The recent-exam bars (on Practice Exams → History).
+- The separate countdown chip (now in the title block).
+
+**Acceptance results (`tests/browser-home.cjs`, in CI)**
+- **Start without scrolling:** visible at 1280 × 900 and 390 × 844, in light and dark.
+- **Height:** 1,446 px desktop (was 2,442, 41% shorter) and 1,970 px phone with the real fonts (was 3,652, 46% shorter); 2,035 px phone in CI, where web fonts are blocked and fallback fonts are used (44% shorter).
+- **Steps** add up to the session minutes.
+- **Measures:** all required measures present.
+- **Contrast:** no axe violations.
+- **Navigation:** every link that was on Home is still reachable.
+
+**Contrast fixes found along the way**
+- The markup red was darkened so it reaches 4.5:1 on its tint.
+- The page title in the phone top bar is now white.
+- The minutes on the current step stay dark in dark mode.

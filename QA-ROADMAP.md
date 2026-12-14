@@ -689,3 +689,11 @@ Branch `phases-1-6-qa`, starting from 6f9e968. The owner's new program brief end
 **Tests**
 - New `browser-reliability` (in CI).
 - 26/26 browser and 5/5 unit tests passed locally.
+
+## 2026-12-14: Visual identity "Blueprint arcade" and Phase 2C Home (Claude)
+
+- **Identity.** Lexy chose "Blueprint arcade" from three directions: Unbounded + Figtree type, blueprint blue, highlighter-yellow arcade buttons, and a blueprint grid. It is applied app-wide through `identity.css`, with dark mode and the Easy-read font kept.
+- **Home rebuilt around today's session.** Session sheet with a title block, a "Where you stand" table with the six required measures, compact recommendations and quick actions. Desktop is 41% shorter and phone 44–46% shorter (fallback vs real fonts), and Start is visible without scrolling.
+- **Tests updated.** Two countdown assertions now read the title block; the new `browser-home` test is in CI.
+- **Contrast fixed** in three places, found by axe.
+- **Tests:** 27/27 browser and 5/5 unit tests passed locally. Two packages missing from the local environment (axe-core, pdfjs-dist) were reinstalled; that was not an app issue.

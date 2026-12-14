@@ -172,12 +172,27 @@ ${carry.length ? `<p style="margin:2px 0 0;font-size:var(--t-sm)"><b>Already dem
 <div class="scroll"><table class="tbl"><thead><tr><th>Activity</th><th>Minutes</th><th>Why</th></tr></thead><tbody>${W.rows.map(([a, m, why]) => `<tr><td><b>${esc(a)}</b></td><td class="mono">${m}</td><td>${esc(why)}</td></tr>`).join("")}</tbody></table></div>
 <div class="row"><a class="btn primary" href="#today">Open today's plan</a><a class="btn ghost" href="#planner">Change days, minutes or exam dates</a></div></section>`; };
 
-PW.compactPanel = () => { const O = PW.order(), focus = PW.focus(), W = PW.week(), carry = PW.carry(focus), cls = (k) => k === "check" ? "st-applied" : k === "develop" ? "st-recall" : "st-thin";
-  return `<section class="panel stack d-path" id="pwpath" aria-labelledby="pwpathH"><div class="row between"><h2 id="pwpathH">Your study path</h2><span class="row" style="gap:6px"><a class="btn ghost small" href="#guide">Getting started</a><a class="btn ghost small" href="#planner">Reorder or change time</a></span></div>
-<ol class="row" style="list-style:none;margin:0;padding:0;gap:6px">${O.list.map((d, i) => { const c = PW.check(d); return `<li><a class="chip${d === focus ? " on" : ""}" href="#readiness-${d}" title="${esc(c.stage.t)}">${i + 1}. ${esc(ARE.DIV[d].code)} · <span class="st-pill ${cls(c.stage.k)}">${esc(c.stage.t)}</span></a></li>`; }).join("")}</ol>
-<p style="margin:0"><b>Focus: ${esc(ARE.DIV[focus].code)}.</b> ${esc(PW.WHY[focus])}${O.custom ? "" : " (Recommended order; open the planner to make it yours.)"}</p>
-${carry.length ? `<p class="muted" style="margin:0;font-size:var(--t-sm)">Already demonstrated in another division: ${carry.map(g => esc(g.name)).join("; ")}. The recommendations confirm these with practice instead of re-teaching them.</p>` : ""}
-<details><summary>This week: ${W.total} minutes, and why</summary><ul style="margin:6px 0 0">${W.rows.map(([a, m, why]) => `<li><b>${esc(a)}</b> · ${m} min. ${esc(why)}</li>`).join("")}</ul></details></section>`; };
+/* "Where you stand" on Home (2026-12-14): one table replaces the study-path chips and the old "Six divisions" and
+   "Your ARE preparation" panels. Rows follow your study order; each shows its stage, objectives by level,
+   evidence coverage and exam date. */
+/* the six progress measures (kept on Home since Phase 1 of the original program), as one compact strip */
+PW.measures = () => { const P1 = ARE.P1, all = Object.keys(ARE.OBJ).map(k => E.comp(k));
+  const lDone = E.lessons.filter(l => E.S.lessons[l.id] && E.S.lessons[l.id].done).length;
+  const comp = ARE.DIVISIONS.reduce((s, d) => { let w = 0, v = 0; d.objectives.forEach(o => { w += o.w; if (E.comp(o.key).level >= 3) v += o.w; }); return s + (w ? v / w : 0); }, 0) / ARE.DIVISIONS.length;
+  const ov = E.overall(), a = P1 ? P1.accuracy(30) : { n: 0 }, rt = P1 ? P1.retention() : { tracked: 0 }, ex = P1 ? P1.exams() : { n: 0 };
+  const m = (v, t, href) => `<a class="ws-m" href="${href}"><b>${v}</b><span>${t}</span></a>`;
+  return `<div class="ws-measures" aria-label="Your measures">${m(`${lDone}/${E.lessons.length}`, "Lessons completed", "#divisions")}${m(Math.round(comp * 100) + "%", "Competency shown", "#tracker")}${m(Math.round((ov.readiness || 0) * 100) + "%", "Evidence coverage", "#readiness")}${m(a.n ? Math.round(a.ok / a.n * 100) + "%" : "—", "Accuracy, last 30 days", "#analytics")}${m(rt.tracked ? rt.due : "—", "Retention reviews due", "#today")}${m(ex.n, "Practice exams taken", "#exams")}</div>`; };
+PW.compactPanel = () => { const O = PW.order(), focus = PW.focus(), carry = PW.carry(focus), cls = (k) => k === "check" ? "st-applied" : k === "develop" ? "st-recall" : "st-thin";
+  const exd = E.examDates ? E.examDates() : [], LV = ["var(--l0)", "var(--l1)", "var(--l2)", "var(--l3)", "var(--l4)"];
+  return `<section class="panel d-path" id="pwpath" aria-labelledby="pwpathH"><div class="sec-h"><h2 id="pwpathH">Where you stand</h2><span class="row" style="gap:4px"><a class="btn ghost small" href="#planner">Reorder or change time</a><a class="btn ghost small" href="#tracker">By objective</a></span></div>
+<div class="ws-head" aria-hidden="true"><span></span><span>Division</span><span>Stage</span><span>Objectives by level</span><span>Coverage</span><span>Exam</span></div>
+<ol class="ws-list">${O.list.map((d, i) => { const c = PW.check(d), D = ARE.DIV[d], ds = E.divStats(d), tot = ds.dist.reduce((a, b) => a + b, 0) || 1, ex = exd.find(x => x.div === d);
+  return `<li class="${d === focus ? "focus" : ""}"><a href="#readiness-${d}"><span class="ws-n">${i + 1}</span><span class="ws-d" title="${esc(D.name)}"><b>${esc(D.code)}</b><span>${esc(D.name)}</span></span>
+<span class="ws-st"><span class="st-pill ${cls(c.stage.k)}">${esc(c.stage.t)}</span>${d === focus ? `<span class="ws-focus">Focus</span>` : ""}</span>
+<span class="ws-bar" role="img" aria-label="Objectives by level: ${[4, 3, 2, 1, 0].map(k => ds.dist[k] + " " + E.LV[k]).join(", ")}">${[4, 3, 2, 1, 0].map(k => ds.dist[k] ? `<i style="flex:${ds.dist[k]};background:${LV[k]}"></i>` : "").join("")}</span>
+<span class="ws-cov" aria-label="Evidence coverage ${Math.round((ds.readiness || 0) * 100)}%"><b>${Math.round((ds.readiness || 0) * 100)}%</b></span><span class="ws-ex"${ex ? ` title="${esc(ex.date)}"` : ""}>${ex ? (ex.days >= 0 ? ex.days + " days" : "Past") : `<small>No date</small>`}</span></a></li>`; }).join("")}</ol>
+${PW.measures ? PW.measures() : ""}
+${carry.length ? `<p class="muted ws-note">Already demonstrated in another division: ${carry.map(g => esc(g.name)).join("; ")}. The recommendations confirm these with practice instead of re-teaching them.</p>` : ""}</section>`; };
 
 Object.assign(ARE.ACTS, {
   pwapply: () => { E.S.planner.divs = PW.order().list.slice(); E.save(); H.rerender(); H.toast && H.toast("Order saved to your planner"); },
@@ -212,7 +227,7 @@ ARE.AFTER = (h) => { if (prevAfter) prevAfter(h);
   const main = document.getElementById("main"); if (!main) return;
   const put = (html, after) => { const box = document.createElement("div"); box.innerHTML = html; const el = box.firstElementChild; if (after) after.after(el); else main.prepend(el); };
   if (h === "dashboard" && !document.getElementById("pwpath") && !(ARE.JOURNEY && ARE.JOURNEY.needsSetup && ARE.JOURNEY.needsSetup())) {
-    const recs = main.querySelector(".dash > .d-recs") || main.querySelector(".dash > .d-next");
+    const recs = main.querySelector(".dash > .d-sheet") || main.querySelector(".dash > .d-next");
     if (recs) put(PW.compactPanel(), recs); else put(PW.compactPanel(), null); }
   if (h === "planner" && !document.getElementById("pwpath")) { const hd = main.querySelector("h1"); put(PW.pathPanel(), hd ? hd.parentElement : null); }
   const m = /^readiness-([a-z]+)$/.exec(h || ""); if (m && ARE.DIV[m[1]] && !document.getElementById("pwcheck")) { const hd = main.querySelector("h1"); put(PW.checkPanel(m[1]), hd ? hd.parentElement : null); }

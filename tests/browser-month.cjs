@@ -158,7 +158,7 @@ const step = (s) => { log.push(s); console.log('  ok  ' + s); };
     assert.equal(d75.n, snap.n, 'progress kept through the absence');
     assert.ok(d75.due > 0, 'reviews are due after the absence');
     assert.ok(d75.rec.includes('retention') || d75.rec.includes('review'), 'retention is recommended: ' + d75.rec);
-    assert.match(d75.txt, /15 days to PPD/, 'dashboard counts down to the exam');
+    assert.match(d75.txt, /Exam\s+15 days\s+to PPD/, 'dashboard counts down to the exam (session title block)');
     step('day 75 after 54 days away: progress intact, ' + d75.due + ' reviews due, recommendations: ' + [...new Set(d75.rec)].join(', '));
 
     assert.deepEqual(errors, [], 'no uncaught browser errors');
