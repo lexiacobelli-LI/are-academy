@@ -33,7 +33,11 @@ function weeklyOf(P) { P = P || {}; let days = +P.days, mins = +P.mins; const h 
   if (!(mins >= 5)) mins = h > 0 ? Math.round(h * 60 / days / 5) * 5 : 30;
   mins = Math.min(480, Math.max(15, Math.round(mins)));
   return { days, mins, total: days * mins, hours: Math.round(days * mins / 6) / 10 }; }
+/* which weekdays are study days (0 = Monday … 6 = Sunday); always exactly P.days of them (2D) */
+const DEF_WD = { 1: [5], 2: [1, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 4, 5, 6] };
 function normPlanner(P) { if (!P) return P; const w = weeklyOf(P); P.days = w.days; P.mins = w.mins; P.hours = w.hours;
+  const wd = Array.isArray(P.wd) ? [...new Set(P.wd.map(Number).filter(x => x >= 0 && x <= 6))].sort() : [];
+  P.wd = wd.length === w.days ? wd : DEF_WD[w.days].slice();
   const ds = Object.values(P.examDates || {}).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
   if (ds.length) { const today = localYMD(Date.now()); P.examDate = ds.find(x => x >= today) || ds[ds.length - 1]; }
   return P; }
@@ -510,6 +514,47 @@ E.weeklyMinutes = (weeks) => {
     out.push({ start: a, min: m });
   }
   return out;
+};
+
+/* ---------- weekly calendar (Platform Refinement 2D) ----------
+   The current Monday–Sunday week. Every study day is planned at the configured minutes, so the days always sum to
+   the weekly total. The week's work is a snapshot of the multi-week plan's current week, taken when the week starts
+   or the settings change, trimmed to the study time left in the week. Work on a past study day that was not done
+   (minutes studied that day short of its plan) moves to the next study days with room, never beyond a day's minutes;
+   what still does not fit is listed as carrying over to next week. */
+E.studiedOn = (ymd) => { let m = 0; E.S.time.forEach(x => { if (localYMD(x.t) === ymd) m += x.min; }); (E.S.planner.sessions || []).forEach(x => { if (x.date === ymd) m += +x.min || 0; }); return Math.round(m); };
+E.calendar = (now) => {
+  now = now || Date.now();
+  const P = E.S.planner; normPlanner(P); const w = weeklyOf(P), today = localYMD(now);
+  const d0 = new Date(E.startOfDay(now)), back = (d0.getDay() + 6) % 7;
+  const days = [...Array(7)].map((_, i) => { const t = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() - back + i).getTime(), ymd = localYMD(t);
+    return { i, t, ymd, study: P.wd.includes(i), planned: P.wd.includes(i) ? w.mins : 0, studied: E.studiedOn(ymd), when: ymd < today ? "past" : ymd === today ? "today" : "future", items: [] }; });
+  const sig = [w.days, w.mins, P.wd.join(""), (P.divs || []).join(","), JSON.stringify(P.examDates || {}), P.examDate || ""].join("|");
+  let C = P.cal, plan = null;
+  if (!C || C.wk !== days[0].ymd || C.sig !== sig) {
+    plan = E.plan();
+    const cap = days.filter(d => d.study && d.ymd >= today).reduce((a, d) => a + d.planned, 0);
+    const items = []; let left = cap;
+    ((plan && plan.sched[0] && plan.sched[0].tasks) || []).filter(t => t.kind !== "official").forEach((t, j) => {
+      const m = Math.min(left, Math.max(5, Math.round(t.hours * 60 / 5) * 5)); if (m <= 0) return; left -= m;
+      items.push({ k: j, kind: t.kind, div: t.div || (t.obj && ARE.OBJ[t.obj] ? ARE.OBJ[t.obj].div : null), obj: t.obj || null, lesson: t.lesson || null, cont: !!t.cont, min: m }); });
+    const off = plan && plan.sched[0] && plan.sched[0].tasks.find(t => t.kind === "official");
+    C = P.cal = { wk: days[0].ymd, sig, from: today, items, official: off ? { div: off.div, hours: off.hours } : null };
+  }
+  // 1. past study days since the snapshot: their share of the work, done in order up to the minutes studied
+  const queue = C.items.map(x => Object.assign({}, x)), backlog = [];
+  const take = (cap) => { const out = []; while (cap > 0 && queue.length) { const x = queue[0], m = Math.min(cap, x.min); out.push(Object.assign({}, x, { min: m })); cap -= m; if (m === x.min) queue.shift(); else { x.min -= m; x.part = true; } } return out; };
+  days.forEach(d => {
+    if (!d.study || d.when !== "past" || d.ymd < C.from) return;
+    let done = Math.min(d.studied, d.planned);
+    d.items = take(d.planned).map(x => { const dm = Math.min(done, x.min); done -= dm; if (dm < x.min) backlog.push(Object.assign({}, x, { min: x.min - dm, moved: d.ymd, part: x.part || dm > 0 })); return Object.assign(x, { done: dm }); });
+  });
+  // 2. today and the rest of the week: moved work first, then the work planned for these days, within each day's minutes
+  const rest = backlog.concat(queue), fill = (cap) => { const out = []; while (cap > 0 && rest.length) { const x = rest[0], m = Math.min(cap, x.min); out.push(Object.assign({}, x, { min: m })); cap -= m; if (m === x.min) rest.shift(); else { x.min -= m; x.part = true; } } return out; };
+  days.forEach(d => { if (d.study && d.when !== "past") d.items = fill(d.planned); });
+  days.forEach(d => { d.status = !d.study ? (d.studied ? "extra" : "rest") : d.when === "future" ? "planned" : d.studied >= d.planned ? "done" : d.when === "today" ? (d.studied ? "partial" : "today") : d.studied > 0 ? "partial" : "missed"; });
+  const sum = (a) => a.reduce((s, x) => s + x.min, 0);
+  return { days, weekly: w, total: days.reduce((a, d) => a + d.planned, 0), studied: days.reduce((a, d) => a + d.studied, 0), items: sum(C.items), carry: rest, carryMin: sum(rest), moved: backlog.length, official: C.official, from: C.from };
 };
 
 /* ---------- planner ---------- */

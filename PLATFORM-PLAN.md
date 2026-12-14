@@ -13,7 +13,7 @@ Owner's brief: "ARE Academy — Platform Refinement and Educational Integration 
 | Phase | Status |
 |---|---|
 | 1. Reliability audit | **Done 2026-12-14.** See PHASE1-RELIABILITY.md. |
-| 2. Interface and information architecture | **In progress.** New visual identity done; 2A Practice hub, 2B division filter and 2C Home done (2026-12-14). |
+| 2. Interface and information architecture | **In progress.** New visual identity done; 2A, 2B, 2C and 2D done (2026-12-14). Next: 2E readiness milestones, then 2F. |
 | 3. Educational quality | Planned |
 | 4. Learning integration | Planned |
 | 5. Project-based learning | Planned |
@@ -184,3 +184,40 @@ Two options are new: a whole NCARB section, and estimated difficulty. The choice
 - **Shared filter:** the builder's division and the shared filter stay the same; opening a division report sets the filter, and its "All divisions" link clears it.
 - **Absent where it doesn't apply:** no filter on Home, the planner, the reference library or Analytics.
 - **Accessibility:** contrast and button names pass axe in light and dark, and the row fits a phone.
+
+### 2D Weekly calendar: done (2026-12-14)
+
+**Where it is.** "This week" is at the top of the Study Planner and shows Monday to Sunday.
+
+**Study days**
+- **Which days.** You choose them with seven day buttons. The choice is saved as `planner.wd`, and the number of days always equals "Study days per week".
+- **Defaults.** Changing the number of days resets them to a default pattern: 3 days is Monday, Wednesday and Friday; 5 is weekdays; and so on.
+- **Minutes.** Every study day is planned at the configured minutes, so the week always adds up to days × minutes.
+
+**What fills the days**
+- **Source.** The work is the multi-week plan's current week. A snapshot is taken when the week starts or when the days, minutes, divisions or exam dates change, and it is trimmed to the study time left in the week.
+- **Labels.** Each item reads as a lesson then practice, practice on an objective, a timed simulation, or the review queue, with its minutes.
+- **Separate sitting.** The NCARB practice exam's separate sitting is noted below the week rather than squeezed into a day.
+
+**Status of each day**
+- **Past study days** are Done when the minutes studied reach the plan, Partly done when some time was logged, and Missed when none was.
+- **Today** links to Today's plan.
+- **Non-study days** show Rest day, or Extra study if you studied anyway.
+- Minutes come from the time logged in lessons and quizzes plus sessions you log yourself.
+
+**Rescheduling**
+- **Moving forward.** Work not done on a past day moves to the next study days with room, marked "moved from <day>".
+- **Limits.** No day goes over its minutes.
+- **Carry-over.** Work that still doesn't fit is listed as carrying over to next week.
+
+**Acceptance results (`tests/browser-calendar.cjs`, in CI)**
+- **Property test:** the 120 Phase 1 configurations, each evaluated on all seven days of one week with randomly done, partly done and missed days (840 evaluations, 503 with moved work and 449 with carry-over). It checks that:
+  - the days sum to the weekly minutes;
+  - no day goes over its minutes;
+  - no work is lost (done + ahead + carried = the week's work);
+  - moved work only goes forward;
+  - nothing carries over while a day has room;
+  - the status of each past day is correct;
+  - changing minutes or days updates the week at once.
+- **Interface:** checked on a simulated Thursday after a done, a short and a missed day. It covers statuses, moved items, carry-over, today's link, day toggles, the inputs, the 3-day default, and keeping at least one day.
+- **Accessibility:** no axe contrast, list or button-name violations in light and dark at 1280 and 390, and no sideways scrolling on a phone.

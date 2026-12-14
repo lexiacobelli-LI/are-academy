@@ -1225,6 +1225,7 @@ function vPlanner() {
 <div class="f"><span>Divisions, in the order you will take them</span><div class="row">${ARE.DIVISIONS.map(d => `<button class="chip ${P.divs.includes(d.id) ? "on" : ""}" data-act="pldiv" data-div="${d.id}">${P.divs.includes(d.id) ? P.divs.indexOf(d.id) + 1 + ". " : ""}${d.code}</button>`).join("")}</div></div></div>
 <h3 style="margin-top:6px">Exam dates</h3><p class="muted" style="margin:0;font-size:.9rem">Add a date for each division you've booked. Today's sessions lean toward the nearest exam, and the weekly plan runs up to it.</p>
 <div class="exdates">${(() => { const m = Object.assign({}, P.examDates || {}); if (P.examDate && P.divs.length && !Object.keys(m).length) m[P.divs[0]] = P.examDate; return ARE.DIVISIONS.map(d => `<label class="f"><span>${d.code}</span><input type="date" id="pld-${d.id}" value="${esc(m[d.id] || "")}" aria-label="${esc(d.name)} exam date"></label>`).join(""); })()}</div></section>
+${planCal()}
 ${ARE.P4 ? ARE.P4.capacityView() : ""}
 ${plan ? `<section class="stack"><div class="row between"><h2>${plan.weeks}-week plan · ${+plan.scheduled.toFixed(1)} of ${+plan.total.toFixed(1)} h scheduled</h2><button class="btn" data-act="plgoals">Add this week's plan to my daily goals</button></div>
 <p class="muted">The plan recalculates as your competency changes. Mastered objectives drop out; weak, heavily weighted objectives get more time. The final week is reserved for timed exams and review.</p>
@@ -1240,6 +1241,32 @@ ${plan.sched.map((w, i) => w.tasks.length ? `<details class="qrev" ${i === 0 ? "
 <p class="muted" style="font-size:.85rem">Time in lessons and quizzes is logged automatically. Log other study (reading the Handbook, a review course) below.</p>
 <div class="row"><input type="date" id="sesDate" value="${today}" aria-label="Session date"><input type="number" id="sesMin" placeholder="Minutes" min="5" max="600" style="width:100px" aria-label="Minutes"><input type="text" id="sesNote" placeholder="What did you study?" style="flex:1;min-width:140px" aria-label="Session note"><button class="btn" data-act="addses">Log session</button></div>
 <div class="list">${(P.sessions || []).slice(-5).reverse().map(s => `<div class="row between"><span>${esc(s.note || "Study session")}</span><span class="mono muted">${fmtDate(s.date + "T12:00")} · ${s.min} min</span></div>`).join("")}</div></section></div>`;
+}
+/* weekly calendar (Platform Refinement 2D): the days come from E.calendar() */
+const WD = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const CAL_ST = { done: "Done", partial: "Partly done", missed: "Missed", today: "Today", planned: "", rest: "Rest day", extra: "Extra study" };
+function calLabel(x) {
+  const code = x.div && ARE.DIV[x.div] ? ARE.DIV[x.div].code : "";
+  return x.kind === "lesson" && x.lesson && E.LMAP[x.lesson] && !x.part ? `Lesson: ${E.LMAP[x.lesson].title}, then practice` : x.kind === "lesson" && x.obj ? "Practice: " + objLabel(x.obj) : x.kind === "exam" ? "Timed simulation" + (code ? ": " + code : "") : x.kind === "review" ? "Review queue and missed questions" : x.obj ? (x.cont ? "Continue practice: " : "Practice: ") + objLabel(x.obj) : "Study";
+}
+function calItem(x) {
+  const done = x.done === undefined ? "" : x.done >= x.min ? " · done" : x.done > 0 ? ` · ${x.done} done` : "";
+  return `<li${x.moved ? ' class="moved"' : ""}><span class="ci-t">${esc(calLabel(x))}</span><span class="ci-m">${x.min} min${x.moved ? ` · moved from ${WD[(new Date(x.moved + "T12:00").getDay() + 6) % 7].slice(0, 3)}` : ""}${done}</span></li>`;
+}
+function planCal() {
+  const C = E.calendar(), D = C.days, f = (t) => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  return `<section class="panel stack cal" id="wkcal"><div class="row between" style="align-items:flex-end"><div><h2>This week</h2><p class="muted" style="margin:2px 0 0;font-size:var(--t-sm)">${f(D[0].t)} to ${f(D[6].t)} · ${C.studied} of ${C.total} min studied · ${C.weekly.days} study day${C.weekly.days === 1 ? "" : "s"} × ${C.weekly.mins} min</p></div>
+<div class="cal-wd" role="group" aria-label="Study days">${D.map(d => `<button type="button" class="${d.study ? "on" : ""}" data-act="calday" data-wd="${d.i}" aria-pressed="${d.study}" aria-label="${WD[d.i]}">${WD[d.i][0]}</button>`).join("")}</div></div>
+<ol class="cal-days">${D.map(d => `<li class="cal-d st-${d.status}${d.when === "today" ? " is-today" : ""}" aria-label="${WD[d.i]}${CAL_ST[d.status] ? ", " + CAL_ST[d.status].toLowerCase() : ""}">
+<div class="cal-h"><b>${WD[d.i].slice(0, 3)}</b><span>${f(d.t)}</span></div>
+<div class="cal-m">${d.study ? (d.when === "future" ? `${d.planned} min` : `${d.studied} of ${d.planned} min`) : d.studied ? `${d.studied} min` : "&nbsp;"}</div>
+${CAL_ST[d.status] ? `<span class="cal-st">${CAL_ST[d.status]}</span>` : ""}
+${d.items.length ? `<ul class="cal-i">${d.items.map(calItem).join("")}</ul>` : ""}
+${d.when === "today" && d.study ? `<a class="btn small primary" href="#today">Open today's plan</a>` : ""}</li>`).join("")}</ol>
+${!C.items ? `<p class="muted" style="margin:0;font-size:var(--t-sm)">Add a division and an exam date to fill these days with specific work. Each day's session is built in Today's plan.</p>` : ""}
+${C.moved ? `<p class="muted" style="margin:0;font-size:var(--t-sm)">Work left from missed or short days has moved to the next study days with room. No day goes over ${C.weekly.mins} min.</p>` : ""}
+${C.carryMin ? `<p class="cap-warn" style="margin:0"><b>${C.carryMin} min doesn't fit this week</b> and carries over to next week: ${C.carry.map(x => `${esc(calLabel(x))} (${x.min} min)`).join("; ")}.</p>` : ""}
+${C.official ? `<p class="muted" style="margin:0;font-size:var(--t-sm)">Also this week, as a separate sitting: the NCARB practice exam for ${ARE.DIV[C.official.div].code} (${C.official.hours} h). Pick a day you can sit it in one go.</p>` : ""}</section>`;
 }
 function planTask(t) {
   if (t.kind === "exam") return `<div class="row between"><span><b>Timed simulation: ${ARE.DIV[t.div].name}</b></span><span class="row"><span class="mono muted">${t.hours} h</span><button class="btn small" data-act="exam" data-div="${t.div}">Start</button></span></div>`;
@@ -1391,6 +1418,9 @@ document.addEventListener("click", (e) => {
     case "gosec": { const id = t.dataset.lesson, sec = t.dataset.sec; UI.pendingSec = sec; if (location.hash !== "#lesson-" + id) location.hash = "#lesson-" + id; else goSec(); break; }
     case "divf": { DF.set(t.dataset.div); UI.fcI = 0; UI.fcFlip = false; const h = (location.hash || "").slice(1);
       if (/^readiness/.test(h) && h !== "readiness") location.hash = "#readiness"; else rerender(); break; }
+    case "calday": { const P = E.S.planner, i = +t.dataset.wd; E.normPlanner(P); const on = P.wd.includes(i);
+      if (on && P.wd.length === 1) { toast("Keep at least one study day."); break; }
+      P.wd = on ? P.wd.filter(x => x !== i) : P.wd.concat(i).sort(); P.days = P.wd.length; E.normPlanner(P); E.save(); rerender(); break; }
     case "adaptset": { const div = ($("#pxAdaptDiv") || {}).value || (ARE.PATH && ARE.PATH.focus && ARE.PATH.focus()); startQuiz({ div, n: +t.dataset.n || 10, adaptive: true }); break; }
     case "discard": E.saveSession(null); SESSION = null; rerender(); break;
     case "casestart": { const c = ARE.CASES.find(x => x.id === t.dataset.id); const timed = t.dataset.timed === "1"; startSession({ qids: c.questions.map(q => q.id), mode: timed ? "exam" : "case", title: c.title, caseId: c.id, div: c.divs[0], limit: timed ? c.questions.length * 3 * 60000 : 0 }); break; }

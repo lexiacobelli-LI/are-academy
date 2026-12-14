@@ -711,3 +711,9 @@ Branch `phases-1-6-qa`, starting from 6f9e968. The owner's new program brief end
 - **Removed:** the five separate division controls it replaces.
 - **Not narrowed yet:** Analytics and Targeted practice. Analytics doesn't show the filter.
 - **Tests.** New `browser-divfilter` test in CI checks each view, the reload, and "All". 29/29 browser and 5/5 unit tests passed locally.
+
+## 2026-12-14: Phase 2D Weekly calendar (Claude)
+
+- **This week.** The Study Planner now opens with a Monday-to-Sunday view: study-day toggles, each day's minutes and work, Done / Partly done / Missed / Today / Rest day, unfinished work moved forward within each day's minutes, and carry-over to next week.
+- **Study weekdays** are stored as `planner.wd` and always match "Study days per week".
+- **Tests.** New `browser-calendar` test (840-evaluation property test and interface checks) in CI. 30/30 browser and 5/5 unit tests passed locally.
