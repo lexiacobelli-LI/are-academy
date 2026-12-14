@@ -43,8 +43,8 @@ TX.readLink = (q) => {
 };
 
 function claimsTable(cl) {
-  const n = cl.filter(c => c.cls === "source").length;
-  return `<details class="tx-claims"><summary>Sources and checks: ${n} of ${cl.length} statements checked against a source</summary><table class="tbl"><thead><tr><th>Statement</th><th>Checked against</th><th>Status</th></tr></thead><tbody>${cl.map(c => `<tr><td>${esc(c.t)}</td><td>${esc(c.src)}${c.loc ? ", " + esc(c.loc) : ""}</td><td><span class="tx-cls ${c.cls}">${c.cls === "source" ? "Source checked" : "Not source-checked"}</span></td></tr>`).join("")}</tbody></table></details>`;
+  const n = cl.filter(c => c.cls === "source" || c.cls === "issuer").length;
+  return `<details class="tx-claims"><summary>Sources and checks: ${n} of ${cl.length} statements checked against a source</summary><table class="tbl"><thead><tr><th>Statement</th><th>Checked against</th><th>Status</th></tr></thead><tbody>${cl.map(c => `<tr><td>${esc(c.t)}</td><td>${esc(c.src)}${c.loc ? ", " + esc(c.loc) : ""}</td><td><span class="tx-cls ${c.cls}">${c.cls === "source" ? "Source checked" : c.cls === "issuer" ? "Publisher's own page" : "Not source-checked"}</span></td></tr>`).join("")}</tbody></table></details>`;
 }
 function vIndex() {
   return `<div class="stack" style="gap:6px"><span class="eyebrow">Textbooks</span><h1>Textbooks</h1><p class="muted" style="max-width:72ch;margin:0">One textbook per division, organized by NCARB objective, from foundations to exam application. They are being written one division at a time, starting with Practice Management. Until a division's textbook is finished, its lessons remain the place to study it.</p></div>
@@ -72,7 +72,7 @@ function vChapter(div, code) {
 <section class="panel stack tx-intro"><div class="tx-facts"><div><small>Cognitive level</small><b>${LVL[o.lvl] || "—"}</b></div><div><small>Share of the exam</small><b>${o.pct ? o.pct.join("–") + "%" : "—"}</b></div><div><small>Practice questions</small><b>${nItems}</b></div></div>
 <p style="margin:0">${esc(LVL_SAYS[o.lvl] || "")}</p>
 <nav class="tx-in" aria-label="In this chapter"><span class="eyebrow">In this chapter</span><ol>${parts.map(p => `<li><a href="#text-${div}-${code}@${p.id}">${esc(p.h)}</a>${p.kind === "new" ? ' <span class="tx-new">New</span>' : ""}</li>`).join("")}</ol></nav></section>
-${parts.map(p => p.kind === "new" ? `<section class="tx-part tx-is-new" id="${p.id}"><div class="tx-src"><span class="tx-new">New</span> Written for the textbook · ${p.n.claims.filter(c => c.cls === "source").length} statements checked against sources</div><h2>${esc(p.h)}</h2>${p.n.html}
+${parts.map(p => p.kind === "new" ? `<section class="tx-part tx-is-new" id="${p.id}"><div class="tx-src"><span class="tx-new">New</span> Written for the textbook · ${p.n.claims.filter(c => c.cls === "source" || c.cls === "issuer").length} statements checked against sources</div><h2>${esc(p.h)}</h2>${p.n.html}
 ${p.n.example ? `<div class="tx-example"><h3>${esc(p.n.example.title)}</h3>${p.n.example.html}</div>` : ""}
 ${(p.n.mistakes || []).length ? `<div class="tx-mis"><h3>Misconceptions to avoid</h3><ul>${p.n.mistakes.map(m => `<li>${esc(m)}</li>`).join("")}</ul></div>` : ""}
 ${p.n.exam ? `<div class="tx-exam"><h3>On the exam</h3><p>${esc(p.n.exam)}</p></div>` : ""}

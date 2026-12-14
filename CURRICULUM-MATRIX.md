@@ -61,11 +61,11 @@ Gap codes, each measured against CURRICULUM-ACCEPTANCE.md:
 | **PCM 1.2** Apply the regulations and requirements governing the work environment | U/A · 4–8% | 737 / 3,300 | pcm-ethics | 1 / 2 | 10 / 28 | 10% (target 20%) | 0 · 0 · 0 | 40% | 5/10 | WQHVFC |
 | **PCM 1.3** Apply ethical standards to comply with accepted principles within a given situation | U/A · 2–6% | 1,015 / 2,700 | pcm-risk | 1 / 3 | 13 / 19 | 46% (target 20%) | 0 · 0 · 0 | 15% | 3/13 | WQVFC |
 | **PCM 1.4** Apply appropriate Standard of Care within a given situation | U/A · 1–5% | 2,167 / 2,400 | — | 1 / 3 | 11 / 14 | 9% (target 20%) | 0 · 0 · 0 | 55% | 5/11 | WLQHVFC |
-| **PCM 2.1** Evaluate the financial well-being of the practice | A/E · 11–15% | 1,484 / 5,400 | pcm-finance | 3 / 3 | 27 / 60 | 7% (target 40%) | 0 · 6 · 5 | 56% | 7/27 | WQHVF |
-| **PCM 2.2** Identify practice policies and methodologies for risk, legal exposures, and resolutions | U/A · 10–14% | 745 / 5,100 | — | 1 / 3 | 22 / 56 | 23% (target 20%) | 0 · 1 · 0 | 91% | 8/22 | WLQFC |
+| **PCM 2.1** Evaluate the financial well-being of the practice | A/E · 11–15% | 3,327 / 5,400 | pcm-finance | 3 / 3 | 27 / 60 | 7% (target 40%) | 0 · 6 · 5 | 56% | 7/27 | WQHVF |
+| **PCM 2.2** Identify practice policies and methodologies for risk, legal exposures, and resolutions | U/A · 10–14% | 2,730 / 5,100 | — | 1 / 3 | 22 / 56 | 23% (target 20%) | 0 · 1 · 0 | 91% | 8/22 | WLQFC |
 | **PCM 2.3** Select and apply practice strategies for a given business situation and policy | U/A · 5–9% | 466 / 3,600 | — | 2 / 2 | 14 / 32 | 29% (target 20%) | 0 · 1 · 0 | 21% | 3/14 | WLQVFC |
 | **PCM 3.1** Analyze and determine response for client services requests | A/E · 3–7% | 1,060 / 3,000 | pcm-fees | 1 / 1 | 17 / 23 | 29% (target 40%) | 2 · 3 · 1 | 24% | 5/17 | WQHVF |
-| **PCM 3.2** Analyze applicability of contract types and delivery methods | A/E · 10–14% | 1,060 / 5,100 | pcm-delivery | 0 / 1 | 22 / 56 | 9% (target 40%) | 9 · 1 · 0 | 9% | 0/22 | WQHVFGC |
+| **PCM 3.2** Analyze applicability of contract types and delivery methods | A/E · 10–14% | 2,760 / 5,100 | pcm-delivery | 0 / 1 | 22 / 56 | 9% (target 40%) | 9 · 1 · 0 | 9% | 0/22 | WQHVFGC |
 | **PCM 3.3** Understand potential project risks and how a practice can mitigate those risks | A/E · 6–10% | 649 / 3,900 | — | 0 / 0 | 17 / 37 | 47% (target 40%) | 4 · 3 · 2 | 18% | 2/17 | WLQVFG |
 | **PCM 4.1** Identify and compare practice and business structures relevant to an architectural practice | A/E · 8–12% | 745 / 4,500 | — | 1 / 3 | 11 / 46 | 9% (target 40%) | 0 · 0 · 0 | 64% | 6/11 | WLQHVFC |
 | **PCM 4.2** Identify and compare processes, policies, and resources used in the design, coordination, and documentation of different project types | A/E · 8–12% | 1,567 / 4,500 | — | 1 / 2 | 13 / 46 | 8% (target 40%) | 0 · 0 · 0 | 0% | 3/13 | WLQHVFC |
@@ -186,7 +186,7 @@ Each topic is graded on how well the PcM lessons teach it, from Claude's reading
 The "Dimensions" column uses these codes: F foundational, X advanced technical, T terminology, P principles, C codes and regulations, R professional responsibility, K calculations, D drawing interpretation, I system integration, J decision-making, M misconceptions, E exam application.
 This list needs review by a licensed architect before it is used to declare coverage.
 
-**109 topics: 59 taught, 29 partly taught, 21 absent.** 20 topics have no item in their objective that even mentions them.
+**109 topics: 67 taught, 23 partly taught, 19 absent.** 20 topics have no item in their objective that even mentions them.
 
 **PCM 1.1 Assess resources within the practice** (A/E, 8–12%)
 
@@ -214,7 +214,7 @@ This list needs review by a licensed architect before it is used to declare cove
 | Firm registration, certificate of authorization, title use, ownership rules | C R | T | 3 / 7 | AHPP 15th §3.1 (p. 52); NCARB Model Law | on hand |
 | Required business insurance: workers' compensation, unemployment, disability | F C | P | 0 / 4 | AHPP 15th §16.2 (p. 1007) | on hand |
 | Workplace and site-visit safety for the firm's staff | C R | T | 0 / 16 | OSHA publications; AIA A201–2017 Art. 10 | A201 on hand; OSHA free online |
-| Harassment and discrimination prevention, employee handbook, recordkeeping | C R | A | 2 / 3 | EEOC publications; AHPP 15th §8.1 (p. 444) | on hand |
+| Harassment and discrimination prevention, employee handbook, recordkeeping | C R | A | 1 / 2 | EEOC publications; AHPP 15th §8.1 (p. 444) | on hand |
 | Payroll taxes and withholding obligations | C K | A | 4 / 26 | IRS Publication 15 (Employer's Tax Guide) | free online; not yet read for this program |
 
 **PCM 1.3 Apply ethical standards to comply with accepted principles within a given situation** (U/A, 2–6%)
@@ -256,8 +256,8 @@ This list needs review by a licensed architect before it is used to declare cove
 | Work in progress and backlog | F K | T | 2 / 9 | AHPP 15th §7.2 (p. 409) | on hand |
 | Annual budgeting and profit planning | F K | T | 2 / 14 | AHPP 15th §7.4 (p. 428) | on hand |
 | Margin versus markup | K M | T | 3 / 7 | Independent calculation | recompute |
-| Financing: lines of credit, capital, debt, profit distribution | F J | A | 0 / 8 | AHPP 15th §7.1 (p. 396); §7.2 | on hand |
-| Project budget-versus-actual tracking feeding firm results | K I | P | 3 / 7 | AHPP 15th §10.3 (p. 621) | on hand |
+| Financing: lines of credit, capital, debt, profit distribution | F J | T | 0 / 8 | AHPP 15th §7.1 (p. 402–406); §7.2 (p. 410–418) | on hand |
+| Project budget-versus-actual tracking feeding firm results | K I | T | 3 / 7 | AHPP 15th §10.3 (p. 623, 636–638) | on hand |
 | Benchmarks and their limits | M J | T | 2 / 6 | AHPP 15th §7.2 (p. 409) | on hand |
 
 **PCM 2.2 Identify practice policies and methodologies for risk, legal exposures, and resolutions** (U/A, 10–14%)
@@ -269,9 +269,9 @@ This list needs review by a licensed architect before it is used to declare cove
 | Indemnification forms | F R M | T | 2 / 8 | AHPP 15th §16.2 (p. 1008) | on hand |
 | Limitation of liability and waiver of consequential damages | F R | T | 1 / 2 | AHPP 15th §16.1 (p. 994); AIA B101–2017 §8.1.3 | on hand |
 | Statutes of limitation and repose | F C T | T | 3 / 4 | AHPP 15th §5.1 (p. 168); AIA B101–2017 §8.1.1 | on hand |
-| Dispute resolution process: negotiation, mediation, arbitration, litigation | F T J | P | 2 / 9 | AHPP 15th §16.4 (p. 1030); AIA B101–2017 Art. 8 | on hand |
-| Contract law basics: offer, acceptance, consideration, privity, breach, third-party beneficiaries | F P T | P | 0 / 0 | AHPP 15th §17.1 (p. 1041–1043); §5.1 | on hand |
-| Tort and contract liability; vicarious liability | F P | P | 1 / 2 | AHPP 15th §5.1 (p. 173) | on hand |
+| Dispute resolution process: negotiation, mediation, arbitration, litigation | F T J | T | 2 / 9 | AHPP 15th §16.4 (p. 1030–1039); AIA B101–2017 Art. 8, §13.1 | on hand |
+| Contract law basics: offer, acceptance, consideration, privity, breach, third-party beneficiaries | F P T | T | 0 / 0 | AHPP 15th §17.1 (p. 1041–1043); §5.1 (p. 171–175); AIA B101–2017 §10.5 | on hand |
+| Tort and contract liability; vicarious liability | F P | T | 1 / 2 | AHPP 15th §5.1 (p. 169–176) | on hand |
 | Copyright and instruments of service | F R | T | 0 / 14 | AIA B101–2017 Art. 7; AHPP 15th §5.1 (p. 180); 17 U.S.C. §102(a)(8) | on hand |
 | Claims handling: notice, documentation, not admitting liability | R J | T | 14 / 33 | AHPP 15th §16.1–16.2 | on hand |
 | Risk management strategies: avoid, transfer, assume, control | P J | T | 1 / 25 | AHPP 15th §16.1 (Table 16.1) | on hand |
@@ -311,11 +311,11 @@ This list needs review by a licensed architect before it is used to declare cove
 | DPE and direct-salary multipliers | K T | T | 2 / 19 | AHPP 15th §15.2 (p. 961) | on hand |
 | Delivery methods: DBB, CM adviser, CM at risk, design-build, IPD | F J | T | 15 / 18 | AHPP 15th §9.1–9.5 (p. 508–562); AIA A133, A141, B133, B143, C191 | AHPP, A133, A141 on hand; B133, B143, C191 not on hand |
 | Owner–contractor pricing: stipulated sum, cost plus fee, GMP, unit prices | F T | T | 13 / 20 | AIA A101, A102, A133; AHPP 15th §17.4 (p. 1083) | A101, A133, AHPP on hand; A102 not on hand |
-| AIA document families (A, B, C, D, E, G series) and which fits which relationship | F T | P | 3 / 12 | AHPP 15th §17.5 (p. 1093) | on hand |
-| Multiple prime contracts, bridging, public–private partnerships | F J | P | 3 / 3 | AHPP 15th §9.1 (p. 508) | on hand |
+| AIA document families (A, B, C, D, E, G series) and which fits which relationship | F T | T | 3 / 12 | AHPP 15th §17.5 (p. 1093–1100) | on hand |
+| Multiple prime contracts, bridging, public–private partnerships | F J | T | 3 / 3 | AHPP 15th §10.8 (p. 702–707); §9.4 (p. 547); §9.7 (p. 579); §17.5 (p. 1097) | on hand |
 | Public procurement constraints on delivery | C J | T | 3 / 18 | AHPP 15th §9.1 (p. 508) | on hand |
 | Fast-track scheduling | F M | T | 2 / 3 | AHPP 15th §9.1 (p. 508) | on hand |
-| Other standard forms: ConsensusDocs, EJCDC, DBIA | F | A | 0 / 0 | Publishers' document synopses (ConsensusDocs, EJCDC, DBIA) | free online |
+| Other standard forms: ConsensusDocs, EJCDC, DBIA | F | T | 0 / 0 | Publishers' pages read 2026-12-14: consensusdocs.org/about, ejcdc.org/faqs, dbia.org/contracts; AHPP 15th §16.4 (p. 1035–1036) | free online |
 | Selecting a method from the owner's priorities | J E | T | 3 / 13 | AHPP 15th §9.1 (p. 508) | on hand |
 
 **PCM 3.3 Understand potential project risks and how a practice can mitigate those risks** (A/E, 6–10%)

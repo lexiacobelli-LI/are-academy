@@ -1,6 +1,6 @@
 // PcM textbook (standalone curriculum program, batches PcM-1 and PcM-2, 2026-12-14).
 // Checks: a chapter for every PcM objective with every referenced lesson section found; progress, notes and
-// lesson pages untouched; new sections carry source-checked claims with page numbers; the nine items that tested
+// lesson pages untouched; new sections carry source-checked claims with page or section numbers; the items that tested
 // untaught material now have a section that teaches it, and their feedback links to it; interactive widgets work
 // inside chapters; topic data in the app matches curriculum/pcm-topics.json; accessibility and phone layout.
 const { chromium } = require('playwright');
@@ -12,7 +12,11 @@ const TOPICS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'curriculum
 // what each item needs taught (from reading the keyed answer)
 const NEEDS = { 'q-pcm-27': [/scal/i, /project type/i], 'q-pcm-28': [/execution plan/i, /training/i, /level of development/i], 'q-pcm-x24': [/execution plan/i, /roles/i],
   'q-pcm-y20': [/lessons learned/i, /standards/i], 'q-pcm-w22': [/master specification/i, /templates/i, /checklist/i], 'q-pcm-v29': [/quality management plan/i, /review milestones/i, /training/i],
-  'q-pcm-y06': [/expert witness/i, /reasonably prudent/i], 'q-pcm-w21': [/expert/i, /do not decide/i], 'q-pcm-17': [/pair/i, /succession/i] };
+  'q-pcm-y06': [/expert witness/i, /reasonably prudent/i], 'q-pcm-w21': [/expert/i, /do not decide/i], 'q-pcm-17': [/pair/i, /succession/i],
+  // PcM-3: items whose topics the new 2.1, 2.2 and 3.2 sections teach
+  'q-pcm-x10': [/cash/i, /receivable/i], 'q-pcm-z04': [/current assets ÷ current liabilities/i, /1\.5/], 'q-pcm-v04': [/aged accounts receivable/i, /90 days/i], 'q-pcm-u03': [/365/, /receivable/i],
+  'q-pcm-12': [/condition precedent/i, /litigation/i], 'q-pcm-v09': [/neutral/i, /decides nothing/i], 'q-pcm-v07': [/employees/i, /agent/i],
+  'q-pcm-v30': [/bridging/i, /design-build/i], 'q-pcm-p08': [/guaranteed maximum price/i, /A133/] };
 (async () => {
   // dark-only rules must also apply when dark mode comes from the device setting (identity.css keeps two lists)
   { const css = fs.readFileSync(path.join(__dirname, '..', 'source', 'src', 'identity.css'), 'utf8');
@@ -35,12 +39,14 @@ const NEEDS = { 'q-pcm-27': [/scal/i, /project type/i], 'q-pcm-28': [/execution 
     ch.forEach(c => { assert.ok(c.refs > 0, c.k + ' has sections'); assert.equal(c.found, c.refs, c.k + ': every referenced lesson section exists'); });
     for (const c of ch) { await go('#text-pcm-' + c.k.split('-')[1]); assert.equal(await page.locator('#main .tx-part').count(), c.refs, c.k + ' renders all sections'); }
 
-    // 2. new sections: three, each with source-checked claims carrying a page number
-    const nw = await page.evaluate(() => Object.entries(ARE.TEXT.pcm.NEW).map(([id, n]) => ({ id, obj: n.obj, src: n.claims.filter(c => c.cls === 'source').length, bad: n.claims.filter(c => c.cls === 'source' && !/^p\. \d/.test(c.loc)).length, inCh: ARE.TEXT.pcm.CH[n.obj].some(p => p[0] === 'N' && p[1] === id), words: (n.html + n.example.html).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length })));
-    assert.equal(nw.length, 3); nw.forEach(n => { assert.ok(n.src >= 10 && n.bad === 0, n.id + ' claims with pages'); assert.ok(n.inCh, n.id + ' is in its chapter'); assert.ok(n.words > 800, n.id + ' is substantial (' + n.words + ' words)'); });
+    // 2. new sections: nine, each with source-checked claims carrying a page number (Handbook) or a section number (AIA B101–2017);
+    //    publisher claims are their own class and name the page and date read
+    const nw = await page.evaluate(() => Object.entries(ARE.TEXT.pcm.NEW).map(([id, n]) => ({ id, obj: n.obj, src: n.claims.filter(c => c.cls === 'source').length, bad: n.claims.filter(c => (c.cls === 'source' && !(/^p\. \d/.test(c.loc) || /^§ \d/.test(c.loc) && /^AIA [AB]\d{3}/.test(c.src))) || (c.cls === 'issuer' && !/read 20\d\d-\d\d-\d\d/.test(c.loc)) || !['source', 'issuer', 'internal'].includes(c.cls)).length, inCh: ARE.TEXT.pcm.CH[n.obj].some(p => p[0] === 'N' && p[1] === id), words: (n.html + n.example.html).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length })));
+    assert.equal(nw.length, 9); nw.forEach(n => { assert.ok(n.src >= 10 && n.bad === 0, n.id + ' claims with pages'); assert.ok(n.inCh, n.id + ' is in its chapter'); assert.ok(n.words > 800, n.id + ' is substantial (' + n.words + ' words)'); });
     await go('#text-pcm-4.2'); assert.match(await page.locator('#main .tx-claims summary').first().innerText(), /\d+ of \d+ statements checked against a source/);
+    await go('#text-pcm-3.2'); assert.ok(await page.evaluate(() => [...document.querySelectorAll('#main .tx-cls.issuer')].some(e => e.textContent === "Publisher's own page")), 'publisher claims are labelled as such');
 
-    // 3. teach before test: the nine items each point to a section that teaches what they test
+    // 3. teach before test: the mapped items each point to a section that teaches what they test
     const tbt = await page.evaluate((NEEDS) => Object.fromEntries(Object.keys(NEEDS).map(id => { const s = ARE.TX.secOfItem(id); const q = ARE.E.QMAP[id];
       return [id, s ? { obj: s.n.obj === q.obj, text: (s.n.html + s.n.example.html + s.n.mistakes.join(' ')).replace(/<[^>]+>/g, ' ') } : null]; })), Object.fromEntries(Object.keys(NEEDS).map(k => [k, 1])));
     Object.entries(NEEDS).forEach(([id, res]) => { assert.ok(tbt[id], id + ' has a teaching section'); assert.ok(tbt[id].obj, id + ' section is in its objective'); res.forEach(re => assert.match(tbt[id].text, re, id + ' section teaches ' + re)); });
@@ -71,15 +77,16 @@ const NEEDS = { 'q-pcm-27': [/scal/i, /project type/i], 'q-pcm-28': [/execution 
     assert.deepEqual(appTopics, TOPICS.map(t => [t[0], t[1], t[3], t[5]]), 'tx-pcm-topics.js is generated from pcm-topics.json');
     const gapsShown = await page.evaluate(() => document.querySelectorAll('#main .tx-gaps li').length);
     assert.equal(gapsShown, TOPICS.filter(t => t[0] === 'pcm-2.1' && t[3] !== 'T').length, 'chapter lists its untaught topics');
+    await go('#text-pcm-2.3'); assert.equal(await page.evaluate(() => document.querySelectorAll('#main .tx-gaps li').length), TOPICS.filter(t => t[0] === 'pcm-2.3' && t[3] !== 'T').length, 'a chapter with gaps lists them');
 
     // 7. accessibility and phone
     await page.addScriptTag({ path: axePath });
     for (const scheme of ['light', 'dark']) for (const w of [1280, 360]) { await page.emulateMedia({ colorScheme: scheme }); await page.setViewportSize({ width: w, height: 800 });
-      for (const h of ['#text', '#text-pcm', '#text-pcm-4.2']) { await go(h); await page.evaluate(() => document.querySelectorAll('#main details').forEach(d => { d.open = true; }));
+      for (const h of ['#text', '#text-pcm', '#text-pcm-4.2', '#text-pcm-2.1', '#text-pcm-2.2', '#text-pcm-3.2']) { await go(h); await page.evaluate(() => document.querySelectorAll('#main details').forEach(d => { d.open = true; }));
         const bad = await page.evaluate(async () => (await axe.run(document.getElementById('main'), { resultTypes: ['violations'] })).violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => v.id + ':' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(',')));
         assert.deepEqual(bad, [], `${h} ${w}px ${scheme}: no serious or critical violations`);
         if (w === 360) assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), h + ' fits a phone'); } }
     assert.deepEqual(errors, [], 'no browser errors');
-    console.log('textbook checks passed: 12 PcM chapters, 3 new sections with page-cited claims, 9 items taught before tested, feedback link, progress and notes kept, widgets, topic sync, accessibility');
+    console.log(`textbook checks passed: 12 PcM chapters, 9 new sections with page- or section-cited claims, ${Object.keys(NEEDS).length} items taught before tested, feedback link, progress and notes kept, widgets, topic sync, accessibility`);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

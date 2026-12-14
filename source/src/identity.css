@@ -406,8 +406,11 @@ a.tx-card:hover{border-color:var(--bp)}
 .tx-cls{display:inline-block; font-size:var(--t-xs); font-weight:700; padding:2px 8px; border-radius:999px; white-space:nowrap}
 .tx-cls.source{background:#DDF3E8; color:#0B5E3C}
 .tx-cls.internal{background:#FFF2C2; color:#6E4800}
+.tx-cls.issuer{background:#E3ECFF; color:#1B3F8F}
+.tx-formula{font-variant-numeric:tabular-nums; font-weight:600; padding:8px 12px; border-left:3px solid currentColor; margin:8px 0}
 :root[data-theme="dark"] .tx-cls.source{background:#123D2C; color:#9BE3C0}
 :root[data-theme="dark"] .tx-cls.internal{background:#3A3315; color:#FFE27A}
+:root[data-theme="dark"] .tx-cls.issuer{background:#1C2B4D; color:#B9CCFF}
 .tx-gaps{border-style:dashed}
 .linkish{background:none; border:0; padding:0; font:inherit; color:var(--bp); text-decoration:underline; cursor:pointer}
 :root[data-theme="dark"] .linkish{color:#AFC1FF}
@@ -431,5 +434,6 @@ a.tx-card:hover{border-color:var(--bp)}
   :root:not([data-theme="light"]) .tx-toc a:hover{color:#AFC1FF}
   :root:not([data-theme="light"]) .tx-cls.source{background:#123D2C; color:#9BE3C0}
   :root:not([data-theme="light"]) .tx-cls.internal{background:#3A3315; color:#FFE27A}
+  :root:not([data-theme="light"]) .tx-cls.issuer{background:#1C2B4D; color:#B9CCFF}
   :root:not([data-theme="light"]) .linkish{color:#AFC1FF}
 }

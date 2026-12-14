@@ -173,7 +173,7 @@
    "Harassment and discrimination prevention, employee handbook, recordkeeping",
    "C R",
    "A",
-   "harass|handbook|recordkeeping|records",
+   "harass|employee handbook|recordkeeping|records",
    "EEOC publications; AHPP 15th §8.1 (p. 444)",
    "on hand"
   ],
@@ -415,18 +415,18 @@
    "pcm-2.1",
    "Financing: lines of credit, capital, debt, profit distribution",
    "F J",
-   "A",
+   "T",
    "line of credit|loan|debt|distribution|financing",
-   "AHPP 15th §7.1 (p. 396); §7.2",
+   "AHPP 15th §7.1 (p. 402–406); §7.2 (p. 410–418)",
    "on hand"
   ],
   [
    "pcm-2.1",
    "Project budget-versus-actual tracking feeding firm results",
    "K I",
-   "P",
+   "T",
    "budget versus actual|earned|percent complete|over budget",
-   "AHPP 15th §10.3 (p. 621)",
+   "AHPP 15th §10.3 (p. 623, 636–638)",
    "on hand"
   ],
   [
@@ -487,27 +487,27 @@
    "pcm-2.2",
    "Dispute resolution process: negotiation, mediation, arbitration, litigation",
    "F T J",
-   "P",
+   "T",
    "mediation|arbitration|litigation|dispute",
-   "AHPP 15th §16.4 (p. 1030); AIA B101–2017 Art. 8",
+   "AHPP 15th §16.4 (p. 1030–1039); AIA B101–2017 Art. 8, §13.1",
    "on hand"
   ],
   [
    "pcm-2.2",
    "Contract law basics: offer, acceptance, consideration, privity, breach, third-party beneficiaries",
    "F P T",
-   "P",
+   "T",
    "privity|consideration|breach of contract|third-party beneficiar",
-   "AHPP 15th §17.1 (p. 1041–1043); §5.1",
+   "AHPP 15th §17.1 (p. 1041–1043); §5.1 (p. 171–175); AIA B101–2017 §10.5",
    "on hand"
   ],
   [
    "pcm-2.2",
    "Tort and contract liability; vicarious liability",
    "F P",
-   "P",
+   "T",
    "tort|vicarious",
-   "AHPP 15th §5.1 (p. 173)",
+   "AHPP 15th §5.1 (p. 169–176)",
    "on hand"
   ],
   [
@@ -730,18 +730,18 @@
    "pcm-3.2",
    "AIA document families (A, B, C, D, E, G series) and which fits which relationship",
    "F T",
-   "P",
+   "T",
    "A101|A201|B101|C401|G70|A133|B133|A141|B143",
-   "AHPP 15th §17.5 (p. 1093)",
+   "AHPP 15th §17.5 (p. 1093–1100)",
    "on hand"
   ],
   [
    "pcm-3.2",
    "Multiple prime contracts, bridging, public–private partnerships",
    "F J",
-   "P",
+   "T",
    "multiple prime|multi-prime|bridging|P3|public-private",
-   "AHPP 15th §9.1 (p. 508)",
+   "AHPP 15th §10.8 (p. 702–707); §9.4 (p. 547); §9.7 (p. 579); §17.5 (p. 1097)",
    "on hand"
   ],
   [
@@ -766,9 +766,9 @@
    "pcm-3.2",
    "Other standard forms: ConsensusDocs, EJCDC, DBIA",
    "F",
-   "A",
+   "T",
    "ConsensusDocs|EJCDC|DBIA",
-   "Publishers' document synopses (ConsensusDocs, EJCDC, DBIA)",
+   "Publishers' pages read 2026-12-14: consensusdocs.org/about, ejcdc.org/faqs, dbia.org/contracts; AHPP 15th §16.4 (p. 1035–1036)",
    "free online"
   ],
   [

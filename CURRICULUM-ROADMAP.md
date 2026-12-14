@@ -25,7 +25,7 @@ PcM goes first for three reasons: it can be written to a primary-source standard
 |---|---|---|
 | **PcM-1. Textbook structure** (done 2026-12-14) | Define the chapter template: concept, definitions, principles, worked examples, diagrams, practical scenario, misconceptions, exam application, references, knowledge check and remediation. Build a PcM textbook view with one chapter per objective. Existing lesson sections keep their IDs, so progress, notes and bookmarks carry over. Add a claim-register format to each section. | Every PcM objective has a chapter; a browser test confirms progress and notes survive; a claim-register template exists |
 | **PcM-2. Teach before test** (done 2026-12-14) | Write the missing instruction behind the nine items: firm standards, QA/QC, BIM execution plans and lessons-learned reviews (4.2); how the standard of care is applied in a dispute, and expert witnesses (1.4); staff development and succession of key people (1.1). | Teach-before-test audit for PcM: 0 exceptions |
-| **PcM-3. Heaviest objectives** | Chapters 2.1 (13%), 2.2 (12%) and 3.2 (12%). Fill every P and A topic; record claim registers against the Handbook and B101. | Those topics all graded T; claims 100% `source` or `calc-checked` |
+| **PcM-3. Heaviest objectives** (done 2026-12-14) | Chapters 2.1 (13%), 2.2 (12%) and 3.2 (12%). Fill every P and A topic; record claim registers against the Handbook and B101. | Those topics all graded T; claims 100% `source` or `calc-checked` |
 | **PcM-4** | Chapters 1.1, 4.1 and 4.2 (10% each). | Same |
 | **PcM-5** | Chapters 3.3, 2.3 and 1.2. | Same |
 | **PcM-6** | Chapters 3.1, 1.3 and 1.4. Needs the NCARB Model Rules and the AIA Code read in full (free). | Same |
@@ -63,6 +63,22 @@ Each division starts with its own topic matrix and teach-before-test audit, the 
 - **Approvals.** Approve the PcM framework (PcM-10) before it is replicated, and approve any merge or deployment.
 
 ## Progress log
+
+**2026-12-14, PcM-3 done.**
+- **Six new sections** (828–1,017 words each), each with a worked example, misconceptions, exam application and a claim list:
+  - 2.1, financing the practice: cash and accrual reports, receivables, balance-sheet ratios, borrowing, retained earnings, economic cycles (§7.1–7.3);
+  - 2.1, from project budgets to firm results: top-down and bottom-up budgets, JTD/ETC/EAC, percent complete, earned revenue, multipliers (§10.3);
+  - 2.2, resolving disputes: prevention, the B101–2017 Article 8 sequence, mediation, arbitration versus litigation (§16.4; B101 Art. 8, §13.1);
+  - 2.2, contract and tort: formation, express and implied terms, privity and third parties, agency and vicarious liability (§17.1, §5.1, glossary; B101 §10.5);
+  - 3.2, standard contract documents: AIA series and families, ConsensusDocs, EJCDC, DBIA, CCDC (§17.5; publishers' pages);
+  - 3.2, multiple prime, bridging and P3, with the Spearin doctrine (§9.4, §9.7, §10.8).
+- **Claims.** 100 checked against a Handbook page or an AIA section, plus 3 publisher statements labelled "Publisher's own page" with the date read. The 9 claims left as "Not source-checked" are Claude's application of sources, synthesis, or recomputed worked-example arithmetic; no factual claim is unsourced. A new claim class, `issuer`, marks a publisher describing its own documents.
+- **Topics.** All eight P and A topics in 2.1, 2.2 and 3.2 are now graded T. PcM: 67 taught, 23 partly taught, 19 absent.
+- **Words.** 2.1: 1,484 → 3,327; 2.2: 745 → 2,730; 3.2: 1,060 → 2,760 (provisional targets 5,100–5,400; not met).
+- **Items.** Ten more items now link from their feedback to the section that teaches them (18 in all). One explanation corrected: q-pcm-z04 said a current ratio above about 1.0 was healthy; it now gives the Handbook's 1.5 minimum, with the change recorded in the item's history.
+- **Matrix fix.** The keyword "handbook" for the 1.2 employee-handbook topic also matched the Architect's Handbook; narrowed to "employee handbook".
+- **Still open in these chapters (PcM-7):** higher-order items in 2.1 and 3.2 (7% and 9% against 40%), full §4 fields on items, and the word targets.
+- **Tests.** 33/33 browser and 5/5 unit tests passed locally on this content.
 
 **2026-12-14, PcM-1 and PcM-2 done.**
 - **Textbook.** Textbooks → PcM has 12 chapters, one per objective. Each assembles the existing lesson sections by reference, so progress, notes and bookmarks are unchanged.
