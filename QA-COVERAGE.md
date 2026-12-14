@@ -1,6 +1,6 @@
 # QA coverage audit
 
-Measured 2026-12-13 in the built app (branch `phases-1-6-qa`). Each item is counted once, by its effective ID, whether it stands alone or belongs to a case. Generated practice items (g-, ai-) are excluded. Regenerate with `tools/coverage.cjs`; do not edit counts by hand.
+Measured 2026-12-13 (updated after inventory batch 4: q-ppd-f01–f10, q-pdd-f01–f10) in the built app (branch `phases-1-6-qa`). Each item is counted once, by its effective ID, whether it stands alone or belongs to a case. Generated practice items (g-, ai-) are excluded. Regenerate with `tools/coverage.cjs`; do not edit counts by hand.
 
 ## Effective items and verification class
 
@@ -9,10 +9,10 @@ Measured 2026-12-13 in the built app (branch `phases-1-6-qa`). Each item is coun
 | PcM | 190 | 180 | 10 | 58 | 0 | 11 | 121 | 182 |
 | PjM | 189 | 168 | 21 | 70 | 0 | 24 | 95 | 179 |
 | PA | 213 | 190 | 23 | 4 | 3 | 34 | 172 | 189 |
-| PPD | 235 | 217 | 18 | 8 | 11 | 52 | 164 | 225 |
-| PDD | 238 | 212 | 26 | 24 | 5 | 44 | 165 | 227 |
+| PPD | 245 | 227 | 18 | 8 | 11 | 53 | 173 | 235 |
+| PDD | 248 | 222 | 26 | 25 | 5 | 47 | 171 | 237 |
 | CE | 179 | 158 | 21 | 112 | 0 | 16 | 51 | 175 |
-| **Total** | **1,244** | 1,125 | 119 | 276 | 19 | 181 | 768 | 1,177 |
+| **Total** | **1,264** | 1,145 | 119 | 277 | 19 | 185 | 783 | 1,197 |
 
 What the classes mean:
 - **`source`:** the key was checked against the named document and section.
@@ -29,8 +29,8 @@ What the classes mean:
 | PcM | 190 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PjM | 189 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | PA | 213 | 0 | 0 | 26 | 0 | 0 | 0 | 0 |
-| PPD | 235 | 34 (x01–x34) | 0 | 32 | 1 (y04) | 1 (x10, deferred) | 9 | 0 |
-| PDD | 238 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| PPD | 245 | 34 (x01–x34) | 0 | 32 | 1 (y04) | 1 (x10, deferred) | 9 | 0 |
+| PDD | 248 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | CE | 179 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 
 **How to read the review columns:**

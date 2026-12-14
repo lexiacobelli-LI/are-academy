@@ -643,3 +643,27 @@ Branch `phases-1-6-qa`, started from bd7304c. This is not a merge or a deploymen
 - **OUTSTANDING.md and SOURCE-REQUIREMENTS.md** are reconciled with the current counts, and the MasterFormat free-alternative wording now matches DOCUMENTS-NEEDED.md.
 
 **Tests:** 23/23 browser and 5/5 unit tests passed locally on the final build.
+
+## 2026-12-13: Release candidate and personal study launch (Claude)
+
+Branch `phases-1-6-qa`, starting from f1ed2c6. Release freeze declared; see RELEASE-CANDIDATE.md.
+
+**Defects fixed**
+- **Daily plan exceeded the chosen time after missed days:** 53 minutes against a 45-minute setting, because a misconception step was inserted after the time fit. Every plan is now fitted last (journey.js).
+- **Tutor grounding:** the tutor now receives each question's verification record and must label statements as verified, general knowledge or uncertain (ai.js).
+
+**Hosting and safeguards**
+- Recommendation: the private Claude artifact for daily study, with GitHub Pages optional for offline use. The trade-offs are in DEPLOYMENT.md.
+- The Pages workflow is now manual only: it needs DEPLOY typed to confirm, runs from `main` only, and never enables Pages.
+- All 28 Drive files and the "ARE Prep" folder linked from the public repository are shared with Lexy only. Checked read-only; nothing was changed.
+
+**Inventory:** q-ppd-f01–f10 and q-pdd-f01–f10 for the weakest-covered objectives. One item is source-checked (ADA §502.4), five have recalculated arithmetic, and the rest have internal review. Gap 452 → 432.
+
+**New tests**
+- `browser-month`: 75 simulated days, from setup and diagnostic through missed days, an availability change, a timed form, a case, a readiness check, backup and restore, and a return after a long absence.
+- `browser-tutor-scenarios`: all six divisions with a mocked provider.
+- The length-cue check now covers the a–f item series.
+
+**New documents:** PRIVACY-SECURITY.md, EDUCATION-AUDIT.md, LAUNCH.md and RELEASE-CANDIDATE.md. ACCEPTANCE-CHECKLIST.md was rewritten: each test has a location, action, pass and fail results, and whether a failure blocks deployment.
+
+**Tests:** 25/25 browser and 5/5 unit tests passed locally.

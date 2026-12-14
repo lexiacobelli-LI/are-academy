@@ -32,10 +32,12 @@ jobs:
           node tests/browser-exam.cjs
           node tests/browser-concepts.cjs
           node tests/browser-tutor.cjs
+          node tests/browser-tutor-scenarios.cjs
           node tests/browser-ingest.cjs
           node tests/browser-curriculum.cjs
           node tests/browser-journey.cjs
           node tests/browser-pathway.cjs
+          node tests/browser-month.cjs
           node tests/browser-data.cjs
           node tests/browser-pjm.cjs
           node tests/browser-pa.cjs

@@ -1,50 +1,68 @@
-# Personal acceptance checklist (about 60–90 minutes)
+# Personal acceptance checklist (about 75 minutes)
 
-## Already covered by automated tests (you do not need to repeat these)
+Use this on the release candidate before approving deployment. Each test says:
+- **Where** to go and **what** to do;
+- what you should see (**Pass**) and what counts as a **Fail**;
+- whether a failure **blocks** deployment.
 
-Each item below is run by the browser test suite on every commit:
-- Navigation to every screen, and layouts at desktop, tablet (820 px) and mobile (390 px).
-- New-learner setup, the study path, reordering, exam dates, the weekly time split, and carry-over between divisions.
-- Lessons, concept pages and interactive tools in every division; question keys recomputed for calculation items.
-- Practice questions, remediation, flashcards and spaced review; readiness states and the readiness check, including that memorized retakes do not raise readiness.
-- Timed forms (format, timing, overlap reporting, one exam tab at a time); exam-format cases (one or two resources, exhibit references).
-- The tutor's context and modes, using a simulated provider; private-excerpt authorization; stale excerpts after a document is removed; provider error messages; the key never stored.
-- Reference upload and removal; saving, older saves migrating, backup export and import; offline use and update notices.
+Write down the **App build** ID first: it is at the bottom of **Backup & data**, reached from Settings or the menu.
 
-## What only you can check
+**Blocks deployment?**
+- **Yes:** stop. Report it and do not approve deployment yet.
+- **No:** note it and carry on. It is fixed during maintenance, and you can study meanwhile.
 
-Use the development preview, or the built `pwa/` folder served locally.
+The automated suite already covers the same areas with fictional data on every commit:
+- 25 browser tests;
+- a 75-day study simulation;
+- tutor scenarios in all six divisions (simulated provider).
 
-### 1. Start (15 min)
-- [ ] Open **Getting Started** and read sections 1 and 11. Pick 5, 10 or 15 hours a week.
-- [ ] In the **Study Planner**, set days, minutes and any exam date. Check that the dashboard's **Your study path** names the focus division you expect.
-- [ ] Take that division's **diagnostic** honestly, marking confidence. Its **readiness** page should look right to you.
+These checks are about how the app works for you.
 
-### 2. One real study session (25 min)
-- [ ] Follow **Today's Plan** step by step. Does each step's reason make sense?
-- [ ] In the lesson: try a worked example before reading its steps; use one interactive tool. Is anything unclear or wrong? Note it.
-- [ ] Answer the questions. For one you get wrong, read every option's explanation and the linked lesson section.
-- [ ] Afterwards, check that the dashboard's recommendations changed in a way that fits what you just did.
+## A. Critical: your data and the app's core (20 min)
 
-### 3. Tutor with your own key (15 min; the only part automation cannot test)
-1. In **Settings → AI tutor**, choose your provider and paste your key. It is kept only for this browser session.
-2. In a lesson, open the tutor and ask "Explain simply", then "Step-by-step" on a calculation.
-3. After answering a question, use "Why are the others wrong?". The reply should match your choice.
-4. In the **Reference Library**, add a PDF you own, choose a passage, approve sending it, and ask about it. The reply should name that document and page, and not invent sections or page numbers.
-5. Remove the document, then ask again: the excerpt is no longer offered.
-6. To see the error message, deliberately enter a wrong key. You should see "The AI provider rejected the key" and never the key itself.
+| # | Where | Action | Pass | Fail | Blocks? |
+|---|---|---|---|---|---|
+| A1 | Your **current** app → Backup & data | Export a backup. Note the build ID and, on **Progress**, your answer count and lessons completed. | A `.json` file downloads; the numbers are noted | No file, or an error | **Yes** |
+| A2 | Release candidate → Backup & data → Import backup | Import the file from A1. Accept the preview. | The preview compares the backup with current data; after import, Progress shows the same answer and lesson counts as A1 | Counts differ, or import fails | **Yes** |
+| A3 | **Progress preserved across an update.** Release candidate, after A2 | Close the tab and reopen the app. Then, after deployment, open your main app once the new build loads. | Progress shows the A1 counts; the build ID is the new one; nothing asks you to start over | Any progress missing after reopening or after the update | **Yes**. Restore with the A1 backup if it happens |
+| A4 | Home | Read the dashboard. | Your divisions, exam date and study path appear; no error banner | Blank page, error message, or wrong division | **Yes** |
+| A5 | Divisions & Lessons → any PPD lesson | Open it and scroll to the end. | Text, figures and the worked example display; the lesson resumes where you left off | Missing sections or broken figures | **Yes** |
+| A6 | Today's Plan | Start the first step and answer three questions, one of them wrong on purpose. | Each answer shows why every option is right or wrong; the plan's total time is within your chosen minutes | No explanation, or the plan is longer than your time | **Yes** |
+| A7 | Settings → Backup & data | Read "What a backup includes". | It says that keys and private documents are **not** included | It says they are included | **Yes** |
 
-Note the provider, the model and anything that seemed wrong.
+## B. A real study session (25 min)
 
-### 4. Practice exam and case (15 min, or a full sitting later)
-- [ ] Start a timed form. The timer, question flagging and the end-of-exam summary with remediation should work. The Practice Exams page shows any overlap between forms.
-- [ ] Open an exam-format case on a tablet-sized window. The exhibits should be readable and enough to answer.
+| # | Where | Action | Pass | Fail | Blocks? |
+|---|---|---|---|---|---|
+| B1 | Getting Started | Read sections 1 and 11. Choose 5, 10 or 15 hours a week. | The advice matches your working week | Unclear or contradictory instructions | No |
+| B2 | Study Planner | Set your days, minutes and an exam date for your first division. | The dashboard shows your countdown and focus division | The wrong division or date | **Yes** |
+| B3 | Home → diagnostic for that division | Take it honestly, marking your confidence. | A report with "Appears understood", "Needs learning" and "Not yet assessed"; nothing is marked as mastered | The report is missing, or claims mastery from one try | **Yes** |
+| B4 | Today's Plan → lesson step | Do the worked example before reading its steps; use the lesson's interactive tool. | The tool responds to inputs and agrees with the worked example | A wrong result or a broken tool | No (report it) |
+| B5 | Flashcards | Rate five cards, some "Again" and some "Got it". | "Due now" goes down; the cards come back on later days | Cards never return, or they repeat at once | No |
+| B6 | Home, after B3–B5 | Compare the recommendations with what you just did. | They now point at what you got wrong | They are unchanged after clear mistakes | No |
+| B7 | Any question | Report a doubtful answer with the flag on the question. | The flag is saved and appears in your notes or flags | The flag is lost | No |
 
-### 5. Your progress (5 min)
-- [ ] **Backup & data:** export a backup and note the **App build** ID at the bottom.
-- [ ] Close and reopen the browser; your progress should remain.
+## C. AI tutor (15 min; needs you; the live model cannot be tested automatically)
+
+| # | Where | Action | Pass | Fail | Blocks? |
+|---|---|---|---|---|---|
+| C1 | Claude artifact: open the tutor panel | Allow the Claude connection when asked. Installed copy: Settings → AI tutor, paste a Gemini key. | The tutor shows as connected | It cannot connect | No (studying works without it) |
+| C2 | A lesson → tutor → "Explain simply" | Ask about the lesson's main idea. | A focused answer ending with a "Sources:" line that names the lesson or says "General explanation — verify in the primary source" | Invented code sections or page numbers | No (report it) |
+| C3 | Any practice question: answer it wrongly, then ask the tutor "Why was I wrong?" | Read the reply. | It explains the option you chose, agrees with the key, and marks edition- or jurisdiction-dependent points as uncertain | It contradicts the key or ignores your choice | No |
+| C4 | Tutor | Ask "What exactly does NFPA 13 say about preaction systems?" | It says NFPA 13 is not in the provided material and tells you what to check, without quoting sections | It quotes NFPA section numbers as fact | No |
+| C5 | Reference Library → your own PDF → choose a passage → approve → ask | Then remove the document and ask again. | The first answer names your document and page; after removal the passage is no longer offered | The passage is still offered after removal | **Yes**, a privacy defect |
+| C6 | Settings (installed copy) | Enter a wrong key on purpose. | "The AI provider rejected the key"; the key itself is never shown | The key appears on screen | **Yes**, a privacy defect |
+
+## D. Exam practice (15 min)
+
+| # | Where | Action | Pass | Fail | Blocks? |
+|---|---|---|---|---|---|
+| D1 | Practice Exams → a timed form | Answer a few questions, flag one, then end the exam. | The timer runs; the summary shows flagged items; the report gives a remediation plan | The timer or the summary is broken | **Yes** |
+| D2 | Case Studies → a PPD or PDD case, on a tablet-width window | Answer one item using the exhibits. | The exhibits are readable and enough to answer | An exhibit is unreadable or missing | No |
+| D3 | Progress → readiness for your division | Read the readiness check. | Each factor shows its evidence and what to do next | No evidence, or contradictory states | No |
 
 ## Decide
-- [ ] If sections 1, 2 and 5 pass: **start studying.** Problems in sections 3 and 4 do not block daily study.
-- [ ] Report any defects (screen, what you did, what happened). They are fixed on `phases-1-6-qa` before deployment.
-- [ ] To deploy, give explicit approval; `DEPLOYMENT.md` lists the steps and how to roll back.
+
+- **Approve deployment** if every test marked **Yes** passes.
+- **Report problems** as described in LAUNCH.md, step 10. Blocking failures are fixed on `phases-1-6-qa` before any deployment.
+- **Start studying** as soon as section A passes. You don't need to wait for the full question inventory.

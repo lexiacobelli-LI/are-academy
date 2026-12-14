@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T03:36:21.306Z",
+ "generated": "2026-12-14T04:09:21.541Z",
  "divisions": {
   "pcm": {
    "code": "PcM",
@@ -1730,16 +1730,16 @@
    "concepts": [
     "structural-sizing"
    ],
-   "standalone": 13,
+   "standalone": 15,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
     "application": 9,
-    "analysis": 4
+    "analysis": 6
    },
    "verification": {
-    "calc-checked": 9,
+    "calc-checked": 11,
     "internal": 4
    },
    "deficiencies": [],
@@ -1795,16 +1795,16 @@
     "roofing-waterproofing",
     "fire-rated-detailing"
    ],
-   "standalone": 11,
+   "standalone": 13,
    "generatedPractice": 0,
    "caseQuestions": 4,
    "cognitive": {
     "knowledge": 0,
     "application": 10,
-    "analysis": 5
+    "analysis": 7
    },
    "verification": {
-    "internal": 14,
+    "internal": 16,
     "calc-checked": 1
    },
    "deficiencies": [],
@@ -1827,16 +1827,16 @@
     "mep-sizing",
     "systems-coordination"
    ],
-   "standalone": 10,
+   "standalone": 12,
    "generatedPractice": 0,
    "caseQuestions": 3,
    "cognitive": {
     "knowledge": 1,
-    "application": 9,
+    "application": 11,
     "analysis": 3
    },
    "verification": {
-    "internal": 11,
+    "internal": 13,
     "calc-checked": 2
    },
    "deficiencies": [],
@@ -1887,18 +1887,18 @@
    "concepts": [
     "drawing-set"
    ],
-   "standalone": 14,
+   "standalone": 16,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 1,
-    "application": 7,
+    "application": 9,
     "analysis": 7
    },
    "verification": {
-    "internal": 8,
+    "internal": 9,
     "calc-checked": 6,
-    "source": 1
+    "source": 2
    },
    "deficiencies": [],
    "sufficient": true
@@ -1980,16 +1980,16 @@
    "concepts": [
     "change-documentation"
    ],
-   "standalone": 12,
+   "standalone": 13,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
-    "application": 10,
+    "application": 11,
     "analysis": 3
    },
    "verification": {
-    "internal": 8,
+    "internal": 9,
     "source": 5
    },
    "deficiencies": [],
@@ -2162,16 +2162,16 @@
    "concepts": [
     "cost-alignment"
    ],
-   "standalone": 11,
+   "standalone": 12,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
     "application": 9,
-    "analysis": 3
+    "analysis": 4
    },
    "verification": {
-    "calc-checked": 4,
+    "calc-checked": 5,
     "internal": 6,
     "source": 2
    },
@@ -2939,16 +2939,16 @@
    "concepts": [
     "structural-selection"
    ],
-   "standalone": 10,
+   "standalone": 11,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
-    "application": 8,
+    "application": 9,
     "analysis": 3
    },
    "verification": {
-    "internal": 9,
+    "internal": 10,
     "calc-checked": 2
    },
    "deficiencies": [],
@@ -3030,17 +3030,17 @@
    "concepts": [
     "site-planning"
    ],
-   "standalone": 16,
+   "standalone": 18,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
-    "application": 10,
-    "analysis": 6
+    "application": 11,
+    "analysis": 7
    },
    "verification": {
-    "internal": 12,
-    "calc-checked": 4
+    "internal": 13,
+    "calc-checked": 5
    },
    "deficiencies": [],
    "sufficient": true
@@ -3061,16 +3061,16 @@
     "structural-selection",
     "mep-selection"
    ],
-   "standalone": 13,
+   "standalone": 16,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
-    "application": 8,
-    "analysis": 6
+    "application": 10,
+    "analysis": 7
    },
    "verification": {
-    "internal": 11,
+    "internal": 14,
     "calc-checked": 3
    },
    "deficiencies": [],
@@ -3093,17 +3093,17 @@
     "accessibility-design",
     "program-integration"
    ],
-   "standalone": 16,
+   "standalone": 18,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 1,
-    "application": 8,
+    "application": 10,
     "analysis": 7
    },
    "verification": {
     "calc-checked": 4,
-    "internal": 11,
+    "internal": 13,
     "source": 1
    },
    "deficiencies": [],
@@ -3124,16 +3124,16 @@
    "concepts": [
     "passive-strategies"
    ],
-   "standalone": 16,
+   "standalone": 18,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
-    "application": 9,
-    "analysis": 7
+    "application": 10,
+    "analysis": 8
    },
    "verification": {
-    "internal": 15,
+    "internal": 17,
     "calc-checked": 1
    },
    "deficiencies": [],

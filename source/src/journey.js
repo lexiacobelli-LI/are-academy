@@ -100,6 +100,11 @@ if (L && L.buildToday) {
       ["deep", "weak", "practice", "learn", "missed"].forEach(k => { const s = plan.steps.find(x => x.k === k); if (s && total() > minutes) { s.min = Math.max(2, s.min - (total() - minutes)); if (s.n) s.n = Math.max(2, Math.min(s.n, Math.round(s.min / MINQ))); } });
       ["deep", "weak"].forEach(k => { if (total() > minutes) { const i = plan.steps.findIndex(x => x.k === k); if (i >= 0) plan.steps.splice(i, 1); } });
     }
+    /* final fit, whatever earlier steps inserted (for example a misconception step added after the base trim):
+       shorten the flexible steps to no less than 2 minutes, then drop the optional ones */
+    { const total = () => plan.steps.reduce((a, s) => a + s.min, 0);
+      ["deep", "weak", "practice", "retain", "recall", "missed", "learn", "rec"].forEach(k => { const s = plan.steps.find(x => x.k === k && !(x.k === "rec" && x.cycle === "diagnose")); if (s && total() > minutes) { s.min = Math.max(2, s.min - (total() - minutes)); if (s.n) s.n = Math.max(2, Math.min(s.n, Math.round(s.min / MINQ))); } });
+      ["deep", "weak", "recall"].forEach(k => { if (total() > minutes) { const i = plan.steps.findIndex(x => x.k === k); if (i >= 0) plan.steps.splice(i, 1); } }); }
     plan.steps.forEach((s, i) => { s.i = i; s.done = false;
       s.out = s.out || (s.k === "rec" ? (s.cycle === "diagnose" ? OUT.diag : OUT.fix) : OUT[s.k] || "");
       if (!s.why) s.why = s.k === "rec" ? "" : s.k === "retain" ? "Spaced review keeps earlier learning available on exam day." : s.k === "recall" ? "Retrieval before reading builds stronger memory." : ""; });
