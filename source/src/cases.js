@@ -52,7 +52,7 @@ ARE.CASES = [
 <tr><th>Total fee</th><td>$240,000 (stipulated sum)</td></tr>
 <tr><th>Consultants (MEP, structural)</th><td>$60,000</td></tr>
 <tr><th>Target profit</th><td>15% of the architect's own fee</td></tr>
-<tr><th>Blended billing rate</th><td>$120/h</td></tr>
+<tr><th>Blended labor cost rate (salary + overhead, no profit)</th><td>$120/h</td></tr>
 <tr><th>Phase split (architect's own fee)</th><td>SD 15% · DD 20% · CD 40% · Bid 5% · CA 20%</td></tr>
 </tbody></table>` },
     { name: "Week 14 status (CD phase)", html: `
@@ -67,7 +67,7 @@ ARE.CASES = [
   questions: [
     { id: "cs-cl-1", type: "calc", diff: 2, obj: "pjm-2.1", q: "Confirm the CD labor budget: what is the architect's own fee, less target profit, allocated to CDs?", ans: 61200, tol: 1, unit: "$",
       explain: "Architect's fee = 240,000 − 60,000 = 180,000. Less 15% profit = 153,000 labor. CD = 0.40 × 153,000 = $61,200." },
-    { id: "cs-cl-2", type: "calc", diff: 2, obj: "pjm-2.1", q: "How many hours does the CD labor budget buy at the blended rate?", ans: 510, tol: 0, unit: "h",
+    { id: "cs-cl-2", type: "calc", diff: 2, obj: "pjm-2.1", q: "How many hours does the CD labor budget buy at the blended labor cost rate?", ans: 510, tol: 0, unit: "h",
       explain: "61,200 ÷ 120 = 510 hours." },
     { id: "cs-cl-3", type: "calc", diff: 2, obj: "pjm-4.1", q: "What is the cost performance index (CPI) for CDs? (Two decimals.)", ans: 0.75, tol: 0.006, unit: "",
       explain: "EV = 0.45 × 61,200 = 27,540. CPI = 27,540 ÷ 36,720 = 0.75." },

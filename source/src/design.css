@@ -13,7 +13,7 @@
   --line:#E2DED5; --line2:#CDC7BA;
   --accent:#1F5560; --accent-ink:#FFFFFF; --accent-soft:#E2EBEB; --accent-line:#9FBDC0;
   --terra:#A4553A; --terra-soft:#F4E4DC;
-  --ok:#2E6A47; --ok-soft:#E0EDE3; --bad:#A33E2E; --bad-soft:#F6E1DC; --warn:#8F6418; --warn-soft:#F5EAD3;
+  --ok:#2E6A47; --ok-soft:#E0EDE3; --bad:#A33E2E; --bad-soft:#F6E1DC; --warn:#7A5512; --warn-soft:#F5EAD3;
   --l0:#C3C5C0; --l1:#A9C3D9; --l2:#4F83AE; --l3:#4E9271; --l4:#2E6A47; --lr:#C08326;
   /* type scale (base 15px) */
   --t-xs:.8125rem; --t-sm:.875rem; --t-base:.9375rem; --t-md:1.0625rem; --t-lg:1.25rem; --t-xl:1.5rem; --t-2xl:1.875rem;
@@ -833,3 +833,164 @@ mark.xv-hit{background:#ffe58a; color:inherit; padding:0 1px} mark.xv-hit.cur{ba
 .p5-cov details{border-top:1px solid var(--line); padding:6px 0} .p5-cov summary{cursor:pointer}
 .p5-st{font-size:var(--t-xs); padding:2px 6px; border-radius:4px; white-space:nowrap}
 .p5-st.ok{background:color-mix(in srgb, var(--good, #2e7d32) 14%, transparent)} .p5-st.mid{background:color-mix(in srgb, #c99a00 18%, transparent)} .p5-st.low{background:color-mix(in srgb, var(--bad, #b3261e) 16%, transparent)}
+/* ---------- Phase 1: secondary dashboard measures ---------- */
+.pm-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin-top:8px}
+.pm-sub{display:grid; gap:1px; padding:8px 10px; border:1px solid var(--line); border-radius:var(--r); color:inherit; text-decoration:none; background:var(--bg)}
+.pm-sub:hover{border-color:var(--accent)} .pm-sub b{font:600 1.05rem/1.2 var(--f-mono)} .pm-sub span{font-size:var(--t-sm); font-weight:600} .pm-sub small{font-size:var(--t-xs)}
+.psearch{gap:8px; margin:8px 0 12px}
+/* text in the "needs review" colour uses the darker warn token everywhere (WCAG AA 4.5:1); the dot keeps --lr */
+.lvr, .lv.lvr{color:var(--warn)}
+/* ---------- Phase 4: concept map on division pages ---------- */
+.cx-map details>summary{cursor:pointer}
+.cx-o{padding:10px 0; border-top:1px solid var(--line)} .cx-o:first-of-type{border-top:0}
+.cx-list{list-style:none; margin:6px 0 0; padding:0; display:grid; gap:4px}
+.cx-c{display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:8px; align-items:center; padding:4px 0 4px 12px; border-left:2px solid var(--line2)}
+.cx-st{font-size:var(--t-xs); padding:1px 6px; border-radius:4px; background:var(--surface2); white-space:nowrap}
+.cx-st.cx-secure{background:var(--ok-soft); color:var(--ok)} .cx-st.cx-gap{background:var(--bad-soft); color:var(--bad)} .cx-st.cx-mixed{background:var(--warn-soft); color:var(--warn)}
+.cx-q{font-size:var(--t-xs)} .cx-a{display:flex; gap:4px}
+@media (max-width:600px){ .cx-c{grid-template-columns:minmax(0,1fr) auto} .cx-q{display:none} .cx-a{grid-column:1/-1} }
+/* ---------- Phase 6: my sources, tutor links ---------- */
+.r6-form{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; align-items:end}
+.r6-form label{display:grid; gap:4px; font-size:var(--t-sm); font-weight:600} .r6-form input:not([type=checkbox]){height:36px; font:inherit; font-weight:400}
+.r6-form .r6-auth{display:flex; gap:8px; align-items:center; font-weight:400; grid-column:1/-1}
+.r6-hits{display:grid; gap:10px; padding-left:1.2em} .r6-hits li p{margin:4px 0; font-size:var(--t-sm)} .r6-hits mark{background:#ffe58a; color:inherit}
+.tu-links{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px} .tu-links .chip{font-size:var(--t-xs); cursor:pointer}
+.tu-card{display:grid; gap:4px; padding:6px 0; border-top:1px solid var(--line)} .tu-card label{display:grid; gap:2px; font-size:var(--t-xs)} .tu-card input:not([type=checkbox]), .tu-card textarea{font:inherit; font-size:var(--t-sm)}
+/* ---------- Curriculum: structured worked examples ---------- */
+.wx{border:1px solid var(--line2); border-radius:var(--r); padding:12px 14px; margin:14px 0; background:var(--surface)}
+.wx-h{display:grid; gap:2px; margin-bottom:6px} .wx-h b{font-size:1.02rem}
+.wx-g{display:grid; grid-template-columns:max-content minmax(0,1fr); gap:4px 12px; margin:6px 0} .wx-g dt{font-weight:600; color:var(--muted); font-size:var(--t-sm)} .wx-g dd{margin:0}
+.wx-steps{margin:6px 0 6px 1.2em; display:grid; gap:4px}
+.cx-verdict{margin:6px 0 2px}
+@media (max-width:600px){ .wx-g{grid-template-columns:minmax(0,1fr)} .wx-g dd{margin-bottom:4px} }
+.savesec-row{margin:4px 0 8px; text-align:right}
+/* ---------- Phase 9: concept review, correction pathway, diagram cards ---------- */
+.c9-list{margin:0; padding-left:1.1em; display:grid; gap:6px}
+.c9-steps{margin:0; padding-left:1.2em; display:grid; gap:8px}
+.c9-fix{border-left:4px solid var(--accent)}
+.dg-card{display:grid; gap:8px} .dg-card-h{display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center}
+.dg-card .figure svg{max-width:100%; height:auto}
+.c9-cards{display:grid; grid-template-columns:minmax(0,14em) minmax(0,1fr); gap:4px 12px; margin:0} .c9-cards dt{font-weight:600} .c9-cards dd{margin:0}
+@media (max-width:600px){ .c9-cards{grid-template-columns:minmax(0,1fr)} .c9-cards dd{margin-bottom:6px} }
+a.cx-n{color:inherit}
+/* ---------- Phase 10: status bars (offline, update, exam in another tab) ---------- */
+.pwa-bar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:300; max-width:min(640px, calc(100vw - 24px)); background:var(--surface); color:var(--ink); border:1px solid var(--line2); border-left:4px solid var(--accent); border-radius:var(--r); padding:10px 12px; box-shadow:0 6px 24px rgba(0,0,0,.18); font-size:var(--t-sm); display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.pwa-bar.warn{border-left-color:var(--warn)} .pwa-bar.block{border-left-color:var(--bad); top:16px; bottom:auto}
+#pwaNet{bottom:auto; top:8px}
+body.exam-elsewhere #main{pointer-events:none; opacity:.45}
+@media (max-width:760px){ .pwa-bar{bottom:calc(var(--bn-h, 60px) + 12px + env(safe-area-inset-bottom,0px))} }
+/* ---------- PjM tools: CPM, earned value, budget ---------- */
+.pjx{display:grid; gap:10px}
+.pj-tbl input{font:inherit; height:30px}
+.pj-tbl tr.crit th{font-weight:700}
+.pj-node rect{fill:var(--surface); stroke:var(--line2); stroke-width:1.2}
+.pj-node.crit rect{stroke:var(--accent); stroke-width:2.4}
+.pj-crit-e{stroke:var(--accent); stroke-width:2.4} .pj-crit-f{fill:var(--accent)}
+.pj-grid{stroke:var(--line); stroke-width:.8}
+.pj-bar{fill:var(--line2)} .pj-bar.crit{fill:var(--accent)} .pj-float{fill:none; stroke:var(--muted); stroke-width:1; stroke-dasharray:3 2}
+.pj-pv{fill:var(--surface); stroke:currentColor; stroke-width:2} .pj-ev{fill:var(--accent)} .pj-ac{fill:var(--bad, #b3261e)}
+.pj-net, .pj-gantt{min-width:560px}
+.pj-party{fill:var(--surface); stroke:var(--line2); stroke-width:1.2}
+.pj-k{stroke:currentColor; stroke-width:2} .pj-adv{stroke:currentColor; stroke-width:1.2; stroke-dasharray:5 4}
+.pjx select{height:34px; font:inherit}
+/* ---------- PA tools: capacity, grading ---------- */
+.pax{display:grid; gap:10px}
+.ix-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:8px}
+.ix-f{display:grid; gap:2px; font-size:var(--t-sm)} .ix-f span{color:var(--muted)} .ix-f input,.ix-f select{font:inherit; height:34px; min-width:0} .ix-f em{font-style:normal; font-size:var(--t-xs); color:var(--muted)}
+.pa-schem{font-size:9px; font-style:italic; fill:var(--muted)}
+.pa-na{fill:var(--surface); stroke:currentColor; stroke-width:1}
+.pa-env{fill:none; stroke:currentColor; stroke-width:1.2; stroke-dasharray:6 4}
+.pa-limit{stroke:var(--bad, #b3261e); stroke-width:1.4; stroke-dasharray:6 3}
+.pa-c{stroke:var(--muted); stroke-width:.8} .pa-ci{stroke:currentColor; stroke-width:1.4}
+.pa-pad{fill:var(--accent); fill-opacity:.18; stroke:var(--accent); stroke-width:1.4}
+.pa-pt{fill:var(--surface); stroke:currentColor; stroke-width:1.2} .pa-pt.on{fill:var(--accent)}
+.pa-path{stroke:var(--accent); stroke-width:2; stroke-dasharray:4 3}
+.pa-exist{stroke:currentColor; stroke-width:1.2; stroke-dasharray:6 3}
+.pa-fill{stroke:var(--accent); stroke-width:2} .pa-cut{stroke:var(--bad, #b3261e); stroke-width:2}
+.pa-checks{list-style:none; padding:0; display:grid; gap:4px} .pa-checks li{padding:6px 8px; border-left:3px solid var(--line2)} .pa-checks li.ok{border-color:var(--good, #2e7d32)} .pa-checks li.no{border-color:var(--bad, #b3261e)}
+.pa-route{padding:8px 10px; border-left:3px solid var(--line2)} .pa-route.walk{border-color:var(--good, #2e7d32)} .pa-route.ramp{border-color:var(--warn)} .pa-route.steep{border-color:var(--bad, #b3261e)}
+.figure svg.pa-fit{width:100%; height:auto; max-width:460px; display:block; margin:0 auto}
+@media (max-width:760px){ .figure svg.pa-fit{min-width:0} .figure:has(svg.pa-fit)::before{content:none} }
+.figure svg.pa-fit{min-width:0 !important}
+.pa-split{display:grid; grid-template-columns:minmax(0,1fr); gap:var(--s3); align-items:start}
+@media (max-width:760px){ .pa-split{grid-template-columns:minmax(0,1fr)} }
+.pa-lbl{paint-order:stroke; stroke:var(--surface); stroke-width:3px}
+@media (max-width:760px){ .figure:has(svg.pa-fit){padding:6px} }
+.pax figure{margin:0}
+.pa-ovl{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:var(--t-sm)} .pa-ovl label{display:flex; gap:6px; align-items:center; min-height:32px}
+.pa-meth{border:1px solid var(--line); border-radius:var(--r); padding:8px 12px; display:grid; gap:4px; font-size:var(--t-sm)} .pa-meth label{display:flex; gap:8px; align-items:center; min-height:32px}
+.pa-tbl input{font:inherit; height:32px; width:6.5em}
+.pa-slots{display:grid; gap:6px} .pa-slots > div{display:grid; grid-template-columns:auto repeat(4,minmax(0,1fr)); gap:6px; align-items:center} .pa-slots select{font:inherit; height:34px; min-width:0; width:100%}
+@media (max-width:760px){ .pa-slots > div{grid-template-columns:repeat(2,minmax(0,1fr))} .pa-slots .eyebrow{grid-column:1/-1} }
+.pa-blk{fill:var(--surface); stroke:var(--line2); stroke-width:1.2}
+.pa-rel{stroke-width:2.2; fill:none} .pa-rel.req.ok{stroke:var(--good, #2e7d32)} .pa-rel.pref.ok{stroke:var(--good, #2e7d32); stroke-dasharray:2 3} .pa-rel.no{stroke:var(--bad, #b3261e); stroke-dasharray:6 4} .pa-rel.req.no, .pa-rel.pref.no{stroke-dasharray:8 4}
+.pa-road{fill:var(--line); opacity:.6} .pa-root{fill:var(--good, #2e7d32); fill-opacity:.08; stroke:var(--good, #2e7d32); stroke-dasharray:4 3} .pa-tree{fill:var(--good, #2e7d32); fill-opacity:.5}
+.pa-cb{fill:var(--surface); stroke:currentColor; stroke-width:1.5} .pa-sunarc{fill:none; stroke:var(--warn); stroke-width:2} .pa-shade{fill:currentColor; opacity:.08}
+.pa-wind{stroke:var(--accent); stroke-width:2.2} .pa-noise{fill:none; stroke:var(--bad, #b3261e); stroke-width:1.6} .pa-view{fill:none; stroke:var(--accent); stroke-width:1.6}
+.pa-car{stroke:currentColor; stroke-width:2.4} .pa-ped{stroke:var(--accent); stroke-width:2; stroke-dasharray:3 3} .pa-bus{fill:var(--warn)}
+.pa-util{stroke:var(--accent); stroke-width:1.6; stroke-dasharray:10 3 2 3} .pa-pow{stroke:var(--warn); stroke-width:1.6; stroke-dasharray:2 3}
+.pa-glass{fill:var(--accent); fill-opacity:.25; stroke:var(--accent)} .pa-ray-s{stroke:var(--warn); stroke-width:1.6} .pa-ray-w{stroke:var(--accent); stroke-width:1.6; stroke-dasharray:6 3}
+.pa-zone-p{fill:var(--accent); fill-opacity:.06} .pa-zone-s{fill:currentColor; fill-opacity:.04} .pa-bub{fill:var(--surface); stroke:currentColor; stroke-width:1.2}
+.pa-ins li{margin-bottom:6px}
+.pa-mk circle, .pa-mk-l{stroke:var(--surface); stroke-width:2} .pa-mk.req circle, .pa-mk-l.req{fill:var(--good, #2e7d32)} .pa-mk.pref circle, .pa-mk-l.pref{fill:var(--good, #2e7d32); fill-opacity:.55} .pa-mk.no circle, .pa-mk-l.no{fill:var(--bad, #b3261e)} .pa-mk.no path{stroke:#fff; stroke-width:2}
+.pa-miss{fill:none; stroke-width:2; stroke-dasharray:6 4} .pa-miss.req{stroke:var(--bad, #b3261e)} .pa-miss.pref{stroke:var(--muted)}
+/* ---------- PPD tools ---------- */
+.ppx{display:grid; gap:10px} .ppx figure{margin:0}
+.pp-c{stroke:var(--line2); stroke-width:2; fill:var(--line2)} line.pp-c{fill:none} .pp-c.deck{stroke-width:3} .pp-c.beam{stroke-width:4} .pp-c.col{stroke-width:5} .pp-c.brace, .pp-c.wall{fill:none; stroke-width:2.5}
+.pp-c.on{stroke:var(--accent); fill:var(--accent)} line.pp-c.on, path.pp-c.on{fill:none} .pp-c.sel{stroke:var(--warn); fill:var(--warn)} line.pp-c.sel, path.pp-c.sel{fill:none; stroke-width:5}
+.pp-arrow{stroke:currentColor; stroke-width:1.6; fill:none}
+.pp-seq{display:flex; flex-wrap:wrap; gap:6px; padding-left:1.2em} .pp-seq li{margin-right:10px}
+.pp-role{padding:8px 10px; border-left:3px solid var(--accent)}
+.pp-grid{stroke:var(--line); stroke-width:1} .pp-trib{fill:var(--accent); fill-opacity:.25; stroke:var(--accent); stroke-width:1.5; stroke-dasharray:5 3}
+.pp-colmark{fill:var(--surface); stroke:currentColor} .pp-colmark.sel{fill:var(--warn)}
+.pp-mem{stroke:currentColor; stroke-width:3} .pp-mem.thin{stroke-width:1.6; fill:none}
+.pp-sel tr.fit th{font-weight:700} .pp-sel td, .pp-sel th{min-width:110px; vertical-align:top}
+.pp-shadow{fill:currentColor; fill-opacity:.35} .pp-ins{fill:var(--warn); fill-opacity:.25; stroke:currentColor; stroke-width:.6}
+.pp-heat{stroke:var(--bad, #b3261e); stroke-width:2.4; fill:none} .pp-heat.low{stroke-width:1; stroke-dasharray:3 3}
+.pp-dz1{fill:var(--accent); fill-opacity:.5} .pp-dz2{fill:var(--accent); fill-opacity:.2}
+/* ---------- PDD detail library (fixed colours used in every detail) ---------- */
+.pdx{display:grid; gap:10px} .pdx figure{margin:0}
+.pd-ill{font-size:9px; font-style:italic; fill:var(--muted)}
+.pd-hl{stroke:currentColor; stroke-width:.6; opacity:.55} .pd-dot{fill:currentColor; opacity:.5} .pd-wave{fill:none; stroke:#8a6d00; stroke-width:.8}
+.pd-mat{stroke:currentColor; stroke-width:1.4} .pd-gyp{fill:var(--surface); stroke:currentColor; stroke-width:1} .pd-stud{fill:none; stroke:#6b6b6b; stroke-width:1.2; stroke-dasharray:6 3}
+.pd-steel{fill:#6b6b6b; stroke:#3d3d3d; stroke-width:1} .pd-wood{fill:#c9a16b; stroke:currentColor; stroke-width:.8} .pd-frame{fill:#9aa3ab; stroke:currentColor} .pd-glass{fill:#bfe3ef; stroke:currentColor; stroke-width:.6} .pd-tb{fill:#f3d25b}
+.pd-ins{stroke:#8a6d00; stroke-width:1}
+.pd-air{fill:none; stroke:#d12f2f; stroke-width:3} .pd-water{fill:none; stroke:#1f6fd1; stroke-width:3} .pd-water.thin{stroke-width:2} .pd-cope{fill:none; stroke:#1f6fd1; stroke-width:3.5}
+.pd-vap{stroke:#7b3fb5; stroke-width:2.4; stroke-dasharray:6 4} .pd-drain{stroke:#0a9fb5; stroke-width:2; fill:none; stroke-dasharray:5 3; color:#0a9fb5}
+.pd-fire{fill:#e2660c; stroke:#a4430a} .pd-bolt{stroke:#111; stroke-width:2.2} .pd-tie{stroke:#111; stroke-width:1.3} .pd-sealant{fill:#1f6fd1; fill-opacity:.35; stroke:#1f6fd1} .pd-backer{fill:#fff; stroke:#111}
+.pd-weep{fill:var(--surface); stroke:#0a9fb5; stroke-width:1.2} .pd-mortar{stroke:currentColor; fill-opacity:1} .pd-crack{stroke:var(--bad, #b3261e); stroke-width:2; fill:none}
+.pd-leak{stroke:#d12f2f; stroke-width:2.4; stroke-dasharray:4 3; fill:none; color:#d12f2f} .pd-leak.smoke{stroke:#e2660c; color:#e2660c}
+.pd-wet{stroke:#1f6fd1; stroke-width:2.4; fill:none; color:#1f6fd1} .pd-heat{stroke:var(--bad, #b3261e); stroke-width:2.4; color:var(--bad, #b3261e)}
+.pd-warn{fill:var(--bad, #b3261e); font-weight:700; font-size:11px} .pd-lead{stroke:currentColor; stroke-width:.7} .pd-lbl text{paint-order:stroke; stroke:var(--surface); stroke-width:3px}
+.pd-grade{stroke:currentColor; stroke-width:2} .pd-pipe{fill:var(--surface); stroke:currentColor; stroke-width:1.5}
+.pd-toggles{display:flex; flex-wrap:wrap; gap:6px 14px; border:1px solid var(--line); border-radius:var(--r); padding:8px 12px; font-size:var(--t-sm)} .pd-tg{display:flex; align-items:center; gap:6px; min-height:32px}
+.pd-sw, .pd-key{display:inline-block; width:14px; height:10px; border-radius:2px} .pd-k-water .pd-sw, rect.pd-k-water{background:#1f6fd1; fill:#1f6fd1} .pd-k-air .pd-sw, rect.pd-k-air{background:#d12f2f; fill:#d12f2f} .pd-k-thermal .pd-sw, rect.pd-k-thermal{background:#f6e39a; fill:#f6e39a; stroke:#8a6d00} .pd-k-vapour .pd-sw, rect.pd-k-vapour{background:#7b3fb5; fill:#7b3fb5} .pd-k-struct .pd-sw, rect.pd-k-struct{background:#6b6b6b; fill:#6b6b6b} .pd-k-drain .pd-sw, rect.pd-k-drain{background:#0a9fb5; fill:#0a9fb5} .pd-k-fast .pd-sw, rect.pd-k-fast{background:#111; fill:#111} .pd-k-fire .pd-sw, rect.pd-k-fire{background:#e2660c; fill:#e2660c}
+.pd-expl{padding:8px 10px; border-left:3px solid var(--accent)} .pd-fails{flex-wrap:wrap}
+@media (max-width:1100px){ .pd-fig{overflow-x:auto} .pd-fig svg{min-width:760px} }
+/* ---------- CE tools and documents ---------- */
+.cex{display:grid; gap:10px} .cex figure{margin:0}
+.ce-step{stroke:currentColor; stroke-width:1} .ce-step.contractor{fill:#f3e2c0} .ce-step.architect{fill:#cfe3e6} .ce-step.owner{fill:#dfe8cf} .ce-step.consultant{fill:#e6dcef}
+.ce-scen{border-top:1px solid var(--line); padding-top:8px} .ce-scen .row{flex-wrap:wrap; gap:6px} .chip.ok{outline:2px solid var(--good, #2e7d32)} .chip.no{outline:2px solid var(--bad, #b3261e)}
+.ce-doc{margin:12px 0} .ce-paper{background:var(--surface); border:1px solid var(--line2); border-radius:6px; padding:12px 14px; box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.ce-dochead{display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; border-bottom:2px solid currentColor; padding-bottom:6px; margin-bottom:6px} .ce-fic{font-size:var(--t-xs); color:var(--muted); font-style:italic} .ce-meta{font-size:var(--t-xs); color:var(--muted); margin-bottom:6px}
+.ce-pay td{min-width:200px}
+/* ---------- PcM finance tools ---------- */
+.pcx{display:grid; gap:10px} .pcx figure{margin:0}
+.pcm-rev{fill:var(--accent); fill-opacity:.75} .pcm-dl{fill:#6b8fa3} .pcm-ie{fill:#c9a16b} .pcm-be{stroke:var(--bad, #b3261e); stroke-dasharray:6 4; stroke-width:1.5}
+.pcm-pos{fill:var(--good, #2e7d32)} .pcm-neg{fill:var(--bad, #b3261e)} .pcm-negbar{fill:var(--bad, #b3261e); fill-opacity:.8} .pcm-shortrow td, .pcm-shortrow th{color:var(--bad, #b3261e); font-weight:700}
+/* Phones and tablets (2026-12-11): the exhibit panel scrolls with the page instead of sticking over the question,
+   and the exhibit list is a single scrollable row, so the exhibit itself stays in view. */
+@media (max-width:980px){
+  .case-res, .case-res.xv{position:static; max-height:none; overflow:visible}
+  .xv-tabs{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; padding-bottom:2px}
+  .xv-tabs button{flex:0 0 auto; max-width:16rem}
+}
+/* exam-format case list on project pages (2026-12-12) */
+.xcase-l{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.xcase-l li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line, rgba(0,0,0,.12));border-radius:8px}
+.xcase-l li>span:first-child{font-size:.95rem;font-weight:400}
+/* study path (pathway.js) */
+.pw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3, 12px); }
+.pw-row { border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: 10px; padding: 10px 12px; }
+.pw-row.pw-focus { border-color: currentColor; box-shadow: inset 3px 0 0 currentColor; }
+.d-path{grid-column:1 / -1}

@@ -2396,7 +2396,7 @@ Object.assign(ARE.QFIX, {
 },
 "q-pcm-v25": {
 "opts": {
-"A": "Workers",
+"A": "Workers’ compensation coverage for the intern",
 "B": "The intern may claim copyright in drawings she produces"
 },
 "why": {

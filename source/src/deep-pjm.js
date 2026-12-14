@@ -6,7 +6,7 @@ ARE.DEEP["pjm-schedule"] = {
   sections: [
     { h: "Building the work plan step by step", html: `
 <ol>
-<li><b>Start from the fee.</b> Fee − consultants − reimbursables − target profit = the labor budget the team can spend.</li>
+<li><b>Start from the fee.</b> For a fixed total fee that includes consultant costs and reimbursable expenses, subtract those costs and target profit to obtain the internal labor cost budget. Do not subtract separately reimbursed expenses from a fee that excludes them.</li>
 <li><b>Split by phase.</b> Apply the phase percentages the parties entered in B101 §11.5 (the form leaves them blank; a typical split is SD 15%, DD 20%, CD 40%, bidding 5%, CA 20%).</li>
 <li><b>Convert dollars to hours.</b> Because profit is already deducted, divide phase labor by the average cost rate: salary rate × (1 + overhead rate). (If you skipped the profit deduction, divide the fee amount by the blended billing rate instead.)</li>
 <li><b>List tasks and deliverables</b> for each phase and assign hours, staff and dates.</li>
@@ -23,14 +23,25 @@ ARE.DEEP["pjm-schedule"] = {
 <tr><td>Schedule performance index (SPI)</td><td>EV ÷ PV = 30,000 ÷ 36,000</td><td>0.83 (behind schedule)</td></tr>
 <tr><td>Estimate at completion (EAC)</td><td>BAC ÷ CPI = 60,000 ÷ 0.882</td><td>$68,000</td></tr>
 </tbody></table>
-<p>An index below 1.0 is unfavorable. Here the phase is forecast to overrun by about $8,000 unless productivity improves or scope is reduced with the owner's agreement.</p>` },
+<p>An index below 1.0 is unfavorable. This forecast assumes the cumulative cost efficiency continues for the remaining work. If the remaining work instead proceeds at its original budgeted efficiency, EAC = AC + (BAC − EV) = $64,000. Neither forecast is a guarantee; investigate the cause and remaining scope before revising the plan.</p>` },
+    { h: "Critical path and float — worked network", html: `
+<p>Critical path method (CPM) models activities and their dependencies. In this simplified finish-to-start network, all durations are working days, there are no lags or resource constraints, and day zero is the start. A is programming (3 days); B is design (5 days) and C is survey (4 days), both following A; D is coordination (2 days) and requires both B and C.</p>
+<p><b>Forward pass:</b> earliest start (ES) is the maximum earliest finish of predecessors; earliest finish (EF) = ES + duration. <b>Backward pass:</b> latest finish (LF) is the minimum latest start of successors; latest start (LS) = LF − duration. Set the final latest finish to the earliest project finish for this example.</p>
+<table class="tbl"><thead><tr><th>Activity</th><th>Duration</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Total float</th></tr></thead><tbody>
+<tr><td>A</td><td>3</td><td>0</td><td>3</td><td>0</td><td>3</td><td>0</td></tr>
+<tr><td>B</td><td>5</td><td>3</td><td>8</td><td>3</td><td>8</td><td>0</td></tr>
+<tr><td>C</td><td>4</td><td>3</td><td>7</td><td>4</td><td>8</td><td>1</td></tr>
+<tr><td>D</td><td>2</td><td>8</td><td>10</td><td>8</td><td>10</td><td>0</td></tr>
+</tbody></table>
+<p>A–B–D is the critical path (10 days); A–C–D takes 9 days. Total float = LS − ES (or LF − EF). A two-day survey delay consumes its one day of float and delays completion by one day if nothing else changes. A one-day delay to B delays completion by one day under the same assumptions.</p>
+<p>In practice, update dependencies, actual progress, calendars and staffing before forecasting. Multiple critical paths can exist, and imposed deadlines can produce negative float. Free float is the time an activity can slip without delaying the earliest start of a successor; it is not always equal to total float. Do not assume contractual ownership of float without reviewing the agreement.</p>` },
     { h: "Responding when the project slips", html: `
-<p>Find the cause before choosing the fix. If the owner added scope, it is an Additional Service: notify in writing and seek authorization (B101 §4.2.1). If the team underestimated, options are re-sequencing, adding experienced staff to critical tasks, cutting non-essential internal effort, or accepting a lower profit; reducing quality control or construction administration is not an acceptable fix. On a CPM schedule, only delays to critical-path activities move the end date; activities with float can slip up to their float without delaying completion.</p>` }
+<p>Find the cause before choosing the fix. If the owner requests work outside the agreed scope, evaluate the executed agreement, notify the owner and obtain authorization where required before proceeding. If the team underestimated, options are re-sequencing, adding experienced staff to critical tasks, cutting non-essential internal effort, or accepting a lower profit; reducing quality control or construction administration is not an acceptable fix. On a CPM schedule, delays beyond available total float can move the end date if other conditions remain unchanged; the critical path can shift as progress and dependencies change.</p>` }
   ],
   tips: [
     "CPI uses actual cost; SPI uses planned value. Both put earned value on top.",
     "If the stem asks \"what should the PM do first\", choose the step that finds the cause or notifies the owner, not one that silently absorbs the overrun.",
-    "Float belongs to the project; using it on one activity reduces what remains for others on the same path."
+    "Float can be shared by activities on a path; consuming it can reduce flexibility elsewhere. Contractual allocation depends on the agreement."
   ]
 };
 ARE.DEEP_TERMS.push(
@@ -51,16 +62,16 @@ ARE.DEEP["pjm-contracts"] = {
 </tbody></table>
 <p>Throughout, the architect coordinates with the owner's consultants and may rely on the information they provide (§3.1.2), contacts the governmental authorities and utilities that must approve the work (§3.1.5), and is not responsible for owner directives or acceptance of nonconforming work given without its written approval (§3.1.4).</p>` },
     { h: "Owner responsibilities", html: `
-<p>Article 5 of B101–2017 assigns the owner duties that the architect relies on: provide a program (§5.1) and the owner's budget (§5.2), designate a representative, furnish site surveys and geotechnical information, coordinate the owner's own consultants, and respond to submittals promptly. When the owner is late or its information is wrong, the resulting extra work is an Additional Service (§4.2.1.4).</p>` }
+<p>Article 5 of B101–2017 assigns the owner duties that the architect relies on: provide a program (§5.1) and the owner's budget (§5.2), designate a representative, furnish site surveys and geotechnical information, coordinate the owner's own consultants, and respond to submittals promptly. Late or inaccurate owner information may lead to compensable additional work, depending on the agreement, causation and notice requirements.</p>` }
   ],
   tips: [
     "\"Who provides the survey / geotechnical report?\" The owner, under B101 Article 5.",
-    "A cost estimate is a Basic Service at SD, DD and CD; a detailed estimate is extra.",
-    "If a stem shows a material change in size, quality or budget, the redesign is an Additional Service requiring written authorization first."
+    "Distinguish the agreed basic cost-estimating services from supplemental or additional estimating services; check the executed agreement.",
+    "A material change may justify additional compensation; check the agreement, cause of redesign and applicable notice or authorization requirements."
   ]
 };
 ARE.DEEP_TERMS.push(
-  ["Initial Information", "Contracts", "Facts about the project recorded in B101 Article 1 (program, site, budget, schedule, delivery method); changes to it trigger Additional Services.", "pjm-contracts"],
+  ["Initial Information", "Contracts", "Facts about the project recorded in B101 Article 1 (program, site, budget, schedule, delivery method); changes to it may trigger Additional Services under the executed agreement.", "pjm-contracts"],
   ["Instruments of Service", "Contracts", "The drawings, specifications, models and other documents the architect prepares; the architect owns their copyright.", "pjm-contracts"]
 );
 
@@ -106,11 +117,12 @@ ARE.DEEP["pjm-delivery-docs"] = {
 
 ARE.DEEP["pjm-changes"] = {
   sections: [
+    { h: "Evaluating a scope change", html: `<p>Compare the request with the executed agreement, approved deliverables and documented assumptions. Identify the reason for the change: new owner requirements, unforeseen conditions, a regulatory change, or correction of an error. These causes do not necessarily have the same compensation consequences.</p><p>Estimate additional staff hours, consultant effort, schedule impacts and dependencies. Communicate the proposed scope, fee and schedule in writing and follow the agreement’s authorization procedure. Track the decision and revise the work plan only when appropriate.</p><p><b>Worked example:</b> A requested redesign requires 24 architect hours at $150/hour and 16 technician hours at $90/hour, plus a $1,200 consultant fee. The proposed incremental fee is $3,600 + $1,440 + $1,200 = $6,240, assuming no consultant markup or other expenses. This is a fee proposal, not automatic entitlement to payment.</p>` }
     ],
   tips: [
     "Watch the verb in the stem: \"before proceeding\" signals §4.2.1; \"to avoid delay in construction\" signals §4.2.2.",
     "Billing for an Additional Service after the fact without notice is the classic wrong answer.",
-    "A change requested by the owner after approval of a phase is a change to previous approvals, so it is an Additional Service."
+    "An owner-requested change to approved work may qualify as an Additional Service; distinguish changed scope from correction of the architect's own errors."
   ]
 };
 ARE.DEEP_TERMS.push(

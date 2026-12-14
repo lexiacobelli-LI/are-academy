@@ -20,7 +20,7 @@ ARE.GLOSSARY = [
 ["Constructability review", "Coordination", "Review of whether the design can be built efficiently with available methods, sequence and trades.", "pjm-quality"],
 ["Construction change directive", "Construction admin", "Owner- and architect-signed directive ordering a change before sum or time is agreed (AIA G714).", "ce-admin"],
 ["Continuous insulation", "Envelope", "Insulation uninterrupted by framing, typically outboard of the structure, that reduces thermal bridging.", "ppd-envelope"],
-["Critical path", "Scheduling", "The longest sequence of dependent activities; it sets project duration and has zero total float.", "pjm-schedule"],
+["Critical path", "Scheduling", "The controlling sequence of dependent activities that determines the earliest project finish in a simple unconstrained network; critical activities typically have zero total float in that model. Constraints can produce negative float.", "pjm-schedule"],
 ["Current ratio", "Finance", "Current assets ÷ current liabilities; a liquidity measure.", "pcm-finance"],
 ["Dead-end corridor", "Codes", "A corridor portion from which there is only one direction of travel to an exit.", "ppd-egress"],
 ["Delegated design", "Construction admin", "Design of a system performed by the contractor's licensed professional to performance criteria in the documents.", "ce-admin"],
@@ -33,7 +33,7 @@ ARE.GLOSSARY = [
 ["Exempt employee", "Practice", "An employee not entitled to FLSA overtime based on salary level and duties.", "pcm-firm"],
 ["Extended reporting period", "Risk", "A 'tail' endorsement allowing claims to be reported after a claims-made policy ends.", "pcm-risk"],
 ["Fast-track", "Delivery", "Overlapping design and construction by releasing early packages before documents are complete.", "pcm-delivery"],
-["Float", "Scheduling", "Time an activity can slip without delaying the project (total float = LS − ES).", "pjm-schedule"],
+["Float", "Scheduling", "Total float is the time an activity can slip without delaying the scheduled project finish or applicable constraint (TF = LS − ES = LF − EF). Free float is the delay possible without delaying an immediate successor’s early start.", "pjm-schedule"],
 ["Floor area ratio", "Zoning", "Gross floor area ÷ lot area.", "pa-zoning"],
 ["GMP", "Delivery", "Guaranteed maximum price: a ceiling on cost committed by a CM at risk or design-builder.", "pcm-delivery"],
 ["Go/no-go", "Practice", "Decision process to pursue or decline a project opportunity.", "pcm-firm"],
@@ -110,9 +110,9 @@ ARE.FORMULAS = [
   { cat: "Finance", name: "Break-even rate", f: "1 + Overhead rate", lesson: "pcm-finance" },
   { cat: "Finance", name: "Utilization", f: "Billable hours ÷ Total hours", lesson: "pcm-finance" },
   { cat: "Fees", name: "Percentage fee", f: "Fee = Construction cost × %", lesson: "pcm-delivery" },
-  { cat: "Fees", name: "Labor budget", f: "(Fee − Consultants − Reimbursables) × (1 − profit %)", lesson: "pjm-schedule" },
+  { cat: "Fees", name: "Labor budget", f: "(Fee − Consultants − included reimbursables) × (1 − profit margin), assuming margin is applied to the remaining net fee", lesson: "pjm-schedule" },
   { cat: "Scheduling", name: "Float", f: "TF = LS − ES", lesson: "pjm-schedule" },
-  { cat: "Scheduling", name: "Earned value indices", f: "CPI = EV ÷ AC · SPI = EV ÷ PV · EAC = BAC ÷ CPI", lesson: "pjm-schedule", calc: "ev" },
+  { cat: "Scheduling", name: "Earned value indices", f: "CPI = EV ÷ AC · SPI = EV ÷ PV · EAC = BAC ÷ CPI (if current cost efficiency continues; nonzero denominators required)", lesson: "pjm-schedule", calc: "ev" },
   { cat: "Construction admin", name: "Payment due", f: "(Completed + Stored) × (1 − retainage) − Previous certificates", lesson: "ce-payment", calc: "pay" }
 ];
 

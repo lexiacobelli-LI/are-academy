@@ -11,7 +11,7 @@ const parseMin = (s) => { const m = String(s || "").match(/(\d+)\s*h\s*(\d+)?/);
 /* NCARB pace for a division: total appointment test time ÷ items, in ms */
 P5.pace = (div) => { const d = ARE.DIV[div]; return d ? parseMin(d.time) / d.items * 60000 : 120000; };
 const secOf = (obj) => { const m = String(obj || "").match(/-(\d+)\./); return m ? +m[1] : 0; };
-const FMT = { mc: "Multiple choice", ms: "Check all that apply", calc: "Calculation", hot: "Hotspot", order: "Sequencing drill", match: "Matching drill" };
+const FMT = { mc: "Multiple choice", ms: "Check all that apply", calc: "Numeric entry (practice format)", hot: "Hotspot", order: "Sequencing drill", match: "Matching drill" };
 const LV = { recall: "Level 1 · recall", apply: "Level 2 · application", analyze: "Level 3 · analysis", judge: "Level 3 · judgment" };
 
 /* ---------- 1. post-exam performance report ---------- */
@@ -40,6 +40,8 @@ P5.report = (s) => {
   if (overPace) notes.push(`You averaged <b>${mmss(avg)}</b> per item against NCARB's pace of about <b>${mmss(pace)}</b> (test time ÷ items for this division). Practise timed sets to bring this down.`);
   else if (pace) notes.push(`Pace: <b>${mmss(avg)}</b> per item, within NCARB's pace of about ${mmss(pace)}.`);
   if (slow.length) notes.push(`Longest items: ${slow.map(r => `<span class="mono">${mmss(r.ms)}</span> on ${H.objLabel(r.q.obj)}${r.ok ? "" : " (missed)"}`).join(", ")}. Long time plus a miss usually means a concept gap, not just speed.`);
+  if (s.formMeta && s.formMeta.shortage) notes.push(`This form had <b>${s.formMeta.items}</b> of the ${s.formMeta.official} items on the real exam because the bank has too few eligible items in some sections. Time was scaled to match.`);
+  if (s.integ && (s.integ.leaves || s.integ.hidden)) notes.push(`This attempt was interrupted: you left the exam screen ${s.integ.leaves || 0} time${s.integ.leaves === 1 ? "" : "s"} and the window was in the background for ${mmss(s.integ.hiddenMs || 0)}. Treat the score with that in mind.`);
   const seen = rows.filter(r => r.seen), fresh = rows.filter(r => !r.seen);
   if (seen.length && fresh.length && seen.filter(r => r.ok).length / seen.length - fresh.filter(r => r.ok).length / fresh.length > 0.2) notes.push(`You scored much higher on questions you had seen before (${pc(seen.filter(r => r.ok).length, seen.length)}) than on new ones (${pc(fresh.filter(r => r.ok).length, fresh.length)}). Part of this score may be memory of the questions rather than of the material.`);
   return `<section class="panel stack p5-rep" id="p5rep"><h2>Exam performance</h2>

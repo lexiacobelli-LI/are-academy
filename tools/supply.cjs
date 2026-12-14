@@ -1,0 +1,14 @@
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const p = await b.newPage(); await p.goto('' + (process.env.BASE || 'http://127.0.0.1:8765/') + ''); await p.waitForFunction(() => window.ARE && ARE.JOURNEY);
+console.log(await p.evaluate(() => { const E = ARE.E; ARE.examCases(); const par = {};
+  const f = (x) => { while (par[x] && par[x] !== x) x = par[x] = par[par[x]] || par[x]; return x; };
+  (ARE.QSIB || []).forEach(g => g.forEach(id => { par[id] = par[id] || id; par[f(id)] = f(g[0]); }));
+  const out = []; let T = [0, 0, 0];
+  ['pcm','pjm','pa','ppd','pdd','ce'].forEach(d => { const need = 3 * ARE.DIV[d].items;
+    const disc = E.questions.filter(q => q.div === d && !q.case && E.examEligible(q));
+    const fam = new Set(disc.map(q => f(q.id)));
+    const cs = Object.keys(ARE.EXAM_CASE_OF).filter(id => E.QMAP[id] && E.QMAP[id].div === d).length;
+    T = [T[0] + need, T[1] + disc.length + cs, T[2] + fam.size + cs];
+    out.push(`| ${d.toUpperCase()} | ${need} | ${disc.length} + ${cs} = ${disc.length + cs} | ${fam.size} + ${cs} = ${fam.size + cs} | ${need - fam.size - cs} |`); });
+  return '| Div | Need | Items (discrete + case) | Family-independent | Gap |\n' + out.join('\n') + `\n| Total | ${T[0]} | ${T[1]} | ${T[2]} | ${T[0] - T[2]} |`; }));
+await b.close(); })();

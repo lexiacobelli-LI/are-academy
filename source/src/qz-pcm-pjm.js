@@ -3,7 +3,7 @@ ARE.QX("pcm", [
  ["$95.50/h", "$127.50/h", "$139.50/h", "$155.00/h"], 2,
  ["Too low.", "Check the multiplication.", "Correct. 45 × 3.1 = $139.50/h.", "Too high."],
  "Rate = direct salary per hour × multiplier.", "Architect's Handbook of Professional Practice — compensation"],
-["pcm-3.1", 2, "Calculation", "A work plan totals 900 hours at a blended rate of $125/h. Consultants cost $60,000 with a 10% markup. Profit is 10% of the architect's labor. What is the total fee?",
+["pcm-3.1", 2, "Calculation", "A work plan totals 900 hours at a blended labor cost rate of $125/h (salary plus overhead, no profit). Consultants cost $60,000 with a 10% markup. Profit is 10% of the architect's labor. What is the total fee?",
  ["$172,500", "$183,750", "$189,750", "$195,000"], 2,
  ["This omits markup and profit.", "This omits the consultant markup.", "Correct. Labor 112,500 + consultants 66,000 + profit 11,250 = $189,750.", "Too high."],
  "Build up labor, consultants with markup, expenses and profit.", "Architect's Handbook of Professional Practice — fee development"],

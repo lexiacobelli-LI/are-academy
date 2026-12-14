@@ -126,8 +126,8 @@ const E = ARE.E, H = ARE.H, L = ARE.L;
 const txt = (el) => (el ? el.textContent : "").replace(/\s+/g, " ").trim();
 Object.assign(ARE.ACTS, {
   savesec: (t) => {
-    const h3 = t.closest("h3"); const id = (location.hash.match(/^#lesson-(.+)$/) || [])[1]; const l = id && E.LMAP[id]; if (!l || !h3) return;
-    let s = "", el = h3.parentElement && h3.parentElement.tagName === "SUMMARY" ? h3.parentElement.nextElementSibling : h3.nextElementSibling; while (el && el.tagName !== "H3") { s += " " + txt(el); el = el.nextElementSibling; }
+    const h3 = t.closest("h3") || (t.closest(".savesec-row") && t.closest("details") && t.closest("details").querySelector("summary h3")); const id = (location.hash.match(/^#lesson-(.+)$/) || [])[1]; const l = id && E.LMAP[id]; if (!l || !h3) return;
+    let s = "", el = h3.parentElement && h3.parentElement.tagName === "SUMMARY" ? h3.parentElement.nextElementSibling : h3.nextElementSibling; while (el && el.tagName !== "H3") { if (!el.classList.contains("savesec-row")) s += " " + txt(el); el = el.nextElementSibling; }
     const title = txt(h3).replace(/Save to notes|Saved/g, "").replace(/^\d+\s*/, "").trim();
     const n = L.savePassage((l.obj || [])[0], "Lesson · " + l.title + " — " + title, s.trim(), "#lesson-" + id);
     if (n) { E.save(); t.textContent = "Saved"; t.disabled = true; H.toast("Saved to your Learning Notes for " + ARE.DIV[ARE.OBJ[n.obj].div].code + " " + ARE.OBJ[n.obj].code + "."); }
@@ -143,6 +143,10 @@ Object.assign(ARE.ACTS, {
 const prevAfter = ARE.AFTER;
 ARE.AFTER = (h) => {
   if (prevAfter) prevAfter(h);
-  if (h.startsWith("lesson-")) document.querySelectorAll("#lessonBody h3").forEach(h3 => { if (!h3.querySelector("[data-act=savesec]")) h3.insertAdjacentHTML("beforeend", ` <button class="btn tiny ghost savesec" data-act="savesec" title="Save this section to your Learning Notes">Save to notes</button>`); });
+  if (h.startsWith("lesson-")) document.querySelectorAll("#lessonBody h3").forEach(h3 => {
+    const btn = `<button class="btn tiny ghost savesec" data-act="savesec" title="Save this section to your Learning Notes">Save to notes</button>`;
+    // a button may not sit inside <summary> (nested interactive control): put it at the top of the fold's content instead
+    if (h3.parentElement && h3.parentElement.tagName === "SUMMARY") { const d = h3.parentElement.parentElement; if (!d.querySelector(":scope > .savesec-row")) h3.parentElement.insertAdjacentHTML("afterend", `<p class="savesec-row">${btn}</p>`); }
+    else if (!h3.querySelector("[data-act=savesec]")) h3.insertAdjacentHTML("beforeend", " " + btn); });
 };
 })();

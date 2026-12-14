@@ -32,6 +32,7 @@ const IC = {
   sims: '<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/>',
   readiness: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
   reference: '<path d="M5 3h11l3 3v15H5zM9 9h6M9 13h6M9 17h3"/>',
+  guide: '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>',
   planner: '<path d="M4 5h16v16H4zM4 10h16M9 3v4M15 3v4"/>',
   notes: '<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>',
   data: '<path d="M12 3v12M7 10l5 5 5-5M4 19h16"/>',
@@ -55,7 +56,7 @@ const NAV = [["dashboard", "Home"], ["today", "Today's Study Plan"], ["library",
 /* ---------- shell ---------- */
 /* nav groups: [title, [[route, label], ...]] — order = priority */
 const NAVG = [
-  [null, [["dashboard", "Home"], ["today", "Today's Plan"]]],
+  [null, [["dashboard", "Home"], ["today", "Today's Plan"], ["guide", "Getting Started"]]],
   ["Learn", [["divisions", "Divisions & Lessons"], ["flashcards", "Flashcards"], ["podcast", "Podcast"], ["reference", "Reference Library"]]],
   ["Practice", [["exams", "Practice Exams"], ["sims", "Simulations"], ["cases", "Case Studies"]]],
   ["Review", [["lnotes", "Notes"], ["readiness", "Progress"], ["planner", "Study Planner"]]]
@@ -152,6 +153,8 @@ function route() {
   else if (h === "flashcards") html = vFlashcards();
   else if (h === "search") html = vSearch();
   else if (ARE.ROUTE && (html = ARE.ROUTE(h)) !== null) {}
+  else if (h === "progress") { location.replace("#readiness"); return; }
+  else if (h.startsWith("concept-") && ARE.C9) html = ARE.C9.route(h) || vDashboard();
   else html = vDashboard();
   ARE.CTX = { page: h.split("-")[0], lesson: h.startsWith("lesson-") ? h.slice(7) : null, div: h.startsWith("div-") ? h.slice(4) : (h.startsWith("lesson-") && E.LMAP[h.slice(7)] ? E.LMAP[h.slice(7)].div : null), caseId: h.startsWith("case-") ? h : null, note: h.startsWith("note-") ? h.slice(5) : null };
   if (h === "quiz" && SESSION && !SESSION.done) { const q = E.QMAP[SESSION.qids[SESSION.i]]; ARE.CTX = { page: "quiz", qid: q.id, answered: !!SESSION.checked[q.id], chosen: typeof SESSION.resp[q.id] === "number" ? SESSION.resp[q.id] : null, div: q.div, caseId: q.case || null }; }
@@ -369,8 +372,8 @@ function vDashboard() {
     const miss = E.missedIds(q => !q.case).length, nl = E.lessons.find(l => !(E.S.lessons[l.id] && E.S.lessons[l.id].done) && (!nx || l.div === nx.div)) || E.lessons.find(l => !(E.S.lessons[l.id] && E.S.lessons[l.id].done));
     const parts = [miss ? `${miss} missed question${miss === 1 ? "" : "s"}` : "", nl ? `the lesson “${nl.title}”` : "", dueQ ? `${dueQ} review${dueQ === 1 ? "" : "s"} due` : ""].filter(Boolean);
     next = `<span class="eyebrow">${plan && plan.finished ? "Today's session is done ✓ · go again?" : "Recommended next"}</span><h2 id="nbsH">${plan && plan.finished ? "Another short session" : "Start today's study session"}</h2>
-    <p class="why">A guided session built from your record${parts.length ? ": " + esc(parts.join(", ")) : ""}${nx ? `, weighted toward ${ARE.DIV[nx.div].code}` : ""}. Pick the time you have.</p>
-    <div class="row tchips">${[15, 30, 45, 60].map(m => `<button class="btn ${m === 30 ? "primary" : ""}" data-act="dashplan" data-m="${m}">${m} min</button>`).join("")}</div>
+    <p class="why">${E.S.attempts.length ? `A guided session built from your record${parts.length ? ": " + esc(parts.join(", ")) : ""}${nx ? `, weighted toward ${ARE.DIV[nx.div].code}` : ""}` : `Nothing is on record yet, so the session starts with a short diagnostic${nx ? ` for ${ARE.DIV[nx.div].code}` : ""}, then a first lesson`}. Pick the time you have.</p>
+    <div class="row tchips">${[15, 30, 45, 60].map(m => `<button class="btn ${m === (ARE.JOURNEY ? ARE.JOURNEY.sessMin() : 30) ? "primary" : ""}" data-act="dashplan" data-m="${m}">${m} min</button>`).join("")}</div>
     `;
   }
   return `
@@ -388,14 +391,15 @@ ${kpi(`${intro}<small>/${all.length}</small>`, "Objectives introduced", "What yo
 ${kpi(pct(comp), "Competency shown", "Objectives Proficient or Mastered", "#tracker")}
 ${kpi(pct(ov.readiness), "Evidence coverage", E.readyLabel(ov.readiness), "#readiness")}
 </div>
+${ARE.P1 ? ARE.P1.measures() : ""}
 <details class="mhelp"><summary>What these measure, and the five levels</summary><div class="prose" style="font-size:var(--t-sm)">
-<p>Reading a lesson is not the same as being able to answer exam questions, so these are kept apart. <b>Competency shown</b> counts only objectives your independent answers prove (Proficient or Mastered), weighted by NCARB's exam share. <b>Evidence coverage</b> also gives partial credit for lower levels; 0% means no evidence yet, not zero understanding. Neither is an NCARB score or a pass probability.</p>
+<p>Reading a lesson is not the same as being able to answer exam questions, so these are kept apart. <b>Competency shown</b> counts only objectives your independent answers prove (Proficient or Mastered), weighted by NCARB's exam share. <b>Evidence coverage</b> also gives partial credit for lower levels; 0% means no evidence yet, not zero understanding. <b>Accuracy</b> is the share of your independent answers that were correct in the last 30 days, on any question; it says nothing about which objectives you have covered. <b>Retention</b> counts concept reviews that are due: an overdue review means your memory of a concept isn't confirmed yet, not that your level dropped. <b>Exam practice</b> lists timed practice exams taken and the raw score of the most recent one. None of these is an NCARB score or a pass probability.</p>
 <ul>${(ARE.R ? ARE.R.LEVEL_HELP : []).map(([t, d], i) => `<li>${lvPill(i)} ${esc(d)}</li>`).join("")}</ul></div></details>
 <div class="seg" style="height:10px;margin:6px 0 4px" role="img" aria-label="Objectives by level: ${[4, 3, 2, 1, 0].map(i => dist[i] + " " + E.LV[i]).join(", ")}">${[4, 3, 2, 1, 0].map(i => dist[i] ? `<i style="flex:${dist[i]};background:${lvCol[i]}" title="${E.LV[i]}: ${dist[i]}"></i>` : "").join("")}</div>
 <div class="comp-legend">${[4, 3, 2, 1, 0].map(i => `<span class="cl-i">${lvPill(i)}<b class="mono">${dist[i]}</b></span>`).join("")}</div></section>
 
 <section class="panel d-div"><div class="sec-h"><h2>Six divisions</h2><a href="#tracker">By objective →</a></div>
-<div class="dv-head" aria-hidden="true"><span></span><span>Objectives by level</span><span>Readiness</span></div>
+<div class="dv-head" aria-hidden="true"><span></span><span>Objectives by level</span><span title="Evidence coverage for this division">Coverage</span></div>
 ${ARE.DIVISIONS.map(d => { const ds = E.divStats(d.id); const tot = ds.dist.reduce((x, y) => x + y, 0) || 1; const ex = exd.find(x => x.div === d.id); return `<a class="dv-row" href="#div-${d.id}"><span class="dv-code">${d.code}</span><span style="min-width:0"><span class="dv-n">${esc(d.name)}${ex ? ` <span class="dv-ex">${ex.days} d</span>` : ""}</span><span class="seg" aria-hidden="true">${[4, 3, 2, 1].map(i => ds.dist[i] ? `<i style="flex:${ds.dist[i] / tot};background:${lvCol[i]}"></i>` : "").join("")}<i style="flex:${ds.dist[0] / tot};background:transparent"></i></span></span><span class="dv-pct" title="Evidence coverage: ${E.readyLabel(ds.readiness)}">${pct(ds.readiness)}</span></a>`; }).join("")}</section>
 
 <div class="d-mini">
@@ -466,6 +470,7 @@ function vDivision(id) {
 <div class="objrow"><span class="chip code">${code}</span><span style="min-width:0"><span>${esc(o.title)}</span>${o.lvl ? ` <span class="chip code" title="${o.lvl === "A/E" ? "Analyze/Evaluate" : "Understand/Apply"}">${o.lvl}</span>` : ""}${o.pct ? ` <span class="chip code">${o.pct[0]}–${o.pct[1]}%</span>` : ""}<br>${hbRefs(k).length ? `<span class="muted" style="font-size:.82rem">AHPP ${hbRefs(k).slice(0, 2).map(r => "§" + r.sec + " p. " + r.pg).join(" · ")}${hbRefs(k).length > 2 ? " · …" : ""}</span><br>` : ""}<span class="muted" style="font-size:.82rem">${ls.length ? ls.map(lid => `<a href="#lesson-${lid}">${esc(E.LMAP[lid].title)}</a>`).join(" · ") : "Lesson not written yet"} · ${c.qcount} question${c.qcount === 1 ? "" : "s"}${c.n ? ` · ${c.n} answered · ${pct(c.score)}` : ""} · ${Math.min(E.reinforce(k), 99)}/${E.REINFORCE_TARGET} reps</span></span><span class="hide-sm">${lvPill(c.level, c)}</span><span class="hide-sm">${c.qcount ? `<button class="btn small" data-act="quiz" data-obj="${k}">Quiz</button>` : ""}</span></div>`; }).join("")}</div></div>`).join("")}
 <p class="muted" style="font-size:.85rem">Objective wording and section weights: ${esc(ARE.META.guidelines)} and NCARB's division pages. Objective-level percentages and cognitive levels appear where the Guidelines list them. “AHPP” references point to sections and pages in your Handbook.</p></section>
 
+${ARE.P4 && ARE.P4.conceptMap ? ARE.P4.conceptMap(id) : ""}
 <section class="stack"><h2>Lessons</h2>${lessons.length ? `<div class="grid g3">${lessons.map(lessonCard).join("")}</div>` : '<div class="empty">No lessons yet.</div>'}</section>
 <section class="stack"><h2>Official practice exam</h2>${officialCard(id, true)}</section>
 ${cases.length ? `<section class="stack"><h2>Case studies</h2><div class="grid g2">${cases.map(caseCard).join("")}</div></section>` : ""}
@@ -485,9 +490,9 @@ function richBody(l) {
   // number the h3 sections and mark glossary terms (first use only) for hover/tap definitions
   let n = 0; let html = String(l.body).replace(/<h3([^>]*)>/g, (m, at) => `<h3${at}><span class="hn">${String(++n).padStart(2, "0")}</span>`);
   const terms = E.glossary.filter(g => g.term.length > 3).sort((a, b) => b.term.length - a.term.length).slice(0, 400);
-  const used = new Set();
+  const used = new Set(); let inSvg = false; // never link terms inside drawings: an HTML span inside <svg> text breaks the drawing
   html = html.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, text) => {
-    if (tag) return tag; let t = text;
+    if (tag) { if (/^<svg\b/i.test(tag)) inSvg = true; else if (/^<\/svg>/i.test(tag)) inSvg = false; return tag; } if (inSvg) return text; let t = text;
     for (const g of terms) {
       if (used.has(g.term)) continue;
       const re = new RegExp("(^|[^A-Za-z-])(" + g.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![A-Za-z-])", "i");
@@ -643,14 +648,19 @@ ${resume && !resume.done ? `<div class="panel row between"><span><b>Unfinished: 
 <label class="f" style="flex-direction:row;display:flex;gap:8px;align-items:center;padding-bottom:8px"><input type="checkbox" id="exTimed" ${UI.examTimed ? "checked" : ""}> Timed (NCARB pace)</label>
 <button class="btn primary" data-act="build">Start</button></div>
 <p class="muted" style="font-size:.85rem">Practice mode shows feedback after each answer and includes matching and sequencing drills. Timed mode works like the exam: only multiple choice, check-all-that-apply and hotspot items, calculations shown as multiple choice, no feedback until you submit, and time per item matched to the division's real pace.</p></section>
-<section class="stack" id="px-forms"><h2>Full-length practice exams</h2><p class="muted" style="max-width:75ch">Every division has three fixed forms (A, B, C) plus a randomized form that changes every time. Each form has the real exam's item count, uses only original questions from this bank, follows NCARB's section weights, and runs in the NCARB-style testing screen (calculator, whiteboard, highlight, strike-through, flag, review screen, optional break) at the real pace. Retake any form as often as you like.</p>
-<div class="grid g3">${ARE.DIVISIONS.map(d => { const last = E.S.results.filter(r => r.mode === "exam" && r.div === d.id).slice(-1)[0]; return `<div class="panel stack"><div class="row between"><h3>${d.code}</h3><span class="chip code">real: ${d.items} items · ${d.time}</span></div><p class="muted" style="font-size:.88rem">${d.name}${last ? `<br>Last: ${last.correct}/${last.n} (${pct(last.correct / last.n)}) on ${fmtDate(last.t)}` : ""}</p><div class="row">${formButtons(d.id, true)}</div></div>`; }).join("")}</div>
+<section class="stack" id="px-forms"><h2>Full-length practice exams</h2><p class="muted" style="max-width:75ch">Every division has three fixed forms (A, B, C) plus a randomized form that changes every time. Each form has the real exam's item count, uses only original questions from this bank, follows NCARB's section weights, and runs in the NCARB-style testing screen (calculator, whiteboard, highlight, strike-through, flag, review screen, optional break) at the real pace. Forms use only NCARB's current item types (multiple choice, check-all-that-apply, hotspot). The bank isn't yet large enough for three fully separate forms in every division, so forms share some questions; each card shows how many. A second attempt at a form you've taken mostly measures recall of those items, so prefer a form you haven't taken.</p>
+<div class="grid g3">${ARE.DIVISIONS.map(d => { const last = E.S.results.filter(r => r.mode === "exam" && r.div === d.id).slice(-1)[0]; return `<div class="panel stack"><div class="row between"><h3>${d.code}</h3><span class="chip code">real: ${d.items} items · ${d.time}</span></div><p class="muted" style="font-size:.88rem">${d.name}${last ? `<br>Last: ${last.correct}/${last.n} (${pct(last.correct / last.n)}) on ${fmtDate(last.t)}` : ""}<br>${formOverlapNote(d.id)}</p><div class="row">${formButtons(d.id, true)}</div></div>`; }).join("")}</div>
 <div class="panel stack"><h3>Learn the testing screen first</h3><p class="muted" style="font-size:.9rem">Open the calculator and whiteboard now to get used to them. In an exam they sit in the top bar. Drag either panel by its title bar.</p><div class="row"><button class="btn" data-act="tool-calc">Open calculator</button><button class="btn" data-act="tool-board">Open whiteboard</button><button class="btn" data-act="tutorial">5-item interface tutorial</button></div></div></section>
 ${ARE.P5 ? ARE.P5.builder() + ARE.P5.coverage() : ""}
 <section class="stack" id="px-ncarb"><h2>NCARB official practice exams <small class="muted" style="font-weight:400">kept separate · taken on NCARB\'s site</small></h2><p class="muted" style="max-width:75ch">${esc(ARE.NCARB_PE.note)} A logged result counts like a timed simulation toward that division's readiness for 30 days.</p>
 <div class="grid g3">${ARE.DIVISIONS.map(d => officialCard(d.id)).join("")}</div></section>
 <section class="panel stack"><h2>Accuracy by question type</h2>${Object.keys(byType).length ? `<div class="list">${Object.entries(byType).map(([t, [n, ok]]) => `<div class="row between"><span>${typeName[t] || t}</span><span class="row"><span class="muted mono">${ok}/${n}</span><b class="mono" style="width:56px;text-align:right">${pct(ok / n)}</b></span></div>`).join("")}</div>` : '<div class="empty">No answers yet.</div>'}</section>
 <section class="panel stack" id="px-hist"><h2>History</h2>${E.S.results.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th>Session</th><th>Mode</th><th>Score</th><th>Time</th></tr></thead><tbody>${E.S.results.slice(-25).reverse().map(r => `<tr><td class="mono">${fmtDate(r.t)}</td><td>${esc(r.title)}</td><td>${r.mode}</td><td class="mono">${r.correct}/${r.n} (${pct(r.correct / r.n)})</td><td class="mono">${fmtMin(r.dur / 60000)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">Completed quizzes appear here.</div>'}</section>`;
+}
+function formOverlapNote(div) {
+  const F = ["A", "B", "C"].map(f => E.buildForm(div, f)), S = F.map(x => new Set(x.ids.slice(0, x.discrete)));
+  const ov = [[0, 1], [0, 2], [1, 2]].map(([a, b]) => [...S[a]].filter(id => S[b].has(id)).length);
+  return ov.some(Boolean) ? `Shared stand-alone questions (of ${F[0].discrete} per form): A–B ${ov[0]}, A–C ${ov[1]}, B–C ${ov[2]}.` : "Forms A–C share no stand-alone questions.";
 }
 function formButtons(div, compact) {
   const done = (f) => E.S.results.filter(r => r.div === div && r.form === f).length;
@@ -684,7 +694,8 @@ function startSession(o) {
   UI.planStepPending = undefined;
   o.qids = (o.qids || []).filter(id => E.ensureQ(id));
   if (!o.qids.length) { toast("No questions available for that selection yet."); return; }
-  const s = { id: Date.now(), v2: true, title: o.title, mode: o.mode, why: o.why || null, qids: o.qids, i: 0, resp: {}, checked: {}, start: Date.now(), limit: o.limit || 0, div: o.div || null, caseId: o.caseId || null, lessonId: o.lessonId || null, back: o.back || "#exams", done: false, meta: {}, form: o.form || null, planStep: o.planStep, conf: {}, strike: {}, hl: {}, view: "item", maxSeen: 0, lockBefore: 0, breakUsed: false, onBreak: null, breakMin: o.breakMin || 0 };
+  const s = { id: Date.now(), v2: true, title: o.title, mode: o.mode, why: o.why || null, qids: o.qids, i: 0, resp: {}, checked: {}, start: Date.now(), limit: o.limit || 0, div: o.div || null, caseId: o.caseId || null, xcase: o.xcase || null, lessonId: o.lessonId || null, back: o.back || "#exams", done: false, meta: {}, form: o.form || null, planStep: o.planStep, conf: {}, strike: {}, hl: {}, view: "item", maxSeen: 0, lockBefore: 0, breakUsed: false, onBreak: null, breakMin: o.breakMin || 0 };
+  if (o.correction) s.correction = o.correction; if (o.formMeta) s.formMeta = o.formMeta; if (o.diag) s.diag = o.diag;
   if (ARE.UI) ARE.UI.resetTools();
   s.qids.forEach(id => {
     const q = E.QMAP[id];
@@ -706,7 +717,9 @@ function startQuiz({ div, obj, n = 10, adaptive = true, timed = false, title }) 
 function startForm(div, form) {
   const d = ARE.DIV[div], F = E.buildForm(div, form);
   const name = form === "R" ? "Randomized form" : "Form " + form;
-  startSession({ qids: F.ids, mode: "exam", div, form, title: `${d.code} practice exam · ${name}`, limit: Math.round(parseMin(d.time) / d.items * F.ids.length * 60000), breakMin: parseInt(d.brk) || 30 });
+  const meta = { div, form, seed: F.seed, items: F.ids.length, official: d.items, shortage: F.shortage || 0, pool: F.eligiblePool, at: Date.now(), rule: "MC, check-all-that-apply and hotspot only; no generated or quarantined items" };
+  startSession({ qids: F.ids, mode: "exam", div, form, formMeta: meta, title: `${d.code} practice exam · ${name}${meta.shortage ? ` · ${F.ids.length} of ${d.items} items` : ""}`, limit: Math.round(parseMin(d.time) / d.items * F.ids.length * 60000), breakMin: parseInt(d.brk) || 30 });
+  if (meta.shortage) toast(`This form has ${F.ids.length} of the ${d.items} items on the real exam: the bank has too few eligible items in some sections. Time is scaled to match.`);
 }
 function startExam(div) {
   return startForm(div, "R");
@@ -721,14 +734,18 @@ function startExam(div) {
 /* ============================================================
    QUIZ SESSION
    ============================================================ */
-function curCase(q) { return q && q.case ? ARE.CASES.find(c => c.id === q.case) : null; }
+// Which case a question is shown with: in timed division forms (and in an exam-format case run) the exam-format
+// case with one or two resources (case-format.js); in a project run from its case page, the full document set.
+function curCase(q, s) { if (!q || !q.case) return null;
+  if (s && ARE.examCases && (s.xcase || (s.form && !s.caseId))) { ARE.examCases(); const x = ARE.examCase(s.xcase || ARE.EXAM_CASE_OF[q.id]); if (x && x.qs.some(y => y.id === q.id)) return x; }
+  return ARE.CASES.find(c => c.id === q.case) || null; }
 function durTick(s, id) { const now = Date.now(); s.dur = s.dur || {}; if (s.cur && s.cur.id) s.dur[s.cur.id] = (s.dur[s.cur.id] || 0) + Math.min(now - s.cur.t, 600000); s.cur = id ? { id, t: now } : null; }
 function vQuiz() {
   const s = SESSION;
   if (s.done) return vResults();
   durTick(s, s.qids[s.i]);
   if (s.mode === "exam") return vExamUI();
-  const id = s.qids[s.i], q = E.QMAP[id], c = curCase(q);
+  const id = s.qids[s.i], q = E.QMAP[id], c = curCase(q, s);
   const instant = s.mode === "practice" || s.mode === "check" || s.mode === "review";
   const checked = !!s.checked[id];
   const answered = Object.keys(s.resp).filter(k => !k.includes("__")).length;
@@ -738,7 +755,7 @@ function vQuiz() {
 <div class="quiz ${c ? "case" : ""}">
 ${c ? (ARE.XV ? ARE.XV.render(c, s) : `<aside class="panel case-res stack" aria-label="Case resources"><span class="eyebrow">Case study</span><h3>${esc(c.title)}</h3><p class="muted" style="font-size:.9rem">${esc(c.brief)}</p><div class="tabs" role="tablist">${c.resources.map((r, i) => `<button role="tab" class="${(s.resTab || 0) === i ? "on" : ""}" data-act="restab" data-i="${i}">${esc(r.name)}</button>`).join("")}</div><div class="scroll">${c.resources[s.resTab || 0].html}</div></aside>`) : ""}
 <div class="stack" style="min-width:0">
-<div class="qcard"><div class="qmeta"><span class="chip code">${objLabel(q.obj)}</span><span class="chip">${esc(isDrill(q) ? typeLabel(q) + " · not an ARE item type" : (q.fmt || typeLabel(q)))}</span>${ARE.A ? `<span class="chip" title="Cognitive demand: what the question asks you to do">L${ARE.A.lv(q)} · ${["", "Recall", "Application", "Analysis & judgment"][ARE.A.lv(q)]}</span><span class="chip ghost-chip" title="Estimated difficulty, set by the author; not measured from candidate data">Est. difficulty ${"●".repeat(q.diff || 1)}${"○".repeat(3 - (q.diff || 1))}</span>` : `<span class="chip">${["", "Foundational", "Applied", "Analytical"][q.diff || 1]}</span>`}
+<div class="qcard"><div class="qmeta"><span class="chip code">${objLabel(q.obj)}</span><span class="chip">${esc(isDrill(q) || q.type === "calc" ? typeLabel(q) + " · not a current ARE item type" : (q.fmt || typeLabel(q)))}</span>${ARE.A ? `<span class="chip" title="Cognitive demand: what the question asks you to do">L${ARE.A.lv(q)} · ${["", "Recall", "Application", "Analysis & judgment"][ARE.A.lv(q)]}</span><span class="chip ghost-chip" title="Estimated difficulty, set by the author; not measured from candidate data">Est. difficulty ${"●".repeat(q.diff || 1)}${"○".repeat(3 - (q.diff || 1))}</span>` : `<span class="chip">${["", "Foundational", "Applied", "Analytical"][q.diff || 1]}</span>`}
 ${s.why && s.why[id] ? `<span class="chip why-chip" title="Why this question is in your session">↳ ${esc(s.why[id])}</span>` : ""}<button class="btn small ghost" data-act="flag" style="margin-left:auto" aria-pressed="${!!E.S.flags[id]}">${E.S.flags[id] ? "⚑ Flagged" : "⚐ Flag"}</button></div>
 <div class="qstem">${q.q}</div>${c && q.ex && q.ex.length ? `<div class="ex-uses"><span class="muted">Exhibits:</span>${q.ex.map(id => { const j = c.resources.findIndex(r => r.id === id); return j < 0 ? "" : `<button data-act="xvopen" data-i="${j}" title="${esc(c.resources[j].name)}">${esc(id)}</button>`; }).join("")}</div>` : ""}
 <div id="qbody">${renderInput(q, s, checked)}</div>
@@ -763,7 +780,7 @@ function vExamUI() {
 <div class="ebar-c"><span class="etimer mono" id="timer" ${s.hideTimer ? "data-hidden=1" : ""}>--:--</span><button class="ebtn" data-act="hidetimer">${s.hideTimer ? "Show time" : "Hide time"}</button></div>
 <div class="ebar-r"><button class="ebtn" data-act="tool-calc" title="Calculator">▦ Calculator</button><button class="ebtn" data-act="tool-board" title="Whiteboard">✎ Whiteboard</button>${s.view === "item" ? `<button class="ebtn" data-act="hl" title="Select text in the question, then press">▌ Highlight</button>${(s.hl[s.qids[s.i]] || []).length ? `<button class="ebtn" data-act="hlclear">Clear highlights</button>` : ""}<button class="ebtn ${E.S.flags[s.qids[s.i]] ? "on" : ""}" data-act="flag">⚑ ${E.S.flags[s.qids[s.i]] ? "Flagged" : "Flag for review"}</button>` : ""}<button class="ebtn" data-act="summary">☰ Exam summary</button></div></div>`;
   if (s.onBreak) {
-    return `${bar}<div class="panel stack" style="max-width:640px;margin:40px auto;text-align:center"><h2>Optional break</h2><p class="muted">The exam clock is paused. Items you viewed before the break are now locked, as on the real ARE.</p><p class="etimer mono" id="breakTimer" style="font-size:2rem">--:--</p><div><button class="btn primary" data-act="resumebreak">Resume exam</button></div></div>`;
+    return `${bar}<div class="panel stack" style="max-width:640px;margin:40px auto;text-align:center"><h2>Break</h2><p class="muted">${s.breakOver ? "Your break time is used up, so the exam clock keeps running, as on the real ARE. Time left on the exam:" : "The exam clock is paused. Break time left (you can split it into several breaks):"} Items you viewed before this break are now locked.</p><p class="etimer mono" id="breakTimer" style="font-size:2rem">--:--</p><div><button class="btn primary" data-act="resumebreak">Resume exam</button></div></div>`;
   }
   if (s.view === "summary") {
     const f = s.sumFilter || "all";
@@ -771,11 +788,11 @@ function vExamUI() {
     const unanswered = s.qids.filter(qid => examItemStatus(s, qid) !== "Answered").length, flagged = s.qids.filter(qid => E.S.flags[qid]).length;
     return `${bar}<div class="stack" style="gap:16px">
 <div class="row between"><div class="row"><button class="chip ${f === "all" ? "on" : ""}" data-act="sumf" data-f="all">All (${s.qids.length})</button><button class="chip ${f === "un" ? "on" : ""}" data-act="sumf" data-f="un">Not answered (${unanswered})</button><button class="chip ${f === "flag" ? "on" : ""}" data-act="sumf" data-f="flag">Flagged (${flagged})</button></div>
-<div class="row"><button class="btn" data-act="backitem">Return to item ${s.i + 1}</button>${!s.breakUsed && s.breakMin ? `<button class="btn" data-act="takebreak">Take optional break (${s.breakMin} min)</button>` : ""}<button class="btn primary" data-act="endexam">End exam &amp; score</button></div></div>
+<div class="row"><button class="btn" data-act="backitem">Return to item ${s.i + 1}</button>${s.breakMin ? `<button class="btn" data-act="takebreak">${breakLeft(s) > 0 ? `Take a break (${Math.ceil(breakLeft(s) / 60000)} of ${s.breakMin} min left)` : "Take a break (break time used; exam clock keeps running)"}</button>` : ""}<button class="btn primary" data-act="endexam">End exam &amp; score</button></div></div>
 <div class="scroll"><table class="tbl esum"><thead><tr><th>Item</th><th>Status</th><th>Flagged</th><th>Section</th><th></th></tr></thead><tbody>${rows.map(x => `<tr class="${x.lk ? "locked" : ""}"><td class="mono">${x.i + 1}${x.q.case ? " · case" : ""}</td><td>${x.st === "Answered" ? x.st : `<b style="color:var(--bad)">${x.st}</b>`}</td><td>${x.fl ? "⚑" : ""}</td><td class="muted">${esc(ARE.OBJ[x.q.obj].secName)}</td><td>${x.lk ? `<span class="muted">Locked after break</span>` : `<button class="btn small" data-act="goto" data-i="${x.i}">Go to item</button>`}</td></tr>`).join("") || `<tr><td colspan="5" class="muted">No items in this view.</td></tr>`}</tbody></table></div>
 <p class="muted" style="font-size:.85rem">Tools: the calculator accepts keyboard input; the whiteboard keeps your work for the whole exam. Right-click (or use the S̶ button) to strike out an answer option.</p></div>`;
   }
-  const id = s.qids[s.i], q = E.QMAP[id], c = curCase(q);
+  const id = s.qids[s.i], q = E.QMAP[id], c = curCase(q, s);
   const locked = s.i < (s.lockBefore || 0);
   return `${bar}<div class="quiz ${c ? "case" : "solo"}">
 ${c ? (ARE.XV ? ARE.XV.render(c, s) : `<aside class="panel case-res stack" aria-label="Case resources"><span class="eyebrow">Case study</span><h3>${esc(c.title)}</h3><p class="muted" style="font-size:.9rem">${esc(c.brief)}</p><div class="tabs" role="tablist">${c.resources.map((r, i) => `<button role="tab" class="${(s.resTab || 0) === i ? "on" : ""}" data-act="restab" data-i="${i}">${esc(r.name)}</button>`).join("")}</div><div class="scroll">${c.resources[s.resTab || 0].html}</div></aside>`) : ""}
@@ -802,7 +819,7 @@ function applyHighlights() {
     let n; while ((n = walker.nextNode())) { const i = n.nodeValue.indexOf(phrase); if (i >= 0 && !(n.parentNode && n.parentNode.tagName === "MARK")) { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + phrase.length); const m = document.createElement("mark"); r.surroundContents(m); break; } }
   });
 }
-function typeLabel(q) { return { mc: "Multiple choice", ms: "Check all that apply", calc: "Calculation", order: "Sequencing drill", match: "Matching drill", hot: "Hotspot" }[q.type]; }
+function typeLabel(q) { return { mc: "Multiple choice", ms: "Check all that apply", calc: "Numeric entry (practice format)", order: "Sequencing drill", match: "Matching drill", hot: "Hotspot" }[q.type]; }
 const isDrill = (q) => q.type === "order" || q.type === "match";
 function calcChoices(q) {
   const dec = (String(q.ans).split(".")[1] || "").length;
@@ -865,9 +882,12 @@ ${!ok && s && (s.mode === "practice" || s.mode === "review") && !s.done && s.qid
 }
 function tick() {
   if (SESSION && SESSION.onBreak) {
-    const left = SESSION.breakMin * 60000 - (Date.now() - SESSION.onBreak);
-    const bt = $("#breakTimer"); if (bt) bt.textContent = fmtClock(left);
-    const tt = $("#timer"); if (tt) tt.textContent = "Paused";
+    const bt = $("#breakTimer"), tt = $("#timer");
+    if (SESSION.breakOver) { const examLeft = SESSION.limit ? Math.max(0, SESSION.limit - (Date.now() - SESSION.start)) : 0; if (bt) bt.textContent = fmtClock(examLeft); if (tt) tt.textContent = fmtClock(examLeft);
+      if (SESSION.limit && examLeft <= 0 && !SESSION.done) { SESSION.onBreak = null; toast("Time is up. Your exam was submitted."); finishSession(); } return; }
+    const left = breakLeft(SESSION) - (Date.now() - SESSION.onBreak);
+    if (bt) bt.textContent = fmtClock(left);
+    if (tt) tt.textContent = "Paused";
     if (left <= 0) endBreak();
     return;
   }
@@ -912,13 +932,18 @@ function bindQuizDom() {
     });
   }
 }
+/* NCARB ARE 5.0 Guidelines (Oct 2026): break time may be used at once or split into several breaks until the
+   allotment is used; later breaks are allowed but the exam clock keeps running; viewed items lock after every break. */
+function breakLeft(s) { const spent = s.breakSpent != null ? s.breakSpent : (s.breakUsed ? (s.breakMin || 0) * 60000 : 0); return Math.max(0, (s.breakMin || 0) * 60000 - spent); }
 function endBreak() {
   const s = SESSION; if (!s || !s.onBreak) return;
-  s.start += Date.now() - s.onBreak; s.onBreak = null; s.breakUsed = true;
+  if (!s.breakOver) { const used = Math.min(Date.now() - s.onBreak, breakLeft(s)); s.start += used; s.breakSpent = (s.breakSpent != null ? s.breakSpent : 0) + used; }
+  s.onBreak = null; s.breakOver = false; s.breakUsed = true; s.breaks = (s.breaks || 0) + 1;
   s.lockBefore = Math.min(s.qids.length - 1, (s.maxSeen || 0) + 1);
   s.i = Math.max(s.i, s.lockBefore); s.view = "item"; E.saveSession(s); rerender();
 }
 function finishSession() {
+  if (ARE.PWA && ARE.PWA.notOwner && ARE.PWA.notOwner()) return; // another tab owns this exam; it submits once there
   const s = SESSION; if (!s || s.done) return;
   let correct = 0; const byObj = {}; durTick(s, null);
   s.qids.forEach(id => {
@@ -928,7 +953,7 @@ function finishSession() {
     byObj[q.obj] = byObj[q.obj] || [0, 0]; byObj[q.obj][0]++; if (ok) byObj[q.obj][1]++;
   });
   s.done = true; s.end = Date.now(); s.correct = correct; s.byObj = byObj;
-  E.S.results.push({ t: s.end, title: s.title, mode: s.caseId && s.mode === "case" ? "case" : s.mode, n: s.qids.length, correct, div: s.div, dur: s.end - s.start, form: s.form || null, un: s.qids.filter(id => !E.answered(E.QMAP[id], s.resp[id])).length, fl: s.qids.filter(id => E.S.flags[id]).length });
+  E.S.results.push({ t: s.end, title: s.title, mode: s.caseId && s.mode === "case" ? "case" : s.mode, n: s.qids.length, correct, div: s.div, dur: s.end - s.start, form: s.form || null, meta: s.formMeta || null, integ: s.integ || null, un: s.qids.filter(id => !E.answered(E.QMAP[id], s.resp[id])).length, fl: s.qids.filter(id => E.S.flags[id]).length });
   if (ARE.UI) ARE.UI.hideTools();
   if (E.S.results.length > 300) E.S.results = E.S.results.slice(-300);
   if (s.mode === "check" && s.lessonId) {
@@ -955,7 +980,7 @@ ${s.mode === "check" ? `<p>${s.correct >= need ? `Lesson complete. “${esc(less
 ${s.planStep !== undefined ? `<div class="row"><a class="btn primary" href="#today">Back to Today's Study Plan →</a></div>` : ""}
 <div class="row"><button class="btn ${s.planStep !== undefined ? "" : "primary"}" data-act="retake">Retake</button>${missed.length ? `<button class="btn" data-act="practicemissed">Practice the ${missed.length} missed</button>` : ""}${lesson ? `<a class="btn" href="#lesson-${lesson.id}">Back to lesson</a>` : `<a class="btn" href="#exams">Practice exams</a>`}<a class="btn ghost" href="#dashboard">Dashboard</a></div></div>
 <div class="tb-side"><div><small>Score</small><b>${pct(p)}</b></div><div><small>Mode</small><b style="font-size:.9rem">${s.mode}</b></div></div></div>
-${ARE.A ? ARE.A.analysis(s) : ""}${ARE.P5 ? ARE.P5.report(s) : ""}
+${ARE.A ? ARE.A.analysis(s) : ""}${ARE.C9 && ARE.C9.summary ? ARE.C9.summary(s) : ""}${ARE.P5 ? ARE.P5.report(s) : ""}
 ${(() => { if (s.mode !== "exam" && s.mode !== "case") return ""; const bySec = {}; s.qids.forEach(id => { const q = E.QMAP[id], o = ARE.OBJ[q.obj], k = o.div + "|" + o.sec; bySec[k] = bySec[k] || [0, 0, o]; bySec[k][0]++; if (E.grade(q, s.resp[id])) bySec[k][1]++; }); return `<section class="panel stack"><h2>Performance by section</h2><p class="muted" style="font-size:.88rem">Like NCARB's score report: how you did in each content section. Focus review where the bar is shortest.</p><div class="list">${Object.values(bySec).map(([n, ok, o]) => `<div class="stack" style="gap:6px"><div class="row between"><span>${divCode(o.div)} · Section ${o.sec}: ${esc(o.secName)}</span><b class="mono">${ok}/${n} · ${pct(ok / n)}</b></div>${bar(ok / n, ok / n >= 0.7 ? "var(--ok)" : ok / n >= 0.5 ? "var(--warn)" : "var(--bad)")}</div>`).join("")}</div></section>`; })()}
 ${missed.length ? `<section class="panel stack"><h2>Close the gaps</h2><p class="muted" style="font-size:.9rem">Each format reinforces the others: re-read, retest the same topics with different questions, then lock the terms in with flashcards.</p><div class="row"><button class="btn primary" data-act="retest">Quiz me on the missed topics</button><button class="btn" data-act="fcmissed">Flashcards for missed topics</button>${[...new Set(missed.map(id => E.QMAP[id].lesson).filter(Boolean))].slice(0, 4).map(lid => E.LMAP[lid] ? `<a class="btn ghost" href="#lesson-${lid}">Lesson: ${esc(E.LMAP[lid].title)}</a>` : "").join("")}</div></section>` : ""}
 <section class="panel stack"><h2>By objective <small class="muted" style="font-weight:400">weakest first</small></h2><div class="list">${Object.entries(s.byObj).sort((a, b) => a[1][1] / a[1][0] - b[1][1] / b[1][0]).map(([k, [n, ok]]) => { const weak = ok / n < 0.7; const ls = E.lessons.filter(x => (x.obj || []).includes(k)); return `<div class="stack" style="gap:6px"><div class="row between"><span style="min-width:0"><span class="chip code">${objLabel(k)}</span> ${esc(ARE.OBJ[k].title)}</span><span class="row">${lvPill(E.comp(k).level)}<b class="mono" style="color:${weak ? "var(--bad)" : "var(--ok)"}">${ok}/${n}</b></span></div>${weak ? `<div class="row" style="gap:6px"><span class="muted" style="font-size:var(--t-sm)">Study next:</span>${ls.slice(0, 2).map(x => `<a class="btn small" href="#lesson-${x.id}">${esc(x.title)}</a>`).join("")}${E.objQ[k].length ? `<button class="btn small ghost" data-act="quiz" data-obj="${k}">Quiz ${objLabel(k)}</button>` : ""}</div>` : ""}</div>`; }).join("")}</div></section>
@@ -970,15 +995,22 @@ function caseCard(c) {
   return `<a class="lessoncard" href="#${c.id}"><div class="row between"><span class="row" style="gap:6px">${c.divs.map(d => `<span class="chip code">${divCode(d)}</span>`).join("")}</span><span class="status">${["", "Level 1 · Introductory", "Level 2 · Intermediate", "Level 3 · Advanced"][c.level]}</span></div><h3>${esc(c.title)}</h3><p class="muted" style="font-size:.9rem">${esc(c.brief)}</p><span class="muted mono" style="font-size:0.8125rem">${c.resources.length} resources · ${c.questions.length} items${last ? ` · last ${last.correct}/${last.n}` : ""}</span></a>`;
 }
 function vCases() {
-  return `<div class="stack" style="gap:6px"><span class="eyebrow">Case study training</span><h1>Case Studies</h1><p class="muted" style="max-width:72ch">Each case gives you project documents and asks you to find information, calculate and decide. Following NCARB's April 2026 format, every case uses one or two resources. Cases run untimed by default; the division simulations include them under time.</p></div>
+  return `<div class="stack" style="gap:6px"><span class="eyebrow">Case study training</span><h1>Case Studies</h1><p class="muted" style="max-width:72ch">Each case gives you project documents and asks you to find information, calculate and decide. Each project keeps its full document set for study. For timed practice it is divided into exam-format case studies of one or two resources, as NCARB's April 2026 format uses. Cases run untimed by default; the division simulations include them under time.</p></div>
 <div class="grid g2">${ARE.CASES.slice().sort((a, b) => a.level - b.level).map(caseCard).join("")}</div>`;
+}
+function xcaseList(c) {
+  if (!ARE.examCases) return ""; const xs = ARE.examCases().filter(x => x.parent === c.id), po = (ARE.CASE_PRACTICE_ONLY || {})[c.id] || [];
+  if (c.resources.length <= 2) return "";
+  return `<section class="panel stack xcases"><h2>Exam-format case studies (${xs.length})</h2><p class="muted" style="max-width:72ch">On the ARE, each case study gives one or two resources, and its questions do not depend on one another (NCARB ARE 5.0 Guidelines, October 2026). This project's documents are divided that way for timed practice. Each short case below uses only the exhibits named, as the division practice exams do.${po.length ? ` ${po.length} question${po.length > 1 ? "s" : ""} in this project draw on three or more exhibits; ${po.length > 1 ? "they stay" : "it stays"} in the full document set for study and ${po.length > 1 ? "are" : "is"} not used in timed exams.` : ""}</p>
+<ul class="xcase-l">${xs.map(x => `<li><span>${x.resources.map(r => `<b class="mono">${esc(r.id)}</b> ${esc(r.name)}`).join(" <span class=\"muted\">+</span> ")} <span class="muted">· ${x.qs.length} question${x.qs.length > 1 ? "s" : ""}</span></span><span class="row"><button class="btn sm" data-act="xcasestart" data-id="${esc(x.id)}" data-timed="0">Start</button><button class="btn sm ghost" data-act="xcasestart" data-id="${esc(x.id)}" data-timed="1">Timed</button></span></li>`).join("")}</ul></section>`;
 }
 function vCaseIntro(id) {
   const c = ARE.CASES.find(x => x.id === id);
   return `<div class="tblock"><div class="tb-main"><span class="eyebrow">Case study · ${c.divs.map(divCode).join(" / ")}</span><h1>${esc(c.title)}</h1><p style="max-width:70ch">${esc(c.brief)}</p>
-<div class="row"><button class="btn primary" data-act="casestart" data-id="${c.id}" data-timed="0">Start case (untimed)</button><button class="btn" data-act="casestart" data-id="${c.id}" data-timed="1">Start timed</button></div></div>
+<div class="row"><button class="btn primary" data-act="casestart" data-id="${c.id}" data-timed="0">${c.resources.length > 2 ? "Study the full document set" : "Start case (untimed)"}</button><button class="btn" data-act="casestart" data-id="${c.id}" data-timed="1">${c.resources.length > 2 ? "Full set, timed" : "Start timed"}</button></div></div>
 <div class="tb-side"><div><small>Items</small><b>${c.questions.length}</b></div><div><small>Level</small><b>${c.level}</b></div></div></div>
 ${c.meta ? `<section class="panel case-meta"><h2>Project facts</h2><dl>${[["Organization", c.meta.type], ["Location", c.meta.location], ["Phase", c.meta.phase], ["Owner or client", c.meta.owner], ["Budget", c.meta.budget], ["Schedule", c.meta.schedule], ["Objectives", (c.meta.objectives || []).map(o => ARE.OBJ && ARE.OBJ[o] ? o.toUpperCase() + " " + ARE.OBJ[o].title : o).join("; ")]].filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${c.meta.verify ? `<p class="muted" style="font-size:.85rem">Checked ${esc(c.meta.verify.d)}: ${esc(c.meta.verify.note)}.</p>` : ""}</section>` : ""}
+${xcaseList(c)}
 <section class="stack"><h2>Exhibits (${c.resources.length})</h2><p class="muted">During the case the exhibits open in a viewer beside each question, with zoom, search and full screen. Each question lists the exhibits it draws on.</p>${c.resources.map((r, i) => `<details class="panel"><summary><b class="mono">${esc(r.id || "EX-" + String(i + 1).padStart(2, "0"))}</b> ${esc(r.name)}</summary><div class="scroll">${r.svg || r.html || ""}</div></details>`).join("")}</section>`;
 }
 
@@ -1051,7 +1083,7 @@ ${ARE.DIVISIONS.map(d => { const s = E.divStats(d.id); const objs = d.objectives
    ============================================================ */
 function vReference() {
   const t = UI.refTab;
-  const tabs = [["glossary", "Glossary"], ["abbr", "Abbreviations"], ["formulas", "Calculations"], ["handbook", "Handbook cross-reference"], ["toc", "Handbook contents"], ["aia", "AIA documents"], ["ibc", "IBC 2021"], ["sources", "Sources & access"]];
+  const tabs = [["glossary", "Glossary"], ["abbr", "Abbreviations"], ["formulas", "Calculations"], ["handbook", "Handbook cross-reference"], ["toc", "Handbook contents"], ["aia", "AIA documents"], ["ibc", "IBC 2021"], ["sources", "Sources & access"], ["mine", "My sources"]];
   let body = "";
   if (t === "glossary") {
     const cats = Array.from(new Set(E.glossary.map(g => g.cat))).sort();
@@ -1086,6 +1118,8 @@ ${ARE.HANDBOOK.toc.map(pt => `<details class="qrev"><summary><span style="flex:1
   } else if (t === "aia") {
     body = `<p class="muted" style="max-width:75ch">The AIA sample documents in your ARE Prep folder. Sections marked as verified were checked against your samples, and the lessons and questions cite them. Samples carry AIA's copyright notice; read them in Drive rather than copying them.</p>
 ${ARE.AIADOCS.map(d => `<div class="panel stack"><div class="row between"><span><span class="chip code">${esc(d.doc)}</span> <b>${esc(d.title)}</b></span><a class="btn small" href="${d.url}" target="_blank" rel="noopener">Open in Drive ↗</a></div><p class="muted" style="font-size:.9rem">${esc(d.use)}</p><div class="row" style="gap:6px"><span class="eyebrow">Objectives</span>${d.objs.map(k => `<a class="chip code" href="#div-${k.split("-")[0]}" title="${esc(ARE.OBJ[k].title)}">${objLabel(k)}</a>`).join("")}</div>${d.verified ? `<details><summary class="btn small" style="width:max-content">${d.verified.length} verified sections</summary><div class="list" style="margin-top:8px">${d.verified.map(([sec, txt]) => `<div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="mono" style="min-width:80px">${esc(sec)}</span><span>${esc(txt)}</span></div>`).join("")}</div></details>` : ""}</div>`).join("")}`;
+  } else if (t === "mine") {
+    body = ARE.R6 ? ARE.R6.view() : "";
   } else {
     body = `<div class="panel stack"><h3>Your ARE Prep folder (Google Drive)</h3><p style="font-size:.92rem">NCARB ARE 5.0 Guidelines (October 2026), the Handbook (15th ed.), six Wiley Handbook-to-ARE crosswalks and ${ARE.AIADOCS.length} AIA document samples. <a href="${ARE.DRIVE.folder}" target="_blank" rel="noopener">Open the folder ↗</a></p></div>
 <div class="scroll"><table class="tbl"><thead><tr><th>Source</th><th>Use for</th><th>Access</th><th>Where</th></tr></thead><tbody>${ARE.SOURCES.map(s => `<tr><td>${/International Building Code/.test(s.name) ? `<a href="${ARE.IBC.home}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>` : esc(s.name)}</td><td>${esc(s.use)}</td><td>${esc(s.access)}</td><td class="mono">${esc(s.where)}</td></tr>`).join("")}</tbody></table></div>
@@ -1203,13 +1237,14 @@ function bmLink(b) {
    ============================================================ */
 function vSearch() {
   const q = (UI.gs || "").toLowerCase().trim();
-  if (!q) return `<h1>Search</h1><div class="empty">Type in the search box.</div>`;
+  const box = `<form class="row psearch" role="search" onsubmit="return false"><input id="psearch" type="search" value="${esc(UI.gs || "")}" placeholder="Search lessons, terms, references and questions" aria-label="Search lessons, terms, references and questions" style="flex:1;min-width:0"><button class="btn primary" type="button" data-act="psearch">Search</button></form>`;
+  if (!q) return `<h1>Search</h1>${box}<p class="muted">Searches lesson text, glossary terms, Handbook topics, NCARB objectives and practice questions (case-study items excluded).</p>`;
   const ls = E.lessons.filter(l => (l.title + l.summary + l.body).toLowerCase().includes(q));
   const gl = E.glossary.filter(g => (g.term + g.def).toLowerCase().includes(q));
   const hb = ARE.HANDBOOK.topics.filter(t => (t.topic + t.summary + t.terms.join(" ")).toLowerCase().includes(q));
   const qs = E.questions.filter(x => !x.case && (x.q + " " + (x.explain || "")).toLowerCase().includes(q));
   const ob = Object.values(ARE.OBJ).filter(o => o.title.toLowerCase().includes(q));
-  return `<div class="stack" style="gap:6px"><span class="eyebrow">Results for “${esc(UI.gs)}”</span><h1>Search</h1></div>
+  return `<div class="stack" style="gap:6px"><span class="eyebrow">Results for “${esc(UI.gs)}”</span><h1>Search</h1></div>${box}
 ${ls.length ? `<section class="stack"><h2>Lessons (${ls.length})</h2><div class="grid g3">${ls.map(lessonCard).join("")}</div></section>` : ""}
 ${ob.length ? `<section class="panel stack"><h2>Objectives (${ob.length})</h2><div class="list">${ob.map(o => `<div><a class="chip code" href="#div-${o.div}">${objLabel(o.key)}</a> ${esc(o.title)}</div>`).join("")}</div></section>` : ""}
 ${gl.length ? `<section class="panel stack"><h2>Glossary (${gl.length})</h2><div class="list">${gl.map(g => `<div><b>${esc(g.term)}</b> · ${esc(g.def)}</div>`).join("")}</div></section>` : ""}
@@ -1226,6 +1261,7 @@ function vData() {
   return `<div class="stack" style="gap:6px"><span class="eyebrow">Your data stays yours</span><h1>Backup &amp; data</h1></div>
 <section class="panel stack"><h2>Where your progress is stored</h2><p>${E.sync.status === "synced" ? "Your progress is saved privately to your Claude account (only you can read it), so it follows you to other devices, and a copy is kept in this browser." : "Your progress is saved in this browser. When you open the app while signed in to Claude, it also syncs privately to your account."} Export a backup regularly; it is the one copy you fully control.</p>
 <div class="row"><button class="btn primary" data-act="export">Export backup (.json)</button><label class="btn">Import backup<input type="file" id="importFile" accept=".json,application/json" hidden></label></div>
+<details class="muted" style="font-size:var(--t-sm)"><summary>What a backup includes</summary><p><b>Included:</b> answers and confidence, lesson progress, competency and concept evidence, review schedules, notes, learning notes, bookmarks, flashcards, practice exam results, planner settings and exam dates, tutor conversations, imported content packs and preferences.</p><p><b>Not included:</b> ${ARE.D10 ? ARE.D10.EXCLUDES.map(esc).join("; ") : "AI keys"}.</p></details>
 <div class="row"><button class="btn" data-act="sharebackup">Share backup to another device…</button></div>
 <p class="muted" style="font-size:.88rem">Last exported: ${E.S.ui.lastExport ? new Date(E.S.ui.lastExport).toLocaleString() : "never"} · Device storage: ${ARE.Store && ARE.Store.status.idb ? "IndexedDB ✓" : "browser storage"}${ARE.Store && ARE.Store.status.persisted ? " · protected from automatic clearing ✓" : ""}</p>
 <div id="exportArea"></div><div id="importArea"></div></section>
@@ -1242,7 +1278,7 @@ function vData() {
    EVENTS
    ============================================================ */
 async function exportData() {
-  const data = JSON.stringify({ app: "are-academy", exported: new Date().toISOString(), state: E.S }, null, 1);
+  const data = JSON.stringify(ARE.D10 ? ARE.D10.build() : { app: "are-academy", exported: new Date().toISOString(), state: E.S }, null, 1);
   const name = "are-academy-backup-" + E.dayKey(Date.now()) + ".json";
   try {
     const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
@@ -1270,7 +1306,9 @@ function celebrate(ev) {
 function readJSONFile(input, cb) {
   const f = input.files && input.files[0]; if (!f) return;
   const r = new FileReader();
-  r.onload = () => { try { cb(JSON.parse(r.result)); } catch (e) { toast("That file is not valid JSON."); } input.value = ""; };
+  if (ARE.D10 && f.size > ARE.D10.MAX_BYTES) { toast("That file is larger than 50 MB, which is too large for a backup."); input.value = ""; return; }
+  r.onload = () => { let j; try { j = JSON.parse(r.result); } catch (e) { toast("That file is not valid JSON, so it can't be a backup. Your progress was not changed."); input.value = ""; return; } cb(j); input.value = ""; };
+  r.onerror = () => { toast("That file could not be read. Your progress was not changed."); input.value = ""; };
   r.readAsText(f);
 }
 let pendingImport = null;
@@ -1316,6 +1354,7 @@ document.addEventListener("click", (e) => {
     }
     case "discard": E.saveSession(null); SESSION = null; rerender(); break;
     case "casestart": { const c = ARE.CASES.find(x => x.id === t.dataset.id); const timed = t.dataset.timed === "1"; startSession({ qids: c.questions.map(q => q.id), mode: timed ? "exam" : "case", title: c.title, caseId: c.id, div: c.divs[0], limit: timed ? c.questions.length * 3 * 60000 : 0 }); break; }
+    case "xcasestart": { ARE.examCases(); const x = ARE.examCase(t.dataset.id); if (!x) break; const timed = t.dataset.timed === "1"; const d = ARE.DIV[x.divs[0]]; startSession({ qids: x.qs.map(q => q.id), mode: timed ? "exam" : "case", title: x.title, caseId: x.parent, xcase: x.id, div: x.divs[0], back: "#" + x.parent, limit: timed ? Math.round(parseMin(d.time) / d.items * x.qs.length * 60000) : 0 }); break; }
     // quiz controls
     case "choose": s.resp[s.qids[s.i]] = +t.dataset.i; E.saveSession(s); rerender(); break;
     case "choosecalc": s.resp[s.qids[s.i]] = t.dataset.v; E.saveSession(s); rerender(); break;
@@ -1357,7 +1396,7 @@ document.addEventListener("click", (e) => {
     case "summary": s.view = "summary"; E.saveSession(s); route(); break;
     case "sumf": s.sumFilter = t.dataset.f; E.saveSession(s); rerender(); break;
     case "backitem": s.view = "item"; E.saveSession(s); route(); break;
-    case "takebreak": if (!s.breakUsed) { s.onBreak = Date.now(); s.view = "item"; E.saveSession(s); ARE.UI.hideTools(); route(); } break;
+    case "takebreak": if (s.breakMin && !s.onBreak) { s.onBreak = Date.now(); s.breakOver = breakLeft(s) <= 0; s.view = "item"; E.saveSession(s); ARE.UI.hideTools(); route(); } break;
     case "resumebreak": endBreak(); break;
     case "endexam": {
       const un = s.qids.filter(id => !E.answered(E.QMAP[id], s.resp[id])).length;
@@ -1437,7 +1476,7 @@ document.addEventListener("click", (e) => {
     // data
     case "export": exportData(); break;
     case "copyexport": { const ta = $("#exportTxt"); navigator.clipboard.writeText(ta.value).then(() => toast("Copied"), () => { ta.select(); toast("Press Ctrl/Cmd+C to copy"); }); break; }
-    case "doimport": if (pendingImport) { const cur = JSON.stringify(E.S); const go = () => { E.S = E.sanitize(pendingImport); E.S.updatedAt = Date.now(); E.rebuild(); E.save(true); E.flush(); pendingImport = null; toast("Backup restored. Your previous data was kept as a snapshot."); rerender(); }; (ARE.Store ? ARE.Store.addSnapshot(cur, "Before import " + new Date().toLocaleString()).catch(() => {}) : Promise.resolve()).then(go); } break;
+    case "doimport": if (pendingImport && ARE.D10) { const st = pendingImport; pendingImport = null; ARE.D10.restore(st).then(r => { $("#importArea").innerHTML = ""; toast(r.ok ? "Backup restored. Your previous data was kept as a snapshot." : r.msg); rerender(); }); break; } if (pendingImport) { const cur = JSON.stringify(E.S); const go = () => { E.S = E.sanitize(pendingImport); E.S.updatedAt = Date.now(); E.rebuild(); E.save(true); E.flush(); pendingImport = null; toast("Backup restored. Your previous data was kept as a snapshot."); rerender(); }; (ARE.Store ? ARE.Store.addSnapshot(cur, "Before import " + new Date().toLocaleString()).catch(() => {}) : Promise.resolve()).then(go); } break;
     case "sharebackup": window.__shareBackup = true; exportData(); break;
     case "cancelimport": pendingImport = null; $("#importArea").innerHTML = ""; break;
     case "clearpacks": E.S.packs = { lessons: [], questions: [], glossary: [] }; E.rebuild(); E.save(true); rerender(); toast("Content packs removed"); break;
@@ -1472,6 +1511,7 @@ document.addEventListener("change", (e) => {
   if (t.id === "plHours") { E.S.planner.hours = Math.max(1, Math.min(60, +t.value || 8)); E.save(); rerender(); }
   if (t.dataset.goal) { const g = E.S.planner.goals.find(x => x.id === t.dataset.goal); if (g) { g.done = t.checked; E.save(); rerender(); } }
   if (t.id === "importFile") readJSONFile(t, (j) => {
+    if (ARE.D10) { pendingImport = ARE.D10.preview(j, $("#importArea")); return; }
     const st = j && j.state ? j.state : j;
     if (!st || typeof st !== "object" || !("attempts" in st)) { toast("That file is not an ARE Academy backup."); return; }
     pendingImport = st;
@@ -1487,6 +1527,7 @@ document.addEventListener("change", (e) => {
   });
 });
 document.addEventListener("keydown", (e) => {
+  if (e.target.id === "psearch" && e.key === "Enter") { e.preventDefault(); UI.gs = e.target.value; rerender(); setTimeout(() => { const i = document.getElementById("psearch"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 0); return; }
   if (e.target.id === "gsearch" && e.key === "Enter") { UI.gs = e.target.value; if (location.hash === "#search") rerender(); else location.hash = "#search"; }
   if (location.hash === "#flashcards" && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) {
     if (e.key === " ") { e.preventDefault(); const big = $("#fcBig"); if (big) big.click(); else { UI.fcFlip = !UI.fcFlip; rerender(); } }

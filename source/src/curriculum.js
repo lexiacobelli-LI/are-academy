@@ -82,7 +82,7 @@ ARE.DIVISIONS = [
   },
   {
     id: "pa", code: "PA", n: 3, name: "Programming & Analysis", sheet: "A-301",
-    items: 75, scored: 68, pretest: 7, time: "3 h 00 min", brk: "30 min", appt: "3 h 40 min",
+    items: 75, scored: 68, pretest: 7, time: "3 h 00 min", brk: "30 min", appt: "3 h 40 min", cases: "Up to 7 case studies",
     blurb: "Pre-design: site and climate, zoning and codes, existing buildings, the program, and feasibility of budget and schedule.",
     sections: [
       { n: 1, name: "Environmental & Contextual Conditions", w: [14, 21], obj: [
@@ -113,7 +113,7 @@ ARE.DIVISIONS = [
   },
   {
     id: "ppd", code: "PPD", n: 4, name: "Project Planning & Design", sheet: "A-401",
-    items: 100, scored: 91, pretest: 9, time: "4 h 05 min", brk: "45 min", appt: "5 h 00 min",
+    items: 100, scored: 91, pretest: 9, time: "4 h 05 min", brk: "45 min", appt: "5 h 00 min", cases: "Up to 9 case studies",
     blurb: "Schematic synthesis: siting, codes, structural and MEP systems, materials, integration of program and systems, and cost.",
     sections: [
       { n: 1, name: "Environmental Conditions & Context", w: [10, 16], obj: [
@@ -147,7 +147,7 @@ ARE.DIVISIONS = [
   },
   {
     id: "pdd", code: "PDD", n: 5, name: "Project Development & Documentation", sheet: "A-501",
-    items: 100, scored: 91, pretest: 9, time: "4 h 05 min", brk: "45 min", appt: "5 h 00 min",
+    items: 100, scored: 91, pretest: 9, time: "4 h 05 min", brk: "45 min", appt: "5 h 00 min", cases: "Up to 9 case studies",
     blurb: "Technical resolution: system sizing and integration, detailing, construction documentation, the project manual, code compliance at detail level and estimates.",
     sections: [
       { n: 1, name: "Integration of Building Materials & Systems", w: [31, 37], obj: [
@@ -181,7 +181,7 @@ ARE.DIVISIONS = [
   },
   {
     id: "ce", code: "CE", n: 6, name: "Construction & Evaluation", sheet: "A-601",
-    items: 75, scored: 68, pretest: 7, time: "3 h 00 min", brk: "30 min", appt: "3 h 40 min",
+    items: 75, scored: 68, pretest: 7, time: "3 h 00 min", brk: "30 min", appt: "3 h 40 min", cases: "Up to 7 case studies",
     blurb: "The construction phase: bidding, preconstruction, observation, submittals, RFIs, changes, payment, closeout and evaluation.",
     sections: [
       { n: 1, name: "Preconstruction Activities", w: [17, 23], obj: [
