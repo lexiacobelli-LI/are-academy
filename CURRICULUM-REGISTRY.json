@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T02:31:28.894Z",
+ "generated": "2026-12-14T03:36:21.306Z",
  "divisions": {
   "pcm": {
    "code": "PcM",
@@ -2019,7 +2019,8 @@
     "analysis": 2
    },
    "verification": {
-    "internal": 13
+    "internal": 12,
+    "source": 1
    },
    "deficiencies": [],
    "sufficient": true
@@ -2048,7 +2049,8 @@
     "analysis": 3
    },
    "verification": {
-    "internal": 11
+    "internal": 7,
+    "source": 4
    },
    "deficiencies": [],
    "sufficient": true
@@ -2109,7 +2111,8 @@
     "analysis": 4
    },
    "verification": {
-    "internal": 16
+    "internal": 11,
+    "issuer-pub": 5
    },
    "deficiencies": [],
    "sufficient": true
@@ -2735,7 +2738,7 @@
     "ppd-envelope",
     "ppd-integration"
    ],
-   "lessonWords": 2405,
+   "lessonWords": 2430,
    "diagrams": 2,
    "workedExamples": 8,
    "tools": 2,
@@ -2827,7 +2830,7 @@
     "ppd-heightarea",
     "ppd-access"
    ],
-   "lessonWords": 2425,
+   "lessonWords": 2585,
    "diagrams": 1,
    "workedExamples": 3,
    "tools": 0,
@@ -2846,8 +2849,8 @@
     "analysis": 7
    },
    "verification": {
-    "issuer-pub": 9,
-    "calc-checked": 8,
+    "issuer-pub": 11,
+    "calc-checked": 6,
     "internal": 9,
     "source": 2
    },
@@ -2865,7 +2868,7 @@
     "ppd-heightarea",
     "ppd-access"
    ],
-   "lessonWords": 3576,
+   "lessonWords": 3761,
    "diagrams": 2,
    "workedExamples": 7,
    "tools": 0,
@@ -2989,7 +2992,7 @@
     "ppd-envelope",
     "ppd-heightarea"
    ],
-   "lessonWords": 1952,
+   "lessonWords": 2112,
    "diagrams": 1,
    "workedExamples": 4,
    "tools": 2,
@@ -3082,7 +3085,7 @@
     "ppd-integration",
     "ppd-access"
    ],
-   "lessonWords": 1682,
+   "lessonWords": 1707,
    "diagrams": 1,
    "workedExamples": 4,
    "tools": 0,
@@ -3144,7 +3147,7 @@
    "lessons": [
     "ppd-integration"
    ],
-   "lessonWords": 1151,
+   "lessonWords": 1176,
    "diagrams": 1,
    "workedExamples": 4,
    "tools": 0,
@@ -3175,7 +3178,7 @@
    "lessons": [
     "ppd-integration"
    ],
-   "lessonWords": 1151,
+   "lessonWords": 1176,
    "diagrams": 1,
    "workedExamples": 4,
    "tools": 0,
@@ -3206,7 +3209,7 @@
     "ppd-envelope",
     "ppd-integration"
    ],
-   "lessonWords": 2405,
+   "lessonWords": 2430,
    "diagrams": 2,
    "workedExamples": 8,
    "tools": 2,

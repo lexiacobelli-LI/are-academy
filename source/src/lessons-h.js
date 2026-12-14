@@ -88,9 +88,12 @@ ARE.LESSONS.push({
 <ul>
 <li><strong>Height in feet</strong> (Table 504.3) and <strong>stories</strong> (Table 504.4) depend on occupancy, type and sprinklers (NS or S).</li>
 <li><strong>Area per story</strong> (Table 506.2) gives NS, S1 (one story, sprinklered) and SM (multistory, sprinklered) values. The sprinkler benefit is built into the table.</li>
-<li><strong>Frontage increase</strong> (§506.3): I<sub>f</sub> = [F/P − 0.25] × W/30, where F is perimeter on a public way or open space at least 20 ft wide, P the total perimeter, and W the width of that open space (use no more than 30 for the ratio). The increase is capped at 0.75.</li>
+<li><strong>Frontage increase</strong> (§506.3): at least 25% of the perimeter must be on a public way or open space at least 20 ft wide, reached from a street or approved fire lane. Since the 2021 edition, I<sub>f</sub> comes from <strong>Table 506.3.3</strong>, using that percentage and the width of the smallest qualifying open space; the most it gives is 0.75. Editions through 2018 used the equation I<sub>f</sub> = [F/P − 0.25] × W/30, which gives smaller values.</li>
 <li><strong>One story</strong> (§506.2.1): A<sub>a</sub> = A<sub>t</sub> + (NS × I<sub>f</sub>). <strong>Multistory</strong> (§506.2.3): use the SM value, A<sub>a</sub> = [A<sub>t</sub> + (NS × I<sub>f</sub>)] × S<sub>a</sub>, where S<sub>a</sub> is the number of stories above grade plane, not more than three.</li>
 </ul>
+<p><strong>Reading Table 506.3.3 (2021 IBC).</strong> Rows are the percentage of the perimeter that qualifies; columns are the width of the <em>smallest</em> qualifying open space. Values as published (study use; the exam supplies what it needs):</p>
+<table class="tbl"><thead><tr><th>Perimeter qualifying</th><th>20 to &lt;25 ft</th><th>25 to &lt;30 ft</th><th>30 ft or more</th></tr></thead><tbody><tr><td>under 25%</td><td>0</td><td>0</td><td>0</td></tr><tr><td>25 to &lt;50%</td><td>0.17</td><td>0.21</td><td>0.25</td></tr><tr><td>50 to &lt;75%</td><td>0.33</td><td>0.42</td><td>0.50</td></tr><tr><td>75 to 100%</td><td>0.50</td><td>0.63</td><td>0.75</td></tr></tbody></table>
+<p>Example: 300 ft of a 600 ft perimeter (50%) faces a 60 ft street → 0.50. The pre-2021 equation would give 0.25 for the same building, so check which edition a question names. Yards under 20 ft do not count, and the open space must be reached from a street or approved fire lane.</p>
 <p>If the building is too large, the options are a higher construction type, adding sprinklers, more frontage, or dividing it with <strong>fire walls</strong> into separate buildings.</p>
 
 <h3>Which rated element?</h3>
@@ -104,14 +107,14 @@ ARE.LESSONS.push({
 `,
   diagram: "",
   formulas: [
-    { name: "Frontage increase", f: "If = [F/P − 0.25] × W/30   (W ≤ 30 for the ratio; If ≤ 0.75)" },
+    { name: "Frontage increase (2021 IBC)", f: "If from Table 506.3.3: % of perimeter qualifying × smallest open-space width; max 0.75" },
     { name: "Allowable area, one story", f: "Aa = At + (NS × If)" },
     { name: "Occupant load", f: "Occupant load = area ÷ load factor (Table 1004.5)" }
   ],
-  example: { title: "Applying it", html: `<p>A one-story Group B clinic, Type V-B, fully sprinklered. Case values: NS = 9,000 sf, S1 = 36,000 sf. The building is 220 ft × 180 ft (perimeter 800 ft); the 220 ft and 180 ft sides face streets at least 30 ft wide. F = 400 ft, so I<sub>f</sub> = [400/800 − 0.25] × 30/30 = 0.25. A<sub>a</sub> = 36,000 + (9,000 × 0.25) = 38,250 sf. The footprint is 39,600 sf, so it does not comply as Type V-B. The options are Type V-A, more frontage, or a fire wall.</p>` },
+  example: { title: "Applying it", html: `<p>A one-story Group B clinic, Type V-B, fully sprinklered. Case values: NS = 9,000 sf, S1 = 36,000 sf. The building is 220 ft × 180 ft (perimeter 800 ft). Only the 220 ft south side faces a street, with more than 30 ft of open space; the other sides are 10–12 ft from property lines and do not qualify. 220 ÷ 800 = 27.5%, so Table 506.3.3 gives I<sub>f</sub> = 0.25. A<sub>a</sub> = 36,000 + (9,000 × 0.25) = 38,250 sf. The footprint is 39,600 sf, so it does not comply as Type V-B. The options are Type V-A, more frontage, or a fire wall.</p>` },
   mistakes: [
     "Adding a separate sprinkler increase on top of the S1 or SM value. The table already includes it.",
-    "Using W greater than 30 in the frontage ratio.",
+    "Using the pre-2021 frontage equation when the exam names the 2021 IBC. Use Table 506.3.3.",
     "Using a fire barrier where you need separate buildings. Only a fire wall creates them.",
     "Using NS instead of the S value as A<sub>t</sub> in a sprinklered building."
   ],
@@ -188,6 +191,6 @@ ARE.LESSONS.push({
 
 Object.assign(ARE.TAKEAWAYS || (ARE.TAKEAWAYS = {}), {
   "pa-existing": ["Survey before you design: conditions, structure, hazards.", "IEBC paths: prescriptive, work area, performance.", "Level 3 = work area over 50% of the building.", "Change of occupancy can trigger big upgrades.", "Path of travel up to 20% of alteration cost.", "Rehabilitation = compatible new use, keep character."],
-  "ppd-heightarea": ["Type I–V; A = protected, B = unprotected.", "Tables 504.3, 504.4 and 506.2 already include sprinkler benefits.", "If = [F/P − 0.25] × W/30, W ≤ 30, max 0.75.", "Aa = At + (NS × If).", "Only fire walls create separate buildings.", "Fire barriers enclose stairs and shafts and go to the deck."],
+  "ppd-heightarea": ["Type I–V; A = protected, B = unprotected.", "Tables 504.3, 504.4 and 506.2 already include sprinkler benefits.", "Frontage: Table 506.3.3 (2021), max 0.75.", "Aa = At + (NS × If).", "Only fire walls create separate buildings.", "Fire barriers enclose stairs and shafts and go to the deck."],
   "pdd-firerated": ["Build the tested, listed design.", "Fire barriers continue to the deck.", "Penetrations: listed firestop with F (and often T) ratings.", "Joints need tested joint systems.", "Fire dampers need access.", "Rated doors: labeled, self-closing, NFPA 80."]
 });

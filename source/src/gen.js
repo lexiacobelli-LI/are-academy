@@ -1,3 +1,6 @@
+/* 2021 IBC Table 506.3.3 frontage increase factor (values as published in the 2021/2024 editions; tabulated value, no interpolation). */
+ARE.FRONT = (pct, w) => { if (pct < 25 || w < 20) return 0; const row = pct < 50 ? 0 : pct < 75 ? 1 : 2, col = w < 25 ? 0 : w < 30 ? 1 : 2;
+  return [[0.17, 0.21, 0.25], [0.33, 0.42, 0.50], [0.50, 0.63, 0.75]][row][col]; };
 /* ============================================================
    ALGORITHMIC QUESTION GENERATORS
    Each generator builds an original calculation item from a seed, so
@@ -75,9 +78,9 @@ const G = {
     return { q: `Using the schematic rule "steel beam depth (in) ≈ span (ft) ÷ 2," what depth should be assumed for a ${s} ft span?`, ans, tol: 0, unit: "in",
       explain: `${s} ÷ 2 = ${ans} in.` }; } },
   ifront: { obj: "ppd-2.2", lesson: "ppd-integration", diff: 3, make(r) {
-    const p = between(r, 400, 1000, 20), f = Math.round(p * pick(r, [0.4, 0.5, 0.6, 0.75, 1]) / 10) * 10, w = pick(r, [20, 25, 30]), ns = between(r, 6, 20) * 500, at = ns * pick(r, [3, 4]), ifv = Math.max(0, (f / p - 0.25) * w / 30), ans = Math.round(at + ns * ifv);
-    return { q: `One-story building: perimeter ${p} ft, of which ${f} ft fronts open space with W = ${w} ft. Tabular area A_t = ${$f(at)} sf; NS = ${$f(ns)} sf. Using I_f = [F/P − 0.25] × W/30 and A_a = A_t + NS × I_f, what is the allowable area?`, ans, tol: 2, unit: "sf",
-      explain: `I_f = [${f}/${p} − 0.25] × ${w}/30 = ${ifv.toFixed(3)}. A_a = ${$f(at)} + ${$f(ns)} × ${ifv.toFixed(3)} = ${$f(ans)} sf.` }; } },
+    const p = between(r, 400, 1000, 20), f = Math.round(p * pick(r, [0.4, 0.5, 0.6, 0.75, 1]) / 10) * 10, w = pick(r, [20, 25, 30, 40]), ns = between(r, 6, 20) * 500, at = ns * pick(r, [3, 4]), pct = f / p * 100, ifv = ARE.FRONT(pct, w), ans = Math.round(at + ns * ifv);
+    return { q: `One-story building under the 2021 IBC: perimeter ${p} ft, of which ${f} ft faces open space; the smallest qualifying open space is ${w} ft wide. Tabular area A_t = ${$f(at)} sf; NS = ${$f(ns)} sf. Table 506.3.3 (case excerpt; columns are open space 20 to <25 / 25 to <30 / 30 ft or more): 25 to <50% of perimeter, 0.17 / 0.21 / 0.25; 50 to <75%, 0.33 / 0.42 / 0.50; 75 to 100%, 0.50 / 0.63 / 0.75. Using A_a = A_t + NS × I_f, what is the allowable area?`, ans, tol: 2, unit: "sf",
+      explain: `${f} ÷ ${p} = ${pct.toFixed(1)}% of the perimeter; with ${w} ft of open space, Table 506.3.3 gives I_f = ${ifv.toFixed(2)}. A_a = ${$f(at)} + ${$f(ns)} × ${ifv.toFixed(2)} = ${$f(ans)} sf.` }; } },
   payback: { obj: "ppd-5.3", lesson: "ppd-envelope", diff: 2, make(r) {
     const extra = between(r, 5, 80) * 1000, save = between(r, 2, 20) * 500, ans = r2(extra / save);
     return { q: `An upgrade costs $${$f(extra)} more and saves $${$f(save)} per year. What is the simple payback period (years)? (Two decimals.)`, ans, tol: 0.006, unit: "years",

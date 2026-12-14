@@ -6,14 +6,14 @@
    "objective": "ppd-2.2",
    "claim": "What is the frontage increase factor I_f? (Two decimals.)",
    "keyed_answer": "0.25",
-   "class": "calc-checked",
-   "source": null,
-   "section": null,
-   "method": "Arithmetic and method recomputed",
+   "class": "issuer-pub",
+   "source": "ICC, \"2021 IBC, IRC and IFC Update\" (ICC Spring Interchange slides, International Code Council, 2023), https://www.iccsafe.org/wp-content/uploads/2021-IBC-IRC-and-IFC-Update.pdf",
+   "section": "slides on §506.3.2 / Table 506.3.3",
+   "method": "issuer-pub",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key reviewed; arithmetic recomputed: F = 400, P = 800; (0.50 − 0.25) × 30 ÷ 30 = 0.25. Code value or rule from professional knowledge of the 2021 IBC; the IBC text was not on hand (see SOURCE-REQUIREMENTS.md).",
-   "reviewed": "2026-12-12"
+   "limitations": "Case data revised so only the south side qualifies (220 ÷ 800 = 27.5%, open space ≥ 30 ft → 0.25); key unchanged, method corrected to the 2021 table. Table values (0.17/0.21/0.25; 0.33/0.42/0.50; 0.50/0.63/0.75) confirmed only from codes.iccsafe.org search excerpts of the 2024 IBC and the 2021 South Carolina Building Code (based on the 2021 IBC); the model 2021 IBC Chapter 5 page could not be fetched (client_error).",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "cs-ch-2",
@@ -26,8 +26,8 @@
    "method": "Arithmetic and method recomputed",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key reviewed; arithmetic recomputed: 36,000 + 9,000 × 0.25 = 38,250 sf. Code value or rule from professional knowledge of the 2021 IBC; the IBC text was not on hand (see SOURCE-REQUIREMENTS.md).",
-   "reviewed": "2026-12-12"
+   "limitations": "Recomputed: 36,000 + 9,000 × 0.25 = 38,250 sf. Factor per Table 506.3.3 (see cs-ch-1). NS and S1 are case values.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "cs-ch-3",
@@ -40,8 +40,8 @@
    "method": "Item read and judged without a primary source",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic.",
-   "reviewed": "2026-12-12"
+   "limitations": "Comparison 39,600 > 38,250 still holds after the case data revision; response options reviewed. Key unchanged.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "cs-ch-4",
@@ -7860,14 +7860,14 @@
    "objective": "pdd-3.1",
    "claim": "Place each item in its MasterFormat division.",
    "keyed_answer": "None",
-   "class": "internal",
-   "source": null,
-   "section": null,
-   "method": "Item read and judged without a primary source",
+   "class": "source",
+   "source": "CSI and CSC, MasterFormat 2016 Numbers & Titles (April 2016; copy posted by the State of Vermont BGS, https://bgs.vermont.gov/sites/bgs/files/masterformat-2016.pdf), read 2026-12-13",
+   "section": "03 30 00 Cast-in-Place Concrete; 07 52 00 Modified Bituminous Membrane Roofing; 08 11 13 Hollow Metal Doors and Frames; 09 29 00 Gypsum Board; 10 21 13 Toilet Compartments",
+   "method": "Key compared with the document text; section located by phrase match or reading",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic.",
-   "reviewed": "2026-12-11"
+   "limitations": "All five pairs match. Limitation: 2016 edition (the 2020 edition was not on hand), read through a fetch tool that reports the requested lines.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-pdd-06",
@@ -9260,28 +9260,28 @@
    "objective": "pdd-3.2",
    "claim": "Which division covers HVAC in MasterFormat?",
    "keyed_answer": "Division 23",
-   "class": "internal",
-   "source": null,
-   "section": null,
-   "method": "Item read and judged without a primary source",
+   "class": "source",
+   "source": "CSI and CSC, MasterFormat 2016 Numbers & Titles (April 2016; copy posted by the State of Vermont BGS, https://bgs.vermont.gov/sites/bgs/files/masterformat-2016.pdf), read 2026-12-13",
+   "section": "21 00 00 Fire Suppression; 22 00 00 Plumbing; 23 00 00 Heating, Ventilating, and Air Conditioning (HVAC); 26 00 00 Electrical",
+   "method": "Key compared with the document text; section located by phrase match or reading",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic.",
-   "reviewed": "2026-12-11"
+   "limitations": "Key (Division 23) and explanation match. Limitation: 2016 edition (the 2020 edition was not on hand), read through a fetch tool that reports the requested lines.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-pdd-u11",
    "objective": "pdd-4.1",
    "claim": "What is the minimum headroom required in stairways under the 2021 IBC?",
    "keyed_answer": "6 ft 8 in",
-   "class": "internal",
-   "source": null,
-   "section": null,
-   "method": "Item read and judged without a primary source",
+   "class": "issuer-pub",
+   "source": "ICC free-access code page, codes.iccsafe.org (2021 IFC, IFC2021V2.0 Chapter 10, [BE] §1011.3 (building-code section reproduced in the fire code)), seen as a search-result excerpt; the page itself could not be fetched",
+   "section": "[BE] §1011.3: headroom not less than 80 in",
+   "method": "issuer-pub",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic. IBC 2021 §1011.3 from professional knowledge; IBC not on hand.",
-   "reviewed": "2026-12-11"
+   "limitations": "Key (6 ft 8 in = 80 in) matches. Verbatim code text was seen only in the excerpt, so this is not recorded as a full source read. Key unchanged.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-pdd-u12",
@@ -9484,14 +9484,14 @@
    "objective": "pdd-4.1",
    "claim": "Which minimum clear width does the 2021 IBC require for most corridors serving 50 or more occupants?",
    "keyed_answer": "44 in",
-   "class": "internal",
-   "source": null,
-   "section": null,
-   "method": "Item read and judged without a primary source",
+   "class": "issuer-pub",
+   "source": "ICC free-access code page, codes.iccsafe.org (2021 IBC, IBC2021P1 §1020.3), seen as a search-result excerpt; the page itself could not be fetched",
+   "section": "Table 1020.3: any facility not listed, 44 in; occupant load less than 50, 36 in",
+   "method": "issuer-pub",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic. IBC 2021 Table 1020.3 from professional knowledge; IBC not on hand.",
-   "reviewed": "2026-12-11"
+   "limitations": "Key (44 in) matches. Verbatim code text was seen only in the excerpt, so this is not recorded as a full source read. Key unchanged.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-pdd-v14",
@@ -9764,14 +9764,14 @@
    "objective": "pdd-4.1",
    "claim": "What is the minimum required guard height at an open-sided walking surface more than 30 in above the floor below in most occupancies (2021 IBC)?",
    "keyed_answer": "42 in",
-   "class": "internal",
-   "source": null,
-   "section": null,
-   "method": "Item read and judged without a primary source",
+   "class": "issuer-pub",
+   "source": "ICC free-access code page, codes.iccsafe.org (2021 IBC, IBC2021P1 §1015.3), seen as a search-result excerpt; the page itself could not be fetched",
+   "section": "§1015.3: required guards not less than 42 in high",
+   "method": "issuer-pub",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic. IBC 2021 §1015.3 from professional knowledge; IBC not on hand.",
-   "reviewed": "2026-12-11"
+   "limitations": "Key (42 in) matches. Verbatim code text was seen only in the excerpt, so this is not recorded as a full source read. Key unchanged.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-pdd-w19",
@@ -9784,8 +9784,8 @@
    "method": "Item read and judged without a primary source",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic. IBC 2021 §1011.5.2 from professional knowledge; IBC not on hand.",
-   "reviewed": "2026-12-11"
+   "limitations": "Key (11 in) corroborated only indirectly: the 2021 excerpts seen state 11 in for winder treads at the walkline (New Jersey 2021 edition), and 11 in rectangular treads appear in 2018 and 2027 excerpts; no 2021 excerpt of the rectangular-tread sentence was seen. Key unchanged.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-pdd-w20",
@@ -10170,28 +10170,28 @@
    "objective": "pdd-3.2",
    "claim": "Which MasterFormat division covers general requirements such as submittal procedures and temporary facilities?",
    "keyed_answer": "Division 01",
-   "class": "internal",
-   "source": null,
-   "section": null,
-   "method": "Item read and judged without a primary source",
+   "class": "source",
+   "source": "CSI and CSC, MasterFormat 2016 Numbers & Titles (April 2016; copy posted by the State of Vermont BGS, https://bgs.vermont.gov/sites/bgs/files/masterformat-2016.pdf), read 2026-12-13",
+   "section": "Division 01 General Requirements; 01 33 00 Submittal Procedures; 01 50 00 Temporary Facilities and Controls",
+   "method": "Key compared with the document text; section located by phrase match or reading",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic.",
-   "reviewed": "2026-12-11"
+   "limitations": "Key (Division 01) matches. Limitation: 2016 edition (the 2020 edition was not on hand), read through a fetch tool that reports the requested lines.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-pdd-x26",
    "objective": "pdd-3.2",
    "claim": "Where are bidding instructions and bid forms found in the project manual?",
    "keyed_answer": "Division 00 (Procurement and Contracting Requirements)",
-   "class": "internal",
-   "source": null,
-   "section": null,
-   "method": "Item read and judged without a primary source",
+   "class": "source",
+   "source": "CSI and CSC, MasterFormat 2016 Numbers & Titles (April 2016; copy posted by the State of Vermont BGS, https://bgs.vermont.gov/sites/bgs/files/masterformat-2016.pdf), read 2026-12-13",
+   "section": "Division 00 Procurement and Contracting Requirements; 00 21 00 Instructions; 00 41 00 Bid Forms",
+   "method": "Key compared with the document text; section located by phrase match or reading",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic.",
-   "reviewed": "2026-12-11"
+   "limitations": "Key (Division 00) matches. Limitation: 2016 edition (the 2020 edition was not on hand), read through a fetch tool that reports the requested lines.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-pdd-x27",
@@ -10240,14 +10240,14 @@
    "objective": "pdd-4.1",
    "claim": "What maximum riser height does the 2021 IBC allow for stairs in most occupancies?",
    "keyed_answer": "7 in",
-   "class": "internal",
-   "source": null,
-   "section": null,
-   "method": "Item read and judged without a primary source",
+   "class": "issuer-pub",
+   "source": "ICC free-access code page, codes.iccsafe.org (2021 IFC, IFC2021V2.0 Chapter 10, [BE] §1011.5.2), seen as a search-result excerpt; the page itself could not be fetched",
+   "section": "[BE] §1011.5.2: riser heights 7 in maximum, 4 in minimum",
+   "method": "issuer-pub",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic. IBC 2021 §1011.5.2 (7 in max riser) from professional knowledge; IBC not on hand.",
-   "reviewed": "2026-12-11"
+   "limitations": "Key (7 in) matches. Verbatim code text was seen only in the excerpt, so this is not recorded as a full source read. Key unchanged.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-pdd-x31",
@@ -10506,14 +10506,14 @@
    "objective": "pdd-3.2",
    "claim": "Which MasterFormat division covers doors, windows and hardware?",
    "keyed_answer": "Division 08",
-   "class": "internal",
-   "source": null,
-   "section": null,
-   "method": "Item read and judged without a primary source",
+   "class": "source",
+   "source": "CSI and CSC, MasterFormat 2016 Numbers & Titles (April 2016; copy posted by the State of Vermont BGS, https://bgs.vermont.gov/sites/bgs/files/masterformat-2016.pdf), read 2026-12-13",
+   "section": "Division 08 Openings; 08 11 13 Hollow Metal Doors and Frames; 08 51 13 Aluminum Windows; 08 71 00 Door Hardware",
+   "method": "Key compared with the document text; section located by phrase match or reading",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic.",
-   "reviewed": "2026-12-11"
+   "limitations": "Key (Division 08) matches. The Division 04 and 05 titles in the explanation were not checked. Limitation: 2016 edition (the 2020 edition was not on hand), read through a fetch tool that reports the requested lines.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-pdd-y16",
@@ -10758,14 +10758,14 @@
    "objective": "pdd-4.1",
    "claim": "Which handrail height range does the 2021 IBC require on stairs?",
    "keyed_answer": "34–38 in",
-   "class": "internal",
-   "source": null,
-   "section": null,
-   "method": "Item read and judged without a primary source",
+   "class": "issuer-pub",
+   "source": "ICC free-access code page, codes.iccsafe.org (2021 IBC, IBC2021P1 §1014.2), seen as a search-result excerpt; the page itself could not be fetched",
+   "section": "§1014.2: handrail height not less than 34 in and not more than 38 in",
+   "method": "issuer-pub",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic. IBC 2021 §1014.2 from professional knowledge; IBC not on hand.",
-   "reviewed": "2026-12-11"
+   "limitations": "Key (34–38 in) matches. Verbatim code text was seen only in the excerpt, so this is not recorded as a full source read. Key unchanged.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-pjm-01",
@@ -15342,8 +15342,8 @@
    "method": "Item read and judged without a primary source",
    "correction": null,
    "corrected_text": null,
-   "limitations": "See source/src/review-ppd.js",
-   "reviewed": "2026-12-11"
+   "limitations": "Explanation now names the qualifying sprinkler systems and straight-line measurement (§1007.1.1; corroborated by a search excerpt of IBC2021P1, page not fetched). Changed after ChatGPT's review: ChatGPT re-review requested.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-ppd-x23",
@@ -15510,8 +15510,8 @@
    "method": "Item read and judged without a primary source",
    "correction": null,
    "corrected_text": null,
-   "limitations": "See source/src/review-ppd.js",
-   "reviewed": "2026-12-11"
+   "limitations": "Keyed option shortened (removes a length cue) and explanation now counts disposal cost through residual value (NIST Handbook 135 approach, from professional knowledge; not on hand). Key position unchanged. Changed after ChatGPT's review: ChatGPT re-review requested.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-ppd-y01",
@@ -15538,8 +15538,8 @@
    "method": "Item read and judged without a primary source",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic. Code value or rule from professional knowledge of the 2021 IBC; the IBC text was not on hand (see SOURCE-REQUIREMENTS.md).",
-   "reviewed": "2026-12-12"
+   "limitations": "Explanation corrected: fire walls generally extend 30 in above both roofs, with exceptions (§706.6). 30 in and the exceptions corroborated only by search excerpts of adopted editions (Massachusetts 2021); the model IBC page was not fetched. Key unchanged.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-ppd-y03",
@@ -15552,22 +15552,22 @@
    "method": "Item read and judged without a primary source",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic. Code value or rule from professional knowledge of the 2021 IBC; the IBC text was not on hand (see SOURCE-REQUIREMENTS.md).",
-   "reviewed": "2026-12-12"
+   "limitations": "Rationale corrected: 'B' does not mean every element is unrated (e.g. III-B exterior bearing walls). Table 601 values from professional knowledge; the table could not be fetched (client_error). Key unchanged.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-ppd-y04",
    "objective": "ppd-2.2",
    "claim": "A building's perimeter is 600 ft. 300 ft faces a street at least 30 ft wide. What is the frontage increase? (If = [F/P − 0.25] × W/30)",
    "keyed_answer": "0.25",
-   "class": "calc-checked",
-   "source": null,
-   "section": null,
-   "method": "Arithmetic and method recomputed",
+   "class": "issuer-pub",
+   "source": "ICC, \"2021 IBC, IRC and IFC Update\" (ICC Spring Interchange slides, International Code Council, 2023), https://www.iccsafe.org/wp-content/uploads/2021-IBC-IRC-and-IFC-Update.pdf",
+   "section": "slides on §506.3.2 / Table 506.3.3: tabular method replaces the equation; worked example gives 0.50 for 50% open perimeter with smallest open space over 30 ft",
+   "method": "issuer-pub",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key reviewed; arithmetic recomputed: (300 ÷ 600 − 0.25) × 30 ÷ 30 = 0.25. Code value or rule from professional knowledge of the 2021 IBC; the IBC text was not on hand (see SOURCE-REQUIREMENTS.md).",
-   "reviewed": "2026-12-12"
+   "limitations": "KEY CHANGED 0.25 → 0.50. The item used the pre-2021 equation while naming the 2021 IBC. Table values (0.17/0.21/0.25; 0.33/0.42/0.50; 0.50/0.63/0.75) confirmed only from codes.iccsafe.org search excerpts of the 2024 IBC and the 2021 South Carolina Building Code (based on the 2021 IBC); the model 2021 IBC Chapter 5 page could not be fetched (client_error). Arithmetic: 300 ÷ 600 = 50%.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-ppd-y05",
@@ -15624,6 +15624,20 @@
    "corrected_text": null,
    "limitations": "Key reviewed; arithmetic recomputed: 2,100 ÷ 7 = 300.",
    "reviewed": "2026-12-12"
+  },
+  {
+   "item": "q-ppd-y09",
+   "objective": "ppd-2.2",
+   "claim": "Under 2021 IBC §1007.1.1, how far apart must two required exits be in a building with an automatic sprinkler system throughout?",
+   "keyed_answer": "At least one-third the maximum overall diagonal",
+   "class": "issuer-pub",
+   "source": "ICC, “2021 IBC Means of Egress” (training document, International Code Council, 2023), https://iccsafe.org/wp-content/uploads/2021-IBC-Means-of-Egress.pdf",
+   "section": "slides 55, 58: §1007.1.1 exception 2",
+   "method": "issuer-pub",
+   "correction": null,
+   "corrected_text": null,
+   "limitations": "Stem now names the qualifying systems (§903.3.1.1 or 903.3.1.2); explanation adds straight-line measurement and the corridor exception. Wording corroborated by a codes.iccsafe.org search excerpt of IBC2021P1 §1007.1.1 (exception 2) and of the 2024 Ohio Building Code based on the 2021 IBC (exception 1); the page itself could not be fetched. Key unchanged.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-ppd-y10",
@@ -15692,8 +15706,8 @@
    "method": "Item read and judged without a primary source",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic.",
-   "reviewed": "2026-12-12"
+   "limitations": "Explanation adds single- vs double-interlock preaction. NFPA 13 not on hand. Key unchanged.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-ppd-y15",
@@ -15720,8 +15734,8 @@
    "method": "Item read and judged without a primary source",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic. Defect found: one distractor nearly duplicated another; replaced with a distinct distractor and rationale (qfix-ppd2.js). Key unchanged.",
-   "reviewed": "2026-12-12"
+   "limitations": "Explanation now gives daylight and ventilation depth rules of thumb and states they are not code limits. Key unchanged.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-ppd-y17",
@@ -15734,8 +15748,8 @@
    "method": "Item read and judged without a primary source",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic.",
-   "reviewed": "2026-12-12"
+   "limitations": "§1030 is the assembly section in the 2021 edition (2018: §1029); confirmed only by codes.iccsafe.org search excerpts of adopted 2021 IFC/state editions. Explanation adds the §1030.2 main-exit rule (at least one-half of the occupant load). Key unchanged.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-ppd-y18",
@@ -15748,8 +15762,8 @@
    "method": "Item read and judged without a primary source",
    "correction": null,
    "corrected_text": null,
-   "limitations": "Key, distractors, wording and objective fit reviewed against general professional practice; no primary source on hand for this topic.",
-   "reviewed": "2026-12-12"
+   "limitations": "Rationale for 'lightweight cladding' refined (mass law; multi-layer decoupled assemblies excepted). Key unchanged.",
+   "reviewed": "2026-12-13"
   },
   {
    "item": "q-ppd-y19",

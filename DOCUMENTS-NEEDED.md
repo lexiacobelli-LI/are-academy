@@ -1,9 +1,10 @@
 # Reference documents to supply
 
-Generated 2026-12-13 by `tools/docs_needed.py` from `CLAIM-VERIFICATION.json` (1140 records: 271 checked against a primary source, 170 with arithmetic recomputed, 699 internal review) and the text of the 38 lessons.
+Generated 2026-12-13 by `tools/docs_needed.py` from `CLAIM-VERIFICATION.json` (1141 records: 276 checked against a primary source, 168 with arithmetic recomputed, 8 compared with an issuing body's publication or code-page excerpt, 689 internal review) and the text of the 38 lessons.
 
 **How material is verified.**
 - **Primary source:** the key was checked against the document's text (AIA A201, B101, A133 and A141 on hand; the AIA Handbook, 15th ed.; the published 2010 ADA Standards).
+- **Issuer publication:** compared with a publication of the issuing body (for example ICC training or update slides), or with verbatim code text seen only as a search-result excerpt of ICC's free-access pages. Claude's tools cannot open codes.iccsafe.org pages directly (the site refuses the request), so these are not full source reads.
 - **Recomputed:** the arithmetic was redone.
 - **Internal review:** checked for technical soundness by Claude without the primary text.
 - **Automated structural validation:** the browser tests check that every item is eligible, linked, fully explained and correctly keyed where calculable.
@@ -15,9 +16,9 @@ Material that depends on a missing document is still usable for study: those que
 
 | Priority | Document and edition | Parts needed | Access | Free authoritative alternative | Divisions (internal records) | Lessons that rely on it |
 |---|---|---|---|---|---|---|
-| 1. High | ICC International Building Code, 2021 edition | Chapters 3 (occupancy), 5 (heights and areas), 6 (construction types), 7 (fire-resistance), 10 (means of egress), 11 (accessibility), 16 and 18 (structural, soils), §2603 (foam plastic) | licensed (ICC; free read-only view online, but not quotable here) | ICC offers a free read-only online view (check current terms). It cannot be fetched or quoted here, so send PDF or printed excerpts of the chapters. | PDD 25, PPD 24, PA 10, PJM 3, PCM 2, CE 1 (total 65) | pa-zoning, ppd-egress, pdd-specs, ppd-siting, ppd-systems, ppd-integration, pdd-sizing, pa-site, pa-building, pjm-delivery-docs, pa-existing, ppd-heightarea, pdd-firerated, ppd-access, pdd-roofing, pdd-mepsizing |
-| 2. High | CSI MasterFormat (2020 or later) and CSI SectionFormat / PageFormat | division and section numbers; three-part format | licensed (CSI) | None known that is authoritative; licensed from CSI. | PDD 19 (total 19) | pdd-specs, ce-admin, ce-payment, ce-observation, pa-budget |
-| 3. High | NFPA 13, Standard for the Installation of Sprinkler Systems (edition referenced by the 2021 IBC) | system types; hazard classification | licensed (NFPA) | NFPA offers free read-only online access after registration (check current terms). Send excerpts. | PPD 6, PDD 3, PJM 2, PA 2, PCM 1 (total 14) | ppd-egress, ce-admin, ppd-siting, ppd-systems, ppd-integration, pdd-sizing, ppd-heightarea |
+| 1. High | ICC International Building Code, 2021 edition | Chapters 3 (occupancy), 5 (heights and areas), 6 (construction types), 7 (fire-resistance), 10 (means of egress), 11 (accessibility), 16 and 18 (structural, soils), §2603 (foam plastic) | licensed (ICC; free read-only view online, but not quotable here) | ICC offers a free read-only online view (check current terms). It cannot be fetched or quoted here, so send PDF or printed excerpts of the chapters. | PPD 25, PDD 20, PA 10, PJM 3, PCM 2, CE 1 (total 61) | pa-zoning, ppd-egress, pdd-specs, ppd-siting, ppd-systems, ppd-integration, pdd-sizing, pa-site, pa-building, pjm-delivery-docs, pa-existing, ppd-heightarea, pdd-firerated, ppd-access, pdd-roofing, pdd-mepsizing |
+| 2. High | NFPA 13, Standard for the Installation of Sprinkler Systems (edition referenced by the 2021 IBC) | system types; hazard classification | licensed (NFPA) | NFPA offers free read-only online access after registration (check current terms). Send excerpts. | PPD 8, PDD 3, PJM 2, PA 2, PCM 1 (total 16) | ppd-egress, ce-admin, ppd-siting, ppd-systems, ppd-integration, pdd-sizing, ppd-heightarea |
+| 3. High | CSI MasterFormat (2020 or later) and CSI SectionFormat / PageFormat | division and section numbers; three-part format | licensed (CSI) | CSI has released its Numbers & Titles list free for past editions; the 2016 list (posted by the State of Vermont) was used on 2026-12-13 to check division and section numbers. The 2020 list comes with purchase. SectionFormat (the three-part format) is not in that list. | PDD 14 (total 14) | pdd-specs, ce-admin, ce-payment, ce-observation, pa-budget |
 | 4. Medium | ICC International Existing Building Code, 2021 edition | work-area method (alteration levels), change of occupancy | licensed (ICC) | ICC free read-only online view (as for the IBC). | PA 4 (total 4) | pa-building, pa-existing |
 | 5. Medium | U.S. National CAD Standard (current version) | sheet identification, drawing conventions | licensed (NIBS) | None known; licensed from NIBS. | PDD 4 (total 4) | pdd-specs |
 | 6. Medium | IECC 2021 or ASHRAE/IES 90.1 (edition your jurisdiction adopts) | envelope, vestibules, fenestration | licensed (ICC / ASHRAE) | ICC free read-only view (IECC); ASHRAE has offered a read-only view of 90.1 (check current terms). | PPD 3, PA 1 (total 4) | ppd-envelope, ppd-integration, pjm-delivery-docs |
@@ -40,15 +41,15 @@ The 2010 ADA Standards have been checked for §206.4.1, §208.2.4, §208.3.1, §
 
 ### 1. ICC International Building Code, 2021 edition
 
-Questions with internal records that refer to it (65): **CE** q-ce-u05; **PA** q-pa-10, q-pa-a02, q-pa-u04, q-pa-v04, q-pa-v10, q-pa-x07, q-pa-x08, q-pa-y04, q-pa-y10, q-pa-z06; **PCM** q-pcm-a02, q-pcm-n01; **PDD** cs-rec-10, cs-rec-11, cs-rec-12, cs-rec-13, cs-rec-14, cs-rec-15, cs-rec-5, cs-rec-6, cs-rec-8, q-pdd-10, q-pdd-20, q-pdd-32, q-pdd-c01, q-pdd-n03, q-pdd-u11, q-pdd-v13, q-pdd-w18, q-pdd-w19, q-pdd-x29, q-pdd-x30, q-pdd-y01, q-pdd-y05, q-pdd-z01, q-pdd-z07, q-pdd-z13; **PJM** q-pjm-29, q-pjm-u13, q-pjm-x26; **PPD** cs-ch-3, q-ppd-12, q-ppd-13, q-ppd-22, q-ppd-23, q-ppd-b20, q-ppd-d03, q-ppd-d10, q-ppd-d12, q-ppd-d14, q-ppd-d16, q-ppd-v05, q-ppd-v06, q-ppd-v07, q-ppd-v12, q-ppd-w02, q-ppd-w14, q-ppd-x10, q-ppd-x11, q-ppd-y02, q-ppd-y03, q-ppd-y05, q-ppd-y06, q-ppd-y07
+Questions with internal records that refer to it (61): **CE** q-ce-u05; **PA** q-pa-10, q-pa-a02, q-pa-u04, q-pa-v04, q-pa-v10, q-pa-x07, q-pa-x08, q-pa-y04, q-pa-y10, q-pa-z06; **PCM** q-pcm-a02, q-pcm-n01; **PDD** cs-rec-10, cs-rec-11, cs-rec-12, cs-rec-13, cs-rec-14, cs-rec-15, cs-rec-5, cs-rec-6, cs-rec-8, q-pdd-10, q-pdd-20, q-pdd-32, q-pdd-c01, q-pdd-n03, q-pdd-w19, q-pdd-x29, q-pdd-y01, q-pdd-y05, q-pdd-z01, q-pdd-z07; **PJM** q-pjm-29, q-pjm-u13, q-pjm-x26; **PPD** cs-ch-3, q-ppd-12, q-ppd-13, q-ppd-22, q-ppd-23, q-ppd-b20, q-ppd-d03, q-ppd-d10, q-ppd-d12, q-ppd-d14, q-ppd-d16, q-ppd-v05, q-ppd-v06, q-ppd-v07, q-ppd-v12, q-ppd-w02, q-ppd-w14, q-ppd-x10, q-ppd-x11, q-ppd-y02, q-ppd-y03, q-ppd-y05, q-ppd-y06, q-ppd-y07, q-ppd-y17
 
-### 2. CSI MasterFormat (2020 or later) and CSI SectionFormat / PageFormat
+### 2. NFPA 13, Standard for the Installation of Sprinkler Systems (edition referenced by the 2021 IBC)
 
-Questions with internal records that refer to it (19): **PDD** cs-rec-10, cs-rec-14, cs-rec-3, cs-rec-4, cs-rec-5, cs-xbr-1, q-pdd-05, q-pdd-a08, q-pdd-a11, q-pdd-e01, q-pdd-e02, q-pdd-e03, q-pdd-u10, q-pdd-w22, q-pdd-x23, q-pdd-x25, q-pdd-x26, q-pdd-y15, q-pdd-z12
+Questions with internal records that refer to it (16): **PA** q-pa-a02, q-pa-v10; **PCM** q-pcm-y02; **PDD** q-pdd-19, q-pdd-a01, q-pdd-x02; **PJM** cs-xbp-3, q-pjm-x31; **PPD** q-ppd-13, q-ppd-27, q-ppd-d12, q-ppd-v06, q-ppd-x18, q-ppd-x22, q-ppd-y07, q-ppd-y14
 
-### 3. NFPA 13, Standard for the Installation of Sprinkler Systems (edition referenced by the 2021 IBC)
+### 3. CSI MasterFormat (2020 or later) and CSI SectionFormat / PageFormat
 
-Questions with internal records that refer to it (14): **PA** q-pa-a02, q-pa-v10; **PCM** q-pcm-y02; **PDD** q-pdd-19, q-pdd-a01, q-pdd-x02; **PJM** cs-xbp-3, q-pjm-x31; **PPD** q-ppd-13, q-ppd-27, q-ppd-d12, q-ppd-v06, q-ppd-x18, q-ppd-y07
+Questions with internal records that refer to it (14): **PDD** cs-rec-10, cs-rec-14, cs-rec-3, cs-rec-4, cs-rec-5, cs-xbr-1, q-pdd-a08, q-pdd-a11, q-pdd-e01, q-pdd-e02, q-pdd-e03, q-pdd-w22, q-pdd-x23, q-pdd-z12
 
 ### 4. ICC International Existing Building Code, 2021 edition
 
