@@ -140,7 +140,7 @@ h3, h4{font-family:var(--f-body); font-weight:700; font-size:1.04rem; letter-spa
 .sh-steps li{display:grid; grid-template-columns:30px minmax(0,1fr) auto; align-items:center; gap:12px; padding:8px 12px 8px 8px; border-radius:12px; background:rgba(255,255,255,.1); color:#fff}
 .sh-steps .n{width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font:700 12px/1 var(--f-display); border:2px solid rgba(255,255,255,.6)}
 .sh-steps .t{font-weight:700; min-width:0}
-.sh-steps .m{font-size:var(--t-sm); color:#D6E0FF; font-variant-numeric:tabular-nums}
+.sh-steps .m{font-size:var(--t-sm); color:#fff; font-weight:500; font-variant-numeric:tabular-nums}
 .sh-steps li.now{background:#fff; color:var(--navy)}
 .sh-steps li.now .n{background:var(--markup); border-color:var(--markup); color:#fff}
 .sh-steps li.now .m{color:var(--muted)}
