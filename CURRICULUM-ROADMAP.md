@@ -26,7 +26,7 @@ PcM goes first for three reasons: it can be written to a primary-source standard
 | **PcM-1. Textbook structure** (done 2026-12-14) | Define the chapter template: concept, definitions, principles, worked examples, diagrams, practical scenario, misconceptions, exam application, references, knowledge check and remediation. Build a PcM textbook view with one chapter per objective. Existing lesson sections keep their IDs, so progress, notes and bookmarks carry over. Add a claim-register format to each section. | Every PcM objective has a chapter; a browser test confirms progress and notes survive; a claim-register template exists |
 | **PcM-2. Teach before test** (done 2026-12-14) | Write the missing instruction behind the nine items: firm standards, QA/QC, BIM execution plans and lessons-learned reviews (4.2); how the standard of care is applied in a dispute, and expert witnesses (1.4); staff development and succession of key people (1.1). | Teach-before-test audit for PcM: 0 exceptions |
 | **PcM-3. Heaviest objectives** (done 2026-12-14) | Chapters 2.1 (13%), 2.2 (12%) and 3.2 (12%). Fill every P and A topic; record claim registers against the Handbook and B101. | Those topics all graded T; claims 100% `source` or `calc-checked` |
-| **PcM-4** | Chapters 1.1, 4.1 and 4.2 (10% each). | Same |
+| **PcM-4** (done 2026-12-14) | Chapters 1.1, 4.1 and 4.2 (10% each). | Same |
 | **PcM-5** | Chapters 3.3, 2.3 and 1.2. | Same |
 | **PcM-6** | Chapters 3.1, 1.3 and 1.4. Needs the NCARB Model Rules and the AIA Code read in full (free). | Same |
 | **PcM-7. Assessment** | Complete every brief §4 field on PcM items; add analysis and judgment items where A/E objectives fall short; source-check internal-only items against the Handbook; grow each section toward forms that don't repeat questions. | Item fields 100%; higher-order targets met; verification target met; coverage view shows enough items for three forms in every PcM section |
@@ -63,6 +63,21 @@ Each division starts with its own topic matrix and teach-before-test audit, the 
 - **Approvals.** Approve the PcM framework (PcM-10) before it is replicated, and approve any merge or deployment.
 
 ## Progress log
+
+**2026-12-14, PcM-4 done.**
+- **Five new sections** (804–990 words each) and one extended:
+  - 1.1, staffing the work: backlog and weighted proposals against chargeable capacity, contractors, borrowed staff and consultants, recruiting, pay, incentives, benefits and retention (§2.2, §5.7, §7.2, §8.2–8.3, §10.2–10.3);
+  - 1.1, technology, equipment and space: technology management, budgets, payback, buy/lease/rent, backup and disaster recovery, the office (§5.10, §5.12, §11.5);
+  - 1.1, developing people (extended): AXP hours, settings, supervisors and the one-year reporting rule from NCARB's AXP Guidelines effective Nov. 18, 2025; AIA continuing education;
+  - 4.1, firm types, collaborations and choosing a structure: business models, tax treatment by entity, state filings and certificates of authorization, teaming, associations, joint ventures under C101 (§2.2, §5.2, §5.7, §10.2, §17.2);
+  - 4.2, office standards, digital collaboration and records: NCS and NBIMS, information structure, B101 §1.3 digital protocols, document control, records retention (§5.10, §5.12, §10.2, §8.1; B101 §1.3, §8.1.1);
+  - 4.2, phase deliverables and consultant coordination: B101 Article 3 phase by phase, fast-track and BIM effects, consultant selection, owner-retained consultants (§10.2, §10.3, §10.5, §17.2).
+- **Claims.** 86 newly source-checked (Handbook pages, B101 sections, NCARB Guidelines pages, one state board page with its read date), 1 AIA statement labelled as the publisher's own page, and 8 labelled "Not source-checked". Of those 8, five are worked-example arithmetic or application. Three are general knowledge that no source on hand covers: the buy/lease/rent comparison, in-house practice, and the order of factors for choosing an entity. The replaced IDP note in the people section is now sourced from NCARB.
+- **Topics.** All 16 P and A topics in 1.1, 4.1 and 4.2 are graded T. PcM: 83 taught, 15 partly taught, 11 absent. The 4.1 tax topic is now sourced from the Handbook's Table 5.1, not IRS pages.
+- **Words.** 1.1: 2,421 → 4,467 (target 4,500); 4.1: 745 → 1,735 (target 4,500); 4.2: 1,567 → 3,301 (target 4,500).
+- **Items.** Twelve more items link to the section that teaches them (30 in all; the test checks 25 against expected content).
+- **Still open (PcM-7):** higher-order items, full §4 fields, and word targets for 4.1 and 4.2. The Handbook gives no retention period for project records; the section ties retention to B101's 10-year claim limit and labels that as application.
+- **Tests.** 33/33 browser and 5/5 unit tests passed locally on this content.
 
 **2026-12-14, PcM-3 done.**
 - **Six new sections** (828–1,017 words each), each with a worked example, misconceptions, exam application and a claim list:

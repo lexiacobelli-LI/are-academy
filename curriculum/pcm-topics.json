@@ -19,9 +19,9 @@
    "pcm-1.1",
    "Staffing capacity and resource planning against backlog",
    "F J K",
-   "P",
+   "T",
    "staffing|capacity|backlog|hire|workload",
-   "AHPP 15th §10.3 (p. 621); §7.4 (p. 428)",
+   "AHPP 15th §7.2 (p. 413); §10.3 (p. 621, 627–628)",
    "on hand"
   ],
   [
@@ -37,19 +37,19 @@
    "pcm-1.1",
    "Recruiting, retention, compensation and benefits programs",
    "F R",
-   "A",
+   "T",
    "recruit|retention|retain|benefit|compensation package",
-   "AHPP 15th §8.2 (p. 461); §8.3 (p. 475)",
+   "AHPP 15th §8.2 (p. 462–472); §8.3 (p. 475–481)",
    "on hand"
   ],
   [
    "pcm-1.1",
    "Professional development, mentoring, AXP supervision and continuing education",
    "F R",
-   "P",
+   "T",
    "mentor|AXP|continuing education|training|supervisor",
-   "AHPP 15th §8.4 (p. 487); §3.2 (p. 68); §3.4 (p. 93); NCARB AXP Guidelines",
-   "on hand"
+   "AHPP 15th §8.4 (p. 488–500); NCARB AXP Guidelines, eff. Nov. 18, 2025 (p. 17–20); AIA CE requirements (aia.org)",
+   "on hand; NCARB and AIA free online"
   ],
   [
    "pcm-1.1",
@@ -64,36 +64,36 @@
    "pcm-1.1",
    "Technology resources: software, BIM and CAD licensing, IT security, data backup",
    "F X",
-   "A",
+   "T",
    "software|BIM|CAD|technology|IT |cyber|backup",
-   "AHPP 15th §11.1 (p. 740); §11.5 (p. 785); §5.12 (p. 321)",
+   "AHPP 15th §11.5 (p. 785–796); §5.12 (p. 325); §5.10 (p. 300–301)",
    "on hand"
   ],
   [
    "pcm-1.1",
    "Capital spending: equipment, space, lease versus buy, payback",
    "F K J",
-   "A",
+   "T",
    "capital|lease|payback|purchase|invest",
-   "AHPP 15th ch. 7 (section to be located)",
+   "AHPP 15th §11.5 (p. 788–790); §5.10 (p. 298)",
    "on hand"
   ],
   [
    "pcm-1.1",
    "Office facilities as a practice resource",
    "F",
-   "A",
+   "T",
    "office space|facility|rent",
-   "AHPP 15th §5.10 (p. 291)",
+   "AHPP 15th §5.10 (p. 297–301)",
    "on hand"
   ],
   [
    "pcm-1.1",
    "In-house staff versus consultants and outsourcing",
    "J",
-   "P",
+   "T",
    "outsourc|in-house|consultant",
-   "AHPP 15th §5.7 (p. 252); §10.2 (p. 603)",
+   "AHPP 15th §5.7 (p. 253–255); §10.2 (p. 605); §2.2 (p. 38)",
    "on hand"
   ],
   [
@@ -865,10 +865,10 @@
    "pcm-4.1",
    "Tax treatment of entities",
    "F K",
-   "P",
+   "T",
    "pass-through|S corporation|C corporation|tax",
-   "IRS publications on business structures",
-   "free online; not yet read for this program"
+   "AHPP 15th §5.2 (p. 200–202, Table 5.1)",
+   "on hand"
   ],
   [
    "pcm-4.1",
@@ -892,19 +892,19 @@
    "pcm-4.1",
    "Firm types: sole practitioner, small and large firms, A/E, design-build, in-house practice",
    "F",
-   "A",
+   "T",
    "sole practitioner|multidisciplinary|A/E firm|in-house",
-   "AHPP 15th §5.2 (p. 187); §2.2 (p. 36)",
+   "AHPP 15th §5.2 (p. 187–189); §2.2 (p. 40); §10.2 (p. 604–605)",
    "on hand"
   ],
   [
    "pcm-4.1",
    "Joint ventures, associations and associate-architect arrangements",
    "F J",
-   "A",
+   "T",
    "joint venture|associate architect|association|consortium",
-   "AHPP 15th §5.7 (p. 252); AIA C101 (joint venture)",
-   "AHPP on hand; C101 not on hand"
+   "AHPP 15th §17.2 (p. 1060–1063); §5.7 (p. 253); §10.2 (p. 604–605)",
+   "AHPP on hand; C101 not on hand (described in AHPP)"
   ],
   [
    "pcm-4.1",
@@ -919,9 +919,9 @@
    "pcm-4.1",
    "Choosing a structure for a given situation",
    "J E",
-   "P",
+   "T",
    "which entity|best structure|most appropriate",
-   "AHPP 15th §5.2 (p. 185)",
+   "AHPP 15th §5.2 (p. 199–202)",
    "on hand"
   ],
   [
@@ -937,10 +937,10 @@
    "pcm-4.2",
    "Office standards: CAD and BIM standards, US National CAD Standard, templates",
    "F T",
-   "P",
+   "T",
    "CAD standard|National CAD|template|office standard",
-   "NIBS US National CAD Standard; AHPP 15th §11.1 (p. 745–749)",
-   "NIBS standard not on hand (paid); AHPP on hand"
+   "AHPP 15th §5.12 (p. 322–326); §5.10 (p. 297)",
+   "AHPP on hand; NIBS standard not on hand (described in AHPP)"
   ],
   [
    "pcm-4.2",
@@ -955,10 +955,10 @@
    "pcm-4.2",
    "BIM execution planning, levels of development, collaboration platforms",
    "F X",
-   "P",
+   "T",
    "BIM|LOD|level of development|execution plan",
-   "AHPP 15th §10.4 (p. 641); §11.2 (p. 754); AIA E203, G202",
-   "AHPP on hand; E203, G202 not on hand"
+   "AHPP 15th §10.4 (p. 641–644); §10.2 (p. 607–608); AIA B101–2017 §1.3",
+   "on hand"
   ],
   [
    "pcm-4.2",
@@ -973,27 +973,27 @@
    "pcm-4.2",
    "Consultant selection and coordination by project type",
    "I J",
-   "P",
+   "T",
    "consultant",
-   "AHPP 15th §10.2 (p. 603); AIA C401",
+   "AHPP 15th §10.2 (p. 605–608); §17.2 (p. 1060); §10.3 (p. 626)",
    "on hand"
   ],
   [
    "pcm-4.2",
    "Phase deliverables and project delivery policies",
    "F",
-   "A",
+   "T",
    "schematic design|design development|construction documents|deliverable",
-   "AHPP 15th §10.5 (p. 654); AIA B101–2017 Art. 3",
+   "AIA B101–2017 Art. 3; AHPP 15th §10.5 (p. 661–663)",
    "on hand"
   ],
   [
    "pcm-4.2",
    "Document control and records retention",
    "F R",
-   "A",
+   "T",
    "records retention|document control|archive",
-   "AHPP 15th §5.10 (p. 291) or §5.12 (section to be located)",
+   "AHPP 15th §5.10 (p. 296–303); §8.1 (p. 461); AIA B101–2017 §8.1.1",
    "on hand"
   ]
  ]

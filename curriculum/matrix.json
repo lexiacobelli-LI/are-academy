@@ -98,8 +98,8 @@
     "pcm-firm"
    ],
    "lessonWordsApportioned": 1539,
-   "textbookNewWords": 882,
-   "textbookNewClaims": 13,
+   "textbookNewWords": 2928,
+   "textbookNewClaims": 51,
    "deepSections": 5,
    "workedExamples": 2,
    "scenarios": 2,
@@ -779,8 +779,8 @@
    ],
    "primaryLessons": [],
    "lessonWordsApportioned": 745,
-   "textbookNewWords": 0,
-   "textbookNewClaims": 0,
+   "textbookNewWords": 990,
+   "textbookNewClaims": 16,
    "deepSections": 5,
    "workedExamples": 1,
    "scenarios": 1,
@@ -845,8 +845,8 @@
    ],
    "primaryLessons": [],
    "lessonWordsApportioned": 466,
-   "textbookNewWords": 1101,
-   "textbookNewClaims": 14,
+   "textbookNewWords": 2835,
+   "textbookNewClaims": 46,
    "deepSections": 2,
    "workedExamples": 1,
    "scenarios": 1,
@@ -6244,10 +6244,10 @@
    "obj": "pcm-1.1",
    "topic": "Staffing capacity and resource planning against backlog",
    "dims": "F J K",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 11,
    "itemsInDivision": 24,
-   "src": "AHPP 15th §10.3 (p. 621); §7.4 (p. 428)",
+   "src": "AHPP 15th §7.2 (p. 413); §10.3 (p. 621, 627–628)",
    "have": "on hand"
   },
   {
@@ -6264,21 +6264,21 @@
    "obj": "pcm-1.1",
    "topic": "Recruiting, retention, compensation and benefits programs",
    "dims": "F R",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 0,
    "itemsInDivision": 5,
-   "src": "AHPP 15th §8.2 (p. 461); §8.3 (p. 475)",
+   "src": "AHPP 15th §8.2 (p. 462–472); §8.3 (p. 475–481)",
    "have": "on hand"
   },
   {
    "obj": "pcm-1.1",
    "topic": "Professional development, mentoring, AXP supervision and continuing education",
    "dims": "F R",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 1,
    "itemsInDivision": 3,
-   "src": "AHPP 15th §8.4 (p. 487); §3.2 (p. 68); §3.4 (p. 93); NCARB AXP Guidelines",
-   "have": "on hand"
+   "src": "AHPP 15th §8.4 (p. 488–500); NCARB AXP Guidelines, eff. Nov. 18, 2025 (p. 17–20); AIA CE requirements (aia.org)",
+   "have": "on hand; NCARB and AIA free online"
   },
   {
    "obj": "pcm-1.1",
@@ -6294,40 +6294,40 @@
    "obj": "pcm-1.1",
    "topic": "Technology resources: software, BIM and CAD licensing, IT security, data backup",
    "dims": "F X",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 5,
    "itemsInDivision": 103,
-   "src": "AHPP 15th §11.1 (p. 740); §11.5 (p. 785); §5.12 (p. 321)",
+   "src": "AHPP 15th §11.5 (p. 785–796); §5.12 (p. 325); §5.10 (p. 300–301)",
    "have": "on hand"
   },
   {
    "obj": "pcm-1.1",
    "topic": "Capital spending: equipment, space, lease versus buy, payback",
    "dims": "F K J",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 1,
    "itemsInDivision": 12,
-   "src": "AHPP 15th ch. 7 (section to be located)",
+   "src": "AHPP 15th §11.5 (p. 788–790); §5.10 (p. 298)",
    "have": "on hand"
   },
   {
    "obj": "pcm-1.1",
    "topic": "Office facilities as a practice resource",
    "dims": "F",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 5,
    "itemsInDivision": 15,
-   "src": "AHPP 15th §5.10 (p. 291)",
+   "src": "AHPP 15th §5.10 (p. 297–301)",
    "have": "on hand"
   },
   {
    "obj": "pcm-1.1",
    "topic": "In-house staff versus consultants and outsourcing",
    "dims": "J",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 2,
    "itemsInDivision": 26,
-   "src": "AHPP 15th §5.7 (p. 252); §10.2 (p. 603)",
+   "src": "AHPP 15th §5.7 (p. 253–255); §10.2 (p. 605); §2.2 (p. 38)",
    "have": "on hand"
   },
   {
@@ -7184,11 +7184,11 @@
    "obj": "pcm-4.1",
    "topic": "Tax treatment of entities",
    "dims": "F K",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 6,
    "itemsInDivision": 11,
-   "src": "IRS publications on business structures",
-   "have": "free online; not yet read for this program"
+   "src": "AHPP 15th §5.2 (p. 200–202, Table 5.1)",
+   "have": "on hand"
   },
   {
    "obj": "pcm-4.1",
@@ -7214,21 +7214,21 @@
    "obj": "pcm-4.1",
    "topic": "Firm types: sole practitioner, small and large firms, A/E, design-build, in-house practice",
    "dims": "F",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 0,
    "itemsInDivision": 1,
-   "src": "AHPP 15th §5.2 (p. 187); §2.2 (p. 36)",
+   "src": "AHPP 15th §5.2 (p. 187–189); §2.2 (p. 40); §10.2 (p. 604–605)",
    "have": "on hand"
   },
   {
    "obj": "pcm-4.1",
    "topic": "Joint ventures, associations and associate-architect arrangements",
    "dims": "F J",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 0,
    "itemsInDivision": 0,
-   "src": "AHPP 15th §5.7 (p. 252); AIA C101 (joint venture)",
-   "have": "AHPP on hand; C101 not on hand"
+   "src": "AHPP 15th §17.2 (p. 1060–1063); §5.7 (p. 253); §10.2 (p. 604–605)",
+   "have": "AHPP on hand; C101 not on hand (described in AHPP)"
   },
   {
    "obj": "pcm-4.1",
@@ -7244,10 +7244,10 @@
    "obj": "pcm-4.1",
    "topic": "Choosing a structure for a given situation",
    "dims": "J E",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 1,
    "itemsInDivision": 5,
-   "src": "AHPP 15th §5.2 (p. 185)",
+   "src": "AHPP 15th §5.2 (p. 199–202)",
    "have": "on hand"
   },
   {
@@ -7264,11 +7264,11 @@
    "obj": "pcm-4.2",
    "topic": "Office standards: CAD and BIM standards, US National CAD Standard, templates",
    "dims": "F T",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 3,
    "itemsInDivision": 3,
-   "src": "NIBS US National CAD Standard; AHPP 15th §11.1 (p. 745–749)",
-   "have": "NIBS standard not on hand (paid); AHPP on hand"
+   "src": "AHPP 15th §5.12 (p. 322–326); §5.10 (p. 297)",
+   "have": "AHPP on hand; NIBS standard not on hand (described in AHPP)"
   },
   {
    "obj": "pcm-4.2",
@@ -7284,11 +7284,11 @@
    "obj": "pcm-4.2",
    "topic": "BIM execution planning, levels of development, collaboration platforms",
    "dims": "F X",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 3,
    "itemsInDivision": 3,
-   "src": "AHPP 15th §10.4 (p. 641); §11.2 (p. 754); AIA E203, G202",
-   "have": "AHPP on hand; E203, G202 not on hand"
+   "src": "AHPP 15th §10.4 (p. 641–644); §10.2 (p. 607–608); AIA B101–2017 §1.3",
+   "have": "on hand"
   },
   {
    "obj": "pcm-4.2",
@@ -7304,30 +7304,30 @@
    "obj": "pcm-4.2",
    "topic": "Consultant selection and coordination by project type",
    "dims": "I J",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 4,
    "itemsInDivision": 25,
-   "src": "AHPP 15th §10.2 (p. 603); AIA C401",
+   "src": "AHPP 15th §10.2 (p. 605–608); §17.2 (p. 1060); §10.3 (p. 626)",
    "have": "on hand"
   },
   {
    "obj": "pcm-4.2",
    "topic": "Phase deliverables and project delivery policies",
    "dims": "F",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 1,
    "itemsInDivision": 7,
-   "src": "AHPP 15th §10.5 (p. 654); AIA B101–2017 Art. 3",
+   "src": "AIA B101–2017 Art. 3; AHPP 15th §10.5 (p. 661–663)",
    "have": "on hand"
   },
   {
    "obj": "pcm-4.2",
    "topic": "Document control and records retention",
    "dims": "F R",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 1,
    "itemsInDivision": 1,
-   "src": "AHPP 15th §5.10 (p. 291) or §5.12 (section to be located)",
+   "src": "AHPP 15th §5.10 (p. 296–303); §8.1 (p. 461); AIA B101–2017 §8.1.1",
    "have": "on hand"
   }
  ]

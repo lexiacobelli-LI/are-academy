@@ -748,6 +748,12 @@ Branch `phases-1-6-qa`, starting from 6f9e968. The owner's new program brief end
 - **New documents.** CURRICULUM-ACCEPTANCE.md (the brief's §10 gates made checkable), CURRICULUM-ROADMAP.md (PcM first, in 10 batches), and the textbook section of SOURCE-REQUIREMENTS.md.
 - **Tests.** 32/32 browser and 5/5 unit tests passed locally with the corrected weights.
 
+## 2026-12-14: PcM textbook, batch PcM-4 (Claude)
+
+- **Five new textbook sections** for PcM 1.1 (staffing; technology, equipment and space), 4.1 (firm types, collaborations and choosing a structure) and 4.2 (office standards and records; phase deliverables and consultants), and the 1.1 people section extended with AXP supervision and continuing education from NCARB's AXP Guidelines effective Nov. 18, 2025. 86 new source-checked claims; 8 labelled "Not source-checked".
+- **Item feedback.** 30 PcM items now link to the section that teaches them.
+- **Tests.** `browser-textbook` now checks 14 sections, accepts dated web-page locators for regulators' pages, checks 25 teach-before-test items, and runs accessibility on chapters 1.1 and 4.1 as well. QA_33/33 browser and 5/5 unit tests passed locally on this content.
+
 ## 2026-12-14: PcM textbook, batch PcM-3 (Claude)
 
 - **Six new textbook sections** for the three heaviest PcM objectives: 2.1 (financing the practice; project budgets to firm results), 2.2 (resolving disputes; contract and tort), 3.2 (standard contract documents; multiple prime, bridging and P3). 100 claims checked against Handbook pages or AIA B101–2017/A133–2019 sections; 3 publisher statements (ConsensusDocs, EJCDC, DBIA) shown as "Publisher's own page"; 9 labelled as Claude's application or recomputed arithmetic.

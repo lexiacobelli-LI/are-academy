@@ -1,12 +1,13 @@
 /* ============================================================
-   PcM textbook (standalone curriculum program, batches PcM-1 to PcM-3, 2026-12-14)
+   PcM textbook (standalone curriculum program, batches PcM-1 to PcM-4, 2026-12-14)
    One chapter per NCARB objective. Existing lesson sections are included by reference (lesson id + heading),
    so lesson progress, notes and bookmarks are untouched. New sections are original writing; every material
    claim is listed with the source and page it was checked against. Claim classes:
      source    checked against the text of the named document (page given)
      issuer    the publisher's own description of its own documents (web page and date given); not independent
      internal  Claude's judgment, not checked against a source; never used for code, contract or law claims
-   Sources: AHPP = The Architect's Handbook of Professional Practice, 15th ed. (AIA/Wiley, 2014), cited by page; AIA B101–2017, cited by section.
+   Sources: AHPP = The Architect's Handbook of Professional Practice, 15th ed. (AIA/Wiley, 2014), cited by page; AIA B101–2017 and A133–2019, cited by section;
+   NCARB AXP Guidelines (effective Nov. 18, 2025), cited by page; regulators' web pages, cited with the date read.
    ============================================================ */
 (function () {
 const AH = "AHPP 15th ed.";
@@ -216,6 +217,18 @@ const NEW = {
 <li>training for participants;</li>
 <li>a way to evaluate the results.</li>
 </ul>
+<h4>Supervising licensure candidates and continuing education</h4>
+<p>Firms that employ licensure candidates take on a defined role in their experience. Under NCARB's Architectural Experience Program (AXP), a candidate documents 3,740 hours across six experience areas that match the ARE divisions:</p>
+<table class="tbl"><thead><tr><th>Experience area</th><th>Hours</th></tr></thead><tbody>
+<tr><td>Practice Management</td><td>160</td></tr><tr><td>Project Management</td><td>360</td></tr><tr><td>Programming &amp; Analysis</td><td>260</td></tr><tr><td>Project Planning &amp; Design</td><td>1,080</td></tr><tr><td>Project Development &amp; Documentation</td><td>1,520</td></tr><tr><td>Construction &amp; Evaluation</td><td>360</td></tr>
+</tbody></table>
+<ul>
+<li><b>Settings.</b> At least 1,860 hours must be in setting A: paid work for an architecture firm under an architect licensed in a U.S. or Canadian jurisdiction. Up to 1,860 hours may come from setting O, experience outside an architecture firm.</li>
+<li><b>The supervisor.</b> Usually a registered architect, who must have held an active license when the experience occurred, though not necessarily in the candidate's jurisdiction. Supervision may be in person or remote, as long as the supervisor keeps control over the work. A candidate can never be their own supervisor.</li>
+<li><b>Reporting.</b> Experience reported within one year earns full credit; later reports count at 75%. (Before November 18, 2025 the limit was eight months.)</li>
+</ul>
+<p>For the firm, this means assigning candidates work across all six areas, including practice and project management, rather than only production; reviewing their reports promptly; and treating the supervisor role as part of mentoring, not a signature at the end.</p>
+<p><b>Continuing education</b> keeps licensed staff current. AIA architect members must complete 18 learning units a year, at least 12 in health, safety and welfare topics. State licensing boards set their own renewal requirements, which vary, so a firm's training plan should track each architect's board as well as AIA membership.</p>
 <h4>Performance appraisal</h4>
 <p>A <b>performance appraisal</b> looks back: how did the employee perform over the period, against the job description? <b>Professional development</b> looks forward, to goals and growth. The two are often held in the same meeting, so say which one is happening.</p>
 <p>Appraisals serve several purposes:</p>
@@ -276,7 +289,13 @@ const NEW = {
     S("A performance appraisal looks backward at performance; professional development looks forward; appraisal purposes include salary and promotion decisions and protection against employment litigation.", "p. 499", "8.4"),
     S("Best appraisals rest on facts and specific examples, contain nothing new to the employee, reflect the whole period, and treat the reviewer as a coach.", "p. 499–500", "8.4"),
     S("Many firms review annually; some consultants recommend semiannual or quarterly reviews; linking appraisals to salary is debated and should be explained in advance.", "p. 499–500", "8.4"),
-    I("The Intern Development Program (IDP) named in the Handbook is now NCARB's Architectural Experience Program (AXP).", "not checked against an NCARB source in this batch"),
+    D("AXP requires 3,740 hours in six experience areas: Practice Management 160, Project Management 360, Programming & Analysis 260, Project Planning & Design 1,080, Project Development & Documentation 1,520, Construction & Evaluation 360.", "NCARB, AXP Guidelines (effective Nov. 18, 2025)", "p. 17"),
+    D("Setting A: work for an architecture firm under an architect licensed in a U.S. or Canadian jurisdiction, minimum 1,860 hours; setting O: outside an architecture firm, maximum 1,860 hours; setting A work must be paid.", "NCARB, AXP Guidelines (effective Nov. 18, 2025)", "p. 17–18"),
+    D("AXP supervisors are usually registered architects, must hold an active license when the experience occurs, need not be registered in the candidate's jurisdiction; no self-supervision; supervision may be remote if the supervisor maintains control over the work.", "NCARB, AXP Guidelines (effective Nov. 18, 2025)", "p. 19–20"),
+    D("Experience submitted within one year earns full credit; later experience is accepted at 75%.", "NCARB, AXP Guidelines (effective Nov. 18, 2025)", "p. 20"),
+    D("The previous rule required reporting within eight months for full credit; the change took effect November 18, 2025.", "Kentucky Board of Architects, ARE and experience requirements", "web page boa.ky.gov, read 2026-12-14"),
+    P("AIA architect members must complete 18 learning units a year, at least 12 in health, safety and welfare; state requirements vary.", "AIA, FAQ and state CE requirements", "aia.org/faq and aia.org/career-growth/aia-state-requirements, read 2026-12-14"),
+    I("The Handbook's Intern Development Program (IDP) is the predecessor of the AXP; the firm-side advice on assigning work across all six areas is Claude's application.", "application"),
     I("Succession of key roles (beyond ownership) and the single-point-of-failure analysis are Claude's application of §8.4 and of PcM 1.1 'assess resources'.", "application"),
     I("Worked example firm is invented.", "illustration")]
 },
@@ -672,13 +691,397 @@ const NEW = {
     S("University housing BOT example; project turned back after an agreed period, 25 to 99 years in some cases; many architects work for the developers.", "p. 579", "9.7"),
     I("The bridging architect's review role and the coordination and fee consequences for the architect under multiple prime contracts are Claude's application of the sources above.", "application"),
     I("Worked example facts are invented; the recommendation applies the sources above, and procurement law varies by state.", "application; inputs fictional")]
+},
+
+"tx-pcm-11-staffing": { obj: "pcm-1.1", h: "Staffing the work: capacity, hiring, pay and outside help", html: `
+<p>A firm sells its people's time and judgment, so the first resource question is always whether it has the right people for the work coming in. This section covers how to compare staff capacity with expected work, the ways to close a gap, and the recruiting and pay decisions that follow.</p>
+<h4>Comparing capacity with expected work</h4>
+<p>Start with what the firm already has under contract. <b>Backlog</b> is the fees still to be billed on current projects. Add proposals, weighted by how likely they are: the Handbook calls those with a better than 50% chance "prospects" and those below 50% "suspects", and suggests assigning each a probability to get a projected fee. The result is a conservative forecast of the work ahead.</p>
+<p>Turn that work into hours and compare it with what staff can bill. Each person's <b>utilization ratio</b> is project-chargeable time divided by total time worked, and a sound annual plan sets an expected utilization for everyone, including managers and marketing staff. Project work plans, which list staff by phase, are what turn signed and likely projects into a forecast of who is needed when. Accurate revenue forecasts are the basis for decisions such as staff adjustments and the overhead budget.</p>
+<h4>Ways to close a gap</h4>
+<table class="tbl"><thead><tr><th>Option</th><th>Suits</th><th>Watch for</th></tr></thead><tbody>
+<tr><td>Hire permanent staff</td><td>A lasting increase in workload</td><td>Fixed cost if work drops; replacing a staff member is costly</td></tr>
+<tr><td>Independent contractor</td><td>A short or uncertain peak, or a specialty</td><td>Less commitment; tax risk if the person is really an employee</td></tr>
+<tr><td>Borrow staff or subcontract production to another firm</td><td>Temporary peaks; keeping good staff through slow periods</td><td>Agree scope, schedule and fee first</td></tr>
+<tr><td>Consultants</td><td>Engineering and specialist expertise</td><td>Coordination and fee share</td></tr>
+<tr><td>Team with another firm</td><td>Projects larger than the firm or outside its experience</td><td>Roles and liability must be agreed (Chapter 4.1)</td></tr>
+</tbody></table>
+<p><b>Contractors.</b> A contractor gives help with no obligation to continue if work falls off and no benefits or training cost, and may bring specialist skill. On the other hand, contractors may leave before the project ends, firm standards are harder to build, and there are tax consequences if the IRS would class the person as an employee. The IRS looks at three kinds of evidence: behavioral control, financial control, and the type of relationship. No single factor decides.</p>
+<p><b>Consultants.</b> Most firms rely on them: 85% of firms surveyed in 2012 regularly hired engineers as consultants. Architecture-and-engineering (A/E) firms provide engineering in-house, while purely architectural firms usually hire landscape, civil, structural, mechanical, electrical, plumbing and fire protection consultants. Specialists such as code, cost, acoustics, envelope and energy consultants have become a requirement on mid-size and larger projects.</p>
+<h4>Recruiting</h4>
+<p>A recruitment plan works outward: tell current staff first (some will apply or refer someone), then the firm's own network of consultants and clients, then external job boards. It starts from a job description agreed by everyone involved, describing essential functions, required knowledge and skills, and the outcomes expected. Employee referrals reach good candidates cheaply, and some firms rehire former employees ("boomerangs"), who already know the firm.</p>
+<p>Interviews carry legal risk. Do not ask about anything the law prohibits, and do not make promises the firm may not keep. Telling a candidate the firm never lays people off, or guaranteeing raises, can limit the firm later. If layoffs are likely, say so before the candidate accepts.</p>
+<h4>Pay and benefits</h4>
+<ul>
+<li><b>Strategy first.</b> Compensation should reward the behavior the firm's strategy needs. A firm decides whether to pay above, at or below the market, and the choice should fit its market position.</li>
+<li><b>Base pay.</b> Too high adds fixed cost; too low means the firm cannot attract qualified people. Balance external equity (attracting new people) with internal equity (keeping experienced staff). Hiring newcomers above existing staff causes resentment.</li>
+<li><b>Incentive plans.</b> The Handbook's rules: if it cannot be measured, leave it out; use no more than three measures; and give each measure at least 20% of the weight. General staff plans should usually be capped.</li>
+<li><b>Benefits.</b> Typical benefits are health, life and disability insurance, retirement plans and paid time off. Business overhead expense insurance pays the firm's ongoing costs for up to 24 months if an owner is totally disabled.</li>
+</ul>
+<p><b>Retention.</b> Turnover is expensive: the Handbook's estimates of replacing a staff member range from 50% to 150% of a year's salary. In one large study only 12% of people said money was their main reason for leaving. The others cited a job that was not as promised, too little challenge, coaching or recognition, no path to advancement, burnout, and loss of trust in leadership. Cutting offers below the market in a slow economy can backfire later, through turnover and a poor reputation when the firm needs to hire.</p>`,
+  example: { title: "Worked example: hire, contract or wait?", html: `
+<p>A firm has seven technical staff and a target utilization of 75%, which gives 2,080 × 0.75 = 1,560 chargeable hours per person a year. Over the next twelve months it has $900,000 of backlog, $600,000 of prospects it rates at 60%, and $500,000 of suspects it rates at 20%. Its average billing rate is $115 an hour.</p>
+<p><b>1. Expected work.</b> $900,000 + ($600,000 × 0.6) + ($500,000 × 0.2) = $900,000 + $360,000 + $100,000 = $1,360,000.</p>
+<p><b>2. Hours needed.</b> $1,360,000 ÷ $115 = about 11,826 hours.</p>
+<p><b>3. Capacity.</b> 7 × 1,560 = 10,920 hours.</p>
+<p><b>4. Gap.</b> About 906 hours, or 906 ÷ 1,560 = about 0.6 of a person.</p>
+<p><b>Decision.</b> Less than one person's worth of work, much of it from proposals that may not be awarded, does not justify a permanent hire. A contract architect, or work borrowed from or subcontracted to another firm, covers the peak without adding fixed cost. If the prospects are awarded and the next forecast shows a lasting gap, that is the time to hire.</p>
+<p><b>Common errors.</b> Counting proposals at full value; using total hours instead of chargeable hours; hiring for a peak and laying off afterwards.</p>` },
+  mistakes: [
+    "Counting proposals in the forecast at full value instead of weighting them by probability.",
+    "Comparing work with total staff hours instead of chargeable hours at the target utilization.",
+    "Treating a contract worker as an independent contractor without checking control and the type of relationship.",
+    "Assuming people leave mainly for money. In the Handbook's study, only 12% did.",
+    "Promising candidates job security or guaranteed raises."],
+  exam: "Items describe a firm's backlog, proposals and staff and ask whether to hire, contract, borrow staff or team with another firm, or what a recruiting, pay or retention policy should do. Weight the forecast, compare it with chargeable capacity, and choose the option that matches how long and how certain the gap is.",
+  claims: [
+    S("Backlog is the balance of fees remaining to be billed on projects under contract; proposals are categorized as prospects (better than 50% chance) or suspects (less than 50%) and assigned a probability to project fee values.", "p. 413", "7.2"),
+    S("Revenue forecasting is the foundation for decisions such as staff adjustments and overhead budgeting; utilization ratio is project-chargeable time divided by total time worked; the annual business plan includes expected utilization for everyone.", "p. 621", "10.3"),
+    S("Project work plans provide staff utilization data and resource and revenue forecasts for the firm.", "p. 627–628", "10.3"),
+    S("Independent contractors: no benefits or training cost, flexibility if workload drops, possible specialized expertise; disadvantages include less commitment, turnover, difficulty institutionalizing standards and tax implications.", "p. 254", "5.7"),
+    S("IRS evidence of control falls into behavioral, financial and type-of-relationship categories; no single factor decides; Form SS-8 can be filed for a determination.", "p. 254", "5.7"),
+    S("Firms lend or borrow employees and subcontract drafting to balance workload, negotiating scope, schedule and fee first.", "p. 254–255", "5.7"),
+    S("85% of firms regularly hired engineers as consultants in the 2012 survey.", "p. 38", "2.2"),
+    S("A/E firms provide engineering in-house; purely architectural firms typically hire landscape and engineering consultants; specialty consultants have become a requirement on midsize and larger projects.", "p. 605", "10.2"),
+    S("A recruitment plan has internal distribution, constituent distribution and external posting.", "p. 476", "8.3"),
+    S("Job descriptions should be developed before advertising, describe essential functions and desired outcomes, and be agreed by all parties.", "p. 476–477", "8.3"),
+    S("Employee referrals reach qualified applicants at relatively low cost; some firms target former employees ('boomerangs').", "p. 478", "8.3"),
+    S("Avoid prohibited questions and false or misleading statements; do not promise no layoffs or regular raises; disclose likely layoffs before the candidate accepts.", "p. 480", "8.3"),
+    S("Compensation should reward behaviors that advance the firm's strategy; firms choose above-, at- or below-market pay.", "p. 463", "8.2"),
+    S("Base pay too high increases fixed costs, too low fails to attract talent; balance external and internal equity; hiring above existing staff creates animosity.", "p. 468", "8.2"),
+    S("Incentive plan principles: if it can't be measured it doesn't go in the plan, no more than three measures, no less than 20% weight per measure; general plans should be capped.", "p. 469", "8.2"),
+    S("Benefits include health, life and disability insurance and retirement plans; business overhead expense insurance covers business expenses for up to 24 months of an owner's total disability.", "p. 471", "8.2"),
+    S("Turnover costs 50 to 150 percent of an employee's salary; a PwC study puts replacement at about a year's salary; a rule of thumb is 150 percent.", "p. 475; p. 462; p. 467", "8.2–8.3"),
+    S("Only 12 percent reported money as their main reason for leaving; the seven reasons employees leave.", "p. 467–468", "8.2"),
+    S("Below-market offers in a slow job market can backfire through turnover and harm to reputation.", "p. 467", "8.2"),
+    I("Worked example figures are invented; arithmetic recomputed ($1,360,000; about 11,826 hours; 10,920 hours; about 906 hours, 0.6 of a person).", "calculation recomputed; inputs fictional")]
+},
+
+"tx-pcm-11-resources": { obj: "pcm-1.1", h: "Technology, equipment and space", html: `
+<p>After people, a firm's largest resources are its technology, its equipment and its office. NCARB's objective asks you to assess the resources a firm needs; for these three, that means planning what to buy, paying for it sensibly and protecting it.</p>
+<h4>Managing technology as a resource</h4>
+<p>The Handbook's framework has four areas:</p>
+<ol>
+<li><b>Planning.</b> Set objectives tied to the firm's strategic plan, with measures and target values; set standards and policies; and prepare a budget.</li>
+<li><b>Adoption.</b> Define processes, train staff and give incentives, so that the tools are actually used across projects.</li>
+<li><b>Technology.</b> Select tools for maturity, how many tasks they cover, and how well they work with the firm's other systems and with collaborators. Open standards offer the best interoperability over time.</li>
+<li><b>Performance.</b> Measure the results, including return on investment, and report them.</li>
+</ol>
+<p>The Handbook's warning is worth remembering: technology rarely solves problems by itself, and applied to a flawed process it can amplify the flaw. Fix the process, then automate it.</p>
+<h4>Budgeting for technology</h4>
+<p>Firms set technology budgets by benchmarking other firms, by internal guidelines, as a percentage of gross revenue, per person, by return-on-investment cases, or for innovation and client mandates. For large firms, technology spending is typically about 4 to 7% of gross revenue, and it may be a little higher for small firms, especially while they are growing or adopting new tools. Small firms may put about 80% of the technology budget into software purchases and maintenance fees.</p>
+<p>Two accounting points matter:</p>
+<ul>
+<li>Computer hardware and major software purchases are recorded on the firm's depreciation schedule, not as a single year's expense.</li>
+<li>A written policy should say which technology services are overhead, such as the network, security and standard software, and which are charged to projects, such as project extranets or nonstandard software.</li>
+</ul>
+<p>Review purchases each year at budget time, and revisit the firm's systems more strategically every two or three years.</p>
+<h4>Return on investment and payback</h4>
+<p>A return-on-investment calculation converts time saved into dollars, subtracts the new solution's starting and ongoing costs, credits any spending it replaces, and charts the result over time to find the <b>payback period</b>: how long the savings take to repay the cost. For a simple purchase, payback = cost ÷ annual savings.</p>
+<h4>Buy, lease or rent</h4>
+<p>The Handbook's advice for furniture, fixtures and equipment is to consider depreciation and to decide whether to purchase, lease or rent based on expected use and finances. In general:</p>
+<ul>
+<li><b>Buying</b> costs least over the item's life when the firm will use it fully and has the cash.</li>
+<li><b>Leasing</b> spreads the cost, conserves cash and can include upgrades and maintenance, but usually costs more in total.</li>
+<li><b>Renting</b> suits short or occasional needs.</li>
+</ul>
+<p>Leasing also suits equipment that will be obsolete before it is worn out, because the firm can hand it back.</p>
+<h4>Protecting data</h4>
+<p>Backup, disaster recovery and business-continuity plans are part of the information system, not extras. A disaster recovery plan should name:</p>
+<ul>
+<li>an alternate business location;</li>
+<li>key client, vendor and employee contacts;</li>
+<li>off-site storage of business records and project files;</li>
+<li>backup IT capability and file-saving procedures;</li>
+<li>the person, with a backup, who contacts staff, clients and vendors.</li>
+</ul>
+<h4>The office</h4>
+<p>An architect's office is a marketing tool, a morale booster and a productivity enhancer. Technology can reduce the space a firm needs and free room for collaborative areas. Have a real estate professional or attorney involved in lease negotiations. Treat safety as part of the facility:</p>
+<ul>
+<li>hold an annual safety audit;</li>
+<li>train about 10% of staff in CPR and first aid;</li>
+<li>post evacuation routes;</li>
+<li>require site-safety training for staff who visit sites.</li>
+</ul>`,
+  example: { title: "Worked example: is the upgrade worth it?", html: `
+<p>Six staff lose about 1.5 hours a week each waiting for large models to open and sync. New workstations cost $3,500 each. Their labor cost is about $50 an hour, and they work 48 weeks a year. A vendor also offers the same machines on a 36-month lease at $700 a month.</p>
+<p><b>1. Cost to buy.</b> 6 × $3,500 = $21,000.</p>
+<p><b>2. Time recovered.</b> 1.5 × 48 × 6 = 432 hours a year.</p>
+<p><b>3. Annual savings.</b> 432 × $50 = $21,600.</p>
+<p><b>4. Payback.</b> $21,000 ÷ $21,600 = about 0.97 years, or just under 12 months.</p>
+<p><b>5. Lease.</b> $700 × 36 = $25,200, which is $4,200 more than buying but spreads the cost over three years and leaves the firm's cash for other uses.</p>
+<p><b>Reading.</b> The upgrade pays for itself within a year either way. If the firm has the cash and good liquidity, buying is cheaper; if cash is tight (Chapter 2.1), the lease costs $4,200 more but protects working capital. Either way, record purchased hardware on the depreciation schedule.</p>
+<p><b>Common errors.</b> Counting the time saved at the billing rate when the hours will not actually be billed; comparing the lease's monthly payment with the purchase price instead of total cost; forgetting the depreciation schedule.</p>` },
+  mistakes: [
+    "Buying technology to fix a process problem without fixing the process.",
+    "Expensing hardware and major software in one year instead of depreciating them.",
+    "Comparing a lease payment with a purchase price instead of comparing total cost and the effect on cash.",
+    "Treating backup and disaster recovery as optional.",
+    "Charging every technology cost to overhead with no policy on what projects pay for."],
+  exam: "Items ask how to set a technology budget, how to judge a purchase, whether to buy, lease or rent, or what a disaster recovery plan should contain. Tie technology to the firm's goals, compute the payback, weigh total cost against cash flow, and protect data off-site.",
+  claims: [
+    S("Technology management framework: planning, adoption, technology and performance, with objectives, measures and targets tied to strategic plans.", "p. 786–787", "11.5"),
+    S("Technology rarely solves problems by itself; applied to flawed processes it can amplify dysfunctions.", "p. 785", "11.5"),
+    S("ROI calculations convert time or occurrences into dollars, account for initial and continuing costs and savings recovered, and chart results over time to find a payback period.", "p. 788", "11.5"),
+    S("Policies should define which technology services are overhead and which are directly chargeable to projects.", "p. 789", "11.5"),
+    S("Technology budget methods: benchmark, internal parameters, percentage of gross revenue, per capita, ROI case, merits or mandates.", "p. 790", "11.5"),
+    S("Technology spending benchmarks are about 4 to 7 percent of gross revenue for large firms, possibly higher for small firms; small firms may allocate about 80 percent to software; hardware and major software go on the depreciation schedule.", "p. 790", "11.5"),
+    S("Review system selection yearly at budgeting and strategically every two or three years.", "p. 795", "11.5"),
+    S("Open standards hold the best promise for interoperability over time.", "p. 796", "11.5"),
+    S("Consider depreciation schedules and whether to purchase, lease or rent based on expected usage and financial considerations.", "p. 298", "5.10"),
+    S("Backup, disaster recovery and business continuity plans are part of information infrastructure.", "p. 325", "5.12"),
+    S("Disaster recovery plan contents: alternate location, contact lists, off-site records storage, backup IT capability and procedures, a point person with backup.", "p. 300", "5.10"),
+    S("The office is a marketing tool, morale booster and productivity enhancer.", "p. 297", "5.10"),
+    S("Technology can reduce office space needs; off-site backup and archiving should be considered.", "p. 301", "5.10"),
+    S("Involve a real estate professional or attorney in real estate negotiations; annual safety audits; CPR training for about 10 percent of staff; safety training for field staff.", "p. 300", "5.10"),
+    I("The general comparison of buying, leasing and renting (total cost, cash, obsolescence) is general business knowledge, not checked against the Handbook beyond p. 298.", "general knowledge"),
+    I("Worked example figures are invented; arithmetic recomputed ($21,000; 432 hours; $21,600; about 0.97 years; $25,200; $4,200).", "calculation recomputed; inputs fictional")]
+},
+"tx-pcm-41-firms": { obj: "pcm-4.1", h: "Firm types, collaborations and choosing a structure", html: `
+<p>The lessons above cover the legal entities and how firms organize their staff. This section adds three things the objective also asks about: the kinds of firms architects practice in, how firms join forces for a project, and how to choose a structure for a given situation, including its tax effects.</p>
+<h4>Business models</h4>
+<p>The Handbook, drawing on David Maister's work, describes three models for professional service firms:</p>
+<table class="tbl"><thead><tr><th>Model</th><th>Sells</th><th>Profit comes from</th><th>Staffing</th></tr></thead><tbody>
+<tr><td>Efficiency</td><td>Fast, lower-cost delivery of standard solutions</td><td>Volume and repeatable processes</td><td>Wide base of junior staff</td></tr>
+<tr><td>Experience</td><td>Ability to deliver complex, non-routine projects</td><td>Well-managed projects and good use of staff</td><td>Balanced mix</td></tr>
+<tr><td>Expertise</td><td>Deep knowledge or exceptional talent</td><td>High fees for expert service</td><td>Narrow, senior-heavy</td></tr>
+</tbody></table>
+<p>Most small firms describe themselves as experience-based.</p>
+<h4>Kinds of firm</h4>
+<ul>
+<li><b>Sole practitioners and small firms.</b> Many architects practice alone or in small offices. They expand capacity through consultants, contract staff and collaboration (Chapter 1.1).</li>
+<li><b>Architecture-and-engineering (A/E) firms.</b> Provide engineering in-house instead of through consultants.</li>
+<li><b>Design-build.</b> A contractor may employ an in-house architect or hire one; some architects lead design-build themselves.</li>
+<li><b>In-house practice.</b> Architects employed by corporations, institutions and governments as owners' representatives and facility managers.</li>
+</ul>
+<p>Legal structures are shifting. In the AIA's 2011 data, only about one firm in five was a sole proprietorship, against nearly half in 1997. Among firms other than sole practitioners, the S corporation was most common (28%), and LLCs had grown to 22%.</p>
+<h4>Tax treatment of the entities</h4>
+<table class="tbl"><thead><tr><th>Entity</th><th>Federal income tax</th><th>Owners' personal assets</th></tr></thead><tbody>
+<tr><td>Sole proprietorship</td><td>Disregarded: income reported on the owner's return</td><td>Not protected</td></tr>
+<tr><td>General partnership</td><td>Files a return but pays no tax; income passes through to partners</td><td>Not protected; partners liable for each other</td></tr>
+<tr><td>LLP</td><td>Passes through, like a partnership</td><td>Protected from the firm's business claims</td></tr>
+<tr><td>C corporation</td><td>Pays corporate tax; dividends taxed again to stockholders (double taxation)</td><td>Protected</td></tr>
+<tr><td>S corporation</td><td>Elects to pass income through; no more than 100 stockholders, all U.S. citizens or resident aliens</td><td>Protected</td></tr>
+<tr><td>LLC</td><td>Elects treatment as a sole proprietorship, partnership or corporation</td><td>Protected</td></tr>
+</tbody></table>
+<p>One rule holds for every entity: owners remain personally liable for <b>their own</b> professional negligence. Limited liability protects them from the firm's other business claims and from colleagues' errors, except in cases of fraud.</p>
+<h4>State rules that limit the choice</h4>
+<ul>
+<li>Many states require architects to use a professional form (PC, professional LLP or professional LLC), with restrictions on ownership, liability protection and insurance.</li>
+<li>LLPs, corporations and LLCs must file with the Secretary of State and file annual reports. Firms practicing in other states must register there too.</li>
+<li>Separately, most state registration boards require a firm to obtain a <b>certificate of authorization</b> before it can practice, and may require owners or managers to be registered.</li>
+<li>To keep its liability protection, the firm should sign contracts and issue drawings in its own name.</li>
+</ul>
+<h4>Working with other firms</h4>
+<p>Collaboration ranges from a freelance architect under an independent-contractor agreement, through prime–consultant arrangements and associations, to joint ventures. Common arrangements are a local firm associating with a specialist firm, or a distant design architect working with a local <b>architect of record</b> who handles codes, permits and construction administration. A <b>teaming agreement</b> or memorandum of understanding sets out roles, shared costs, exclusivity and confidentiality while firms pursue work, and the contract relationship if they win.</p>
+<p>A <b>joint venture</b> is a contractual union of two or more firms for one or more specific projects, and works essentially like a partnership:</p>
+<ul>
+<li>It usually keeps no profit and pays no income tax; profits, losses and tax pass through to the members.</li>
+<li>The members are jointly and severally liable to the client: each answers for the others' work.</li>
+<li>Before forming one, check that state licensing law permits it. A joint venture with unlicensed parties may be prohibited, and the venture itself may need to register.</li>
+<li>Agree in writing, before pitching the owner, who does what, who manages the money and how decisions are made. AIA C101 uses a policy board with a representative from each firm.</li>
+</ul>
+<p>C101 offers two ways to share the rewards:</p>
+<ul>
+<li><b>Division of compensation.</b> Each firm's share of the fee is fixed at the start, so each firm's profit depends on its own efficiency.</li>
+<li><b>Division of profit or loss.</b> Each firm bills the venture at cost plus overhead, and the final profit or loss is shared at the end.</li>
+</ul>
+<p>Either way, budget for managing the venture itself.</p>
+<h4>Choosing a structure</h4>
+<p>Weigh, in order:</p>
+<ol>
+<li>what the state allows for architectural practice;</li>
+<li>protection of owners' personal assets;</li>
+<li>tax: pass-through or corporate;</li>
+<li>how ownership will be transferred, which matters for succession;</li>
+<li>the cost of setting it up and running it.</li>
+</ol>
+<p>For a single project with another firm, choose the lightest arrangement that gives the client what it needs: consultant or associate if one firm can lead, a joint venture only when the firms must truly share the work and the risk.</p>`,
+  example: { title: "Worked example: two ways to split a joint venture", html: `
+<p>Firm A, a local firm, and Firm B, a hospital specialist, form a joint venture for a $1,200,000 fee, agreeing a 60/40 split. Firm A's cost of its work turns out to be $650,000; Firm B's is $400,000.</p>
+<p><b>Division of compensation.</b> A receives 60% × $1,200,000 = $720,000 and B receives $480,000. A's profit is $720,000 − $650,000 = $70,000; B's is $480,000 − $400,000 = $80,000. B was more efficient against its share and keeps the benefit.</p>
+<p><b>Division of profit or loss.</b> The venture's costs are $650,000 + $400,000 = $1,050,000, leaving $150,000. Split 60/40, A receives $90,000 and B $60,000.</p>
+<p><b>Reading.</b> Dividing compensation rewards each firm for managing its own part; dividing profit makes the firms share good and bad fortune, and needs agreed cost tracking all the way through. Either way, both firms remain jointly and severally liable to the client for the whole project.</p>
+<p><b>Common errors.</b> Assuming each partner is liable only for its own part of the work; forgetting to check whether state law permits the venture; leaving the profit split to be settled after the work is done.</p>` },
+  mistakes: [
+    "Believing an LLC or corporation protects an owner from their own negligence.",
+    "Assuming a joint venture partner is liable only for its own share of the work. Liability to the client is joint and several.",
+    "Confusing Secretary of State filings with the registration board's certificate of authorization. A firm usually needs both.",
+    "Forgetting C corporation double taxation, or that S corporations limit stockholders to 100 U.S. citizens or resident aliens.",
+    "Forming a joint venture with an unlicensed party without checking state law."],
+  exam: "Items describe architects starting or reorganizing a firm, or two firms pursuing a project, and ask which entity, tax treatment or collaboration fits. Check state rules first, then liability, then tax, then transfer of ownership; for collaborations, match the arrangement to how much work and risk the firms will truly share.",
+  claims: [
+    S("Three business models: efficiency-, experience- and expertise-based, with their profitability drivers and staffing triangles; most small firm leaders describe their firms as experience-based.", "p. 187–189", "5.2"),
+    S("Sole proprietorships were one in five firms in 2011, down from nearly half in 1997; S corporation most common (28%) apart from sole practitioners; LLCs increased to 22%.", "p. 40", "2.2"),
+    S("A/E firms provide architectural and engineering services in-house.", "p. 605", "10.2"),
+    S("A contractor may have an in-house architect or hire an outside architect in design-build.", "p. 604", "10.2"),
+    S("Sole proprietorship is a disregarded entity; a general partnership files a federal return but pays no tax, passing income through; partners are liable for each other and personally (Table 5.1).", "p. 200–201", "5.2"),
+    S("LLPs protect partners' personal assets from business claims; partners remain liable for their own professional negligence; LLP tax treatment is the same as a general partnership (Table 5.1).", "p. 200, 202", "5.2"),
+    S("C corporations pay corporate tax and dividends are taxed again; S corporations with no more than 100 stockholders, all U.S. citizens or resident aliens, may elect pass-through.", "p. 200", "5.2"),
+    S("Professional corporations, LLPs and LLCs may be required in some states, with restrictions on ownership, liability protection and insurance.", "p. 200–201", "5.2"),
+    S("An LLC may elect treatment as a sole proprietorship, partnership or corporation; members remain liable for their own professional negligence.", "p. 201", "5.2"),
+    S("Secretary of State filings and annual reports; out-of-state filings; registration boards' certificates of authorization; actions taken in the firm's name.", "p. 201", "5.2"),
+    S("Collaboration ranges from prime–consultant and joint venture agreements to an independent contractor agreement; teaming agreements define roles, shared costs, exclusivity and confidentiality.", "p. 253", "5.7"),
+    S("Local firms associate with specialist firms; design architect and architect of record or executive architect arrangements.", "p. 604–605", "10.2"),
+    S("A joint venture is a contractual union of two or more firms for specific projects, functions like a partnership, passes profits, losses and taxes through, and its members are individually and jointly liable.", "p. 1060", "17.2"),
+    S("Confirm that state licensing law permits the joint venture; joint ventures with unlicensed parties may be prohibited; the venture may need to be registered locally.", "p. 1061–1062", "17.2"),
+    S("Agree the division of responsibilities, finances and decision making before pitching the owner; AIA C101 uses a policy board.", "p. 1062", "17.2"),
+    S("C101 division of compensation versus division of profit/loss; budget for managing the venture; participants are jointly and severally liable.", "p. 1063", "17.2"),
+    I("In-house practice in corporations, institutions and government, and the order of factors for choosing a structure, are Claude's summary; not checked against a source in this batch.", "general knowledge; application"),
+    I("Worked example figures are invented; arithmetic recomputed ($720,000/$480,000; $70,000/$80,000; $1,050,000; $150,000; $90,000/$60,000).", "calculation recomputed; inputs fictional")]
+},
+
+"tx-pcm-42-standards": { obj: "pcm-4.2", h: "Office standards, digital collaboration and records", html: `
+<p>The quality section above explains why firms write standards and execution plans. This section covers the standards themselves: drawing and file standards, how digital work is shared with the rest of the team, and how project records are controlled and kept.</p>
+<h4>Industry standards to build on</h4>
+<p>Firms do not need to invent their own conventions.</p>
+<ul>
+<li><b>U.S. National CAD Standard (NCS).</b> Published through the National Institute of Building Sciences' buildingSMART alliance. It covers drawing file naming, CAD layer guidelines and the Uniform Drawing System.</li>
+<li><b>National BIM Standard (NBIMS-US).</b> The equivalent for building information models, covering a building's life cycle.</li>
+<li><b>COBie.</b> A standard for handing building information to owners for operations.</li>
+</ul>
+<p>An office standard adopts these and adds the firm's own templates: title blocks, sheet organization, standard details, specification masters, and forms such as transmittals and fee proposals. Standards only work if people can find them: keep procedures, templates and forms on the firm's intranet or server, and introduce them in new-employee orientation and staff meetings, so technical staff spend less time on routine administrative tasks.</p>
+<h4>Information management</h4>
+<p>Consistency matters beyond the drawings. Use one project-numbering system and one folder structure in every system, paper and digital: accounting, drawings and models, images, and document control. Anyone in the firm should then be able to find a project's information the same way, and the same project number can organize the image library as well as document control. The firm's technology policies should also cover data storage, backup and archiving, software packages, data privacy, and what staff may copy into their personal portfolios.</p>
+<h4>Sharing digital work with the team</h4>
+<ul>
+<li><b>Agree the protocols in the contract.</b> B101–2017 requires the parties to agree protocols for digital information, using AIA E203–2013, the Building Information Modeling and Digital Data Exhibit. Anyone who relies on a model without agreed protocols in E203 and the G202–2013 Project BIM Protocol Form does so at their own risk.</li>
+<li><b>Choose compatible tools.</b> Two-dimensional CAD protocols are largely standardized, but BIM works best when the whole team uses the same software.</li>
+<li><b>Settle who hosts the model.</b> Decide at the start who houses and manages the model and how changes are handled.</li>
+<li><b>Define model detail and timing.</b> Agree when each consultant's model must be developed, and how much detail it must have. Consultants asked to model fully in design development will remodel several times and should include that in their fee.</li>
+<li><b>Write it down.</b> These decisions belong in the BIM execution plan described in the quality section.</li>
+</ul>
+<h4>Document control</h4>
+<p>Document control means knowing which version of each document was issued, to whom and when. Administrative staff can set standards for file naming and folder structure and keep logs of transmittals, submittals, RFIs and payments. The Handbook's administrative checklist asks:</p>
+<ul>
+<li>How are official and working files kept apart?</li>
+<li>When are files purged?</li>
+<li>What is kept, and for how long?</li>
+<li>Who has access to financial and personnel records?</li>
+<li>Are e-mails filed, and how are they searched?</li>
+</ul>
+<h4>Retaining records</h4>
+<p>Employment records are governed by law. Depending on the statute, retention ranges from 90 days to 30 years after employment ends, and any records related to a filed charge or claim must be kept until it is resolved.</p>
+<p>Project records need a written policy too. They are the architect's evidence if a claim arrives years later, so many firms keep them at least as long as a claim could still be brought. Under B101–2017, claims between the owner and architect must be brought within the period set by law and in any case not more than 10 years after Substantial Completion. State statutes of repose and limitation vary. When the retention period ends, destroy files on a recorded schedule, not at random. Keep backups and archives off-site as part of the disaster recovery plan (Chapter 1.1).</p>`,
+  example: { title: "Worked example: the RFI nobody can find", html: `
+<p>Nine years after Substantial Completion, an owner claims that water damage was caused by a parapet detail. The contractor says it asked about the detail in an RFI and followed the architect's answer. The architect's files from that period were kept by each project manager in personal folders, and the project manager has left.</p>
+<p><b>1. Is a claim still possible?</b> Under B101–2017, a claim must be brought within the period set by law and not more than 10 years after Substantial Completion. At nine years, it may still be timely, depending on state law.</p>
+<p><b>2. What should the architect have?</b> The issued drawing set for that revision, the RFI and the response, with dates, and the transmittal showing who received it.</p>
+<p><b>3. What went wrong?</b> No firm-wide folder structure, no document log, and no retention policy linked to the claim period.</p>
+<p><b>4. The fix.</b> One project-numbering and folder structure across all systems; logs for transmittals, RFIs and submittals kept by the project, not the person; archiving at closeout; and a retention period at least as long as the firm's exposure to claims, with recorded destruction afterwards.</p>
+<p><b>Common errors.</b> Treating records as each project manager's property; destroying files on an arbitrary date; assuming electronic files are safe without off-site backup.</p>` },
+  mistakes: [
+    "Writing an office CAD or BIM standard from scratch instead of adopting the National CAD Standard and building on it.",
+    "Starting a BIM project without agreeing the digital protocols and who hosts the model.",
+    "Letting each project manager keep files their own way.",
+    "Keeping project records for less time than the firm could face a claim.",
+    "Relying on a consultant's model without agreed protocols for its use."],
+  exam: "Items describe inconsistent drawings, a team using different software, lost records or a firm choosing standards, and ask which standard, protocol or policy fits. Adopt industry standards, agree digital protocols in the contract and execution plan, use one structure for all records, and keep records as long as claims are possible.",
+  claims: [
+    S("The National CAD Standard (NCS version 5), offered through the NIBS buildingSMART alliance, covers drawing file naming conventions, CAD layer guidelines and the Uniform Drawing System; NBIMS-US V2 covers BIM across the building life cycle.", "p. 322", "5.12"),
+    S("The COBie standard was released for industry review in 2012.", "p. 323", "5.12"),
+    S("Standardize templates and forms such as transmittals, fee proposals, reports and presentations; store procedures and forms on the intranet or server and discuss them in orientation and staff meetings, saving technical staff time on routine tasks.", "p. 297", "5.10"),
+    S("Use consistent project numbering, folder structures and document control; one organizational structure across paper and digital systems; the same numbering can structure the digital asset (image) library and document control.", "p. 326", "5.12"),
+    S("Technology standards and policies cover data storage, backup and archive, software, data privacy and what may be copied into personal portfolios.", "p. 789", "11.5"),
+    B("Parties shall agree protocols for digital information using E203–2013, Building Information Modeling and Digital Data Exhibit.", "§ 1.3"),
+    B("Use of or reliance on a building information model without protocols set forth in E203–2013 and G202–2013 is at the user's sole risk.", "§ 1.3.1"),
+    S("2D CADD protocols are substantially standardized; use of a common BIM software throughout the team is critical; decide who houses and manages the model and how changes are handled.", "p. 607", "10.2"),
+    S("Set the timing of model development and include fees for iterations; consultants must keep software updated; model resolution expectations must be clear.", "p. 607–608", "10.2"),
+    S("Support staff can develop file naming and folder standards and a framework for tracking documents.", "p. 303", "5.10"),
+    S("Project filing system including archiving procedures; logs; monitoring the destruction date of project files.", "p. 302", "5.10"),
+    S("Document management questions: official and working files, purging, what is retained and on what schedule, security of records, e-mail filing.", "p. 296", "5.10"),
+    S("Employment records must be retained for periods ranging from 90 days to 30 years after termination; records must be kept once a charge or claim is filed until final disposition.", "p. 461", "8.1"),
+    B("Claims must be commenced within the period specified by law and in any case not more than 10 years after Substantial Completion.", "§ 8.1.1"),
+    S("Back up electronic data and archive documents off-site; disaster recovery plan includes off-site records management.", "p. 300–301", "5.10"),
+    I("Linking project-record retention to the claim period is Claude's application of B101 §8.1.1; the Handbook gives no retention period for project records.", "application")]
+},
+
+"tx-pcm-42-delivery": { obj: "pcm-4.2", h: "Phase deliverables and consultant coordination", html: `
+<p>A firm's process changes with each project, but the skeleton is set by the agreement: what is delivered at the end of each phase, who approves it, and how consultants' work is folded in. Firms turn that skeleton into delivery policies so that every team produces the same kind of deliverable at the same point.</p>
+<h4>The phases in B101–2017</h4>
+<p>B101 describes five phases of basic services: schematic design, design development, construction documents, procurement, and construction. The Handbook notes that the agreement assumes each phase is approved before the next begins. In practice some looping back is normal, so the agreement should provide a way to handle changes.</p>
+<table class="tbl"><thead><tr><th>Phase</th><th>What B101 requires the architect to deliver</th><th>Before moving on</th></tr></thead><tbody>
+<tr><td>Schematic design</td><td>A site plan if appropriate; preliminary plans, sections and elevations; possibly study models, sketches or digital views; preliminary selections of major systems and materials</td><td>Estimate of the Cost of the Work; owner's approval</td></tr>
+<tr><td>Design development</td><td>Plans, sections, elevations, typical details and diagrammatic layouts of building systems that fix the size and character of the project; outline specifications</td><td>Updated estimate; owner's approval</td></tr>
+<tr><td>Construction documents</td><td>Drawings and specifications setting out in detail the quality levels and performance criteria; help with procurement information, the owner–contractor agreement and the conditions; a project manual</td><td>Updated estimate; owner's approval</td></tr>
+<tr><td>Procurement</td><td>Help obtaining bids or proposals, confirming responsiveness, choosing the successful one and awarding contracts</td><td>Contract signed</td></tr>
+<tr><td>Construction</td><td>Contract administration under A201–2017; inspections for substantial and final completion; certificates; forwarding warranties to the owner</td><td>Final certificate for payment</td></tr>
+</tbody></table>
+<p>Two other provisions shape a firm's delivery policy:</p>
+<ul>
+<li><b>Schedule.</b> The architect must submit a schedule for its services for the owner's approval, allowing time for the owner's reviews, the owner's consultants and approvals by authorities.</li>
+<li><b>Post-occupancy meeting.</b> On the owner's request, within a year of Substantial Completion, the architect meets the owner to review how the facility is operating, at no extra fee.</li>
+</ul>
+<h4>How delivery changes the phases</h4>
+<ul>
+<li><b>Fast-track and packaged bidding</b> barely affect schematic design but change design development: some systems must be resolved early enough to price, while others stay conceptual. Disputes over the cost of unresolved systems are common, so carry contingencies.</li>
+<li><b>BIM</b> moves detail earlier. It blurs the line between design development and construction documents, which makes formal acceptance of each phase more important, not less.</li>
+</ul>
+<h4>Firm delivery policies</h4>
+<p>Turn the agreement into standard practice:</p>
+<ul>
+<li>a deliverables checklist for each phase, scaled to the project type (see the quality section);</li>
+<li>a review before each submission;</li>
+<li>written owner approval at the end of each phase;</li>
+<li>a cost estimate updated at each phase;</li>
+<li>a closeout procedure.</li>
+</ul>
+<p>Make sure consultants' agreements match: the Handbook notes that engineers often use a smaller share of their fee early (for example 10% in schematic design where the architect is paid 15%), and their agreements should reflect how their work actually progresses.</p>
+<h4>Selecting consultants</h4>
+<p>Architects usually choose their own consultants, though clients sometimes reject one or insist on another. The factors architects cite:</p>
+<ul>
+<li><b>Past relationship.</b> Usually the most important; a stable roster brings efficiency.</li>
+<li><b>Strategic advantage or specialized experience</b> for the project.</li>
+<li><b>Willingness to work iteratively,</b> especially for high-performance buildings.</li>
+<li><b>Creativity</b> where the design needs it.</li>
+<li><b>Scale.</b> Can the firm staff a large project, and will it pay attention to a small one?</li>
+<li><b>Fee.</b> Often secondary; asking a second firm to price a well-defined scope checks the usual consultant's fee.</li>
+<li><b>Digital compatibility.</b> The same BIM software, and agreement on modeling.</li>
+</ul>
+<p>Review the roster periodically. For remote projects, geotechnical and civil consultants are usually best near the site; specialists such as theater or laboratory designers will usually be remote from both.</p>
+<h4>Coordinating consultants the owner hires</h4>
+<p>Owners sometimes hire consultants directly; the owner usually provides the survey and the geotechnical report, for example. Someone must coordinate them: the owner, a program manager or a prime professional. If the architect takes on coordination, it should be paid for it, and the owner's consultants should be required to cooperate. In every case, the architect coordinates <b>its own</b> documents with theirs and never takes responsibility for coordinating within another consultant's documents. If it did, it could become responsible for their content.</p>`,
+  example: { title: "Worked example: a laboratory with an owner's consultant", html: `
+<p>A university hires an architect for a research laboratory under B101. The university separately hires a laboratory planning consultant and asks the architect to "make sure everything fits together." The schedule is tight and the university wants an early package for foundations.</p>
+<p><b>1. Consultant selection.</b> The architect uses its usual structural and MEP engineers, which it knows work well together, but checks that the mechanical engineer has laboratory experience and enough staff, and that everyone models in the same BIM platform.</p>
+<p><b>2. Coordination.</b> The architect should agree in writing what "fit together" means. It can coordinate meetings and schedules with the lab planner, and coordinate its own drawings with the lab planner's, for an added fee. It should not take responsibility for the internal coordination of the lab planner's documents.</p>
+<p><b>3. Phases.</b> The early foundation package means structural loads and the lab layout must be resolved in design development. The architect should obtain the university's written approval of that portion first and carry a contingency in the estimate for systems still unresolved.</p>
+<p><b>4. Consultant agreements.</b> Set the engineers' phase percentages to match the early structural push, not simply copy the architect's.</p>
+<p><b>Common errors.</b> Accepting open-ended coordination of an owner's consultant; skipping written phase approvals on a fast schedule; choosing consultants on fee alone.</p>` },
+  mistakes: [
+    "Moving into the next phase without the owner's written approval of the last one.",
+    "Forgetting the cost estimate update that B101 requires at each design phase.",
+    "Taking responsibility for coordinating the content of an owner's consultant's documents.",
+    "Selecting consultants mainly on fee.",
+    "Copying the architect's phase percentages into consultant agreements without checking how their work progresses."],
+  exam: "Items ask what is delivered in a phase, what happens before the next phase, how to choose or coordinate consultants, or how fast-track and BIM change the process. Use the B101 phase list, require approvals and estimate updates, and limit coordination of others to the architect's own documents.",
+  claims: [
+    B("Schematic Design Documents: site plan if appropriate, preliminary plans, sections and elevations; may include study models, perspective sketches or digital representations; preliminary selections of major systems and materials noted.", "§ 3.2.5"),
+    B("Estimate of the Cost of the Work at schematic design; submit and request the owner's approval.", "§ 3.2.6, § 3.2.7"),
+    B("Design Development Documents: plans, sections, elevations, typical construction details and diagrammatic layouts of building systems; outline specifications.", "§ 3.3.1"),
+    B("Construction Documents: drawings and specifications setting forth in detail quality levels and performance criteria; the contractor provides shop drawings and other submittals.", "§ 3.4.1"),
+    B("Assist with procurement information, the owner–contractor agreement and conditions of the contract; compile a project manual.", "§ 3.4.3"),
+    B("Update the estimate and request approval at design development and construction documents.", "§ 3.3.2, § 3.3.3, § 3.4.4, § 3.4.5"),
+    B("Procurement: assist in obtaining bids or proposals, confirming responsiveness, determining the successful bid and awarding contracts.", "§ 3.5.1"),
+    B("Contract administration under A201–2017; inspections for substantial and final completion; certificates; forwarding warranties; final certificate for payment.", "§ 3.6.1.1, § 3.6.6.1"),
+    B("Architect submits a schedule for the owner's approval with allowances for owner review, owner's consultants and authorities' approvals.", "§ 3.1.3"),
+    B("Meeting to review facility operations and performance within one year of Substantial Completion on the owner's request, without additional compensation.", "§ 3.6.6.5"),
+    S("B101 defines five phases and assumes each is formally acknowledged before the next; some modification is normal and the contract should provide for it.", "p. 661", "10.5"),
+    S("Common schematic design deliverables listed; fast-track and packaged bidding affect design development; include contingencies.", "p. 662", "10.5"),
+    S("BIM blurs the distinction between design development and construction documents; formally acknowledge the end of each phase.", "p. 663", "10.5"),
+    S("Engineering consultants often use a smaller share of fee in early phases (10% in schematic design against the architect's 15%); consultant agreements should reflect this.", "p. 626", "10.3"),
+    S("Architects typically choose design subconsultants; clients may reject or insist on firms; selection factors: previous relationship, strategic advantage, specialized experience, iterative working, creativity, scale, fee as a secondary factor, digital compatibility.", "p. 606–607", "10.2"),
+    S("Review the subconsultant roster periodically; location of remote consultants (civil and geotechnical near the site, specialists often remote).", "p. 608", "10.2"),
+    S("Owners often engage the surveyor and geotechnical engineer, and the architect may rely on that information; owner-retained consultants must be coordinated by the owner, a program manager or a prime professional; the architect should be compensated for coordination and should never assume responsibility for internal coordination of other consultants' documents.", "p. 1060", "17.2"),
+    I("The list of firm delivery policies (checklists, reviews, written approvals, closeout) is Claude's application of B101 Article 3 and the quality section.", "application"),
+    I("Worked example facts are invented; the conclusions apply the sources above.", "application; inputs fictional")]
 }
 };
 
 /* ---------- chapters: existing lesson sections by reference, then new sections ---------- */
 // parts: ["L", lessonId, "h3 heading"] lesson section · ["D", lessonId, "deep heading"] deeper section · ["E", lessonId] the lesson's worked example · ["N", newId] new section
 const CH = {
-  "pcm-1.1": [["N", "tx-pcm-11-people"], ["D", "pcm-finance", "Budgets and the annual plan"], ["L", "pcm-firm", "From strategy to numbers"]],
+  "pcm-1.1": [["N", "tx-pcm-11-staffing"], ["N", "tx-pcm-11-people"], ["N", "tx-pcm-11-resources"], ["D", "pcm-finance", "Budgets and the annual plan"], ["L", "pcm-firm", "From strategy to numbers"]],
   "pcm-1.2": [["L", "pcm-firm", "Employment law the exam expects (US federal, simplified)"], ["L", "pcm-firm", "The firm as a regulated workplace"], ["D", "pcm-ethics", "Licensure and the board's role"], ["L", "pcm-ethics", "Sealing and responsible control"]],
   "pcm-1.3": [["L", "pcm-ethics", "Three layers of rules"], ["L", "pcm-ethics", "The AIA Code's obligations"], ["D", "pcm-ethics", "Situations the exam likes"], ["L", "pcm-risk", "Ethics and conduct"], ["E", "pcm-ethics"]],
   "pcm-1.4": [["L", "pcm-risk", "The standard of care"], ["L", "pcm-ethics", "Standard of care in ethical terms"], ["N", "tx-pcm-14-dispute"], ["E", "pcm-risk"]],
@@ -688,8 +1091,8 @@ const CH = {
   "pcm-3.1": [["L", "pcm-firm", "Winning work"], ["L", "pcm-fees", "Bottom-up: from the work plan"], ["L", "pcm-fees", "What a billing rate has to pay for"], ["D", "pcm-fees", "Worked fee build-up"], ["L", "pcm-fees", "Top-down checks, and why they can mislead"], ["D", "pcm-fees", "Writing the scope so the fee holds"], ["E", "pcm-firm"], ["E", "pcm-fees"]],
   "pcm-3.2": [["L", "pcm-delivery", "Two decisions, not one"], ["L", "pcm-delivery", "How the architect is paid"], ["L", "pcm-fees", "Compensation methods (B101 Article 11)"], ["L", "pcm-delivery", "From salary to a billing rate"], ["L", "pcm-fees", "When a compensation method does not fit"], ["L", "pcm-delivery", "How the project is delivered"], ["L", "pcm-delivery", "How the builder is paid"], ["L", "pcm-delivery", "Choosing: reading the owner's priorities"], ["L", "pcm-delivery", "Limits, exceptions and Canadian practice"], ["N", "tx-pcm-32-variants"], ["N", "tx-pcm-32-documents"], ["E", "pcm-delivery"]],
   "pcm-3.3": [["L", "pcm-delivery", "Who carries which risk"], ["D", "pcm-risk", "Managing risk day to day"]],
-  "pcm-4.1": [["L", "pcm-risk", "Business entities"], ["D", "pcm-firm", "How firms organize their staff"], ["D", "pcm-firm", "Ownership transition and succession"]],
-  "pcm-4.2": [["L", "pcm-firm", "How the process changes with the project type"], ["N", "tx-pcm-42-quality"]]
+  "pcm-4.1": [["L", "pcm-risk", "Business entities"], ["N", "tx-pcm-41-firms"], ["D", "pcm-firm", "How firms organize their staff"], ["D", "pcm-firm", "Ownership transition and succession"]],
+  "pcm-4.2": [["L", "pcm-firm", "How the process changes with the project type"], ["N", "tx-pcm-42-delivery"], ["N", "tx-pcm-42-quality"], ["N", "tx-pcm-42-standards"]]
 };
 
 /* items that test a new section: the knowledge check and the feedback link use this */
@@ -697,7 +1100,10 @@ const ITEM_SEC = { "q-pcm-27": "tx-pcm-42-quality", "q-pcm-28": "tx-pcm-42-quali
   "q-pcm-y06": "tx-pcm-14-dispute", "q-pcm-w21": "tx-pcm-14-dispute", "q-pcm-17": "tx-pcm-11-people",
   "q-pcm-x10": "tx-pcm-21-financing", "q-pcm-z04": "tx-pcm-21-financing", "q-pcm-v04": "tx-pcm-21-financing", "q-pcm-u03": "tx-pcm-21-financing", "cs-fs-9": "tx-pcm-21-projects",
   "q-pcm-12": "tx-pcm-22-disputes", "q-pcm-v09": "tx-pcm-22-disputes", "q-pcm-v07": "tx-pcm-22-law",
-  "q-pcm-v30": "tx-pcm-32-variants", "q-pcm-p08": "tx-pcm-32-documents" };
+  "q-pcm-v30": "tx-pcm-32-variants", "q-pcm-p08": "tx-pcm-32-documents",
+  "q-pcm-z06": "tx-pcm-11-staffing", "q-pcm-a01": "tx-pcm-11-staffing", "q-pcm-x02": "tx-pcm-11-staffing", "q-pcm-v22": "tx-pcm-11-staffing", "q-pcm-b105": "tx-pcm-11-staffing",
+  "q-pcm-v23": "tx-pcm-11-resources", "q-pcm-11": "tx-pcm-41-firms", "q-pcm-y19": "tx-pcm-41-firms", "q-pcm-u09": "tx-pcm-41-firms", "q-pcm-b103": "tx-pcm-41-firms", "q-pcm-v18": "tx-pcm-41-firms",
+  "q-pcm-v20": "tx-pcm-42-standards" };
 
 ARE.TEXT = ARE.TEXT || {};
 ARE.TEXT.pcm = { div: "pcm", title: "Practice Management", status: "In development. Chapters bring together the PcM lessons; new sections are added as they are written and checked against sources.", NEW, CH, ITEM_SEC };

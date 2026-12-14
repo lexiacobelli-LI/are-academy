@@ -57,7 +57,7 @@ Gap codes, each measured against CURRICULUM-ACCEPTANCE.md:
 
 | Objective | NCARB level · weight | Words / target | Primary lesson | Diagrams (reg. / in lessons) | Items / target | Analysis + judgment | Drawing · calc · case items | Non-internal verif. | All fields | Gaps |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **PCM 1.1** Assess resources within the practice | A/E · 8–12% | 2,421 / 4,500 | pcm-firm | 3 / 4 | 13 / 46 | 23% (target 40%) | 0 · 4 · 2 | 23% | 6/13 | WQHVF |
+| **PCM 1.1** Assess resources within the practice | A/E · 8–12% | 4,467 / 4,500 | pcm-firm | 3 / 4 | 13 / 46 | 23% (target 40%) | 0 · 4 · 2 | 23% | 6/13 | WQHVF |
 | **PCM 1.2** Apply the regulations and requirements governing the work environment | U/A · 4–8% | 737 / 3,300 | pcm-ethics | 1 / 2 | 10 / 28 | 10% (target 20%) | 0 · 0 · 0 | 40% | 5/10 | WQHVFC |
 | **PCM 1.3** Apply ethical standards to comply with accepted principles within a given situation | U/A · 2–6% | 1,015 / 2,700 | pcm-risk | 1 / 3 | 13 / 19 | 46% (target 20%) | 0 · 0 · 0 | 15% | 3/13 | WQVFC |
 | **PCM 1.4** Apply appropriate Standard of Care within a given situation | U/A · 1–5% | 2,167 / 2,400 | — | 1 / 3 | 11 / 14 | 9% (target 20%) | 0 · 0 · 0 | 55% | 5/11 | WLQHVFC |
@@ -67,8 +67,8 @@ Gap codes, each measured against CURRICULUM-ACCEPTANCE.md:
 | **PCM 3.1** Analyze and determine response for client services requests | A/E · 3–7% | 1,060 / 3,000 | pcm-fees | 1 / 1 | 17 / 23 | 29% (target 40%) | 2 · 3 · 1 | 24% | 5/17 | WQHVF |
 | **PCM 3.2** Analyze applicability of contract types and delivery methods | A/E · 10–14% | 2,760 / 5,100 | pcm-delivery | 0 / 1 | 22 / 56 | 9% (target 40%) | 9 · 1 · 0 | 9% | 0/22 | WQHVFGC |
 | **PCM 3.3** Understand potential project risks and how a practice can mitigate those risks | A/E · 6–10% | 649 / 3,900 | — | 0 / 0 | 17 / 37 | 47% (target 40%) | 4 · 3 · 2 | 18% | 2/17 | WLQVFG |
-| **PCM 4.1** Identify and compare practice and business structures relevant to an architectural practice | A/E · 8–12% | 745 / 4,500 | — | 1 / 3 | 11 / 46 | 9% (target 40%) | 0 · 0 · 0 | 64% | 6/11 | WLQHVFC |
-| **PCM 4.2** Identify and compare processes, policies, and resources used in the design, coordination, and documentation of different project types | A/E · 8–12% | 1,567 / 4,500 | — | 1 / 2 | 13 / 46 | 8% (target 40%) | 0 · 0 · 0 | 0% | 3/13 | WLQHVFC |
+| **PCM 4.1** Identify and compare practice and business structures relevant to an architectural practice | A/E · 8–12% | 1,735 / 4,500 | — | 1 / 3 | 11 / 46 | 9% (target 40%) | 0 · 0 · 0 | 64% | 6/11 | WLQHVFC |
+| **PCM 4.2** Identify and compare processes, policies, and resources used in the design, coordination, and documentation of different project types | A/E · 8–12% | 3,301 / 4,500 | — | 1 / 2 | 13 / 46 | 8% (target 40%) | 0 · 0 · 0 | 0% | 3/13 | WLQHVFC |
 
 ### PjM
 
@@ -186,21 +186,21 @@ Each topic is graded on how well the PcM lessons teach it, from Claude's reading
 The "Dimensions" column uses these codes: F foundational, X advanced technical, T terminology, P principles, C codes and regulations, R professional responsibility, K calculations, D drawing interpretation, I system integration, J decision-making, M misconceptions, E exam application.
 This list needs review by a licensed architect before it is used to declare coverage.
 
-**109 topics: 67 taught, 23 partly taught, 19 absent.** 20 topics have no item in their objective that even mentions them.
+**109 topics: 83 taught, 15 partly taught, 11 absent.** 20 topics have no item in their objective that even mentions them.
 
 **PCM 1.1 Assess resources within the practice** (A/E, 8–12%)
 
 | Topic | Dimensions | Taught | Items mentioning it (objective / division) | Source needed | On hand |
 |---|---|---|---|---|---|
-| Staffing capacity and resource planning against backlog | F J K | P | 11 / 24 | AHPP 15th §10.3 (p. 621); §7.4 (p. 428) | on hand |
+| Staffing capacity and resource planning against backlog | F J K | T | 11 / 24 | AHPP 15th §7.2 (p. 413); §10.3 (p. 621, 627–628) | on hand |
 | Staff roles and organizational structures (departmental, studio, matrix) | F T | T | 1 / 2 | AHPP 15th §5.4 (p. 216) | on hand |
-| Recruiting, retention, compensation and benefits programs | F R | A | 0 / 5 | AHPP 15th §8.2 (p. 461); §8.3 (p. 475) | on hand |
-| Professional development, mentoring, AXP supervision and continuing education | F R | P | 1 / 3 | AHPP 15th §8.4 (p. 487); §3.2 (p. 68); §3.4 (p. 93); NCARB AXP Guidelines | on hand |
+| Recruiting, retention, compensation and benefits programs | F R | T | 0 / 5 | AHPP 15th §8.2 (p. 462–472); §8.3 (p. 475–481) | on hand |
+| Professional development, mentoring, AXP supervision and continuing education | F R | T | 1 / 3 | AHPP 15th §8.4 (p. 488–500); NCARB AXP Guidelines, eff. Nov. 18, 2025 (p. 17–20); AIA CE requirements (aia.org) | on hand; NCARB and AIA free online |
 | Performance appraisal and staff evaluation | F | T | 0 / 3 | AHPP 15th §8.4 (p. 498) | on hand |
-| Technology resources: software, BIM and CAD licensing, IT security, data backup | F X | A | 5 / 103 | AHPP 15th §11.1 (p. 740); §11.5 (p. 785); §5.12 (p. 321) | on hand |
-| Capital spending: equipment, space, lease versus buy, payback | F K J | A | 1 / 12 | AHPP 15th ch. 7 (section to be located) | on hand |
-| Office facilities as a practice resource | F | A | 5 / 15 | AHPP 15th §5.10 (p. 291) | on hand |
-| In-house staff versus consultants and outsourcing | J | P | 2 / 26 | AHPP 15th §5.7 (p. 252); §10.2 (p. 603) | on hand |
+| Technology resources: software, BIM and CAD licensing, IT security, data backup | F X | T | 5 / 103 | AHPP 15th §11.5 (p. 785–796); §5.12 (p. 325); §5.10 (p. 300–301) | on hand |
+| Capital spending: equipment, space, lease versus buy, payback | F K J | T | 1 / 12 | AHPP 15th §11.5 (p. 788–790); §5.10 (p. 298) | on hand |
+| Office facilities as a practice resource | F | T | 5 / 15 | AHPP 15th §5.10 (p. 297–301) | on hand |
+| In-house staff versus consultants and outsourcing | J | T | 2 / 26 | AHPP 15th §5.7 (p. 253–255); §10.2 (p. 605); §2.2 (p. 38) | on hand |
 | Annual budget and resource allocation | F K | T | 3 / 14 | AHPP 15th §7.4 (p. 428) | on hand |
 
 **PCM 1.2 Apply the regulations and requirements governing the work environment** (U/A, 4–8%)
@@ -336,26 +336,26 @@ This list needs review by a licensed architect before it is used to declare cove
 | Topic | Dimensions | Taught | Items mentioning it (objective / division) | Source needed | On hand |
 |---|---|---|---|---|---|
 | Legal entities and owner liability | F T | T | 11 / 12 | AHPP 15th §5.2 (p. 199, Table 5.1) | on hand |
-| Tax treatment of entities | F K | P | 6 / 11 | IRS publications on business structures | free online; not yet read for this program |
+| Tax treatment of entities | F K | T | 6 / 11 | AHPP 15th §5.2 (p. 200–202, Table 5.1) | on hand |
 | Ownership and licensure restrictions on firms | C | T | 2 / 4 | AHPP 15th §3.1 (p. 52); NCARB Model Law | on hand |
 | Organizational structures (departmental, studio, matrix) | F J | T | 0 / 2 | AHPP 15th §5.4 (p. 216) | on hand |
-| Firm types: sole practitioner, small and large firms, A/E, design-build, in-house practice | F | A | 0 / 1 | AHPP 15th §5.2 (p. 187); §2.2 (p. 36) | on hand |
-| Joint ventures, associations and associate-architect arrangements | F J | A | 0 / 0 | AHPP 15th §5.7 (p. 252); AIA C101 (joint venture) | AHPP on hand; C101 not on hand |
+| Firm types: sole practitioner, small and large firms, A/E, design-build, in-house practice | F | T | 0 / 1 | AHPP 15th §5.2 (p. 187–189); §2.2 (p. 40); §10.2 (p. 604–605) | on hand |
+| Joint ventures, associations and associate-architect arrangements | F J | T | 0 / 0 | AHPP 15th §17.2 (p. 1060–1063); §5.7 (p. 253); §10.2 (p. 604–605) | AHPP on hand; C101 not on hand (described in AHPP) |
 | Ownership transition models | F J | T | 0 / 0 | AHPP 15th §5.6 (p. 237) | on hand |
-| Choosing a structure for a given situation | J E | P | 1 / 5 | AHPP 15th §5.2 (p. 185) | on hand |
+| Choosing a structure for a given situation | J E | T | 1 / 5 | AHPP 15th §5.2 (p. 199–202) | on hand |
 
 **PCM 4.2 Identify and compare processes, policies, and resources used in the design, coordination, and documentation of different project types** (A/E, 8–12%)
 
 | Topic | Dimensions | Taught | Items mentioning it (objective / division) | Source needed | On hand |
 |---|---|---|---|---|---|
 | How the process changes by project type | F J | T | 3 / 19 | AHPP 15th §10.5 (p. 654); §12.1 (p. 810) | on hand |
-| Office standards: CAD and BIM standards, US National CAD Standard, templates | F T | P | 3 / 3 | NIBS US National CAD Standard; AHPP 15th §11.1 (p. 745–749) | NIBS standard not on hand (paid); AHPP on hand |
+| Office standards: CAD and BIM standards, US National CAD Standard, templates | F T | T | 3 / 3 | AHPP 15th §5.12 (p. 322–326); §5.10 (p. 297) | AHPP on hand; NIBS standard not on hand (described in AHPP) |
 | Quality management: QA/QC procedures, checklists, peer review | F R | T | 6 / 7 | AHPP 15th §12.1 (p. 810); §12.3 (p. 833) | on hand |
-| BIM execution planning, levels of development, collaboration platforms | F X | P | 3 / 3 | AHPP 15th §10.4 (p. 641); §11.2 (p. 754); AIA E203, G202 | AHPP on hand; E203, G202 not on hand |
+| BIM execution planning, levels of development, collaboration platforms | F X | T | 3 / 3 | AHPP 15th §10.4 (p. 641–644); §10.2 (p. 607–608); AIA B101–2017 §1.3 | on hand |
 | Knowledge management: master specifications, lessons learned, standard details | F | T | 5 / 5 | AHPP 15th §5.11 (p. 308) | on hand |
-| Consultant selection and coordination by project type | I J | P | 4 / 25 | AHPP 15th §10.2 (p. 603); AIA C401 | on hand |
-| Phase deliverables and project delivery policies | F | A | 1 / 7 | AHPP 15th §10.5 (p. 654); AIA B101–2017 Art. 3 | on hand |
-| Document control and records retention | F R | A | 1 / 1 | AHPP 15th §5.10 (p. 291) or §5.12 (section to be located) | on hand |
+| Consultant selection and coordination by project type | I J | T | 4 / 25 | AHPP 15th §10.2 (p. 605–608); §17.2 (p. 1060); §10.3 (p. 626) | on hand |
+| Phase deliverables and project delivery policies | F | T | 1 / 7 | AIA B101–2017 Art. 3; AHPP 15th §10.5 (p. 661–663) | on hand |
+| Document control and records retention | F R | T | 1 / 1 | AHPP 15th §5.10 (p. 296–303); §8.1 (p. 461); AIA B101–2017 §8.1.1 | on hand |
 
 ## 4. Questions that test material the lessons do not teach
 
