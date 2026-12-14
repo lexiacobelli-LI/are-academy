@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T04:09:21.541Z",
+ "generated": "2026-12-14T16:00:52.809Z",
  "divisions": {
   "pcm": {
    "code": "PcM",
@@ -132,7 +132,7 @@
    "scored": 68,
    "pretest": 7,
    "time": "3 h 00 min",
-   "cases": "Up to 7 case studies",
+   "cases": "Up to 7 case studies, up to 16 items",
    "sections": [
     {
      "n": 1,
@@ -192,7 +192,7 @@
    "scored": 91,
    "pretest": 9,
    "time": "4 h 05 min",
-   "cases": "Up to 9 case studies",
+   "cases": "Up to 9 case studies, up to 20 items",
    "sections": [
     {
      "n": 1,
@@ -260,7 +260,7 @@
    "scored": 91,
    "pretest": 9,
    "time": "4 h 05 min",
-   "cases": "Up to 9 case studies",
+   "cases": "Up to 9 case studies, up to 20 items",
    "sections": [
     {
      "n": 1,
@@ -328,7 +328,7 @@
    "scored": 68,
    "pretest": 7,
    "time": "3 h 00 min",
-   "cases": "Up to 7 case studies",
+   "cases": "Up to 7 case studies, up to 16 items",
    "sections": [
     {
      "n": 1,

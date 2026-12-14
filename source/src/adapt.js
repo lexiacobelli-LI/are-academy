@@ -215,7 +215,7 @@ P4.need = (div) => {
   return { lessons, practice, retention, exams, final, total: lessons + practice + retention + exams + final };
 };
 P4.capacity = () => {
-  const P = E.S.planner, perWeek = (P.days || 5) * (P.mins || 60) / 60, perDay = perWeek / 7;
+  const P = E.S.planner, perWeek = E.weekly().hours, perDay = perWeek / 7;
   const ex = E.examDates ? E.examDates() : [];
   let cumNeed = 0;
   return ex.map(x => { const n = P4.need(x.div); cumNeed += n.total; const avail = x.days * perDay; return Object.assign({}, x, { need: n, cumNeed, avail, short: Math.max(0, cumNeed - avail), perWeek }); });
@@ -238,8 +238,7 @@ document.addEventListener("change", (e) => {
   const P = E.S.planner;
   if (t.id === "plDays") P.days = Math.max(1, Math.min(7, +t.value || 5));
   if (t.id === "plMins") P.mins = Math.max(15, Math.min(480, +t.value || 60));
-  P.days = P.days || 5; P.mins = P.mins || 60;
-  P.hours = Math.round(P.days * P.mins / 60 * 10) / 10;
+  E.normPlanner(P);
   E.save(); H.rerender();
 });
 

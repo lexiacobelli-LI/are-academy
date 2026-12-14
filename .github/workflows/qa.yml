@@ -38,6 +38,7 @@ jobs:
           node tests/browser-journey.cjs
           node tests/browser-pathway.cjs
           node tests/browser-month.cjs
+          node tests/browser-reliability.cjs
           node tests/browser-data.cjs
           node tests/browser-pjm.cjs
           node tests/browser-pa.cjs

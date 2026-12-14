@@ -667,3 +667,25 @@ Branch `phases-1-6-qa`, starting from f1ed2c6. Release freeze declared; see RELE
 **New documents:** PRIVACY-SECURITY.md, EDUCATION-AUDIT.md, LAUNCH.md and RELEASE-CANDIDATE.md. ACCEPTANCE-CHECKLIST.md was rewritten: each test has a location, action, pass and fail results, and whether a failure blocks deployment.
 
 **Tests:** 25/25 browser and 5/5 unit tests passed locally.
+
+## 2026-12-14: Platform Refinement Program, Phase 1 reliability audit (Claude)
+
+Branch `phases-1-6-qa`, starting from 6f9e968. The owner's new program brief ends the release freeze. Details are in PHASE1-RELIABILITY.md and the plan in PLATFORM-PLAN.md.
+
+**Planner**
+- **155 of 150 minutes.** Each activity was rounded to 5 minutes independently. Fixed with largest-remainder apportionment.
+- **Multi-week plan overran.** Weeks went over the weekly hours (3.0 h and 6.5 h against 2.5 h), and the header disagreed with the sum. Overflow is now reported, and the full practice-exam sitting is listed separately.
+- **Weekly hours vs the active plan.** Three storage fields had three sets of defaults, and onboarding never set the legacy exam date. There is now one source (`E.weekly`, `E.normPlanner`), and the configured session length is honoured.
+
+**Question counts.** 1,244 vs 1,125 (now 1,264 vs 1,145): case items were counted in one place but not the other. One set is now used, and the breakdown is shown.
+
+**NCARB data**
+- Durations showed "3 h h", and one recommendation read "4 h 05 min" as 4 minutes. Fixed with `ARE.fmtDur` and `ARE.durMin`.
+- Specifications match the ARE 5.0 Guidelines (October 2026); the missing case-item counts were added.
+- Official ncarb.org links were added.
+
+**Competency.** One application question answered twice could reach Proficient, and repeats inflated accuracy (0% → 81%). Proficient now needs distinct questions, and repeat answers are weighted by familiarity.
+
+**Tests**
+- New `browser-reliability` (in CI).
+- 26/26 browser and 5/5 unit tests passed locally.

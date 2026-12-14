@@ -82,7 +82,7 @@ ARE.DIVISIONS = [
   },
   {
     id: "pa", code: "PA", n: 3, name: "Programming & Analysis", sheet: "A-301",
-    items: 75, scored: 68, pretest: 7, time: "3 h 00 min", brk: "30 min", appt: "3 h 40 min", cases: "Up to 7 case studies",
+    items: 75, scored: 68, pretest: 7, time: "3 h 00 min", brk: "30 min", appt: "3 h 40 min", cases: "Up to 7 case studies, up to 16 items",
     blurb: "Pre-design: site and climate, zoning and codes, existing buildings, the program, and feasibility of budget and schedule.",
     sections: [
       { n: 1, name: "Environmental & Contextual Conditions", w: [14, 21], obj: [
@@ -113,7 +113,7 @@ ARE.DIVISIONS = [
   },
   {
     id: "ppd", code: "PPD", n: 4, name: "Project Planning & Design", sheet: "A-401",
-    items: 100, scored: 91, pretest: 9, time: "4 h 05 min", brk: "45 min", appt: "5 h 00 min", cases: "Up to 9 case studies",
+    items: 100, scored: 91, pretest: 9, time: "4 h 05 min", brk: "45 min", appt: "5 h 00 min", cases: "Up to 9 case studies, up to 20 items",
     blurb: "Schematic synthesis: siting, codes, structural and MEP systems, materials, integration of program and systems, and cost.",
     sections: [
       { n: 1, name: "Environmental Conditions & Context", w: [10, 16], obj: [
@@ -147,7 +147,7 @@ ARE.DIVISIONS = [
   },
   {
     id: "pdd", code: "PDD", n: 5, name: "Project Development & Documentation", sheet: "A-501",
-    items: 100, scored: 91, pretest: 9, time: "4 h 05 min", brk: "45 min", appt: "5 h 00 min", cases: "Up to 9 case studies",
+    items: 100, scored: 91, pretest: 9, time: "4 h 05 min", brk: "45 min", appt: "5 h 00 min", cases: "Up to 9 case studies, up to 20 items",
     blurb: "Technical resolution: system sizing and integration, detailing, construction documentation, the project manual, code compliance at detail level and estimates.",
     sections: [
       { n: 1, name: "Integration of Building Materials & Systems", w: [31, 37], obj: [
@@ -181,7 +181,7 @@ ARE.DIVISIONS = [
   },
   {
     id: "ce", code: "CE", n: 6, name: "Construction & Evaluation", sheet: "A-601",
-    items: 75, scored: 68, pretest: 7, time: "3 h 00 min", brk: "30 min", appt: "3 h 40 min", cases: "Up to 7 case studies",
+    items: 75, scored: 68, pretest: 7, time: "3 h 00 min", brk: "30 min", appt: "3 h 40 min", cases: "Up to 7 case studies, up to 16 items",
     blurb: "The construction phase: bidding, preconstruction, observation, submittals, RFIs, changes, payment, closeout and evaluation.",
     sections: [
       { n: 1, name: "Preconstruction Activities", w: [17, 23], obj: [
@@ -223,3 +223,19 @@ ARE.DIVISIONS.forEach(d => {
     });
   });
 });
+
+/* Exam durations (reliability audit, 2026-12-14). Items, scored and pretest items, case studies, durations, breaks and
+   appointment times above match NCARB's ARE 5.0 Guidelines (October 2026 edition) and the NCARB division pages, checked 2026-12-14. Read them with durMin and show them with fmtDur,
+   in NCARB's own style ("3 hr", "2 hr 40 min", "4 hr 5 min"). Earlier displays produced "3 h h", and one
+   recommendation read "4 h 05 min" as 4 minutes. */
+ARE.durMin = (s) => { const t = String(s || ""), h = t.match(/(\d+)\s*h/), m = t.match(/(\d+)\s*min/); return (h ? +h[1] * 60 : 0) + (m ? +m[1] : 0); };
+ARE.fmtDur = (s) => { const t = typeof s === "number" ? Math.round(s) : ARE.durMin(s), h = Math.floor(t / 60), m = t % 60; return [h ? h + " hr" : "", m ? m + " min" : ""].filter(Boolean).join(" ") || "0 min"; };
+/* Official NCARB pages (addresses read from ncarb.org/pass-the-are/prepare on 2026-12-14). */
+ARE.NCARB_LINKS = { checked: "2026-12-14",
+  guidelines: "https://www.ncarb.org/sites/default/files/ARE-5-Guidelines.pdf",
+  prep: "https://www.ncarb.org/pass-the-are/prepare",
+  practice: "https://www.ncarb.org/pass-the-are/prepare/practice-exams",
+  scheduling: "https://www.ncarb.org/pass-the-are/start/scheduling",
+  div: { pcm: "https://www.ncarb.org/pass-the-are/prepare/practice-management", pjm: "https://www.ncarb.org/pass-the-are/prepare/project-management",
+    pa: "https://www.ncarb.org/pass-the-are/prepare/programming-analysis", ppd: "https://www.ncarb.org/pass-the-are/prepare/project-planning-design",
+    pdd: "https://www.ncarb.org/pass-the-are/prepare/project-development-documentation", ce: "https://www.ncarb.org/pass-the-are/prepare/construction-evaluation" } };

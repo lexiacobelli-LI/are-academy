@@ -123,17 +123,25 @@ PW.check = (div) => {
 };
 
 /* ---------- weekly mix ---------- */
-PW.week = () => { const P = E.S.planner || {}, days = +P.days || 5, m = +P.mins || 30, total = days * m;
+/* Split the weekly minutes so the rows add up exactly to the total (reliability audit, 2026-12-14).
+   Rounding each share to 5 minutes on its own made 150 min show as 155. Largest-remainder apportionment in
+   5-minute units, at least 5 minutes per activity when the week allows it, with any odd minutes on the first row. */
+PW.split = (total, shares) => { const unit = 5, units = Math.floor(total / unit), raw = shares.map(s => s * units);
+  const got = raw.map(Math.floor); let left = units - got.reduce((a, b) => a + b, 0);
+  raw.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).forEach(([, i]) => { if (left > 0) { got[i]++; left--; } });
+  if (units >= shares.length) got.forEach((g, i) => { if (g === 0) { const j = got.indexOf(Math.max(...got)); got[j]--; got[i] = 1; } });
+  const mins = got.map(g => g * unit); mins[0] += total - units * unit; return mins; };
+PW.week = () => { const w = E.weekly(), days = w.days, m = w.mins, total = w.total;
   const O = PW.order(), focus = PW.focus(), ex = (E.examDates() || []).find(x => x.div === focus && x.days >= 0);
   const near = ex && ex.days <= 21 ? "near" : ex && ex.days <= 60 ? "mid" : "far";
   const share = { far: [0.5, 0.25, 0.15, 0.1], mid: [0.35, 0.3, 0.15, 0.2], near: [0.25, 0.25, 0.15, 0.35] }[near];
   const earlier = O.list.slice(0, O.list.indexOf(focus)).filter(d => ARE.DIV[d].objectives.some(o => demonstrated(o.key)));
-  const code = ARE.DIV[focus].code, r = (x) => Math.max(5, Math.round(total * x / 5) * 5);
+  const code = ARE.DIV[focus].code, split = PW.split(total, share);
   return { total, days, m, near, ex, focus, rows: [
-    ["Learn and practise new material", r(share[0]), `New lessons and first-attempt questions in ${code}, in section order, heaviest exam weighting first.`],
-    ["Close weaknesses", r(share[1]), "Objectives at Developing or Needs remediation: re-study the section, then answer different questions on it."],
-    ["Cumulative spaced review", r(share[2]), `Questions and concepts due for review${earlier.length ? `, including earlier divisions (${earlier.map(d => ARE.DIV[d].code).join(", ")}) so they are kept, not re-learned` : ""}.`],
-    [near === "far" ? "Case studies" : "Timed forms and case studies", r(share[3]), near === "far" ? "One case study a week builds exhibit-reading skill early." : `Your ${code} exam is in ${ex.days} days: pacing and unseen performance now matter most.`]] }; };
+    ["Learn and practise new material", split[0], `New lessons and first-attempt questions in ${code}, in section order, heaviest exam weighting first.`],
+    ["Close weaknesses", split[1], "Objectives at Developing or Needs remediation: re-study the section, then answer different questions on it."],
+    ["Cumulative spaced review", split[2], `Questions and concepts due for review${earlier.length ? `, including earlier divisions (${earlier.map(d => ARE.DIV[d].code).join(", ")}) so they are kept, not re-learned` : ""}.`],
+    [near === "far" ? "Case studies" : "Timed forms and case studies", split[3], near === "far" ? "One case study a week builds exhibit-reading skill early." : `Your ${code} exam is in ${ex.days} days: pacing and unseen performance now matter most.`]].filter(r => r[1] > 0) }; };
 PW.focus = () => { const ex = (E.examDates() || []).filter(x => x.days >= 0).sort((a, b) => a.days - b.days)[0]; if (ex) return ex.div;
   const O = PW.order(); return O.list.find(d => PW.check(d).stage.k !== "check") || O.list[0]; };
 

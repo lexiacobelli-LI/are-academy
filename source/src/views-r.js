@@ -66,7 +66,7 @@ ${method}`;
 <div class="grid g2">
 <section class="panel stack"><h2>Understanding vs. memorizing</h2><div class="scroll"><table class="tbl"><thead><tr><th>Question level</th><th>Answers</th><th>Accuracy</th><th></th></tr></thead><tbody>${lvRows}</tbody></table></div><p style="margin:0">${recallVsHi}</p></section>
 <section class="panel stack"><h2>Exam conditions</h2>
-<p style="margin:0"><b>Pace.</b> Your median time per question in this division is <b>${secFmt(r.medSec)}</b>${pace ? `; the exam allows about <b>${secFmt(pace)}</b> per item (${d.items} items in ${esc(d.time)}), including case studies` : ""}.${r.medSec && pace ? (r.medSec > pace ? " You are slower than exam pace; practise timed sets." : " You are within exam pace.") : ""}</p>
+<p style="margin:0"><b>Pace.</b> Your median time per question in this division is <b>${secFmt(r.medSec)}</b>${pace ? `; the exam allows about <b>${secFmt(pace)}</b> per item (${d.items} items in ${esc(ARE.fmtDur(d.time))}), including case studies` : ""}.${r.medSec && pace ? (r.medSec > pace ? " You are slower than exam pace; practise timed sets." : " You are within exam pace.") : ""}</p>
 <p style="margin:0"><b>Last full timed exam.</b> ${r.lastExam ? `${pct(r.lastExam.correct / r.lastExam.n)} (${r.lastExam.correct}/${r.lastExam.n}), ${ago(r.lastExam.t)}.` : "None yet. A full-length timed form is the closest practice to the real exam."}</p>
 <div class="row"><a class="btn small" href="#exams">Practice exams</a></div></section>
 </div>

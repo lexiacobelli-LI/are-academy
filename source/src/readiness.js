@@ -17,7 +17,7 @@ R.CFG = {
   weakAcc: 0.6,        // below this recent weighted accuracy = Developing (gaps)
   maxMisconceptions: 2,// this many unresolved misconceptions = Developing (gaps)
   minDistinct: 3,      // correct on at least 3 different questions, so repeating one item can't qualify
-  minHiCorrect: 2,     // correct application/analysis/judgment answers needed for Proficient
+  minHiCorrect: 2,     // different application/analysis/judgment questions answered correctly, needed for Proficient
   hiAcc: 0.65,         // accuracy needed at those levels
   masteryAcc: 0.8,     // recent accuracy needed for Mastered
   retestDays: 7,       // a re-test counts for retention only after a week
@@ -105,6 +105,8 @@ R.obj = (key) => {
   r.distinctOk = new Set(at.filter(a => a.ok).map(a => a.q)).size;
   const hi = ["apply", "analyze", "judge"].reduce((s, L) => [s[0] + r.lvl[L][0], s[1] + r.lvl[L][1]], [0, 0]);
   r.hi = hi; r.hiAcc = hi[0] ? hi[1] / hi[0] : null;
+  /* distinct application-level questions answered correctly: one question answered twice no longer counts twice */
+  r.hiDistinct = new Set(at.filter(a => a.ok && R.level(E.QMAP[a.q]) !== "recall").map(a => a.q)).size;
   r.loAcc = r.lvl.recall[0] ? r.lvl.recall[1] / r.lvl.recall[0] : null;
   r.staleDays = r.last ? Math.floor((now - r.last) / DAY) : null;
   // status
@@ -112,7 +114,7 @@ R.obj = (key) => {
   else if (r.n < C.minAnswers || r.days < C.minDays) { r.status = "thin"; r.why.push(r.n < C.minAnswers ? `${r.n} independent answer${r.n === 1 ? "" : "s"} so far; at least ${C.minAnswers} needed` : `all answers on one day; ${C.minDays} days needed`); }
   else if ((r.acc !== null && r.acc < C.weakAcc) || r.misconceptions.length >= C.maxMisconceptions) { r.status = "weak"; if (r.acc < C.weakAcc) r.why.push(`recent weighted accuracy ${Math.round(r.acc * 100)}%`); if (r.misconceptions.length) r.why.push(`${r.misconceptions.length} unresolved misconception${r.misconceptions.length === 1 ? "" : "s"}`); }
   else if (r.distinctOk < C.minDistinct) { r.status = "recall"; r.why.push(`correct on ${r.distinctOk} different question${r.distinctOk === 1 ? "" : "s"}; at least ${C.minDistinct} needed`); }
-  else if (hi[1] < C.minHiCorrect || (r.hiAcc !== null && r.hiAcc < C.hiAcc)) { r.status = "recall"; r.why.push(hi[0] ? `application-level accuracy ${Math.round((r.hiAcc || 0) * 100)}% on ${hi[0]}` : "no application-level answers yet"); }
+  else if (r.hiDistinct < C.minHiCorrect || (r.hiAcc !== null && r.hiAcc < C.hiAcc)) { r.status = "recall"; r.why.push(!hi[0] ? "no application-level answers yet" : r.hiDistinct < C.minHiCorrect ? `correct on ${r.hiDistinct} different application-level question${r.hiDistinct === 1 ? "" : "s"}; at least ${C.minHiCorrect} needed` : `application-level accuracy ${Math.round((r.hiAcc || 0) * 100)}% on ${hi[0]}`); }
   else if (r.retest[0] && r.retest[1] / r.retest[0] >= C.retestRatio && !r.misconceptions.length && r.acc !== null && r.acc >= C.masteryAcc) r.status = "retained";
   else { r.status = "applied"; if (!r.retest[0]) r.why.push("not yet re-tested after a week"); else if (r.acc !== null && r.acc < C.masteryAcc) r.why.push(`recent accuracy below ${Math.round(C.masteryAcc * 100)}%`); }
   if (r.staleDays !== null && r.staleDays > C.staleDays && (r.status === "applied" || r.status === "retained" || r.status === "recall")) r.stale = true;
@@ -128,8 +130,13 @@ R.div = (divId) => {
   objs.forEach(({ o, e }) => { w += o.w; ev += o.w * R.STATUS[e.status].pts; dist[e.status]++; });
   const lessons = E.lessons.filter(l => l.div === divId);
   const done = lessons.filter(l => E.S.lessons[l.id] && E.S.lessons[l.id].done).length;
-  const bank = E.questions.filter(q => q.div === divId);
-  const seen = new Set(E.S.attempts.filter(a => E.QMAP[a.q] && E.QMAP[a.q].div === divId).map(a => a.q));
+  /* One set for both counts (reliability audit, 2026-12-14): original stand-alone questions plus case-study items.
+     The total used to leave out the 119 case items while "seen" counted them, so the totals didn't match the
+     bank figure on Practice Exams and "seen" could exceed the total. */
+  const bankIds = new Set(E.questions.filter(q => q.div === divId && !E.generated(q)).map(q => q.id));
+  (ARE.CASES || []).forEach(c => c.questions.forEach(q => { if ((q.div || String(q.obj).split("-")[0]) === divId) bankIds.add(q.id); }));
+  const bank = [...bankIds];
+  const seen = new Set(E.S.attempts.filter(a => bankIds.has(a.q)).map(a => a.q));
   const exams = E.S.results.filter(r => r.div === divId && (r.mode === "exam" || r.mode === "official") && r.n >= 20).sort((a, b) => b.t - a.t);
   const secs = [].concat(...objs.map(x => x.e.secs));
   const lv = { recall: [0, 0], apply: [0, 0], analyze: [0, 0], judge: [0, 0] };

@@ -1,0 +1,62 @@
+# Platform Refinement Program: plan and acceptance criteria
+
+Owner's brief: "ARE Academy — Platform Refinement and Educational Integration Program" (2026-12-14).
+
+**Rules for every batch**
+- Work on `phases-1-6-qa`, in bounded batches.
+- Refresh the branch before each commit; never edit ChatGPT's review files.
+- Keep IDs, progress, notes and visual identity.
+- No AI-generated video; no fabricated sources or statistics.
+- No merge or deployment without approval.
+- A batch is complete only when its acceptance tests pass and its results are written down.
+
+| Phase | Status |
+|---|---|
+| 1. Reliability audit | **Done 2026-12-14.** See PHASE1-RELIABILITY.md. |
+| 2. Interface and information architecture | Next |
+| 3. Educational quality | Planned |
+| 4. Learning integration | Planned |
+| 5. Project-based learning | Planned |
+
+## Phase 2: Interface and information architecture
+
+**Existing features to reuse, not rebuild**
+- Home: Today's Plan, study path, recommendations.
+- Practice Exams: timed forms A/B/R, NCARB practice-exam cards, simulated exams.
+- Two separate custom-question builders: "Build a Quiz" (views.js) and "Custom Practice Set" (exam5.js).
+- Progress and readiness pages, the planner, and 19 case packages with exhibits.
+
+| Batch | Work | Acceptance criteria (measured, with tests) |
+|---|---|---|
+| **2A Practice hub** | Practice Exams becomes one hub with five views: Adaptive practice, Custom practice, Full-length exams, Coverage, History. "Build a Quiz" and "Custom Practice Set" merge into one Custom practice workflow: division, sections or objectives, count, difficulty, unseen-only, timed or untimed. | One custom builder remains, and every option of both old builders is available. Old links open the new view. Each full-length exam card shows attempts, last and best first-sitting score, and the share of its items you have already seen. Coverage shows items per objective and how many you have seen. History lists every session with its score. A browser test exercises each view. |
+| **2B Division filter** | One division filter in the header. It is remembered and applies to Library, Flashcards, Practice, Cases, Progress and Notes. | Choosing a division filters all six views; "All" restores them; the choice survives a reload. Tested per view. |
+| **2C Home dashboard** | Home leads with the recommended session (one primary action). Secondary information is reduced to at most three panels; the rest stays reachable by links. | The first screen at 1280 × 900 and 390 × 844 shows the session and its Start button with no scrolling. Page height drops by at least 40%. Every destination that was reachable from Home still is (link check). |
+| **2D Weekly calendar** | A seven-day calendar built from the weekly split and the multi-week plan: what to do each study day, how long, done or missed, with rescheduling. | The days sum to the configured weekly minutes. Missed days move forward without exceeding a day's minutes. Changing days or minutes updates it at once. Property test over the Phase 1 configurations. |
+| **2E Readiness milestones** | Readiness shown as evidence milestones, each with its evidence and next action:<br>• every objective introduced<br>• Proficient on half the exam weight<br>• two timed forms at 70% or more on first sittings<br>• case items at 70% or more<br>• retention re-tests at 75% or more | Each milestone is computed from first attempts and named evidence. No pass probability is shown. Tested with synthetic histories at each milestone. |
+| **2F Visual and accessibility** | Typography scale, spacing, contrast and button hierarchy. Responsive layouts at 360, 768 and 1280 px. Case-study cards show a preview of the case's own exhibit drawing where one exists. | An accessibility checker (axe-core) finds no serious or critical violations on 12 main views. Tap targets are at least 44 px and nothing scrolls sideways at 360 px. Case previews come only from existing exhibits. Screenshots are kept for review. |
+
+## Phase 3: Educational quality
+
+| Batch | Work | Acceptance criteria |
+|---|---|---|
+| **3A Gap analysis first** | Score all 91 objectives on nine criteria:<br>• written lesson depth<br>• accurate diagram<br>• worked calculation (where the objective calls for one)<br>• interactive exercise<br>• drawing interpretation<br>• code application<br>• systems integration<br>• scenario judgment<br>• primary reference with edition and section | CURRICULUM-GAPS.md has a 91 × 9 matrix with evidence for each cell (lesson ID, figure, item IDs) and a ranked gap list. No authoring starts before it exists. |
+| **3B onwards: Authoring batches** | Fill the top-ranked gaps, about 6 objectives per batch, with PPD and PDD first. | Each new lesson section, diagram or item carries a source record (edition, section) or an honest `internal` class. Diagrams are checked against the cited dimensions and rules. No length cues; near-duplicate check passes. The gap matrix is updated each batch. |
+
+## Phase 4: Learning integration
+
+| Batch | Work | Acceptance criteria |
+|---|---|---|
+| **4A The missed-question loop** | A wrong answer leads to:<br>• the concept explanation<br>• the exact lesson section<br>• one alternative question on the same concept, from a different question family<br>• a scheduled retention check 3–7 days later | A browser test misses a question and confirms each step and its timing. The alternative is never a sibling of the missed item. |
+| **4B Observed or inferred** | Show observed errors ("you chose X on question Q on date D") apart from inferred misconceptions ("possible misconception, inferred from a confident wrong answer and a repeated choice"), with the evidence behind each. | Every misconception display gives its evidence type. Test cases cover a single error, a confident error and a repeated choice. |
+| **4C Familiarity** | Mark familiar items in practice. Proficient and Mastered need unseen evidence (partly done in Phase 1). Notes, flashcards and the tutor share the same objective and concept context. | Proficient cannot be reached from repeated items alone; tested. A note or flashcard created from a question links back to its objective and concept. |
+
+## Phase 5: Project-based learning
+
+| Batch | Work | Acceptance criteria |
+|---|---|---|
+| **5A Project map** | Map the existing fictional projects (19 case packages, including Cedar, Fieldstone and Firehall) by phase and division; pick one or two anchor projects. | A map shows each project's phases and exhibits; reused resources are named. |
+| **5B Connected project** | One anchor project runs through PcM → PjM → PA → PPD → PDD → CE, with decisions carried between phases. Example: a configuration choice in PPD changes PDD details and a CE change order. | At least 3 carried decisions, each with a verified consequence later on. Items follow the exam format and are reviewed like the rest of the bank. |
+
+## Order and reporting
+- Phase 2 starts with batch 2A, then 2B, 2C, 2D, 2E and 2F.
+- After each batch: run the tests (regression, accessibility, responsive and the 75-day journey), commit, check CI, update the private preview, and report what was done, the test results and the limitations.

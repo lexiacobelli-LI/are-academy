@@ -55,7 +55,7 @@ ACTS.interleave = () => H.startSession({ qids: L.interleave(10), mode: "practice
    ============================================================ */
 function vToday() {
   let p = L.todayPlan();
-  const mins = [15, 30, 45, 60];
+  const mins = ARE.JOURNEY ? ARE.JOURNEY.sessChoices() : [15, 30, 45, 60];
   if (!p) return `<div class="stack" style="gap:6px"><span class="eyebrow">${new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</span><h1>Today's Study Plan</h1></div>
 <section class="panel stack"><h2>How much time do you have?</h2><p class="muted" style="margin:0">Pick a length and I'll build a session from your own record: recall first, then the questions you got wrong, new learning, applied practice, weak objectives and a retention check.</p>
 <div class="row">${mins.map(m => `<button class="btn ${m === (ARE.JOURNEY ? ARE.JOURNEY.sessMin() : 30) ? "primary" : ""} big" data-act="mkplan" data-m="${m}">${m} min</button>`).join("")}</div>

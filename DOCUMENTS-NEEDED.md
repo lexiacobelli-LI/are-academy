@@ -1,6 +1,6 @@
 # Reference documents to supply
 
-Generated 2026-12-13 by `tools/docs_needed.py` from `CLAIM-VERIFICATION.json` (1160 records: 276 checked against a primary source, 172 with arithmetic recomputed, 8 compared with an issuing body's publication or code-page excerpt, 704 internal review) and the text of the 38 lessons.
+Generated 2026-12-14 by `tools/docs_needed.py` from `CLAIM-VERIFICATION.json` (1160 records: 276 checked against a primary source, 172 with arithmetic recomputed, 8 compared with an issuing body's publication or code-page excerpt, 704 internal review) and the text of the 38 lessons.
 
 **How material is verified.**
 - **Primary source:** the key was checked against the document's text (AIA A201, B101, A133 and A141 on hand; the AIA Handbook, 15th ed.; the published 2010 ADA Standards).

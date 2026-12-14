@@ -13,7 +13,7 @@ const estimate = () => { const r = {}; Object.keys(ARE.DIV).forEach(d => {
   r[d] = { h: Math.round((lm * 1.5 + q * 2 + c * 20 + mins(ARE.DIV[d].time)) * 1.25 / 60), lm, q, c }; }); return r; };
 ARE.vGuide = () => {
   const PW = ARE.PATH, O = PW ? PW.order() : { list: ["pcm", "pjm", "ce", "pa", "ppd", "pdd"], custom: false }, focus = PW ? PW.focus() : O.list[0];
-  const P = E.S.planner || {}, days = +P.days || 5, mins = +P.mins || 30, code = ARE.DIV[focus].code;
+  const P = E.S.planner || {}, days = E.weekly().days, mins = E.weekly().mins, code = ARE.DIV[focus].code;
   const toc = [["gs-start", "Your first week"], ["gs-order", "Division order"], ["gs-daily", "A normal study day"], ["gs-lessons", "Lessons and tools"], ["gs-practice", "Practising questions"], ["gs-mistakes", "Reviewing mistakes"], ["gs-exams", "Full-length practice exams"], ["gs-ready", "Reading the readiness indicators"], ["gs-refs", "Your reference documents"], ["gs-backup", "Keeping your progress safe"], ["gs-work", "Studying while working full time"], ["gs-limits", "What to know about the content"]];
   return `<div class="wrap stack" style="max-width:860px"><header class="stack" style="gap:6px"><span class="eyebrow">Guide</span><h1>Getting started with ARE Academy</h1>
 <p class="lede">How to use the app to prepare for all six ARE divisions, in the order you will need it. Every step links to the screen that does it.</p></header>
