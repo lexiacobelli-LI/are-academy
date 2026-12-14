@@ -13,7 +13,7 @@ Owner's brief: "ARE Academy — Platform Refinement and Educational Integration 
 | Phase | Status |
 |---|---|
 | 1. Reliability audit | **Done 2026-12-14.** See PHASE1-RELIABILITY.md. |
-| 2. Interface and information architecture | **In progress.** New visual identity done; 2A, 2B, 2C and 2D done (2026-12-14). Next: 2E readiness milestones, then 2F. |
+| 2. Interface and information architecture | **In progress.** New visual identity done; 2A to 2E done (2026-12-14). Next: 2F. |
 | 3. Educational quality | Planned |
 | 4. Learning integration | Planned |
 | 5. Project-based learning | Planned |
@@ -221,3 +221,31 @@ Two options are new: a whole NCARB section, and estimated difficulty. The choice
   - changing minutes or days updates the week at once.
 - **Interface:** checked on a simulated Thursday after a done, a short and a missed day. It covers statuses, moved items, carry-over, today's link, day toggles, the inputs, the 3-day default, and keeping at least one day.
 - **Accessibility:** no axe contrast, list or button-name violations in light and dark at 1280 and 390, and no sideways scrolling on a phone.
+
+### 2E Readiness milestones: done (2026-12-14)
+
+**Where they are.** Each division's readiness report opens with "Exam readiness": the stage, then five milestones. The readiness overview has a "Milestones" column ("n of 5").
+
+**How they're counted.** Every milestone is worked out from first attempts, first sittings or first re-tests, so repeating familiar questions can't reach it. Each one names the evidence it used and, until reached, one next action that does something (opens a lesson, starts practice on an objective, starts the next form, opens a case study, or starts due reviews). No pass probability is shown, and the panel says the milestones are not a pass prediction.
+
+| Milestone | Reached when |
+|---|---|
+| Every objective introduced | Each objective has a passed lesson or at least one answered question |
+| Proficient on half the exam weight | Objectives carrying at least 50% of the division's exam weight each have first attempts on 5+ different questions at 70%+, including 2 different application-level questions answered correctly |
+| Two timed forms at 70% or more | The first sitting of two of Forms A, B and C scored 70%+; retakes and randomized forms don't count |
+| Case-study items at 70% or more | First attempts on as many case items as the division's exam can have (PcM 14, PjM, PA and CE 16, PPD and PDD 20), at 70%+. Where the bank has fewer (PcM has 10, PPD 18), all of the bank's items are needed, and the evidence says so. |
+| Retention re-tests at 75% or more | 10+ re-tests, at 75%+. A re-test is the first time a question is answered again 7+ days after a correct answer. |
+
+**Changes to the readiness check**
+- **One panel.** The milestones replace the four checks they overlapped (objective coverage, timed forms, case studies and retention). The rest stay beneath as "Other signals": unseen-question performance, misconceptions, confidence and lessons. This means the page no longer shows two sets of thresholds.
+- **Stricter final check.** The "Ready for a final check" stage now also needs all five milestones. The pathway test's strong learner was raised to 16 CE case items to meet it; the standard was raised, not lowered.
+
+**Acceptance results (`tests/browser-milestones.cjs`, in CI)**
+- **Synthetic histories:** 15 in all. Each milestone is tested reached and missed. Five histories only repeat familiar questions or retake forms:
+  - repeats after a wrong first attempt;
+  - one question answered right 12 times;
+  - a form retake and a randomized form;
+  - case items retried;
+  - repeats within a week.
+- **Report:** five milestones, named evidence, working next actions (the "Sit Form B" button opens Form B), and no pass-probability wording.
+- **Overview and accessibility:** the overview counts milestones for all six divisions, and axe finds no contrast or list violations in light and dark.

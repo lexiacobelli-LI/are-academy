@@ -117,8 +117,8 @@ PW.check = (div) => {
   let stage;
   if (!at.length) stage = { k: "none", t: "Not started", d: "No answers in this division yet. Start with the short diagnostic, then the first lesson." };
   else if (covered < 0.4 || firsts.length < C.unseenN) stage = { k: "build", t: "Building knowledge", d: "Too early to judge exam readiness. Work through lessons and practise new questions in every section." };
-  else if (met >= F.length - 1 && F.find(f => f.id === "timed").state === "met" && F.find(f => f.id === "coverage").state === "met") stage = { k: "check", t: "Ready for a final check", d: "The evidence is consistent. Confirm with the NCARB practice exam or another unseen form under exam conditions before you book or sit the exam." };
-  else stage = { k: "develop", t: "Developing toward readiness", d: `${met} of ${F.length} factors are met. The list below says what to do next, most important first.` };
+  else if (met >= F.length - 1 && F.find(f => f.id === "timed").state === "met" && F.find(f => f.id === "coverage").state === "met" && (!R.milestones || R.milestones(div).every(m => m.met))) stage = { k: "check", t: "Ready for a final check", d: "The evidence is consistent. Confirm with the NCARB practice exam or another unseen form under exam conditions before you book or sit the exam." };
+  else stage = { k: "develop", t: "Developing toward readiness", d: R.milestones ? `${R.milestones(div).filter(m => m.met).length} of 5 milestones reached. Each one below says what to do next.` : `${met} of ${F.length} factors are met. The list below says what to do next, most important first.` };
   return { div, stage, factors: F, met, thin, states, covered, firsts: firsts.length, forms };
 };
 
@@ -148,10 +148,14 @@ PW.focus = () => { const ex = (E.examDates() || []).filter(x => x.days >= 0).sor
 /* ---------- views ---------- */
 const pill = (k) => ({ met: ["st-applied", "Met"], open: ["st-weak", "Not yet"], thin: ["st-thin", "Not enough evidence"] })[k];
 PW.checkPanel = (div) => { const c = PW.check(div), d = ARE.DIV[div];
-  const rows = c.factors.slice().sort((a, b) => (a.state === "met") - (b.state === "met"));
-  return `<section class="panel stack" id="pwcheck" aria-labelledby="pwcheckH"><h2 id="pwcheckH">Exam readiness check: ${esc(d.code)}</h2>
+  /* the milestones (2E) cover objective coverage, timed forms, case studies and retention; the table keeps the rest */
+  const MSC = R.milestonesView ? ["coverage", "timed", "cases", "retention"] : [];
+  const rows = c.factors.filter(f => !MSC.includes(f.id)).sort((a, b) => (a.state === "met") - (b.state === "met"));
+  return `<section class="panel stack" id="pwcheck" aria-labelledby="pwcheckH"><h2 id="pwcheckH">Exam readiness: ${esc(d.code)}</h2>
 <p style="margin:0"><span class="st-pill ${c.stage.k === "check" ? "st-applied" : c.stage.k === "develop" ? "st-recall" : "st-thin"}">${esc(c.stage.t)}</span> ${esc(c.stage.d)}</p>
-<div class="scroll"><table class="tbl"><thead><tr><th>Factor</th><th>Status</th><th>Evidence</th><th>What to do</th></tr></thead><tbody>${rows.map(f => { const [cls, t] = pill(f.state);
+${R.milestonesView ? R.milestonesView(div) : ""}
+<h3>Other signals</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>Signal</th><th>Status</th><th>Evidence</th><th>What to do</th></tr></thead><tbody>${rows.map(f => { const [cls, t] = pill(f.state);
   return `<tr><td><b>${esc(f.name)}</b></td><td><span class="st-pill ${cls}">${t}</span></td><td>${esc(f.detail)}</td><td>${f.state === "met" ? "—" : esc(f.action)}</td></tr>`; }).join("")}</tbody></table></div>
 <h3>Objectives by learning state</h3><div class="row" style="gap:6px">${PW.STATES.map(([k, t]) => `<span class="chip">${esc(t)}: <b>${c.states[k].length}</b></span>`).join("")}</div>
 ${c.states.remediate.length ? `<p style="margin:0"><b>Needs remediation:</b> ${c.states.remediate.map(k => `<button class="btn small" data-act="jrfix" data-obj="${k}">${H.objLabel(k)}</button>`).join(" ")}</p>` : ""}

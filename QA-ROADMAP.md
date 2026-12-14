@@ -717,3 +717,10 @@ Branch `phases-1-6-qa`, starting from 6f9e968. The owner's new program brief end
 - **This week.** The Study Planner now opens with a Monday-to-Sunday view: study-day toggles, each day's minutes and work, Done / Partly done / Missed / Today / Rest day, unfinished work moved forward within each day's minutes, and carry-over to next week.
 - **Study weekdays** are stored as `planner.wd` and always match "Study days per week".
 - **Tests.** New `browser-calendar` test (840-evaluation property test and interface checks) in CI. 30/30 browser and 5/5 unit tests passed locally.
+
+## 2026-12-14: Phase 2E Readiness milestones (Claude)
+
+- **Five milestones per division**, built from first attempts, first sittings and first re-tests. Each names its evidence and one next action. No pass probability is shown.
+- **One readiness panel.** The milestones replace the overlapping checks in the readiness check; the remaining factors are listed as "Other signals". "Ready for a final check" now also needs all five.
+- **Case items.** The requirement is capped at the bank's size where it is smaller than the exam's (PcM 10 of 14, PPD 18 of 20), and the evidence says so.
+- **Tests.** New `browser-milestones` test (15 synthetic histories) in CI. The `browser-pathway` strong learner now answers 16 CE case items. 31/31 browser and 5/5 unit tests passed locally.

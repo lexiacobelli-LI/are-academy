@@ -51,10 +51,11 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
     await go('#dashboard'); assert.match(await page.locator('#pwpath').innerText(), /Already demonstrated in another division/);
 
     // ---------- 5. a strong learner reaches "Ready for a final check"; then a weak form holds it back ----------
+    // (2E: the final check also needs all five milestones, so the learner answers as many CE case items as the exam can have: 16)
     await fresh();
     r = await page.evaluate(() => { ARE.examCases(); const objs = ARE.DIV.ce.objectives.map(o => o.key), E = ARE.E;
       const at = __mk(objs, { per: 5, ok: 1, days: 3, retestAfter: 9 });
-      const cs = Object.keys(ARE.EXAM_CASE_OF || {}).filter(id => E.QMAP[id] && E.QMAP[id].div === 'ce').slice(0, 10).map((id, i) => ({ q: id, ok: i < 8, d: 1, t: Date.now() - 5 * 864e5, m: 'case', v: 2 }));
+      const cs = Object.keys(ARE.EXAM_CASE_OF || {}).filter(id => E.QMAP[id] && E.QMAP[id].div === 'ce').slice(0, 16).map((id, i) => ({ q: id, ok: i < 13, d: 1, t: Date.now() - 5 * 864e5, m: 'case', v: 2 }));
       E.S.attempts = at.concat(cs).sort((a, b) => a.t - b.t);
       E.S.lessons = Object.fromEntries(E.lessons.filter(l => l.div === 'ce').map(l => [l.id, { done: true }]));
       E.S.results = [{ t: Date.now() - 4 * 864e5, mode: 'exam', form: 'A', n: 75, correct: 57, div: 'ce', dur: 150 * 6e4 }, { t: Date.now() - 2 * 864e5, mode: 'exam', form: 'B', n: 75, correct: 60, div: 'ce', dur: 160 * 6e4 }];

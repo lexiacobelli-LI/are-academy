@@ -323,3 +323,21 @@ h3, h4{font-family:var(--f-body); font-weight:700; font-size:1.04rem; letter-spa
 @media (max-width:560px){ .cal-d{grid-template-columns:1fr 1fr} .cal-d .cal-i{grid-column:1 / -1; grid-row:auto} .cal-d .cal-st{grid-column:auto} .cal-wd button{width:32px; height:32px} }
 .cal-d .btn.small{width:100%; justify-content:center; text-align:center; white-space:normal; line-height:1.2}
 .cal-d .cal-st{justify-self:start}
+
+/* ---------- readiness milestones (Platform Refinement 2E) ---------- */
+.ms-list{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.ms-list > li{display:grid; grid-template-columns:34px minmax(0,1fr); gap:12px; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface)}
+.ms-list > li.met{border-color:#9ED8BC; background:#F1FBF6}
+:root[data-theme="dark"] .ms-list > li.met{border-color:#1E6B4A; background:#0F2A20}
+.ms-n{width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font:700 13px/1 var(--f-display); border:2px solid var(--line2); color:var(--ink2)}
+.met .ms-n{background:var(--ok); border-color:var(--ok); color:#fff}
+.ms-b{display:grid; gap:6px; min-width:0}
+.ms-h{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:baseline}
+.ms-h b{font-weight:700; color:var(--ink)}
+.ms-s{font-size:var(--t-sm); font-weight:700; color:var(--ink2); font-variant-numeric:tabular-nums}
+.met .ms-s{color:var(--ok)}
+.ms-bar{height:6px; border-radius:3px; background:var(--surface3); overflow:hidden}
+.ms-bar i{display:block; height:100%; background:var(--bp)}
+.met .ms-bar i{background:var(--ok)}
+.ms-b p{margin:0; font-size:var(--t-sm); color:var(--ink2); max-width:80ch}
+.ms-b .btn.small{justify-self:start}
