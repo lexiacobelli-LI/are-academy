@@ -130,7 +130,7 @@ function noteCard(n) {
 <div class="row between" style="font-size:.82rem"><span>${n.miss.length} miss${n.miss.length === 1 ? "" : "es"} · updated ${fmtDate(n.updated)}</span>${n.archived ? `<span class="lv lv4"><i></i>Archived</span>` : st.ready ? `<span class="lv lv3"><i></i>Ready to archive</span>` : n.understood ? `<span class="lv lv2"><i></i>Marked understood</span>` : `<span class="lv lvr"><i></i>Needs review</span>`}</div></a>`;
 }
 function vLnotes() {
-  const f = UI.lnF || "active", dv = UI.lnDiv || "all", q = (UI.lnQ || "").toLowerCase(), sec = UI.lnSec || "all";
+  const f = UI.lnF || "active", dv = ARE.DF ? ARE.DF.get() : "all", q = (UI.lnQ || "").toLowerCase(), sec = UI.lnSec || "all";
   let list = L.notes();
   const counts = { active: list.filter(n => !n.archived).length, bm: list.filter(n => n.bm).length, archived: list.filter(n => n.archived).length, ready: list.filter(n => !n.archived && L.noteStatus(n).ready).length };
   list = list.filter(n => (f === "active" ? !n.archived : f === "archived" ? n.archived : f === "bm" ? n.bm : f === "ready" ? !n.archived && L.noteStatus(n).ready : true));
@@ -138,10 +138,11 @@ function vLnotes() {
   if (sec !== "all") list = list.filter(n => ARE.OBJ[n.obj].div + "|" + ARE.OBJ[n.obj].sec === sec);
   if (q) list = list.filter(n => (ARE.OBJ[n.obj].title + " " + n.comment + " " + n.edit + " " + n.miss.map(m => (E.QMAP[m.q] ? L.strip(E.QMAP[m.q].q) : "")).join(" ")).toLowerCase().includes(q));
   const secs = dv === "all" ? [] : ARE.DIV[dv].sections;
+  if (sec !== "all" && !sec.startsWith(dv + "|")) { UI.lnSec = "all"; return vLnotes(); }
   return `<div class="stack" style="gap:6px"><span class="eyebrow">Written automatically from your answers · never deleted after one correct answer</span><h1>My Learning Notes</h1></div>
 ${!L.notes().length ? `<div class="panel stack"><h2>No notes yet</h2><p>A note appears automatically when you miss a question, repeat a mistake, struggle with a calculation, answer confidently but wrong, confuse two similar terms, score low on an objective, or press “I don't understand this”. Each note explains what went wrong, the correct idea, how it's used in practice and how it's tested, with a visual, check questions and sources.</p><div class="row"><a class="btn primary" href="#today">Start today's plan</a><button class="btn" data-act="interleave">Mixed practice</button></div></div>` : `
 <div class="row">${[["active", "Open", counts.active], ["ready", "Ready to archive", counts.ready], ["bm", "Bookmarked", counts.bm], ["archived", "Archived", counts.archived], ["all", "All", L.notes().length]].map(([k, t, n]) => `<button class="chip ${f === k ? "on" : ""}" data-act="lnf" data-f="${k}">${t} (${n})</button>`).join("")}</div>
-<div class="row" style="align-items:flex-end"><label class="f">Division<select id="lnDiv"><option value="all">All divisions</option>${ARE.DIVISIONS.map(d => `<option value="${d.id}" ${dv === d.id ? "selected" : ""}>${d.code}</option>`).join("")}</select></label>
+<div class="row" style="align-items:flex-end">
 ${secs.length ? `<label class="f">Subject<select id="lnSec"><option value="all">All sections</option>${secs.map(x => `<option value="${dv}|${x.n}" ${sec === dv + "|" + x.n ? "selected" : ""}>${x.n}. ${esc(x.name)}</option>`).join("")}</select></label>` : ""}
 <label class="f" style="flex:1;min-width:180px">Search<input type="search" id="lnQ" value="${esc(UI.lnQ || "")}" placeholder="Concept, question or my comment"></label></div>
 <div class="row"><button class="btn primary" data-act="lnquiz" ${list.length ? "" : "disabled"}>Quiz me on these notes</button><button class="btn" data-act="lncards" ${list.length ? "" : "disabled"}>Turn these into flashcards</button></div>

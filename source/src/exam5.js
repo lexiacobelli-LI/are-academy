@@ -69,6 +69,7 @@ const focusDiv = () => (ARE.PATH && ARE.PATH.focus && ARE.PATH.focus()) || (E.S.
 const BO = () => {
   E.S.ui = E.S.ui || {};
   const o = E.S.ui.p5b = Object.assign({ div: focusDiv(), scope: "", sel: "adaptive", lv: "any", diff: "any", n: 10, fb: "now", drills: true }, E.S.ui.p5b || {});
+  if (ARE.DF) o.div = ARE.DF.get();   // the builder's division is the page's division filter (2B)
   if ("src" in o) { if (o.src && o.src !== "all") o.sel = o.src; delete o.src; }   // saves from the older custom set
   if (o.div !== "all" && !ARE.DIV[o.div]) o.div = focusDiv();
   if (o.div === "all" || (o.scope && !(/^sec:\d+$/.test(o.scope) ? ARE.DIV[o.div].sections.some(x => "sec:" + x.n === o.scope) : ARE.DIV[o.div].objectives.some(x => x.key === o.scope)))) o.scope = "";
@@ -109,14 +110,14 @@ P5.objCoverage = () => {
   const seen = new Set(E.S.attempts.map(a => a.q));
   const items = (d) => E.questions.filter(q => !q.case && q.div === d.id && !E.generated(q)).concat(ARE.CASES.flatMap(c => c.questions).filter(q => String(q.obj).startsWith(d.id + "-")));
   return `<section class="panel stack p5-cov" id="px-objcov"><h2>Items and what you've seen, by objective</h2><p class="muted" style="max-width:78ch;margin:0">Original items in the bank for each objective, stand-alone and case-study, and how many you have answered at least once.</p>
-${ARE.DIVISIONS.map(d0 => { const d = ARE.DIV[d0.id], all = items(d), sn = all.filter(q => seen.has(q.id)).length;
+${ARE.DIVISIONS.filter(d0 => !ARE.DF || ARE.DF.ok(d0.id)).map(d0 => { const d = ARE.DIV[d0.id], all = items(d), sn = all.filter(q => seen.has(q.id)).length;
   return `<details><summary><b>${esc(d.code)}</b> <span class="muted">${sn} of ${all.length} seen</span></summary><div class="scroll"><table class="tbl"><thead><tr><th>Objective</th><th>Items</th><th>Seen</th><th>Share seen</th></tr></thead><tbody>
 ${d.objectives.map(ob => { const qs = all.filter(q => q.obj === ob.key), s = qs.filter(q => seen.has(q.id)).length; return `<tr><td>${esc(ob.code)} ${esc(ob.title)}</td><td class="mono">${qs.length}</td><td class="mono">${s}</td><td class="mono">${pc(s, qs.length)}</td></tr>`; }).join("")}</tbody></table></div></details>`; }).join("")}</section>`;
 };
 
 /* ---------- 3. blueprint coverage: bank size vs. NCARB section weights ---------- */
 P5.coverage = () => {
-  const rows = ARE.DIVISIONS.map(d0 => {
+  const rows = ARE.DIVISIONS.filter(d0 => !ARE.DF || ARE.DF.ok(d0.id)).map(d0 => {
     const d = ARE.DIV[d0.id], msum = d.sections.reduce((a, x) => a + (x.mid || (x.w[0] + x.w[1]) / 2), 0);
     const caseQ = ARE.CASES.filter(c => c.divs.includes(d.id)).flatMap(c => c.questions.map(q => Object.assign({ case: c.id }, q))).filter(q => String(q.obj).startsWith(d.id + "-"));
     const qs = E.questions.filter(q => q.div === d.id && !q.case && !q.ai && !String(q.id).startsWith("ai-") && q.type !== "order" && q.type !== "match").concat(caseQ.filter(q => q.type !== "order" && q.type !== "match"));
@@ -155,7 +156,9 @@ if (P4 && P4.recommend) {
 
 /* ---------- actions ---------- */
 document.addEventListener("change", (e) => { const t = e.target.closest && e.target.closest("[data-p5]"); if (!t) return; const o = BO(), k = t.dataset.p5;
-  o[k] = k === "n" ? +t.value : k === "drills" ? t.checked : t.value; if (k === "div") o.scope = ""; E.save();
+  o[k] = k === "n" ? +t.value : k === "drills" ? t.checked : t.value;
+  if (k === "div") { o.scope = ""; if (ARE.DF) { ARE.DF.set(t.value); H.rerender(); const el = document.querySelector('#px-custom [data-p5="div"]'); if (el) el.focus(); return; } }
+  E.save();
   const box = document.getElementById("px-custom"); if (box) { box.outerHTML = P5.builder(); const el = document.querySelector(`#px-custom [data-p5="${k}"]`); if (el) el.focus(); } });
 Object.assign(ARE.ACTS, {
   p5start: () => {

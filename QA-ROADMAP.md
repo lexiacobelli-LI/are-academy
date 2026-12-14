@@ -704,3 +704,10 @@ Branch `phases-1-6-qa`, starting from 6f9e968. The owner's new program brief end
 - **One builder.** Build a quiz and Custom practice set are merged into one Custom practice builder that keeps every option of both, plus section and estimated difficulty.
 - **Full-length cards** show attempts, last score, best first sitting and the share of each form already seen. Coverage adds items per objective and how many you've seen; History lists every session.
 - **Tests.** New `browser-practice-hub` test in CI; seven tests that start forms now open `#exams-full`. 28/28 browser and 5/5 unit tests passed locally.
+
+## 2026-12-14: Phase 2B Division filter (Claude)
+
+- **One filter.** A single division filter now sits at the top of Library, Flashcards, Practice (all five views), Cases, Progress (Readiness and Competency) and Notes. It is saved with your progress and survives a reload.
+- **Removed:** the five separate division controls it replaces.
+- **Not narrowed yet:** Analytics and Targeted practice. Analytics doesn't show the filter.
+- **Tests.** New `browser-divfilter` test in CI checks each view, the reload, and "All". 29/29 browser and 5/5 unit tests passed locally.

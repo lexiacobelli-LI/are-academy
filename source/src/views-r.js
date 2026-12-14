@@ -44,7 +44,7 @@ const method = `<details class="panel"><summary><b>How this is worked out</b></s
 
 function vReadiness(divId) {
   R.snapshot();
-  const tabs = `<nav class="row rtabs" aria-label="Division">${[["", "All divisions"]].concat(ARE.DIVISIONS.map(d => [d.id, d.code])).map(([k, t]) => `<a class="chip ${(divId || "") === k ? "on" : ""}" href="#readiness${k ? "-" + k : ""}">${t}</a>`).join("")}</nav>`;
+  const tabs = "";   // the division filter at the top of the page replaces the division chips (2B)
   if (!divId) {
     const reps = ARE.DIVISIONS.map(d => R.div(d.id));
     return `<div class="stack" style="gap:6px"><span class="eyebrow">Progress</span><h1>Readiness</h1><p class="muted" style="max-width:72ch;margin:0">What you have done, and what your answers show you can do, for each division and NCARB objective. No pass probability is given; see how this is worked out below.</p></div>${tabs}
@@ -58,7 +58,7 @@ ${method}`;
   const tr = (E.S.rtrend || {})[divId] || [];
   const lvRows = Object.entries(R.LEVELS).map(([k, t]) => { const [n, ok] = r.lv[k]; return `<tr><td>${t}</td><td>${n}</td><td>${n ? pct(ok / n) : "—"}</td><td style="min-width:120px">${n ? bar(ok / n) : ""}</td></tr>`; }).join("");
   const recallVsHi = (() => { const lo = r.lv.recall, hi = ["apply", "analyze", "judge"].reduce((s, k) => [s[0] + r.lv[k][0], s[1] + r.lv[k][1]], [0, 0]); if (lo[0] < 5 || hi[0] < 5) return "Answer more questions at each level to compare recall with application."; const a = lo[1] / lo[0], b = hi[1] / hi[0]; return a - b > 0.15 ? `You recall facts (${pct(a)}) better than you apply them (${pct(b)}). Spend time on scenarios, calculations and case questions rather than re-reading.` : b - a > 0.1 ? `You apply concepts (${pct(b)}) better than you recall exact facts (${pct(a)}). Flashcards and the key-term lists will help.` : `Recall (${pct(a)}) and application (${pct(b)}) are balanced.`; })();
-  return `<div class="stack" style="gap:6px"><a href="#readiness" class="muted" style="font-size:.9rem">← All divisions</a><span class="eyebrow">${d.code} · Readiness report</span><h1>${esc(d.name)}</h1></div>${tabs}
+  return `<div class="stack" style="gap:6px"><a href="#readiness" class="muted" style="font-size:.9rem" data-act="divf" data-div="all">← All divisions</a><span class="eyebrow">${d.code} · Readiness report</span><h1>${esc(d.name)}</h1></div>${tabs}
 <div class="grid g2">
 <section class="panel stack"><span class="eyebrow">Learning progress</span><div class="kv"><div><b>${r.progress.lessons[0]}/${r.progress.lessons[1]}</b><span>lessons completed</span></div><div><b>${r.progress.questions[0]}/${r.progress.questions[1]}</b><span>questions seen</span></div><div><b>${r.progress.objectivesPracticed}/${r.objs.length}</b><span>objectives practised</span></div></div>${spark(tr, 2, "var(--muted)")}</section>
 <section class="panel stack"><span class="eyebrow">Evidence coverage</span><div class="row between"><b style="font-size:1.6rem">${pct(r.evidence)}</b><span class="muted">${R.evidenceLabel(r.evidence)} · weighted by NCARB objective share</span></div>${bar(r.evidence)}${distBar(r.dist)}${spark(tr, 1, "var(--accent)")}</section>
@@ -112,7 +112,7 @@ ${ARE.A && ARE.A.bankReport ? ARE.A.bankReport() : ""}
 }
 const prevRoute = ARE.ROUTE;
 ARE.ROUTE = (h) => {
-  if (h === "readiness") return vReadiness(null);
+  if (h === "readiness") { const f = ARE.DF ? ARE.DF.get() : "all"; return vReadiness(f === "all" ? null : f); }
   if (h === "quality") return vQuality();
   if (h.startsWith("readiness-") && ARE.DIV[h.slice(10)]) return vReadiness(h.slice(10));
   return prevRoute(h);

@@ -283,3 +283,12 @@ h3, h4{font-family:var(--f-body); font-weight:700; font-size:1.04rem; letter-spa
 .fx-forms td:last-child{text-align:right}
 .fx-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr)); gap:var(--s3,14px)}
 .fx-card{min-width:0}
+
+/* ---------- one division filter (Platform Refinement 2B) ---------- */
+.divf{display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin:0 0 2px}
+.divf-l{font-size:var(--t-sm); font-weight:600; color:var(--muted); margin-right:6px}
+.divf-b{font:600 var(--t-sm)/1 var(--f-body); color:var(--ink2); background:var(--surface); border:1.5px solid var(--line2); border-radius:999px; padding:7px 13px; cursor:pointer; min-height:34px}
+.divf-b:hover{border-color:var(--bp); color:var(--bp)}
+.divf-b.on{background:var(--navy); border-color:var(--navy); color:#fff}
+:root[data-theme="dark"] .divf-b.on{background:var(--hi); border-color:var(--hi); color:#14205E}
+@media (max-width:560px){ .divf{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:-16px; padding-right:16px} .divf-b{flex:none} }

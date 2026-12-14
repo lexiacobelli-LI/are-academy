@@ -13,7 +13,7 @@ Owner's brief: "ARE Academy — Platform Refinement and Educational Integration 
 | Phase | Status |
 |---|---|
 | 1. Reliability audit | **Done 2026-12-14.** See PHASE1-RELIABILITY.md. |
-| 2. Interface and information architecture | **In progress.** New visual identity done; 2A Practice hub and 2C Home done (2026-12-14). |
+| 2. Interface and information architecture | **In progress.** New visual identity done; 2A Practice hub, 2B division filter and 2C Home done (2026-12-14). |
 | 3. Educational quality | Planned |
 | 4. Learning integration | Planned |
 | 5. Project-based learning | Planned |
@@ -149,3 +149,38 @@ Two options are new: a whole NCARB section, and estimated difficulty. The choice
 - **History:** all 40 seeded sessions listed.
 - **Contrast and layout:** no axe contrast violations in any view at 1280 and 390, light and dark; no sideways scrolling on a phone.
 - **Existing tests:** seven that start full-length forms now open `#exams-full`.
+
+### 2B Division filter: done (2026-12-14)
+
+**One filter.** A single row of division buttons (All, PcM, PjM, PA, PPD, PDD, CE) sits at the top of every view it narrows. The choice is saved with your progress, so it survives a reload and carries from one view to the next.
+
+**Filters that were removed.** The separate filters it replaces are gone:
+- the Library division chips;
+- the Flashcards division chips;
+- the Learning Notes division menu;
+- the Readiness division chips;
+- the Custom practice division menu, which now changes the shared filter.
+
+**What it narrows**
+
+| View | Effect of choosing a division |
+|---|---|
+| Library | Lessons and the curriculum coverage table |
+| Flashcards | The deck; the All / Due / Missed choices still apply within it |
+| Practice | Due, missed and flagged sets; the adaptive set; the custom builder's division; full-length cards; NCARB official cards; coverage; history. History says how many sessions in other divisions or mixed are hidden. |
+| Cases | Cases that include the division |
+| Progress | Readiness opens that division's report, and opening a division report sets the filter. Competency lists that division. |
+| Notes | Learning notes and their section menu; lesson notes; bookmarks to lessons and questions. Bookmarks with no division, such as glossary terms and handbook topics, stay visible. |
+
+**Not filtered, and the filter is not shown there**
+- Home, the planner and the reference library cover all divisions.
+- Analytics is not narrowed yet, so it doesn't show the filter rather than suggest otherwise.
+- Targeted practice still draws from all divisions.
+
+**Acceptance results (`tests/browser-divfilter.cjs`, in CI)**
+- **Each view:** checked separately against fictional records in two divisions.
+- **Persistence:** the choice survives a reload and carries across views.
+- **All:** restores Library, Flashcards, Readiness and Notes.
+- **Shared filter:** the builder's division and the shared filter stay the same; opening a division report sets the filter, and its "All divisions" link clears it.
+- **Absent where it doesn't apply:** no filter on Home, the planner, the reference library or Analytics.
+- **Accessibility:** contrast and button names pass axe in light and dark, and the row fits a phone.
