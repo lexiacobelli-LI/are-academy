@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "total": {
   "objectives": 91,
   "lessons": 38,
@@ -168,8 +168,8 @@
     "pcm-ethics"
    ],
    "lessonWordsApportioned": 737,
-   "textbookNewWords": 0,
-   "textbookNewClaims": 0,
+   "textbookNewWords": 1030,
+   "textbookNewClaims": 19,
    "deepSections": 4,
    "workedExamples": 2,
    "scenarios": 2,
@@ -507,8 +507,8 @@
    ],
    "primaryLessons": [],
    "lessonWordsApportioned": 466,
-   "textbookNewWords": 0,
-   "textbookNewClaims": 0,
+   "textbookNewWords": 2561,
+   "textbookNewClaims": 37,
    "deepSections": 2,
    "workedExamples": 1,
    "scenarios": 1,
@@ -713,8 +713,8 @@
    ],
    "primaryLessons": [],
    "lessonWordsApportioned": 649,
-   "textbookNewWords": 0,
-   "textbookNewClaims": 0,
+   "textbookNewWords": 1749,
+   "textbookNewClaims": 30,
    "deepSections": 0,
    "workedExamples": 1,
    "scenarios": 1,
@@ -6374,11 +6374,11 @@
    "obj": "pcm-1.2",
    "topic": "State law and the more-protective-standard rule",
    "dims": "P C",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 0,
    "itemsInDivision": 3,
-   "src": "US DOL state-law pages",
-   "have": "free online; not yet read for this program"
+   "src": "U.S. DOL minimum wage FAQ and FLSA Advisor (read 2026-12-14); AHPP 15th §8.1 (p. 460)",
+   "have": "free online; read for this program"
   },
   {
    "obj": "pcm-1.2",
@@ -6394,11 +6394,11 @@
    "obj": "pcm-1.2",
    "topic": "Required business insurance: workers' compensation, unemployment, disability",
    "dims": "F C",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 0,
    "itemsInDivision": 4,
-   "src": "AHPP 15th §16.2 (p. 1007)",
-   "have": "on hand"
+   "src": "AHPP 15th §16.2 (p. 1018); §8.1 (p. 459–460); IRS Pub. 15 (2026)",
+   "have": "on hand; IRS free online"
   },
   {
    "obj": "pcm-1.2",
@@ -6414,21 +6414,21 @@
    "obj": "pcm-1.2",
    "topic": "Harassment and discrimination prevention, employee handbook, recordkeeping",
    "dims": "C R",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 1,
    "itemsInDivision": 2,
-   "src": "EEOC publications; AHPP 15th §8.1 (p. 444)",
-   "have": "on hand"
+   "src": "AHPP 15th §8.1 (p. 451–461); EEOC harassment pages (read 2026-12-14)",
+   "have": "on hand; EEOC free online"
   },
   {
    "obj": "pcm-1.2",
    "topic": "Payroll taxes and withholding obligations",
    "dims": "C K",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 4,
    "itemsInDivision": 26,
-   "src": "IRS Publication 15 (Employer's Tax Guide)",
-   "have": "free online; not yet read for this program"
+   "src": "IRS Publication 15 (2026), §§ 9, 11, 14 (read 2026-12-14); AHPP 15th §8.1 (p. 459)",
+   "have": "free online; read for this program"
   },
   {
    "obj": "pcm-1.3",
@@ -6844,10 +6844,10 @@
    "obj": "pcm-2.3",
    "topic": "Market selection, specialization and diversification",
    "dims": "J",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 12,
    "itemsInDivision": 18,
-   "src": "AHPP 15th §6.2 (p. 342)",
+   "src": "AHPP 15th §6.2 (p. 342–348); §7.1 (p. 403–406); §16.1 (p. 997)",
    "have": "on hand"
   },
   {
@@ -6864,20 +6864,20 @@
    "obj": "pcm-2.3",
    "topic": "Negotiating fees, scope and contract terms",
    "dims": "J R",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 2,
    "itemsInDivision": 9,
-   "src": "AHPP 15th §15.3 (p. 975)",
+   "src": "AHPP 15th §15.3 (p. 975–986)",
    "have": "on hand"
   },
   {
    "obj": "pcm-2.3",
    "topic": "Growth: mergers, acquisitions, joint ventures, teaming",
    "dims": "F J",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 2,
    "itemsInDivision": 3,
-   "src": "AHPP 15th §5.6 (p. 237); §5.7 (p. 252); §5.9 (p. 275)",
+   "src": "AHPP 15th §5.6 (p. 238–248); §17.2 (p. 1060–1063)",
    "have": "on hand"
   },
   {
@@ -6894,20 +6894,20 @@
    "obj": "pcm-2.3",
    "topic": "Responding to a downturn: reserves, staffing, diversification",
    "dims": "J",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 0,
    "itemsInDivision": 2,
-   "src": "AHPP 15th §7.1 (p. 396)",
+   "src": "AHPP 15th §7.1 (p. 402–408)",
    "have": "on hand"
   },
   {
    "obj": "pcm-2.3",
    "topic": "Firm policies: policy manual, quality, HR",
    "dims": "F",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 0,
    "itemsInDivision": 23,
-   "src": "AHPP 15th §5.10 (p. 291); §8.1 (p. 444)",
+   "src": "AHPP 15th §16.1 (p. 995–997); §8.1 (p. 455); §5.10 (p. 291–303)",
    "have": "on hand"
   },
   {
@@ -7104,10 +7104,10 @@
    "obj": "pcm-3.3",
    "topic": "Identifying project risk factors (client, site, program, budget, schedule, codes, unfamiliar type)",
    "dims": "J F",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 5,
    "itemsInDivision": 33,
-   "src": "AHPP 15th §16.1 (p. 1005)",
+   "src": "AHPP 15th §16.1 (p. 989–1002)",
    "have": "on hand"
   },
   {
@@ -7134,41 +7134,41 @@
    "obj": "pcm-3.3",
    "topic": "Project risk register and contingency planning",
    "dims": "F K J",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 1,
    "itemsInDivision": 2,
-   "src": "AHPP 15th §16.1 (section to be located)",
+   "src": "AHPP 15th §16.1 (p. 989–991); register format is Claude's application",
    "have": "on hand"
   },
   {
    "obj": "pcm-3.3",
    "topic": "Owner budget risk: estimates, contingencies, design to budget",
    "dims": "K J",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 5,
    "itemsInDivision": 21,
-   "src": "AIA B101–2017 Art. 6",
+   "src": "AIA B101–2017 §5.2, Art. 6",
    "have": "on hand"
   },
   {
    "obj": "pcm-3.3",
    "topic": "Project documentation and communication to control risk",
    "dims": "R",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 9,
    "itemsInDivision": 39,
-   "src": "AHPP 15th §5.1 (p. 177–178)",
+   "src": "AHPP 15th §16.1 (p. 1002–1005)",
    "have": "on hand"
   },
   {
    "obj": "pcm-3.3",
    "topic": "Consultant risk: coordination and flow-down provisions",
    "dims": "R I",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 2,
    "itemsInDivision": 25,
-   "src": "AIA C401–2017",
-   "have": "on hand"
+   "src": "AHPP 15th §16.1 (p. 993–997); §17.2 (p. 1058); C401 not on hand",
+   "have": "AHPP on hand; C401 not on hand (described in AHPP)"
   },
   {
    "obj": "pcm-4.1",

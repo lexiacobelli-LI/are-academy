@@ -136,10 +136,10 @@
    "pcm-1.2",
    "State law and the more-protective-standard rule",
    "P C",
-   "P",
+   "T",
    "state law|more protective",
-   "US DOL state-law pages",
-   "free online; not yet read for this program"
+   "U.S. DOL minimum wage FAQ and FLSA Advisor (read 2026-12-14); AHPP 15th §8.1 (p. 460)",
+   "free online; read for this program"
   ],
   [
    "pcm-1.2",
@@ -154,10 +154,10 @@
    "pcm-1.2",
    "Required business insurance: workers' compensation, unemployment, disability",
    "F C",
-   "P",
+   "T",
    "workers' comp|workers comp|unemployment|disability insurance",
-   "AHPP 15th §16.2 (p. 1007)",
-   "on hand"
+   "AHPP 15th §16.2 (p. 1018); §8.1 (p. 459–460); IRS Pub. 15 (2026)",
+   "on hand; IRS free online"
   ],
   [
    "pcm-1.2",
@@ -172,19 +172,19 @@
    "pcm-1.2",
    "Harassment and discrimination prevention, employee handbook, recordkeeping",
    "C R",
-   "A",
+   "T",
    "harass|employee handbook|recordkeeping|records",
-   "EEOC publications; AHPP 15th §8.1 (p. 444)",
-   "on hand"
+   "AHPP 15th §8.1 (p. 451–461); EEOC harassment pages (read 2026-12-14)",
+   "on hand; EEOC free online"
   ],
   [
    "pcm-1.2",
    "Payroll taxes and withholding obligations",
    "C K",
-   "A",
+   "T",
    "payroll tax|withholding|FICA",
-   "IRS Publication 15 (Employer's Tax Guide)",
-   "free online; not yet read for this program"
+   "IRS Publication 15 (2026), §§ 9, 11, 14 (read 2026-12-14); AHPP 15th §8.1 (p. 459)",
+   "free online; read for this program"
   ],
   [
    "pcm-1.3",
@@ -559,9 +559,9 @@
    "pcm-2.3",
    "Market selection, specialization and diversification",
    "J",
-   "P",
+   "T",
    "market|specializ|diversif",
-   "AHPP 15th §6.2 (p. 342)",
+   "AHPP 15th §6.2 (p. 342–348); §7.1 (p. 403–406); §16.1 (p. 997)",
    "on hand"
   ],
   [
@@ -577,18 +577,18 @@
    "pcm-2.3",
    "Negotiating fees, scope and contract terms",
    "J R",
-   "P",
+   "T",
    "negotiat",
-   "AHPP 15th §15.3 (p. 975)",
+   "AHPP 15th §15.3 (p. 975–986)",
    "on hand"
   ],
   [
    "pcm-2.3",
    "Growth: mergers, acquisitions, joint ventures, teaming",
    "F J",
-   "P",
+   "T",
    "merger|acquisition|joint venture|teaming",
-   "AHPP 15th §5.6 (p. 237); §5.7 (p. 252); §5.9 (p. 275)",
+   "AHPP 15th §5.6 (p. 238–248); §17.2 (p. 1060–1063)",
    "on hand"
   ],
   [
@@ -604,18 +604,18 @@
    "pcm-2.3",
    "Responding to a downturn: reserves, staffing, diversification",
    "J",
-   "A",
+   "T",
    "downturn|recession|reserve|layoff",
-   "AHPP 15th §7.1 (p. 396)",
+   "AHPP 15th §7.1 (p. 402–408)",
    "on hand"
   ],
   [
    "pcm-2.3",
    "Firm policies: policy manual, quality, HR",
    "F",
-   "A",
+   "T",
    "policy|policies|manual",
-   "AHPP 15th §5.10 (p. 291); §8.1 (p. 444)",
+   "AHPP 15th §16.1 (p. 995–997); §8.1 (p. 455); §5.10 (p. 291–303)",
    "on hand"
   ],
   [
@@ -793,9 +793,9 @@
    "pcm-3.3",
    "Identifying project risk factors (client, site, program, budget, schedule, codes, unfamiliar type)",
    "J F",
-   "P",
+   "T",
    "unknown|existing conditions|unfamiliar|schedule|budget",
-   "AHPP 15th §16.1 (p. 1005)",
+   "AHPP 15th §16.1 (p. 989–1002)",
    "on hand"
   ],
   [
@@ -820,37 +820,37 @@
    "pcm-3.3",
    "Project risk register and contingency planning",
    "F K J",
-   "A",
+   "T",
    "risk register|contingency",
-   "AHPP 15th §16.1 (section to be located)",
+   "AHPP 15th §16.1 (p. 989–991); register format is Claude's application",
    "on hand"
   ],
   [
    "pcm-3.3",
    "Owner budget risk: estimates, contingencies, design to budget",
    "K J",
-   "P",
+   "T",
    "estimate|contingency|budget",
-   "AIA B101–2017 Art. 6",
+   "AIA B101–2017 §5.2, Art. 6",
    "on hand"
   ],
   [
    "pcm-3.3",
    "Project documentation and communication to control risk",
    "R",
-   "P",
+   "T",
    "minutes|document|written",
-   "AHPP 15th §5.1 (p. 177–178)",
+   "AHPP 15th §16.1 (p. 1002–1005)",
    "on hand"
   ],
   [
    "pcm-3.3",
    "Consultant risk: coordination and flow-down provisions",
    "R I",
-   "A",
+   "T",
    "flow-down|flowdown|consultant",
-   "AIA C401–2017",
-   "on hand"
+   "AHPP 15th §16.1 (p. 993–997); §17.2 (p. 1058); C401 not on hand",
+   "AHPP on hand; C401 not on hand (described in AHPP)"
   ],
   [
    "pcm-4.1",

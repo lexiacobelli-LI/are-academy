@@ -748,6 +748,12 @@ Branch `phases-1-6-qa`, starting from 6f9e968. The owner's new program brief end
 - **New documents.** CURRICULUM-ACCEPTANCE.md (the brief's §10 gates made checkable), CURRICULUM-ROADMAP.md (PcM first, in 10 batches), and the textbook section of SOURCE-REQUIREMENTS.md.
 - **Tests.** 32/32 browser and 5/5 unit tests passed locally with the corrected weights.
 
+## 2026-12-14: PcM textbook, batch PcM-5 (Claude)
+
+- **Six new textbook sections** for PcM 3.3 (finding project risk; controlling risk through the owner's budget, the paper trail and consultants), 2.3 (markets and cycles; growth through mergers and acquisitions; negotiating and firm policy) and 1.2 (the firm as an employer). 86 source-checked claims, 9 labelled "Not source-checked".
+- **Item feedback.** 40 PcM items now link to the section that teaches them.
+- **Tests.** `browser-textbook` checks 20 sections and 31 teach-before-test items, moves the gap-list check to chapter 3.1 (2.3 no longer has gaps) and asserts that the chapter still has gaps, and runs accessibility on chapters 1.2, 2.3 and 3.3. QA_33/33 browser and 5/5 unit tests passed locally on this content.
+
 ## 2026-12-14: PcM textbook, batch PcM-4 (Claude)
 
 - **Five new textbook sections** for PcM 1.1 (staffing; technology, equipment and space), 4.1 (firm types, collaborations and choosing a structure) and 4.2 (office standards and records; phase deliverables and consultants), and the 1.1 people section extended with AXP supervision and continuing education from NCARB's AXP Guidelines effective Nov. 18, 2025. 86 new source-checked claims; 8 labelled "Not source-checked".

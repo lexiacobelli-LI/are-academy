@@ -27,7 +27,7 @@ PcM goes first for three reasons: it can be written to a primary-source standard
 | **PcM-2. Teach before test** (done 2026-12-14) | Write the missing instruction behind the nine items: firm standards, QA/QC, BIM execution plans and lessons-learned reviews (4.2); how the standard of care is applied in a dispute, and expert witnesses (1.4); staff development and succession of key people (1.1). | Teach-before-test audit for PcM: 0 exceptions |
 | **PcM-3. Heaviest objectives** (done 2026-12-14) | Chapters 2.1 (13%), 2.2 (12%) and 3.2 (12%). Fill every P and A topic; record claim registers against the Handbook and B101. | Those topics all graded T; claims 100% `source` or `calc-checked` |
 | **PcM-4** (done 2026-12-14) | Chapters 1.1, 4.1 and 4.2 (10% each). | Same |
-| **PcM-5** | Chapters 3.3, 2.3 and 1.2. | Same |
+| **PcM-5** (done 2026-12-14) | Chapters 3.3, 2.3 and 1.2. | Same |
 | **PcM-6** | Chapters 3.1, 1.3 and 1.4. Needs the NCARB Model Rules and the AIA Code read in full (free). | Same |
 | **PcM-7. Assessment** | Complete every brief §4 field on PcM items; add analysis and judgment items where A/E objectives fall short; source-check internal-only items against the Handbook; grow each section toward forms that don't repeat questions. | Item fields 100%; higher-order targets met; verification target met; coverage view shows enough items for three forms in every PcM section |
 | **PcM-8. Diagrams and pathways** | Register and review PcM diagrams (contract relationships, risk transfer, fee build-up, firm structures, the claims-made timeline, the financial flow). Add a browser test for each objective's path: missed item, then lesson section, then alternative item, then a retention check. | Gates 5 and 8 met on Claude's side |
@@ -63,6 +63,22 @@ Each division starts with its own topic matrix and teach-before-test audit, the 
 - **Approvals.** Approve the PcM framework (PcM-10) before it is replicated, and approve any merge or deployment.
 
 ## Progress log
+
+**2026-12-14, PcM-5 done.**
+- **Six new sections** (820–1,030 words each):
+  - 3.3, finding project risk: the four strategies, the Risk Drivers claim data, warning signs, deal makers and breakers, a risk register (§16.1);
+  - 3.3, controlling risk: the owner's budget under B101 §5.2 and Article 6 step by step, the paper trail, handling mistakes, consultant agreements and limitation of liability (§16.1, §17.2; B101);
+  - 2.3, choosing markets and riding out the cycle: market, product and service; market research; specialization and diversification; the ABI; downturn responses (§5.6, §6.2, §7.1, §16.1);
+  - 2.3, growing the firm: reasons for mergers and acquisitions, internal versus external transitions, the process, due diligence, culture, the small-firm sale (§5.6);
+  - 2.3, negotiating and firm policy: principled negotiation, BATNA, concessions, what can be negotiated, and contract-review policy (§15.3, §16.1, §8.1);
+  - 1.2, the firm as an employer: the more-protective rule, hiring paperwork, 2026 payroll taxes, required insurance, the handbook, harassment, records (§8.1, §16.2; DOL, IRS Publication 15 for 2026, EEOC).
+- **Claims.** 86 source-checked (Handbook pages, B101 sections, and DOL, IRS and EEOC pages with the date read). 9 are labelled "Not source-checked": six are application or recomputed arithmetic, and three are general knowledge (the risk-register format, branch offices and teaming as growth routes, and state disability insurance).
+- **Topics.** All 14 P and A topics in 1.2, 2.3 and 3.3 are graded T. PcM: 97 taught, 7 partly taught, 5 absent; the 12 remaining are in 1.3, 1.4 and 3.1 (PcM-6).
+- **Words.** 1.2: 737 → 1,767 (target 3,300); 2.3: 466 → 3,027 (target 3,600); 3.3: 649 → 2,398 (target 3,900).
+- **Items.** 40 items now link from feedback to the section that teaches them.
+- **Source note.** The topic table listed AIA C401 as on hand; it is not. The consultant flow-down content is sourced from the Handbook's description of C401 (§17.2, p. 1058) and §16.1.
+- **Payroll figures** are for 2026 and will need updating each year.
+- **Tests.** 33/33 browser and 5/5 unit tests passed locally on this content.
 
 **2026-12-14, PcM-4 done.**
 - **Five new sections** (804–990 words each) and one extended:

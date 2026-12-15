@@ -1,6 +1,6 @@
 # Curriculum gap matrix
 
-Measured 2026-12-14 by `tools/curriculum_matrix.cjs` from the built app, then written by `tools/curriculum_matrix.py`. Maintained by Claude.
+Measured 2026-12-15 by `tools/curriculum_matrix.cjs` from the built app, then written by `tools/curriculum_matrix.py`. Maintained by Claude.
 The full data, one row per objective with every measured field, is in `curriculum/matrix.csv`; the raw measurements are in `curriculum/matrix.json`.
 
 **What this is.** A measured baseline of what each NCARB objective has today, compared with the provisional targets in CURRICULUM-ACCEPTANCE.md.
@@ -58,15 +58,15 @@ Gap codes, each measured against CURRICULUM-ACCEPTANCE.md:
 | Objective | NCARB level · weight | Words / target | Primary lesson | Diagrams (reg. / in lessons) | Items / target | Analysis + judgment | Drawing · calc · case items | Non-internal verif. | All fields | Gaps |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **PCM 1.1** Assess resources within the practice | A/E · 8–12% | 4,467 / 4,500 | pcm-firm | 3 / 4 | 13 / 46 | 23% (target 40%) | 0 · 4 · 2 | 23% | 6/13 | WQHVF |
-| **PCM 1.2** Apply the regulations and requirements governing the work environment | U/A · 4–8% | 737 / 3,300 | pcm-ethics | 1 / 2 | 10 / 28 | 10% (target 20%) | 0 · 0 · 0 | 40% | 5/10 | WQHVFC |
+| **PCM 1.2** Apply the regulations and requirements governing the work environment | U/A · 4–8% | 1,767 / 3,300 | pcm-ethics | 1 / 2 | 10 / 28 | 10% (target 20%) | 0 · 0 · 0 | 40% | 5/10 | WQHVFC |
 | **PCM 1.3** Apply ethical standards to comply with accepted principles within a given situation | U/A · 2–6% | 1,015 / 2,700 | pcm-risk | 1 / 3 | 13 / 19 | 46% (target 20%) | 0 · 0 · 0 | 15% | 3/13 | WQVFC |
 | **PCM 1.4** Apply appropriate Standard of Care within a given situation | U/A · 1–5% | 2,167 / 2,400 | — | 1 / 3 | 11 / 14 | 9% (target 20%) | 0 · 0 · 0 | 55% | 5/11 | WLQHVFC |
 | **PCM 2.1** Evaluate the financial well-being of the practice | A/E · 11–15% | 3,327 / 5,400 | pcm-finance | 3 / 3 | 27 / 60 | 7% (target 40%) | 0 · 6 · 5 | 56% | 7/27 | WQHVF |
 | **PCM 2.2** Identify practice policies and methodologies for risk, legal exposures, and resolutions | U/A · 10–14% | 2,730 / 5,100 | — | 1 / 3 | 22 / 56 | 23% (target 20%) | 0 · 1 · 0 | 91% | 8/22 | WLQFC |
-| **PCM 2.3** Select and apply practice strategies for a given business situation and policy | U/A · 5–9% | 466 / 3,600 | — | 2 / 2 | 14 / 32 | 29% (target 20%) | 0 · 1 · 0 | 21% | 3/14 | WLQVFC |
+| **PCM 2.3** Select and apply practice strategies for a given business situation and policy | U/A · 5–9% | 3,027 / 3,600 | — | 2 / 2 | 14 / 32 | 29% (target 20%) | 0 · 1 · 0 | 21% | 3/14 | WLQVFC |
 | **PCM 3.1** Analyze and determine response for client services requests | A/E · 3–7% | 1,060 / 3,000 | pcm-fees | 1 / 1 | 17 / 23 | 29% (target 40%) | 2 · 3 · 1 | 24% | 5/17 | WQHVF |
 | **PCM 3.2** Analyze applicability of contract types and delivery methods | A/E · 10–14% | 2,760 / 5,100 | pcm-delivery | 0 / 1 | 22 / 56 | 9% (target 40%) | 9 · 1 · 0 | 9% | 0/22 | WQHVFGC |
-| **PCM 3.3** Understand potential project risks and how a practice can mitigate those risks | A/E · 6–10% | 649 / 3,900 | — | 0 / 0 | 17 / 37 | 47% (target 40%) | 4 · 3 · 2 | 18% | 2/17 | WLQVFG |
+| **PCM 3.3** Understand potential project risks and how a practice can mitigate those risks | A/E · 6–10% | 2,398 / 3,900 | — | 0 / 0 | 17 / 37 | 47% (target 40%) | 4 · 3 · 2 | 18% | 2/17 | WLQVFG |
 | **PCM 4.1** Identify and compare practice and business structures relevant to an architectural practice | A/E · 8–12% | 1,735 / 4,500 | — | 1 / 3 | 11 / 46 | 9% (target 40%) | 0 · 0 · 0 | 64% | 6/11 | WLQHVFC |
 | **PCM 4.2** Identify and compare processes, policies, and resources used in the design, coordination, and documentation of different project types | A/E · 8–12% | 3,301 / 4,500 | — | 1 / 2 | 13 / 46 | 8% (target 40%) | 0 · 0 · 0 | 0% | 3/13 | WLQHVFC |
 
@@ -177,7 +177,7 @@ Gap codes, each measured against CURRICULUM-ACCEPTANCE.md:
 ## 3. PcM topic matrix (model division)
 
 Required topics for each PcM objective, drafted from the NCARB objective statement and the Handbook sections the app's NCARB crosswalk maps to it.
-Each topic is graded on how well the PcM lessons teach it, from Claude's reading of every PcM lesson in full on 2026-12-14:
+Each topic is graded on how well the PcM lessons teach it, from Claude's reading of every PcM lesson in full on 2026-12-15:
 - **T**: taught well enough to answer an unfamiliar question.
 - **P**: partly taught.
 - **A**: absent.
@@ -186,7 +186,7 @@ Each topic is graded on how well the PcM lessons teach it, from Claude's reading
 The "Dimensions" column uses these codes: F foundational, X advanced technical, T terminology, P principles, C codes and regulations, R professional responsibility, K calculations, D drawing interpretation, I system integration, J decision-making, M misconceptions, E exam application.
 This list needs review by a licensed architect before it is used to declare coverage.
 
-**109 topics: 83 taught, 15 partly taught, 11 absent.** 20 topics have no item in their objective that even mentions them.
+**109 topics: 97 taught, 7 partly taught, 5 absent.** 20 topics have no item in their objective that even mentions them.
 
 **PCM 1.1 Assess resources within the practice** (A/E, 8–12%)
 
@@ -210,12 +210,12 @@ This list needs review by a licensed architect before it is used to declare cove
 | Federal employment law (FLSA, Title VII, ADA Title I, ADEA, FMLA, OSH Act) | F C | T | 7 / 8 | US DOL, EEOC and OSHA publications; AHPP 15th §8.1 (p. 444) | on hand |
 | Exempt and non-exempt classification; overtime | F C K | T | 4 / 6 | US DOL FLSA fact sheets | free online; not yet read for this program |
 | Employee versus independent contractor | F C M | T | 4 / 4 | US DOL and IRS guidance on worker classification | free online; not yet read for this program |
-| State law and the more-protective-standard rule | P C | P | 0 / 3 | US DOL state-law pages | free online; not yet read for this program |
+| State law and the more-protective-standard rule | P C | T | 0 / 3 | U.S. DOL minimum wage FAQ and FLSA Advisor (read 2026-12-14); AHPP 15th §8.1 (p. 460) | free online; read for this program |
 | Firm registration, certificate of authorization, title use, ownership rules | C R | T | 3 / 7 | AHPP 15th §3.1 (p. 52); NCARB Model Law | on hand |
-| Required business insurance: workers' compensation, unemployment, disability | F C | P | 0 / 4 | AHPP 15th §16.2 (p. 1007) | on hand |
+| Required business insurance: workers' compensation, unemployment, disability | F C | T | 0 / 4 | AHPP 15th §16.2 (p. 1018); §8.1 (p. 459–460); IRS Pub. 15 (2026) | on hand; IRS free online |
 | Workplace and site-visit safety for the firm's staff | C R | T | 0 / 16 | OSHA publications; AIA A201–2017 Art. 10 | A201 on hand; OSHA free online |
-| Harassment and discrimination prevention, employee handbook, recordkeeping | C R | A | 1 / 2 | EEOC publications; AHPP 15th §8.1 (p. 444) | on hand |
-| Payroll taxes and withholding obligations | C K | A | 4 / 26 | IRS Publication 15 (Employer's Tax Guide) | free online; not yet read for this program |
+| Harassment and discrimination prevention, employee handbook, recordkeeping | C R | T | 1 / 2 | AHPP 15th §8.1 (p. 451–461); EEOC harassment pages (read 2026-12-14) | on hand; EEOC free online |
+| Payroll taxes and withholding obligations | C K | T | 4 / 26 | IRS Publication 15 (2026), §§ 9, 11, 14 (read 2026-12-14); AHPP 15th §8.1 (p. 459) | free online; read for this program |
 
 **PCM 1.3 Apply ethical standards to comply with accepted principles within a given situation** (U/A, 2–6%)
 
@@ -282,13 +282,13 @@ This list needs review by a licensed architect before it is used to declare cove
 |---|---|---|---|---|---|
 | Strategic planning and SWOT analysis | F J | T | 5 / 5 | AHPP 15th §5.3 (p. 203) | on hand |
 | Business plan and marketing plan | F | T | 2 / 2 | AHPP 15th §6.2 (p. 342) | on hand |
-| Market selection, specialization and diversification | J | P | 12 / 18 | AHPP 15th §6.2 (p. 342) | on hand |
+| Market selection, specialization and diversification | J | T | 12 / 18 | AHPP 15th §6.2 (p. 342–348); §7.1 (p. 403–406); §16.1 (p. 997) | on hand |
 | Go/no-go decisions | J | T | 3 / 12 | AHPP 15th §6.1 (p. 332); §6.5 (p. 381) | on hand |
-| Negotiating fees, scope and contract terms | J R | P | 2 / 9 | AHPP 15th §15.3 (p. 975) | on hand |
-| Growth: mergers, acquisitions, joint ventures, teaming | F J | P | 2 / 3 | AHPP 15th §5.6 (p. 237); §5.7 (p. 252); §5.9 (p. 275) | on hand |
+| Negotiating fees, scope and contract terms | J R | T | 2 / 9 | AHPP 15th §15.3 (p. 975–986) | on hand |
+| Growth: mergers, acquisitions, joint ventures, teaming | F J | T | 2 / 3 | AHPP 15th §5.6 (p. 238–248); §17.2 (p. 1060–1063) | on hand |
 | Ownership transition and succession | F J | T | 1 / 1 | AHPP 15th §5.6 (p. 237) | on hand |
-| Responding to a downturn: reserves, staffing, diversification | J | A | 0 / 2 | AHPP 15th §7.1 (p. 396) | on hand |
-| Firm policies: policy manual, quality, HR | F | A | 0 / 23 | AHPP 15th §5.10 (p. 291); §8.1 (p. 444) | on hand |
+| Responding to a downturn: reserves, staffing, diversification | J | T | 0 / 2 | AHPP 15th §7.1 (p. 402–408) | on hand |
+| Firm policies: policy manual, quality, HR | F | T | 0 / 23 | AHPP 15th §16.1 (p. 995–997); §8.1 (p. 455); §5.10 (p. 291–303) | on hand |
 
 **PCM 3.1 Analyze and determine response for client services requests** (A/E, 3–7%)
 
@@ -323,13 +323,13 @@ This list needs review by a licensed architect before it is used to declare cove
 | Topic | Dimensions | Taught | Items mentioning it (objective / division) | Source needed | On hand |
 |---|---|---|---|---|---|
 | Risk by delivery and compensation method | J | T | 13 / 54 | AHPP 15th §9.1; §16.1 (p. 989) | on hand |
-| Identifying project risk factors (client, site, program, budget, schedule, codes, unfamiliar type) | J F | P | 5 / 33 | AHPP 15th §16.1 (p. 1005) | on hand |
+| Identifying project risk factors (client, site, program, budget, schedule, codes, unfamiliar type) | J F | T | 5 / 33 | AHPP 15th §16.1 (p. 989–1002) | on hand |
 | Scope definition, assumptions and exclusions as risk control | R J | T | 7 / 22 | AIA B101–2017 Art. 4; AHPP 15th §15.1 (p. 952) | on hand |
 | Project-specific insurance | F | T | 0 / 1 | AHPP 15th §16.2 (p. 1007) | on hand |
-| Project risk register and contingency planning | F K J | A | 1 / 2 | AHPP 15th §16.1 (section to be located) | on hand |
-| Owner budget risk: estimates, contingencies, design to budget | K J | P | 5 / 21 | AIA B101–2017 Art. 6 | on hand |
-| Project documentation and communication to control risk | R | P | 9 / 39 | AHPP 15th §5.1 (p. 177–178) | on hand |
-| Consultant risk: coordination and flow-down provisions | R I | A | 2 / 25 | AIA C401–2017 | on hand |
+| Project risk register and contingency planning | F K J | T | 1 / 2 | AHPP 15th §16.1 (p. 989–991); register format is Claude's application | on hand |
+| Owner budget risk: estimates, contingencies, design to budget | K J | T | 5 / 21 | AIA B101–2017 §5.2, Art. 6 | on hand |
+| Project documentation and communication to control risk | R | T | 9 / 39 | AHPP 15th §16.1 (p. 1002–1005) | on hand |
+| Consultant risk: coordination and flow-down provisions | R I | T | 2 / 25 | AHPP 15th §16.1 (p. 993–997); §17.2 (p. 1058); C401 not on hand | AHPP on hand; C401 not on hand (described in AHPP) |
 
 **PCM 4.1 Identify and compare practice and business structures relevant to an architectural practice** (A/E, 8–12%)
 

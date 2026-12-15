@@ -1,5 +1,5 @@
 /* ============================================================
-   PcM textbook (standalone curriculum program, batches PcM-1 to PcM-4, 2026-12-14)
+   PcM textbook (standalone curriculum program, batches PcM-1 to PcM-5, 2026-12-14)
    One chapter per NCARB objective. Existing lesson sections are included by reference (lesson id + heading),
    so lesson progress, notes and bookmarks are untouched. New sections are original writing; every material
    claim is listed with the source and page it was checked against. Claim classes:
@@ -7,7 +7,7 @@
      issuer    the publisher's own description of its own documents (web page and date given); not independent
      internal  Claude's judgment, not checked against a source; never used for code, contract or law claims
    Sources: AHPP = The Architect's Handbook of Professional Practice, 15th ed. (AIA/Wiley, 2014), cited by page; AIA B101–2017 and A133–2019, cited by section;
-   NCARB AXP Guidelines (effective Nov. 18, 2025), cited by page; regulators' web pages, cited with the date read.
+   NCARB AXP Guidelines (effective Nov. 18, 2025), cited by page; regulators' web pages (NCARB, DOL, EEOC, IRS Publication 15 for 2026), cited with the date read.
    ============================================================ */
 (function () {
 const AH = "AHPP 15th ed.";
@@ -1075,6 +1075,508 @@ const NEW = {
     S("Owners often engage the surveyor and geotechnical engineer, and the architect may rely on that information; owner-retained consultants must be coordinated by the owner, a program manager or a prime professional; the architect should be compensated for coordination and should never assume responsibility for internal coordination of other consultants' documents.", "p. 1060", "17.2"),
     I("The list of firm delivery policies (checklists, reviews, written approvals, closeout) is Claude's application of B101 Article 3 and the quality section.", "application"),
     I("Worked example facts are invented; the conclusions apply the sources above.", "application; inputs fictional")]
+},
+
+"tx-pcm-33-identify": { obj: "pcm-3.3", h: "Finding project risk and deciding what to do about it", html: `
+<p>The lessons above explain how delivery methods divide risk between owner, architect and contractor. This section is about the architect's own project risk: where claims come from, how to spot the warning signs before signing, and how to record and act on them.</p>
+<h4>Four ways to manage any risk</h4>
+<table class="tbl"><thead><tr><th>Strategy</th><th>In practice</th></tr></thead><tbody>
+<tr><td><b>Avoid</b></td><td>Pursue project types that fit the firm's experience; work for clients with good reputations</td></tr>
+<tr><td><b>Transfer</b></td><td>Contracts place risk appropriately on the client, or down to a consultant; insurance transfers it to an insurer</td></tr>
+<tr><td><b>Assume</b></td><td>Accept appropriate work, but keep enough cash to pay insurance deductibles</td></tr>
+<tr><td><b>Control</b></td><td>Adopt best practices, train staff, and get good counsel early when a claim emerges</td></tr>
+</tbody></table>
+<h4>Where claims come from</h4>
+<p>One professional liability insurer's "Risk Drivers" research groups claims into nine categories:</p>
+<ol>
+<li>communication;</li>
+<li>project team capabilities;</li>
+<li>client selection;</li>
+<li>negotiation and contracts;</li>
+<li>budget control;</li>
+<li>schedule control;</li>
+<li>loss prevention;</li>
+<li>construction-phase services;</li>
+<li>billing.</li>
+</ol>
+<p>One or more of the first four were present in 93% of all claims. Within them:</p>
+<ul>
+<li><b>Communication.</b> More than half of these claims came from having no procedure to find conflicts, errors and omissions.</li>
+<li><b>Team capabilities.</b> Inexperienced design staff (50%), inexperienced site staff (20%) and inexperienced project managers (18%) dominate.</li>
+<li><b>Client selection.</b> The client inexperienced in design (43%), the client with a history of claims (21%), and the client in poor financial condition (17%) lead.</li>
+<li><b>Contracts.</b> Working without a signed contract and not formally evaluating project risks both appear repeatedly.</li>
+</ul>
+<h4>Warning signs before you sign</h4>
+<ul>
+<li><b>Client.</b> Unsophisticated, short of cash, a record of litigation, or unknown to the firm. Ask whether the client has built this kind of project, can afford it, negotiates fairly, pays on time, and how many architects it has used before.</li>
+<li><b>Project type.</b> Specialization reduces risk; an unfamiliar type raises it. Condominiums are notorious for claims because every buyer becomes a new owner of the design.</li>
+<li><b>Delivery.</b> By percentage, design-bid-build produces more claims than other methods, because incomplete documents become change orders. Fast-track decisions are made without full information; record the discussion of that risk with the owner.</li>
+<li><b>Public clients.</b> Often one-sided terms, tight margins, press scrutiny and changing officials.</li>
+<li><b>Contract terms.</b> Words such as "best", "highest", "guarantee", "ensure" and "certify" raise the standard of care above what insurance covers.</li>
+<li><b>Construction-phase services.</b> Claims rise when the architect is not retained for construction administration, and some insurers will not cover such commissions.</li>
+<li><b>Fee.</b> Price the processes the risks will require, then add profit. Only if the client accepts that fee is the risk manageable.</li>
+</ul>
+<h4>Deal makers and deal breakers</h4>
+<p>From the architect's side, the two tests of any agreement are <b>profitability</b> and <b>insurability</b>. If the firm cannot make a profit, or would take on duties its insurance excludes, the term is a deal breaker. Negotiation is the time to remove deal breakers, or to find a deal maker that offsets them, such as a larger fee or a limitation of liability. Never start work without a signed agreement: the architect's leverage ends when documents are delivered.</p>
+<h4>A project risk register</h4>
+<p>A risk register turns these warning signs into a plan. List each risk, rate how likely it is and how severe it would be, multiply to rank it, and assign a strategy, an owner and a date to review it. Carry a contingency in time and fee for the risks the firm decides to assume, and update the register at each phase. The point is not the form but the habit: the Handbook's data show that failing to evaluate project risks formally is itself a recurring cause of claims.</p>`,
+  example: { title: "Worked example: ranking the risks on a clinic renovation", html: `
+<p>A first-time developer asks a small firm to convert a 1960s office building into a medical clinic on a fast-track schedule. The firm has not designed a clinic before and would use a new mechanical engineer. The developer's financing is not yet confirmed.</p>
+<p>Rate each risk 1–5 for likelihood and impact, and multiply:</p>
+<table class="tbl"><thead><tr><th>Risk</th><th>L × I</th><th>Score</th><th>Strategy</th></tr></thead><tbody>
+<tr><td>Client inexperienced, financing unconfirmed</td><td>4 × 5</td><td>20</td><td>Avoid or control: check references and funding; require a retainer; stop work if payment lapses</td></tr>
+<tr><td>Fast-track decisions without full information</td><td>4 × 3</td><td>12</td><td>Transfer and control: record the owner's acceptance of the change-order risk; owner contingency</td></tr>
+<tr><td>Unknown existing conditions</td><td>3 × 4</td><td>12</td><td>Transfer: owner provides surveys; investigation as a separate service</td></tr>
+<tr><td>Unfamiliar building type</td><td>2 × 4</td><td>8</td><td>Control: associate with or hire a clinic-experienced consultant; peer review</td></tr>
+<tr><td>New mechanical engineer</td><td>2 × 3</td><td>6</td><td>Control: references; clear scope tied to the prime agreement</td></tr>
+</tbody></table>
+<p><b>Reading.</b> The highest risk is the client, not the design. If financing cannot be confirmed and the developer will not accept a retainer and payment terms, the profitability test fails and the firm should decline. If it proceeds, the fee should price the fast-track coordination, the existing-conditions work and the peer review.</p>
+<p><b>Common errors.</b> Starting design while the contract is still in draft; treating fast-track risk as the architect's to absorb; ranking design challenges above client risk.</p>` },
+  mistakes: [
+    "Starting work before the agreement is signed.",
+    "Accepting contract words such as 'best', 'guarantee' or 'certify' without qualification.",
+    "Treating client selection as a marketing question only. It is one of the four leading causes of claims.",
+    "Assuming fast-track change-order risk belongs to the architect. It follows from the owner's decision and should be recorded.",
+    "Doing a risk review once, at contract signing, and never updating it."],
+  exam: "Items describe a prospective client, project or contract and ask which risk is greatest, which strategy fits (avoid, transfer, assume, control), or what the architect should do before signing. Look first at the client, the contract terms and the team's experience, then decide whether the deal can be made profitable and insurable.",
+  claims: [
+    S("Four strategies to manage risk: avoid, transfer, assume, control, with practice examples (Table 16.1).", "p. 989–990", "16.1"),
+    S("XL Group Risk Drivers: nine categories; one or more of communication, project team capabilities, client selection and negotiation/contracts present in 93 percent of claims.", "p. 990", "16.1"),
+    S("Negotiation and contracts claim types include not formally evaluating project risks, no contract before work started, and no separate contingency fund.", "p. 991", "16.1"),
+    S("Key issues are profitability and insurability; either failing is a deal breaker; negotiation is the time to remove deal breakers or find deal makers.", "p. 991", "16.1"),
+    S("Working without an agreement is an unmanageable risk; get the agreement signed before issuing documents, since leverage is lost once work is delivered.", "p. 992", "16.1"),
+    S("Words such as best, better, high and higher raise the standard of care beyond insurance coverage; guarantee, warranty, ensure, assure, certify and similar terms are excluded from coverage; certify only 'in my professional opinion'.", "p. 992–994", "16.1"),
+    S("Claims rise among firms that do not provide construction administration; some underwriters will not insure such commissions.", "p. 995", "16.1"),
+    S("Client selection: avoid clients who are unsophisticated, short of cash, litigious or unknown; questions to ask; inexperienced clients 43%, history of claims 21%, poor finances 17%.", "p. 997", "16.1"),
+    S("Specialization helps mitigate risk; condominium projects are notorious for claims.", "p. 997–998", "16.1"),
+    S("Design-bid-build has more claims by percentage than other delivery methods; fast-track risk is the owner's choice and should be recorded with the client.", "p. 999", "16.1"),
+    S("Public contracts: one-sided terms, tight margins, press scrutiny, changing officials.", "p. 1000", "16.1"),
+    S("Establish a fee by pricing the processes needed to manage the project's risks and adding profit; only if the client accepts is the risk manageable.", "p. 1000", "16.1"),
+    S("Project team capabilities: inexperienced design staff 50%, inexperienced on-site staff 20%, inexperienced PM 18%.", "p. 1000", "16.1"),
+    S("Communication: more than half of claims arise from a lack of procedures to identify conflicts, errors and omissions.", "p. 1002", "16.1"),
+    I("The risk register method (likelihood × impact, owner, review date, contingency) is a common project-management technique described by Claude; the Handbook supports the need for formal risk evaluation but does not prescribe a register format.", "application; general knowledge"),
+    I("Worked example facts are invented; scores recomputed (20, 12, 12, 8, 6).", "calculation recomputed; inputs fictional")]
+},
+
+"tx-pcm-33-controls": { obj: "pcm-3.3", h: "Controlling risk: the owner's budget, the paper trail and consultants", html: `
+<p>Three sources of risk run through every project once it starts: the owner's budget, what was communicated and recorded, and the consultants' work. Each has a standard contractual answer, and each needs a habit in the office to make that answer work.</p>
+<h4>The owner's budget under B101–2017</h4>
+<ul>
+<li><b>The owner sets the budget.</b> The owner establishes a budget for the project that includes the Cost of the Work, its other costs and reasonable contingencies, and updates it through the project. If the owner significantly changes the construction budget, the owner and architect agree a matching change in scope and quality.</li>
+<li><b>What the Cost of the Work includes.</b> The total cost to build everything the architect designs or specifies, including contractors' general conditions, overhead and profit. It excludes the architect's compensation, land, financing and the owner's contingencies for changes.</li>
+<li><b>Estimates are judgment, not a promise.</b> The architect's evaluations and estimates are professional judgment. Because no one controls labor and material prices, bidding or market conditions, the architect does not warrant that bids will match the budget or any estimate.</li>
+<li><b>The architect's tools.</b> In its estimates the architect may include contingencies for design, bidding and escalation, choose materials and systems, recommend reasonable adjustments to program and scope, and include alternates. Its estimates use area, volume or similar conceptual methods. A detailed estimate is a supplemental service if the parties assign it.</li>
+<li><b>During design.</b> If the architect's estimate exceeds the budget at any time, the architect recommends adjustments to size, quality or budget, and the owner cooperates.</li>
+<li><b>Delay.</b> If procurement has not started within 90 days after the construction documents are submitted, through no fault of the architect, the budget is adjusted for changes in market prices.</li>
+</ul>
+<p><b>When bids come in over budget</b> at the end of construction documents, the owner must choose one of five responses:</p>
+<ol>
+<li>approve an increase in the budget;</li>
+<li>authorize rebidding or renegotiation;</li>
+<li>terminate;</li>
+<li>with the architect, revise program, scope or quality to reduce cost;</li>
+<li>agree another alternative.</li>
+</ol>
+<p>If the owner chooses to revise the design, the architect modifies the construction documents without additional pay, unless the overrun came from market conditions it could not reasonably have anticipated. That redesign is the limit of the architect's responsibility for cost.</p>
+<h4>The paper trail</h4>
+<p>Communication failures are the leading cause of claims, and most of the remedies are habits:</p>
+<ul>
+<li><b>Know the contract.</b> Review the scope and deliverables with the client at the start and with the team, and return to the agreement at key points.</li>
+<li><b>Check the work.</b> Self-checking, an in-house review at the end of every major phase before issue, outside peer review where the type is new or the jurisdiction requires it, and clash detection in BIM, reviewed by people.</li>
+<li><b>Run meetings to decisions.</b> Circulate an agenda; record in minutes the date, attendees, items, decisions and action items with responsibility. Review minutes others issue and send corrections promptly.</li>
+<li><b>Control documents.</b> Record what was issued, to whom, when, and its revision, and keep copies. Keep project records until the statute of limitations or repose ends, in a format that can still be opened then.</li>
+<li><b>Handle mistakes deliberately.</b> When an error comes to light, establish the facts first, and call outside legal and insurance counsel before a claim letter arrives. Do not admit fault or offer a remedy without the insurer's approval, because policies exclude settlements the insurer did not authorize.</li>
+</ul>
+<h4>Consultants</h4>
+<ul>
+<li><b>Tie the agreements together.</b> Consultant agreements should always be tied to the prime agreement's terms; AIA C401 is designed to do this. If the owner–architect scope changes, change the consultant agreement too. Never sign the consultant's own proposal, or attach it, where its terms could conflict.</li>
+<li><b>Mind the gaps.</b> The architect is answerable to the owner for its consultants' work (Chapter 2.2), so a consultant's low limitation of liability can leave the architect holding the rest of the loss. In one Handbook case, an engineer's contract capped its liability at $100,000 on a multimillion-dollar structural failure, and the architect bore the remainder.</li>
+<li><b>Limit liability.</b> A reasonable limitation of liability in the prime agreement is often set at the proceeds of available insurance. Mutual indemnities between architect and consultants make each responsible for its own mistakes.</li>
+<li><b>Know the consultant.</b> For a new consultant or an unfamiliar project type, consider a peer review.</li>
+</ul>`,
+  example: { title: "Worked example: bids over budget after a delay", html: `
+<p>An owner's budget for the Cost of the Work is $8,000,000. The architect submits construction documents in March. The owner, waiting on a funding decision, does not start bidding until August. Prices in the local market rose about 4% over those five months. The lowest bona fide bid is $8,900,000.</p>
+<p><b>1. Adjust the budget for the delay.</b> Bidding started more than 90 days after the documents were submitted, through no fault of the architect, so the budget is adjusted for market prices: $8,000,000 × 1.04 = $8,320,000.</p>
+<p><b>2. Compare.</b> $8,900,000 − $8,320,000 = $580,000 over, or about 7%.</p>
+<p><b>3. Owner's choices.</b> Increase the budget, rebid or renegotiate, terminate, revise the project with the architect, or agree another approach.</p>
+<p><b>4. If the owner chooses redesign.</b> The architect revises the documents to meet the adjusted budget. Whether it is paid for that depends on the cause: if the overrun came from market conditions it could not reasonably anticipate, the redesign is an Additional Service; otherwise it is at the architect's cost.</p>
+<p><b>5. What the architect's file should show.</b> Estimates at each phase with their contingencies, the owner's approvals, recommendations made when estimates ran high, and the date the documents were submitted.</p>
+<p><b>Common errors.</b> Treating an estimate as a guarantee; forgetting the 90-day adjustment; assuming the architect always redesigns for free.</p>` },
+  mistakes: [
+    "Treating the architect's estimate as a guarantee of bid prices. B101 says it is not.",
+    "Forgetting that the owner, not the architect, establishes the budget and its contingencies.",
+    "Missing the 90-day market adjustment when procurement is delayed through no fault of the architect.",
+    "Signing a consultant's own proposal instead of an agreement tied to the prime agreement.",
+    "Admitting fault or promising a fix before consulting the insurer."],
+  exam: "Items describe an estimate over budget, bids over budget, a delayed bid, a lost decision or a consultant problem, and ask what the contract requires or what the architect should do next. Follow B101 Article 6 step by step, check what the record shows, and keep consultant terms tied to the prime agreement.",
+  claims: [
+    B("The owner establishes the budget for the project, including the Cost of the Work, other costs and reasonable contingencies, updates it, and agrees changes in scope and quality if the construction budget changes significantly.", "§ 5.2"),
+    B("Cost of the Work: total cost to construct all elements designed or specified by the architect, including general conditions, overhead and profit; excludes the architect's compensation, land, rights-of-way, financing and contingencies for changes.", "§ 6.1"),
+    B("Estimates represent the architect's judgment; the architect does not warrant that bids or negotiated prices will not vary from the budget or any estimate.", "§ 6.2"),
+    B("The architect may include contingencies for design, bidding and escalation, determine materials and systems, recommend adjustments and include alternates; estimates use area, volume or similar conceptual techniques; a detailed estimate is a Supplemental Service if assigned.", "§ 6.3"),
+    B("If procurement has not started within 90 days after construction documents are submitted, through no fault of the architect, the budget is adjusted for market price changes.", "§ 6.4"),
+    B("If the estimate exceeds the budget, the architect recommends adjustments to size, quality or budget, and the owner cooperates.", "§ 6.5"),
+    B("If the lowest bona fide bid exceeds the budget, the owner approves an increase, authorizes rebidding, terminates, revises the project with the architect, or implements another alternative.", "§ 6.6"),
+    B("The architect modifies documents without additional compensation unless the overrun is due to market conditions it could not reasonably anticipate; modification is the limit of its responsibility under Article 6.", "§ 6.7"),
+    S("Review the services agreement with the client and team; minutes record date, location, attendees, items, decisions and action items; review others' minutes promptly.", "p. 1003–1004", "16.1"),
+    S("Quality checks: self-checking, in-house third-party review at the end of each major phase, peer review, BIM clash detection.", "p. 1003", "16.1"),
+    S("Document control records what was issued, to whom, when and its revision; keep records until the statute of limitations or repose precludes litigation, in a recoverable format.", "p. 1004", "16.1"),
+    S("When a mistake emerges, establish the facts, call legal and insurance counsel before a claim letter arrives, and do not offer a remedy without the insurer's approval; policies exclude unauthorized settlements.", "p. 1004–1005", "16.1"),
+    S("Consultant agreements should always be tied to the prime agreement; never sign the consultant's proposal or attach it where its terms might conflict.", "p. 997", "16.1"),
+    S("C401 ties consultant agreements to the prime agreement; modify the consultant agreement when the owner–architect scope changes.", "p. 1058", "17.2"),
+    S("The structural engineer's $100,000 limitation of liability left the architect responsible for the rest of a multimillion-dollar loss; a reasonable LOL target is the proceeds of available insurance.", "p. 995", "16.1"),
+    S("Mutual indemnities between architect and consultants make each responsible for its own mistakes.", "p. 993", "16.1"),
+    I("Worked example facts are invented; arithmetic recomputed ($8,320,000; $580,000; about 7%).", "calculation recomputed; inputs fictional")]
+},
+"tx-pcm-23-markets": { obj: "pcm-2.3", h: "Choosing markets and riding out the cycle", html: `
+<p>A firm's strategy is as much about what it will not do as what it will. Clients almost always want specialized expertise, so a firm cannot be all things to all people. This section covers how firms choose and research markets, why they diversify, and what they do when a downturn arrives.</p>
+<h4>Market, product and service</h4>
+<p>The Handbook separates three ideas that firms often blur:</p>
+<ul>
+<li>A <b>market</b> is a group of similar clients with similar facility needs, defined the way the clients define themselves. A school district facility manager sees the market as public K–12, not "education", which also includes private universities with very different buying habits.</li>
+<li>A <b>product</b> is a type of facility those clients buy: elementary schools, bus maintenance facilities and performing arts centers are three products in the K–12 market.</li>
+<li>A <b>service</b> is what the firm delivers: condition surveys, concept design, full services, public outreach or construction management.</li>
+</ul>
+<p>A common mistake is to define markets the way the firm is organized rather than the way clients see themselves. The professional organizations and conferences that clients attend are a good guide to where one market ends and another begins.</p>
+<h4>Researching a market</h4>
+<p>Research covers five areas:</p>
+<ul>
+<li><b>Passion:</b> what the firm's leaders and staff want to do.</li>
+<li><b>Markets:</b> clients, their size and needs, how they select architects, and the economic drivers of the market.</li>
+<li><b>Perceptions:</b> how clients see the firm, gathered through open-ended surveys.</li>
+<li><b>Competition:</b> each competitor's markets, products, services, locations, leaders, reputation and key clients.</li>
+<li><b>Trends:</b> in delivery methods, technology and society.</li>
+</ul>
+<p>Analysis then asks what it means for the firm: its market share, the risks and rewards of expanding, and a gap analysis of the expertise it lacks. A SWOT (strengths, weaknesses, opportunities, threats) is a common group tool.</p>
+<h4>Specialize or diversify?</h4>
+<ul>
+<li><b>Specialization</b> builds a record and reduces risk: a firm that designs the same type repeatedly does it better, and sophisticated clients choose firms that have done projects like theirs.</li>
+<li><b>Concentration</b> exposes the firm to its markets' cycles.</li>
+</ul>
+<p>The Handbook calls economic cycles the most powerful business force facing the profession, and diversification the traditional way to steady revenue. Firms diversify in three ways:</p>
+<ul>
+<li><b>Geographic.</b> Most small and midsize firms serve one area whose economy rises and falls with a few large employers. Serving a wider area broadens that base.</li>
+<li><b>Building type.</b> Sectors move at different times. Housing turns first, commercial and industrial work 12 to 18 months later, and institutional work 6 to 9 months after that.</li>
+<li><b>Services.</b> About half of firms offered interior design, space planning, planning or sustainable design in 2012, and about a quarter offered historic preservation, design-build or construction management. A broader service package opens more opportunities and more teaming partners.</li>
+</ul>
+<h4>Watching for the turn</h4>
+<p>Cycles are the norm. Over the 31 years from 1980 to 2011, almost two-thirds of years were either declines or growth of 10% or more, both of which strain a firm. Firms should watch indicators for their own market area: employment, which is the best single indicator, plus consumer confidence, interest rates and lending, and housing.</p>
+<p>The AIA's <b>Architecture Billings Index (ABI)</b> is the profession's own indicator. Each month, firms report whether billings rose, held or fell compared with the previous month. The score is the percentage reporting an increase plus half the percentage reporting no change, so 50 means no change. Because design comes before construction, often by about a year, the ABI signals construction activity ahead of time.</p>
+<h4>Responding to a downturn</h4>
+<ul>
+<li><b>Cash and reserves.</b> Build them before the downturn (Chapter 2.1).</li>
+<li><b>Staffing.</b> Beyond layoffs, firms freeze or cut pay, furlough staff, move people to part time, or convert employees to contract status. Less-experienced staff have often been the first to go, while experienced staff who can bring in work and who would be hard to replace are kept. In upturns, firms outsource and give incentives to keep staff.</li>
+<li><b>Marketing.</b> Increase it; downturns bring more marketing, overhead adjustments and possible credit problems.</li>
+<li><b>Diversification.</b> Move toward sectors and places in a different phase of the cycle.</li>
+<li><b>Ownership options.</b> Prolonged downturns push some firms to merge or sell; valuations fall in a decline.</li>
+</ul>`,
+  example: { title: "Worked example: reading the index and the backlog", html: `
+<p>A 25-person firm earns 70% of its fees from speculative office buildings in one metropolitan area. In this month's ABI survey for its region, 22% of firms report higher billings, 46% report no change and 32% report lower billings. Local employment has fallen for three months.</p>
+<p><b>1. Compute the index.</b> 22 + (46 ÷ 2) = 22 + 23 = 45. Below 50: regional design activity is shrinking.</p>
+<p><b>2. Read it.</b> Commercial work follows housing by 12 to 18 months, and design leads construction by about a year. With employment falling too, the office market is likely heading into a contraction.</p>
+<p><b>3. Act now, not later.</b> Protect cash and the line of credit; push collections; review backlog by sector; shift marketing toward institutional clients, whose cycle turns 6 to 9 months later; consider teaming on public work.</p>
+<p><b>4. Staffing.</b> Before layoffs, consider reduced hours, furloughs and contract conversions, and protect the experienced people who can win the new work.</p>
+<p><b>Common errors.</b> Reading an index of 45 as a 5% drop in billings; defining the firm's market as "commercial" instead of how its clients see themselves; waiting for backlog to run out before marketing.</p>` },
+  mistakes: [
+    "Defining markets by the firm's studios instead of how clients define themselves.",
+    "Treating diversification and specialization as opposites. Firms specialize within several markets.",
+    "Reading the ABI as a percentage change. It is a diffusion index centered on 50.",
+    "Cutting marketing at the start of a downturn.",
+    "Waiting for backlog to run out before responding."],
+  exam: "Items give a firm's market mix, an index or indicators, and ask which market to pursue, how to diversify, or how to respond to a downturn. Define the market as clients do, read the indicators for the firm's own area, and act early with reserves, marketing and staffing options short of layoffs.",
+  claims: [
+    S("Strategy is as much what the firm will not do; the firm can't be all things to all people and clients almost always want specialized expertise.", "p. 342", "6.2"),
+    S("Market, product and service defined, with the K–12 example; define markets as clients see themselves; professional organizations help define markets.", "p. 345", "6.2"),
+    S("Discover potential through five dimensions: passion, markets, perceptions, competition, trends; market research questions and sources.", "p. 344–346", "6.2"),
+    S("Competitor analysis categories; analysis of market share, expansion risk and gap analysis.", "p. 347", "6.2"),
+    S("SWOT as an evaluation technique.", "p. 348", "6.2"),
+    S("Specialization helps mitigate risk; sophisticated clients choose firms that have completed similar projects.", "p. 997", "16.1"),
+    S("Almost two-thirds of the years from 1980 to 2011 presented challenges (declines or growth of 10% or more); monitor employment, consumer confidence, financial and housing indicators for the firm's market area.", "p. 403", "7.1"),
+    S("The ABI is a monthly diffusion index: percentage reporting a significant increase plus half the percentage reporting no change, centered at 50; average time from design award to construction award about a year.", "p. 404", "7.1"),
+    S("Economic cycles are the most powerful business force facing the profession; diversification by geography, building type or services.", "p. 405", "7.1"),
+    S("Housing cycles first, commercial/industrial 12 to 18 months later, institutional 6 to 9 months after that; service offerings in 2012 (about half and about a quarter of firms).", "p. 406", "7.1"),
+    S("Downturn responses: layoffs, pay freezes or reductions, furloughs, part-time status, conversion to contract; in upturns, outsourcing and incentives to retain staff.", "p. 407", "7.1"),
+    S("Less-experienced staff are often first laid off; experienced staff generate revenue and are harder to replace.", "p. 408", "7.1"),
+    S("Declines bring staffing reductions, overhead adjustments, more marketing and potential credit issues.", "p. 402", "7.1"),
+    S("Prolonged downturns push firms to merge or sell; valuations decrease when the economy declines.", "p. 238–239", "5.6"),
+    I("Worked example facts are invented; ABI arithmetic recomputed (22 + 23 = 45).", "calculation recomputed; inputs fictional")]
+},
+
+"tx-pcm-23-growth": { obj: "pcm-2.3", h: "Growing the firm: mergers, acquisitions and partnerships", html: `
+<p>Firms grow organically, by hiring and winning work, or by combining with other firms. The Chapter 4.1 section covers teaming agreements and joint ventures for single projects. This section covers the permanent combinations: mergers and acquisitions.</p>
+<h4>Why firms combine</h4>
+<p>The Handbook lists many reasons. The most common are:</p>
+<ul>
+<li>to gain expertise in new building types;</li>
+<li>to enter new markets or geographic areas;</li>
+<li>to become credible for larger, more complex projects;</li>
+<li>to compete with larger firms;</li>
+<li>to strengthen leadership and plan succession;</li>
+<li>to share workload and smooth staffing swings;</li>
+<li>to gain economies of scale;</li>
+<li>to remove a competitor;</li>
+<li>to avoid the difficulty of closing a firm.</li>
+</ul>
+<p>Large and midsize firms have used acquisitions to expand geographically and add expertise. Some owners, facing retirement or a long downturn, look to merge into a larger firm.</p>
+<h4>Internal or external transition</h4>
+<p>An owner who plans ahead has two routes:</p>
+<ul>
+<li><b>Internal</b> sale to the firm's own staff keeps control longer, lets the owner choose successors, can be gradual, and keeps the culture and clients' confidence. Staff rarely have the cash, so they often pay over time: by forgoing raises and bonuses, through promissory notes, guaranteed bank loans or deferred compensation, or by guaranteeing departing owners a share of future profits.</li>
+<li><b>External</b> merger or sale usually brings a higher price, more cash and less risk, because the transition is shorter and payment depends less on the firm's future. Its challenges are finding a buyer with shared values, keeping the search confidential, and price stalemates.</li>
+</ul>
+<h4>What makes a firm attractive</h4>
+<p>A seller is attractive if it has:</p>
+<ul>
+<li>a unique market position or special expertise;</li>
+<li>clients in desirable sectors;</li>
+<li>a region with a coming upturn;</li>
+<li>strong leaders;</li>
+<li>a solid backlog.</li>
+</ul>
+<p>A firm in a shrinking sector, with little backlog, no distinct expertise, weak leadership and poor recent results is unlikely to get more than a fire-sale price. Buyers ask one question above all: will this acquisition bring more market share and profit, after paying for it, than buying a different firm or growing on our own?</p>
+<h4>The process</h4>
+<p>The Handbook's steps:</p>
+<ol>
+<li>Develop a profile of the target firm: a one- to two-page description of the kind of firm that would benefit.</li>
+<li>Identify and contact candidates.</li>
+<li>Explore synergies and cultural compatibility.</li>
+<li>Discuss the framework and initial terms.</li>
+<li>Do preliminary due diligence.</li>
+<li>Sign a letter of intent or memorandum of understanding.</li>
+<li>Draft and finalize the definitive documents.</li>
+<li>Integrate the firms before and after closing.</li>
+</ol>
+<p>Approach the deal first from a strategic marketing view: if clients cannot see the value of the combined firm, the merger will probably not meet its goals. The key to integration is <b>cultural compatibility</b>, which can only be judged by getting the leadership teams together. Discretion is essential until both sides are ready to announce.</p>
+<h4>Due diligence and advisers</h4>
+<p>Both sides should examine each other thoroughly, with an attorney, an accountant fluent in the tax effects, and often an M&amp;A adviser. Typical items include corporate documents, shareholder and buy-sell agreements, benefit plans and insurance, financial statements, loans and lines of credit, contracts, and claims. An integration plan for the first year covers strategy, organization and governance, and should be revisited at milestones after closing.</p>
+<h4>A small-firm variation</h4>
+<p>For a sole proprietor with no internal buyer, the Handbook describes a streamlined sale:</p>
+<ul>
+<li>The seller sells its name, portfolio rights and client list, but keeps its cash and receivables.</li>
+<li>The seller joins the buyer under a three-year employment agreement, earning a share of fees from its former clients.</li>
+<li>The buyer extends its professional liability coverage to the seller's prior acts, and the seller pays the related deductibles.</li>
+</ul>
+<h4>Other ways to grow</h4>
+<ul>
+<li>Opening a <b>branch office</b> extends geographic reach without buying a firm, but it needs leaders who can run it.</li>
+<li><b>Teaming</b> and <b>joint ventures</b> (Chapter 4.1) test a relationship project by project, and are often a step toward a merger.</li>
+</ul>`,
+  example: { title: "Worked example: buy a firm or build the expertise?", html: `
+<p>A 40-person firm wants to enter healthcare. Option A: acquire a 10-person healthcare firm for $1,200,000, paid over five years; the target earns about $300,000 a year in profit. Option B: hire two experienced healthcare architects and build the practice, which the firm expects to take four or five years to win comparable work.</p>
+<p><b>1. Option A's annual cost.</b> $1,200,000 ÷ 5 = $240,000 a year.</p>
+<p><b>2. Net from the purchase.</b> $300,000 − $240,000 = about $60,000 a year during the payment period, plus the target's expertise, clients and backlog from day one.</p>
+<p><b>3. Buyer's test.</b> Will the combined firm have more market share and profit, after the purchase price, than growing on its own? With an immediate healthcare portfolio and $60,000 a year net, Option A passes on paper.</p>
+<p><b>4. What could still sink it.</b> Culture: a design-led healthcare studio merging into a production-oriented firm. The firm should meet the leadership teams, do due diligence on the target's contracts, claims and receivables, and plan integration before signing.</p>
+<p><b>Common errors.</b> Treating the purchase price as the only cost; skipping cultural due diligence; announcing talks to staff and clients too early.</p>` },
+  mistakes: [
+    "Valuing a merger only on numbers and ignoring cultural compatibility.",
+    "Approaching an acquisition without asking whether clients will value the combined firm.",
+    "Skipping due diligence on claims, contracts and receivables.",
+    "Disclosing merger talks before both firms are ready.",
+    "Assuming an external sale always beats an internal transition. Each trades price and speed against control and culture."],
+  exam: "Items describe a firm wanting to grow, retire or enter a market, and ask which route fits or what to do first. Start with strategy (what clients will value), then culture, then due diligence, and compare the purchase with organic growth or teaming.",
+  claims: [
+    S("Large and midsize firms use M&A to expand geographically, acquire expertise, expand future leaders, gain scale or eliminate competitors; some owners seek to sell or merge.", "p. 239", "5.6"),
+    S("Two transition options: internal transitions and external mergers or sales.", "p. 239", "5.6"),
+    S("Shares can be acquired by forgoing salary increases and bonuses, promissory notes, guaranteed bank loans, deferred compensation, or guaranteeing outgoing owners a percentage of future profits.", "p. 243", "5.6"),
+    S("Benefits of internal sale: control longer, handpicked successors, gradual transition, retaining future leaders, culture, client acceptance; external transitions come as a merger or a sale.", "p. 240", "5.6"),
+    S("External benefits: higher prices, more liquidity, less risk; challenges: finding a buyer with shared values, confidentiality, valuation stalemates.", "p. 240–241", "5.6"),
+    S("Best mergers bring gains to both and more value to the market; approach M&A from a strategic marketing perspective; attractive and unattractive sellers; the buyer's test of market share and profit after amortizing the price versus alternatives.", "p. 245", "5.6"),
+    S("Strategic rationale for mergers and acquisitions (list); the first step is a strategic profile of the target firm.", "p. 246", "5.6"),
+    S("Cultural compatibility is the key to integration; discretion; M&A steps; advisers; due diligence items reviewed by the firm's attorney.", "p. 247", "5.6"),
+    S("Integration plan for the first year reviewed at milestones; streamlined sale option for a sole proprietor (intangible assets, three-year employment agreement, prior-acts coverage).", "p. 248", "5.6"),
+    S("When the economy declines, valuation prices decrease and risk factors increase; prolonged downturns create urgency to merge or sell.", "p. 238–239", "5.6"),
+    I("Branch offices and teaming as alternative growth routes are summarized by Claude (multiple offices are covered in AHPP §5.9 and teaming in §5.7, not re-read for this claim).", "summary"),
+    I("Worked example facts are invented; arithmetic recomputed ($240,000 a year; about $60,000 net).", "calculation recomputed; inputs fictional")]
+},
+
+"tx-pcm-23-negotiating": { obj: "pcm-2.3", h: "Negotiating fees, scope and terms, and writing firm policy", html: `
+<p>Every agreement the firm signs commits it to a scope, a fee and a set of risks. Negotiation decides whether those three fit together, and the firm's policies decide who may negotiate and what they may agree.</p>
+<h4>Principled negotiation</h4>
+<p>The Handbook teaches the "principled negotiation" approach of the Harvard Program on Negotiation. Negotiation is problem-solving, and architects already have the skills: analyzing problems, creating options and designing solutions that meet many interests.</p>
+<ul>
+<li><b>Separate the people from the problem.</b> Attack the problem the other party faces, not the party. Ask questions to understand it.</li>
+<li><b>Focus on interests, not positions.</b> A position is a demand ("$400,000 and not a dollar more"). An interest is the need behind it: a fixed budget, cash flow, return on investment, or fear that the architect will not respect the budget. Architects' own interests are broader than "get the project": a sound business deal, a satisfied client, good design, profit, no claims.</li>
+<li><b>Invent options for mutual gain.</b> Brainstorm before committing.</li>
+<li><b>Use objective criteria.</b> In owner agreements, B101 is the standard of the trade against which proposed language is judged; in construction, the general conditions and specifications.</li>
+</ul>
+<h4>Preparing</h4>
+<p>Preparation is the single most important strategy. Before the meeting, work out:</p>
+<ul>
+<li>both sides' positions and interests;</li>
+<li>common ground and deal breakers;</li>
+<li>your target, and what would make you walk away;</li>
+<li>the objective standards each side can rely on;</li>
+<li>each side's leverage;</li>
+<li>each side's <b>BATNA</b>, the best alternative to a negotiated agreement.</li>
+</ul>
+<p>A solid BATNA, such as other work to move forward or a teaming opportunity, is what gives the freedom to walk away from a bad deal; its absence is why fee negotiations are so hard in a recession.</p>
+<ul>
+<li><b>Think in ranges.</b> Plan acceptable ranges rather than one fixed figure.</li>
+<li><b>Plan concessions.</b> Give a reason for each concession and ask for something in return ("if you can do x, I can do y"). The first to concede fast and far usually loses.</li>
+<li><b>Budget for negotiation.</b> Include the cost of negotiating in the project budget, so you know when further talk is coming out of profit.</li>
+<li><b>Know the other side's authority.</b> Someone may say "no" because they lack the power to say "yes"; the solution may be to involve a higher authority.</li>
+</ul>
+<h4>More than the fee</h4>
+<p>Almost everything in an owner–architect agreement can be negotiated, including:</p>
+<ul>
+<li>scope of services and additional services;</li>
+<li>the schedule;</li>
+<li>who engages and coordinates consultants;</li>
+<li>insurance and limitation of liability;</li>
+<li>ownership and reuse of documents;</li>
+<li>publicity rights and contractor selection;</li>
+<li>reimbursables and allowances;</li>
+<li>a retainer, hourly rates and payment timing;</li>
+<li>a restart fee after an interruption;</li>
+<li>termination expenses.</li>
+</ul>
+<p>When the owner's fee is lower than the architect's, negotiate scope first, then return to fee. A smaller scope, a different fee structure or a more efficient approach may meet both sides' interests. Saying "Yes, and it will cost this much" is often better than "no".</p>
+<h4>Firm policy</h4>
+<p>The Handbook's risk advice turns these lessons into policy:</p>
+<ul>
+<li>Appoint one person or a small team to review and negotiate all contract terms.</li>
+<li>Have project managers help shape their contracts, but not review them alone.</li>
+<li>Give the whole team access to signed agreements, and keep copies in the project record and a central file.</li>
+<li>Use standard agreement forms, which insurers often reward with discounts, and keep firm-preferred versions: full-service and short-form agreements, a notice to proceed letter, consultant agreements tied to the prime, and standard exhibits.</li>
+<li>Use attorneys and the insurer's contract review for unusual clauses.</li>
+</ul>
+<p>Beyond contracts, every firm needs documented policies: an employee handbook (Chapter 1.2), quality-management procedures (Chapter 4.2), and an office procedures manual covering administration, records and technology. Policies make decisions consistent, and they are what the firm points to when a dispute arises.</p>`,
+  example: { title: "Worked example: a $480,000 proposal and a $400,000 budget", html: `
+<p>An architect proposes $480,000 for a community library. The library board says its budget for design is $400,000. The architect has a solid backlog and a teaming offer on another project.</p>
+<p><b>1. Interests.</b> The board's interest is a fixed grant amount for design this year. The architect's interests are a profitable, insurable project, good design and a lasting client.</p>
+<p><b>2. BATNA.</b> The backlog and the teaming offer mean the architect can walk away if the deal is unprofitable. It should still try for a deal.</p>
+<p><b>3. Scope first.</b> Options:</p>
+<ul>
+<li>the library procures furniture, fixtures and equipment through its own vendor, removing a $45,000 interiors package;</li>
+<li>the board provides the survey and geotechnical report directly;</li>
+<li>construction administration is billed hourly from next year's budget instead of fixed now.</li>
+</ul>
+<p>Do not drop construction administration itself, which raises claims risk.</p>
+<p><b>4. Result.</b> $480,000 − $45,000 = $435,000. Construction administration accounts for about $60,000 of that; billed hourly and funded next year, it leaves a fixed design fee of $435,000 − $60,000 = $375,000, within the $400,000 grant.</p>
+<p><b>5. Concessions.</b> Each change is traded ("if the library handles FF&amp;E, we can reduce the fixed fee"). None is given away without a reason.</p>
+<p><b>Common errors.</b> Cutting the fee without cutting scope; dropping construction administration to save money; arguing that the proposal is "fair" instead of explaining how it meets the board's interests.</p>` },
+  mistakes: [
+    "Bargaining over positions (fee numbers) before understanding interests.",
+    "Entering a negotiation without a BATNA or a walk-away point.",
+    "Making concessions without asking for anything in return.",
+    "Reducing the fee without reducing scope or risk.",
+    "Letting anyone in the firm sign contracts without review."],
+  exam: "Items describe a fee or terms impasse and ask what to do next, or describe a firm's contract practices and ask what policy to adopt. Look for interests behind positions, options that change scope or structure, objective standards such as B101, and a single trained reviewer for contract terms.",
+  claims: [
+    S("Negotiation is problem-solving; architects have the needed skills; principled negotiation from the Harvard Program on Negotiation separates people from problems and focuses on interests.", "p. 975–976", "15.3"),
+    S("An interest is the needs and concerns behind a position; architects' interests include good business, a happy client, good design, profit and a claims-free experience; bargaining over positions undermines the relationship.", "p. 976–977", "15.3"),
+    S("Ask questions to understand the other party; identify shared interests; brainstorm for mutual gain.", "p. 978–979", "15.3"),
+    S("When stuck, use objective criteria; architects start owner negotiations from B101 as the standard of the trade, and use the general conditions with contractors.", "p. 979", "15.3"),
+    S("Subjects open to negotiation in owner–architect agreements beyond the fee (list).", "p. 980", "15.3"),
+    S("Preparation is the most important strategy; preparation questions including walk-away point, leverage and BATNA; negotiate scope before returning to fee.", "p. 981", "15.3"),
+    S("A solid BATNA gives freedom to walk away; its absence makes recession negotiations hard; recognize your power and leverage.", "p. 984", "15.3"),
+    S("Appreciate the other party's limited authority; alternatives to saying no; think in ranges; first conceders often lose.", "p. 985", "15.3"),
+    S("Explain each concession and exact a quid for every quo; budget for negotiation in the project budget; increase the merit of your arguments rather than arguing fairness.", "p. 986", "15.3"),
+    S("Appoint a single person or team to review and negotiate contract terms; PMs review but not alone; give the team access to signed agreements; save copies centrally.", "p. 995–996", "16.1"),
+    S("Insurers offer discounts for standard forms; keep firm-preferred forms (full services, short form, notice to proceed, consultant agreements, exhibits); use attorneys and insurer contract reviews.", "p. 996–997", "16.1"),
+    S("Eliminating construction administration services raises claims risk.", "p. 995", "16.1"),
+    S("Every firm should have an employee handbook; consistent HR processes.", "p. 455", "8.1"),
+    I("The office procedures manual as part of firm policy is Claude's summary linking §5.10 (p. 296–303) and the quality section; worked example facts are invented and arithmetic recomputed ($435,000; $375,000).", "summary; calculation recomputed")]
+},
+
+"tx-pcm-12-employer": { obj: "pcm-1.2", h: "The firm as an employer: state law, payroll, insurance and the handbook", html: `
+<p>The lessons above list the federal employment statutes the exam expects. This section covers the obligations that come with having any employees at all: which law applies when federal and state rules differ, what payroll requires, which insurance is required, and how a handbook and harassment policy protect both staff and the firm.</p>
+<h4>Federal and state law together</h4>
+<p>Federal law sets a floor, not a ceiling. Where an employee is covered by both federal and state wage laws, the employee is entitled to whichever provision gives the greater benefit. A state minimum wage above the federal $7.25 an hour applies, for example. The same pattern runs through employment law generally:</p>
+<ul>
+<li>Most states and many cities prohibit the forms of discrimination federal law does, and some add characteristics such as sexual orientation.</li>
+<li>Some states require employers to provide harassment training.</li>
+<li>Many state and local laws apply to employers too small for the federal thresholds.</li>
+</ul>
+<p>A firm must comply with the most protective rule that applies to each employee.</p>
+<h4>Hiring paperwork</h4>
+<p>Every new hire must:</p>
+<ul>
+<li>verify authorization to work and complete Form I-9, which the employer keeps;</li>
+<li>complete Form W-4 so the firm can withhold income tax correctly.</li>
+</ul>
+<p>Check federal or state rules before running background checks. The EEOC warns that using criminal history that is not relevant to the job can be discriminatory.</p>
+<h4>Payroll taxes</h4>
+<p>The employer is a tax collector as well as a taxpayer. Federal law requires it to withhold income tax and the employee's share of Social Security and Medicare, add its own share, and pass it all to the government; states and many cities have their own withholding. The 2026 federal figures from IRS Publication 15:</p>
+<table class="tbl"><thead><tr><th>Tax</th><th>Employee</th><th>Employer</th></tr></thead><tbody>
+<tr><td>Social Security</td><td>6.2% of wages up to $184,500</td><td>6.2% up to $184,500</td></tr>
+<tr><td>Medicare</td><td>1.45% of all wages, plus 0.9% Additional Medicare Tax withheld on wages over $200,000</td><td>1.45% of all wages</td></tr>
+<tr><td>Federal unemployment (FUTA)</td><td>None</td><td>6.0% of the first $7,000 per employee, less a credit of up to 5.4% for state unemployment tax paid</td></tr>
+</tbody></table>
+<p>Taxes are deposited on a monthly or semiweekly schedule, depending on how much the firm reported in a lookback period ($50,000 or less means monthly), and next day once $100,000 accumulates. Form 941 is filed quarterly, by April 30, July 31, October 31 and January 31. Forms W-2 go to employees and the Social Security Administration each year.</p>
+<p>Withheld taxes are held in trust for the government. A responsible person who willfully fails to pay them over can be personally liable for a penalty equal to 100% of the unpaid trust fund tax. Using withheld payroll taxes to cover a cash shortfall is never an option.</p>
+<h4>Required insurance</h4>
+<ul>
+<li><b>Workers' compensation.</b> Almost every state requires it. It pays medical benefits and lost wages for work injuries on a state schedule, in exchange for the employee giving up the right to sue the employer for negligence. Employers may not discriminate against employees who file claims.</li>
+<li><b>Unemployment insurance.</b> Paid through FUTA and state unemployment taxes.</li>
+<li><b>Disability insurance.</b> A few states also require short-term disability coverage.</li>
+<li><b>Often expected, not required.</b> General liability, which landlords often require; business auto; employment practices liability, covering discrimination, harassment and wrongful-termination claims by employees.</li>
+</ul>
+<h4>The employee handbook</h4>
+<p>Every firm should have a handbook, whether it has 5 employees or 50. It makes treatment consistent and gives managers a reference when questions arise. At a minimum it covers:</p>
+<ul>
+<li>an introduction;</li>
+<li>employment policies that meet federal, state and local law;</li>
+<li>scheduling and attendance;</li>
+<li>compensation and benefits;</li>
+<li>standards of conduct;</li>
+<li>workplace policies and expenses;</li>
+<li>a signed acknowledgment that the employee received it.</li>
+</ul>
+<p>Draft it carefully. Most states follow employment "at will", and loose wording in offer letters, policies and handbooks can create a commitment the firm did not intend.</p>
+<h4>Preventing harassment</h4>
+<p>Harassment is unwelcome conduct based on a protected characteristic. It becomes unlawful when enduring it becomes a condition of employment, or when it is severe or pervasive enough to create a hostile environment. Courts treat sexual harassment as sex discrimination. Employer liability depends on who harassed:</p>
+<ul>
+<li><b>A supervisor, with a tangible employment action</b> such as firing, demotion or lost pay: the employer is automatically liable.</li>
+<li><b>A supervisor, hostile environment only:</b> the employer can avoid liability only by showing it took reasonable care to prevent and promptly correct harassment, and that the employee unreasonably failed to use those procedures.</li>
+<li><b>Co-workers and non-employees the firm controls:</b> the employer is liable if it knew or should have known and did not act promptly.</li>
+</ul>
+<p>So every firm needs a written policy, training for managers and staff, a complaint process with more than one person to receive complaints, prompt investigation, and no retaliation.</p>
+<h4>Keeping records</h4>
+<ul>
+<li>Keep personnel records, such as applications, résumés, performance documents and signed acknowledgments, for at least two years.</li>
+<li>Some employment records must be kept far longer: periods range from 90 days to 30 years depending on the law.</li>
+<li>Keep anything related to a charge or claim until it is resolved.</li>
+<li>Keep injury records as OSHA requires.</li>
+</ul>`,
+  example: { title: "Worked example: one employee's 2026 payroll taxes", html: `
+<p>A project architect earns $190,000 in 2026. What must the firm withhold and pay in federal payroll taxes, apart from income tax?</p>
+<p><b>1. Social Security.</b> Only wages up to $184,500 count: $184,500 × 6.2% = $11,439 withheld from the employee, and another $11,439 paid by the firm.</p>
+<p><b>2. Medicare.</b> All wages: $190,000 × 1.45% = $2,755 from the employee and $2,755 from the firm. No Additional Medicare Tax, because wages are under $200,000. (At $230,000, the firm would also withhold 0.9% × $30,000 = $270.)</p>
+<p><b>3. FUTA.</b> On the first $7,000 only. With the full 5.4% state credit, the net rate is 0.6%: $7,000 × 0.6% = $42, paid by the firm.</p>
+<p><b>4. Totals.</b> Withheld from the employee: $11,439 + $2,755 = $14,194. Paid by the firm: $14,194 + $42 = $14,236, plus state unemployment tax and workers' compensation premiums.</p>
+<p><b>5. Handling.</b> The $14,194 withheld belongs to the government from the moment it is withheld. If the firm is short of cash, borrowing against payroll taxes can make the responsible owners personally liable for the full amount.</p>
+<p><b>Common errors.</b> Applying Social Security tax above the wage base; forgetting the employer's matching share; treating withheld taxes as the firm's working capital.</p>` },
+  mistakes: [
+    "Applying federal law where a state law gives employees more. The more protective rule applies.",
+    "Treating withheld payroll taxes as cash the firm can use. Responsible persons can be personally liable.",
+    "Thinking workers' compensation is optional. Almost every state requires it.",
+    "Writing a handbook that promises job security, undermining at-will employment.",
+    "Having a harassment policy but no complaint process, training or prompt response."],
+  exam: "Items describe a firm hiring, paying or managing employees and ask which law governs, what is required, or how to reduce liability. Apply the most protective law, keep payroll taxes in trust, carry required insurance, and back the handbook and harassment policy with training and a working complaint process.",
+  claims: [
+    D("Where an employee is subject to both state and federal minimum wage laws, the employee is entitled to the higher rate; under both wage laws, to the provisions giving the greater benefits; federal minimum wage $7.25 per hour.", "U.S. Department of Labor, Minimum wage FAQ and FLSA Advisor", "web page dol.gov, read 2026-12-14"),
+    S("Most states and many local jurisdictions prohibit discrimination based on federally protected characteristics, and some also forbid discrimination based on sexual orientation; some states mandate sexual harassment training.", "p. 460", "8.1"),
+    S("The Immigration Reform and Control Act requires verification of work authorization and maintenance of I-9 forms; the EEOC position on criminal history.", "p. 459", "8.1"),
+    S("The Internal Revenue Code mandates withholding and forwarding taxes; states and many local jurisdictions have analogous requirements; Social Security contributions withheld and matched; unemployment insurance payments.", "p. 459", "8.1"),
+    D("2026: Social Security 6.2% each for employer and employee, wage base $184,500; Medicare 1.45% each, no wage base.", "IRS Publication 15 (2026)", "web page irs.gov/publications/p15, read 2026-12-14"),
+    D("Additional Medicare Tax of 0.9% withheld on wages over $200,000; FUTA rate 6.0% on the first $7,000 of wages, with a credit of up to 5.4%.", "IRS Publication 15 (2026), sections 9 and 14", "web page irs.gov/publications/p15, read 2026-12-14"),
+    D("Lookback period: $50,000 or less of taxes makes a monthly depositor; $100,000 next-day deposit rule; trust fund recovery penalty of 100% of unpaid trust fund tax for willful failure.", "IRS Publication 15 (2026), section 11", "web page irs.gov/publications/p15, read 2026-12-14"),
+    D("Form 941 filed quarterly by April 30, July 31, October 31 and January 31; Forms W-2 and W-3 filed with the SSA; ask each new employee to complete Form W-4.", "IRS Publication 15 (2026), introduction and calendar", "web page irs.gov/publications/p15, read 2026-12-14"),
+    S("Almost every state requires workers' compensation insurance; employers must not discriminate on the basis of claims.", "p. 460", "8.1"),
+    S("Workers' compensation provides wage replacement and medical benefits in exchange for relinquishing the right to sue the employer for negligence, on state schedules.", "p. 1018", "16.2"),
+    S("General liability may be required by a landlord; employment practices liability covers discrimination, harassment and wrongful termination claims.", "p. 1018", "16.2"),
+    S("Every organization should have an employee handbook whatever its size; key elements of a small firm's handbook.", "p. 455–456", "8.1"),
+    S("A comprehensive handbook gives unbiased treatment and a reference for management.", "p. 452", "8.1"),
+    S("Most states follow at-will employment with exceptions; draft offer letters, policies and handbooks to avoid implied commitments.", "p. 458, 460", "8.1"),
+    D("Harassment definition; unlawful when a condition of employment or severe or pervasive; automatic employer liability for supervisor harassment with a negative employment action; affirmative defense otherwise; liability for co-workers and non-employees if the employer knew or should have known and failed to act; prevention steps.", "U.S. EEOC, Harassment", "web page eeoc.gov/harassment, read 2026-12-14"),
+    D("Employers should designate more than one individual to take complaints, in accessible locations.", "U.S. EEOC, Q&A for small employers on liability for harassment by supervisors", "web page eeoc.gov, read 2026-12-14"),
+    S("Sexual harassment is sex discrimination; employers should adopt a strict policy, train, and have complaint procedures.", "p. 460", "8.1"),
+    S("Personnel or employment records must be preserved for two years; OSHA regulates injury records.", "p. 451; p. 460", "8.1"),
+    S("Employment records retention ranges from 90 days to 30 years; keep records after a charge is filed until disposition.", "p. 461", "8.1"),
+    I("That a few states require short-term disability insurance is general knowledge, not checked against a source in this batch.", "general knowledge"),
+    I("Worked example salary is invented; arithmetic recomputed from the 2026 figures ($11,439; $2,755; $270; $42; $14,194; $14,236).", "calculation recomputed; inputs fictional")]
 }
 };
 
@@ -1082,15 +1584,15 @@ const NEW = {
 // parts: ["L", lessonId, "h3 heading"] lesson section · ["D", lessonId, "deep heading"] deeper section · ["E", lessonId] the lesson's worked example · ["N", newId] new section
 const CH = {
   "pcm-1.1": [["N", "tx-pcm-11-staffing"], ["N", "tx-pcm-11-people"], ["N", "tx-pcm-11-resources"], ["D", "pcm-finance", "Budgets and the annual plan"], ["L", "pcm-firm", "From strategy to numbers"]],
-  "pcm-1.2": [["L", "pcm-firm", "Employment law the exam expects (US federal, simplified)"], ["L", "pcm-firm", "The firm as a regulated workplace"], ["D", "pcm-ethics", "Licensure and the board's role"], ["L", "pcm-ethics", "Sealing and responsible control"]],
+  "pcm-1.2": [["L", "pcm-firm", "Employment law the exam expects (US federal, simplified)"], ["N", "tx-pcm-12-employer"], ["L", "pcm-firm", "The firm as a regulated workplace"], ["D", "pcm-ethics", "Licensure and the board's role"], ["L", "pcm-ethics", "Sealing and responsible control"]],
   "pcm-1.3": [["L", "pcm-ethics", "Three layers of rules"], ["L", "pcm-ethics", "The AIA Code's obligations"], ["D", "pcm-ethics", "Situations the exam likes"], ["L", "pcm-risk", "Ethics and conduct"], ["E", "pcm-ethics"]],
   "pcm-1.4": [["L", "pcm-risk", "The standard of care"], ["L", "pcm-ethics", "Standard of care in ethical terms"], ["N", "tx-pcm-14-dispute"], ["E", "pcm-risk"]],
   "pcm-2.1": [["L", "pcm-finance", "Where the money goes"], ["L", "pcm-finance", "The four metrics you must know"], ["L", "pcm-finance", "Why the multiplier has to beat break-even"], ["D", "pcm-finance", "Worked numbers: reading a firm's year"], ["L", "pcm-finance", "Reading the statements"], ["L", "pcm-finance", "Profitable but short of cash"], ["D", "pcm-finance", "Work in progress and backlog"], ["L", "pcm-finance", "The ratios move together"], ["L", "pcm-finance", "Margin is not markup"], ["L", "pcm-finance", "When the ratios mislead"], ["L", "pcm-finance", "Choosing the right fix"], ["N", "tx-pcm-21-financing"], ["N", "tx-pcm-21-projects"], ["E", "pcm-finance"]],
   "pcm-2.2": [["L", "pcm-risk", "Managing practice risk: four strategies and the standard of care"], ["L", "pcm-risk", "Insurance a firm carries"], ["L", "pcm-risk", "How professional liability insurance responds"], ["D", "pcm-risk", "How a professional liability policy works"], ["D", "pcm-risk", "Risk allocation clauses in the agreement"], ["L", "pcm-risk", "Time limits on claims"], ["D", "pcm-risk", "Time limits and termination in B101–2017"], ["D", "pcm-risk", "Copyright and instruments of service"], ["N", "tx-pcm-22-law"], ["L", "pcm-risk", "Dispute resolution under AIA documents"], ["N", "tx-pcm-22-disputes"]],
-  "pcm-2.3": [["L", "pcm-firm", "Strategic and business planning"], ["L", "pcm-firm", "From strategy to numbers"]],
+  "pcm-2.3": [["L", "pcm-firm", "Strategic and business planning"], ["N", "tx-pcm-23-markets"], ["N", "tx-pcm-23-growth"], ["L", "pcm-firm", "From strategy to numbers"], ["N", "tx-pcm-23-negotiating"]],
   "pcm-3.1": [["L", "pcm-firm", "Winning work"], ["L", "pcm-fees", "Bottom-up: from the work plan"], ["L", "pcm-fees", "What a billing rate has to pay for"], ["D", "pcm-fees", "Worked fee build-up"], ["L", "pcm-fees", "Top-down checks, and why they can mislead"], ["D", "pcm-fees", "Writing the scope so the fee holds"], ["E", "pcm-firm"], ["E", "pcm-fees"]],
   "pcm-3.2": [["L", "pcm-delivery", "Two decisions, not one"], ["L", "pcm-delivery", "How the architect is paid"], ["L", "pcm-fees", "Compensation methods (B101 Article 11)"], ["L", "pcm-delivery", "From salary to a billing rate"], ["L", "pcm-fees", "When a compensation method does not fit"], ["L", "pcm-delivery", "How the project is delivered"], ["L", "pcm-delivery", "How the builder is paid"], ["L", "pcm-delivery", "Choosing: reading the owner's priorities"], ["L", "pcm-delivery", "Limits, exceptions and Canadian practice"], ["N", "tx-pcm-32-variants"], ["N", "tx-pcm-32-documents"], ["E", "pcm-delivery"]],
-  "pcm-3.3": [["L", "pcm-delivery", "Who carries which risk"], ["D", "pcm-risk", "Managing risk day to day"]],
+  "pcm-3.3": [["L", "pcm-delivery", "Who carries which risk"], ["N", "tx-pcm-33-identify"], ["D", "pcm-risk", "Managing risk day to day"], ["N", "tx-pcm-33-controls"]],
   "pcm-4.1": [["L", "pcm-risk", "Business entities"], ["N", "tx-pcm-41-firms"], ["D", "pcm-firm", "How firms organize their staff"], ["D", "pcm-firm", "Ownership transition and succession"]],
   "pcm-4.2": [["L", "pcm-firm", "How the process changes with the project type"], ["N", "tx-pcm-42-delivery"], ["N", "tx-pcm-42-quality"], ["N", "tx-pcm-42-standards"]]
 };
@@ -1103,7 +1605,10 @@ const ITEM_SEC = { "q-pcm-27": "tx-pcm-42-quality", "q-pcm-28": "tx-pcm-42-quali
   "q-pcm-v30": "tx-pcm-32-variants", "q-pcm-p08": "tx-pcm-32-documents",
   "q-pcm-z06": "tx-pcm-11-staffing", "q-pcm-a01": "tx-pcm-11-staffing", "q-pcm-x02": "tx-pcm-11-staffing", "q-pcm-v22": "tx-pcm-11-staffing", "q-pcm-b105": "tx-pcm-11-staffing",
   "q-pcm-v23": "tx-pcm-11-resources", "q-pcm-11": "tx-pcm-41-firms", "q-pcm-y19": "tx-pcm-41-firms", "q-pcm-u09": "tx-pcm-41-firms", "q-pcm-b103": "tx-pcm-41-firms", "q-pcm-v18": "tx-pcm-41-firms",
-  "q-pcm-v20": "tx-pcm-42-standards" };
+  "q-pcm-v20": "tx-pcm-42-standards",
+  "q-pcm-w14": "tx-pcm-33-identify", "q-pcm-u08": "tx-pcm-33-identify", "q-pcm-25": "tx-pcm-33-identify", "cs-fs-5": "tx-pcm-33-identify",
+  "q-pcm-21": "tx-pcm-23-markets", "q-pcm-y13": "tx-pcm-23-markets", "q-pcm-w11": "tx-pcm-23-markets", "q-pcm-y14": "tx-pcm-23-growth",
+  "q-pcm-w19": "tx-pcm-12-employer" };
 
 ARE.TEXT = ARE.TEXT || {};
 ARE.TEXT.pcm = { div: "pcm", title: "Practice Management", status: "In development. Chapters bring together the PcM lessons; new sections are added as they are written and checked against sources.", NEW, CH, ITEM_SEC };
