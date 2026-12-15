@@ -14,21 +14,23 @@ S = [
  ('SRC-AIA-A101-2017','A101 Owner–Contractor Agreement, Stipulated Sum','American Institute of Architects','2017','2017',DRIVE,['ce','pjm'],'inspected','AIA A101–2017'),
  ('SRC-AIA-C401-2017','C401 Architect–Consultant Agreement','American Institute of Architects','2017','2017',DRIVE,['pjm','pcm'],'inspected','AIA C401–2017'),
  ('SRC-AIA-A133-2019','A133 Owner–CM as Constructor (Cost plus Fee with GMP)','American Institute of Architects','2019','2019',DRIVE,['pjm','pcm'],'inspected (text extracted)','A133'),
- ('SRC-AIA-A141-2014','A141 Owner–Design-Builder Agreement','American Institute of Architects','2014','2014',DRIVE,['pjm','pcm'],'inspected (text extracted)','A141'),
+ ('SRC-AIA-A141-2014','A141 Owner–Design-Builder Agreement (superseded by A141–2024; see SOURCE-CURRICULUM-MATRIX.md OD-01)','American Institute of Architects','2014','2014',DRIVE,['pjm','pcm'],'inspected (text extracted)','A141'),
  ('SRC-AIA-G701-2017','G701 Change Order','American Institute of Architects','2017','2017',DRIVE,['ce'],'inspected','G701'),
  ('SRC-AIA-G702-1992','G702 Application and Certificate for Payment','American Institute of Architects','1992','1992',DRIVE,['ce'],'inspected','G702'),
  ('SRC-AIA-G704-2017','G704 Certificate of Substantial Completion','American Institute of Architects','2017','2017',DRIVE,['ce'],'inspected','G704'),
- ('SRC-AIA-G703-1992','G703 Continuation Sheet','American Institute of Architects','1992','1992',DRIVE,['ce'],'listed',None),
- ('SRC-AIA-G709-2018','G709 Proposal Request','American Institute of Architects','2018','2018',DRIVE,['ce'],'listed',None),
- ('SRC-AIA-A195-2008','A195 Owner–Contractor Agreement for Integrated Project Delivery','American Institute of Architects','2008','2008',DRIVE,['pjm','pcm'],'listed',None),
- ('SRC-AIA-A295-2008','A295 General Conditions for Integrated Project Delivery','American Institute of Architects','2008','2008',DRIVE,['pjm','pcm'],'listed',None),
- ('SRC-AIA-B195-2008','B195 Owner–Architect Agreement for Integrated Project Delivery (file named untitled.pdf)','American Institute of Architects','2008','2008',DRIVE,['pjm','pcm'],'listed (identified from first page)',None),
- ('SRC-AIA-B143-2014','B143 Design-Builder–Architect Agreement','American Institute of Architects','2014','2014',DRIVE,['pjm','pcm'],'listed',None),
+ ('SRC-AIA-G703-1992','G703 Continuation Sheet','American Institute of Architects','1992','1992',DRIVE,['ce'],'inspected (text extracted 2026-12-15, source audit SA-1)','G703'),
+ ('SRC-AIA-G709-2018','G709 Proposal Request','American Institute of Architects','2018','2018',DRIVE,['ce'],'inspected (text extracted 2026-12-15, source audit SA-1)','G709'),
+ ('SRC-AIA-A195-2008','A195 Owner–Contractor Agreement for Integrated Project Delivery','American Institute of Architects','2008','2008',DRIVE,['pjm','pcm'],'inspected (text extracted 2026-12-15, source audit SA-1)','A195'),
+ ('SRC-AIA-A295-2008','A295 General Conditions for Integrated Project Delivery','American Institute of Architects','2008','2008',DRIVE,['pjm','pcm'],'inspected (text extracted 2026-12-15, source audit SA-1)','A295'),
+ ('SRC-AIA-B195-2008','B195 Owner–Architect Agreement for Integrated Project Delivery (file named untitled.pdf)','American Institute of Architects','2008','2008',DRIVE,['pjm','pcm'],'inspected (text extracted 2026-12-15, source audit SA-1) (file named untitled.pdf)',None),
+ ('SRC-AIA-B143-2014','B143 Design-Builder–Architect Agreement (superseded by B141–2024; OD-02)','American Institute of Architects','2014','2014',DRIVE,['pjm','pcm'],'inspected (text extracted 2026-12-15, source audit SA-1)','B143'),
  ('SRC-AHPP-15','The Architect’s Handbook of Professional Practice','American Institute of Architects (ed. R. L. Hayes); Wiley','15th','2014',DRIVE,['pcm','pjm','ce','pa','ppd','pdd'],'inspected (full text, 1,187 PDF pages)','Architect’s Handbook'),
- ('SRC-NCARB-AHPP-MAPS','Navigating the ARE 5.0 with the Architect’s Handbook, 15th ed. (six division guides)','NCARB','2017','2017',DRIVE,['pcm','pjm','pa','ppd','pdd','ce'],'listed (PDD guide first page read)',None),
+ ('SRC-NCARB-AHPP-MAPS','Navigating the ARE 5.0 with the Architect’s Handbook, 15th ed. (six division guides)','NCARB','2017','2017',DRIVE,['pcm','pjm','pa','ppd','pdd','ce'],'inspected (all six transcribed 2026-12-15; curriculum/source-curriculum.json)',None),
  ('SRC-ADA-2010','2010 ADA Standards for Accessible Design','U.S. Department of Justice','2010','2010-09-15','https://www.ada.gov/law-and-regs/design-standards/2010-stds/',['pdd','ppd','pa'],'inspected (retrieved 2026-12-11)','2010 ADA Standards'),
  ('SRC-NCARB-GUIDELINES-2026','ARE 5.0 Guidelines','NCARB','October 2026','2026-10','https://www.ncarb.org/sites/default/files/ARE-5-Guidelines.pdf',['all'],'inspected (retrieved 2026-12-10/11)',None),
  ('SRC-NCARB-PRACTICE-EXAMS','ARE 5.0 Practice Exams (six divisions)','NCARB','current','—',DRIVE,['all'],'listed; protected content, never an item source',None),
+ ('SRC-NCARB-RULES-2023','Model Rules of Conduct','NCARB','July 2023','2023-07','https://www.ncarb.org/sites/default/files/Rules_of_Conduct.pdf',['pcm'],'inspected (read online 2026-12-14 and 2026-12-15)','NCARB Model Rules'),
+ ('SRC-EEOC-COVERAGE','EEOC coverage pages (employer size thresholds)','U.S. Equal Employment Opportunity Commission','web','read 2026-12-15','https://www.eeoc.gov',['pcm'],'inspected (read online 2026-12-15)','EEOC'),
  ('SRC-ICC-IBC-2021','International Building Code','ICC','2021','2020',None,['pdd','ppd','pa','ce'],'not on hand (see SOURCE-REQUIREMENTS.md)','IBC'),
  ('SRC-ICC-IPC-2021','International Plumbing Code','ICC','2021','2020',None,['pdd','ppd'],'not on hand','IPC'),
  ('SRC-NFPA-13','NFPA 13 Installation of Sprinkler Systems','NFPA','2022','2021',None,['pdd','ppd'],'not on hand','NFPA 13'),
@@ -83,6 +85,13 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'source/src/review-src*.js'))):
     t = open(f).read(); m = re.search(r'R = (\{.*?\});\n', t, re.S)
     if m:
         for k, v in json.loads(m.group(1)).items(): v.setdefault('corrected', False); v.setdefault('corrected_text', None); recs[k] = v
+# PcM-7a source checks (qa-pcm7.js) load after the review modules, so they win here too
+f7 = os.path.join(ROOT, 'source/src/qa-pcm7.js')
+if os.path.exists(f7):
+    m = re.search(r'const SRC = (\{.*?\n\});\n', open(f7).read(), re.S)
+    if m:
+        for k, v in json.loads(m.group(1)).items():
+            recs[k] = {'s': 'source', 'src': v['src'], 'loc': v['loc'], 'note': v['note'], 'd': '2026-12-15', 'corrected': False, 'corrected_text': None}
 def key_text(i):
     if not i: return None
     a = i.get('a'); o = i.get('o') or []
@@ -103,7 +112,7 @@ for k, v in sorted(recs.items()):
                    'class': v['s'], 'source': v.get('src'), 'section': v.get('loc'), 'method': {'source': 'Key compared with the document text; section located by phrase match or reading', 'calc-checked': 'Arithmetic and method recomputed', 'internal': 'Item read and judged without a primary source'}.get(v['s'], v['s']),
                    'correction': 'Explanation corrected' if v['corrected'] else None, 'corrected_text': v['corrected_text'], 'limitations': v.get('note'), 'reviewed': v['d']})
 json.dump({'generated': 'by tools/reference_registry.py', 'note': 'Bibliographic metadata only. Licensed texts stay in the owner’s private folder.', 'sources': reg}, open(os.path.join(ROOT, 'REFERENCE-REGISTRY.json'), 'w'), indent=1, ensure_ascii=False)
-json.dump({'generated': 'by tools/reference_registry.py from source/src/review-*.js and the case packages lx-case-*.js', 'claims': claims}, open(os.path.join(ROOT, 'CLAIM-VERIFICATION.json'), 'w'), indent=1, ensure_ascii=False)
+json.dump({'generated': 'by tools/reference_registry.py from source/src/review-*.js, qa-pcm7.js and the case packages lx-case-*.js', 'claims': claims}, open(os.path.join(ROOT, 'CLAIM-VERIFICATION.json'), 'w'), indent=1, ensure_ascii=False)
 from collections import Counter
 print('sources', len(reg), 'claims', len(claims), Counter(c['class'] for c in claims))
 for r in reg: print(f"{r['id']:28} {r['access'][:30]:30} {r['verification_use']}")

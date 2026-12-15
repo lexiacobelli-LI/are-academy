@@ -43,6 +43,17 @@ The PcM framework is replicated in this order, adapted to each division:
 
 Each division starts with its own topic matrix and teach-before-test audit, the step that took PcM from counts to a judgment.
 
+## Running alongside: the source-to-curriculum audit (SOURCE-CURRICULUM-MATRIX.md)
+
+The second program brief (2026-12-15) adds a full audit of the authorized library: every Drive file inventoried, the Handbook audited article by article and then subsection by subsection, and every AIA agreement and form audited article by article, each compared with what the curriculum teaches. Results live in `curriculum/source-curriculum.json`, rendered as SOURCE-CURRICULUM-MATRIX.md. The registry and CURRICULUM-MATRIX.md report the gaps (code S).
+
+| Batch | Scope | Done when |
+|---|---|---|
+| **SA-1** (done 2026-12-15) | Inventory; text extraction; Handbook article map; reading guides transcribed and joined to 2026 objectives; AIA outlines; citation tracing; edition checks; PcM gap list | Matrix and tests in place |
+| **SA-2. PcM gaps** | Read the 19 PcM guide passages with nothing traced (§1.2, 1.3, 3.1, 5.4, 6.1, 9.5, 10.9, 11.1, 14.1, 14.3, 14.4, 15.2, 16.3, 17.1); teach what is missing; link or write items; re-check the six A141 items against A141–2024 once supplied | Gap code S clear for PcM |
+| **SA-3. PcM subsections** | Subsection-level pass over the PcM-relevant articles, including those already cited; AIA B101, C401, A133, the design-build and IPD documents article by article for PcM | Every PcM-relevant row assessed |
+| **SA-4 onward** | Same for PjM, CE, PA, PPD and PDD in the development-sequence order, alongside each division's Stage 2 work | Each division's rows assessed |
+
 ## Running alongside: essential corrections in every division
 
 | Item | Scope today | Batching |
@@ -63,6 +74,15 @@ Each division starts with its own topic matrix and teach-before-test audit, the 
 - **Approvals.** Approve the PcM framework (PcM-10) before it is replicated, and approve any merge or deployment.
 
 ## Progress log
+
+**2026-12-15, source audit SA-1 done: inventory, structure and PcM gap list (no curriculum content changed).**
+- **Inventory.** All 30 files in the Drive folder are recorded: the Handbook (15th ed., 2014); the ARE 5.0 Guidelines (effective 2026-10-01); six reading guides (2017); 16 AIA documents (A101, A133, A141, A195, A201, A295, A701, B101, B143, B195, C401, G701, G702, G703, G704, G709); and the six NCARB practice exams, which stay excluded and were not opened. "untitled.pdf" is B195–2008. Every non-exam file has a text layer and was extracted.
+- **Structure.** Handbook: 85 articles in 17 chapters, mapped to printed pages 2–1112. AIA: articles and § numbers for all 11 agreements and general conditions; the five G-forms are single-page forms.
+- **Reading guides.** All six transcribed and joined to the 2026 objectives (91). Ten objectives are worded differently now (PcM 3.3, 4.1, 4.2; PjM 3.4, 4.1, 4.3, 5.2–5.4; PPD 5.2–5.3; CE 1.1). PA gained four objectives the guide never listed (4.4–4.7). The guides mark 38 objectives "N/A" (not covered by the Handbook): 7 in PA, 16 in PPD and 15 in PDD. With the four PA objectives the guide never listed, 42 objectives have no Handbook passage and need other technical references (matrix section 7).
+- **Traced coverage.** 55 of 85 Handbook articles have at least one curriculum citation. For PcM, 20 guide passages (19 distinct) have nothing traced to them; they are SA-2. Uncited does not prove untaught.
+- **Outdated sources.** A141–2014 is superseded by A141–2024 and B143–2014 by B141–2024 (AIA Contract Documents, checked 2026-12-15). Six items cite A141–2014 (q-pcm-p07, q-pcm-v15, q-pjm-r05, r06, r08, r09) and need re-checking. The IPD documents (2008) and G702/G703 (1992) are still listed as current. Handbook passages on IDP, B101–2007, MasterFormat 2012, the 2012 IBC, the 2012 firm survey and 2014 employment law are recorded as outdated (OD-04 to OD-10).
+- **Integration.** CLAIM-VERIFICATION.json and REFERENCE-REGISTRY.json now include the PcM-7a source checks (PcM: 99 source, 58 internal, 9 calc-checked among recorded claims), the NCARB Model Rules and EEOC sources, and the documents opened in this batch. The registry adds a `sourceAudit` record to every objective; a PcM objective with untraced guide passages is no longer "sufficient" (PcM 2 of 12). CURRICULUM-MATRIX.md adds gap code S (10 PcM objectives).
+- **Tests.** New unit test source-audit (6 checks: inventory, page map continuity, no automatic "complete", crosswalk, registry agreement, edition flags).
 
 **2026-12-15, PcM-7a done. Every PcM item now carries every §4 field (190 of 190, up from 53).**
 - **Stricter field rule.** The matrix used to accept any note of 12 characters on every option, so "Correct." on the key passed while "Increases errors." passed for a wrong option. Now each incorrect option needs its own explanation of at least 40 characters, and the keyed option is explained by the rationale. Concept mapping now counts explicit maps (the old check read only rule-based ones).

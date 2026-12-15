@@ -748,6 +748,13 @@ Branch `phases-1-6-qa`, starting from 6f9e968. The owner's new program brief end
 - **New documents.** CURRICULUM-ACCEPTANCE.md (the brief's §10 gates made checkable), CURRICULUM-ROADMAP.md (PcM first, in 10 batches), and the textbook section of SOURCE-REQUIREMENTS.md.
 - **Tests.** 32/32 browser and 5/5 unit tests passed locally with the corrected weights.
 
+## 2026-12-15: Source-to-curriculum audit, batch SA-1 (Claude)
+
+- **New:** SOURCE-CURRICULUM-MATRIX.md and curriculum/source-curriculum.json (inventory of all 30 library files, Handbook article map, reading-guide crosswalk, AIA outlines, traced coverage, outdated findings). Tools in tools/source-audit/.
+- **Corrected stale records:** CLAIM-VERIFICATION.json lacked the 41 PcM-7a source checks; the reference tool now reads qa-pcm7.js. Six documents listed as "not opened" are now extracted.
+- **Registry:** PcM objectives with untraced reading-guide passages are marked not sufficient (registry PcM: 3 → 2 of 12).
+- **No curriculum content changed.** Nothing is marked complete; the PcM gap passages are batch SA-2.
+
 ## 2026-12-15: PcM assessment fields and source checks, batch PcM-7a (Claude)
 
 - **Field rule tightened** in tools/curriculum_matrix.cjs. Each incorrect option now needs its own explanation of at least 40 characters (the old rule accepted 12 characters on every option). Concept mapping now counts explicit maps. The rule applies bank-wide and is stated in CURRICULUM-MATRIX.md.

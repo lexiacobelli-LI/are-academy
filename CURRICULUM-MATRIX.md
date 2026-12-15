@@ -54,23 +54,24 @@ Gap codes, each measured against CURRICULUM-ACCEPTANCE.md:
 - **G**: no registered technical diagram.
 - **X**: no worked example.
 - **C**: no case-study items.
+- **S**: a Handbook reading-guide passage with nothing in the curriculum traced to it (SOURCE-CURRICULUM-MATRIX.md; PcM audited so far).
 
 ### PcM
 
 | Objective | NCARB level · weight | Words / target | Primary lesson | Diagrams (reg. / in lessons) | Items / target | Analysis + judgment | Drawing · calc · case items | Non-internal verif. | All fields | Gaps |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **PCM 1.1** Assess resources within the practice | A/E · 8–12% | 4,467 / 4,500 | pcm-firm | 3 / 4 | 13 / 46 | 23% (target 40%) | 0 · 4 · 2 | 23% | 13/13 | WQHV |
-| **PCM 1.2** Apply the regulations and requirements governing the work environment | U/A · 4–8% | 1,767 / 3,300 | pcm-ethics | 1 / 2 | 10 / 28 | 10% (target 20%) | 0 · 0 · 0 | 80% | 10/10 | WQHC |
-| **PCM 1.3** Apply ethical standards to comply with accepted principles within a given situation | U/A · 2–6% | 2,676 / 2,700 | pcm-risk | 1 / 3 | 13 / 19 | 46% (target 20%) | 0 · 0 · 0 | 69% | 13/13 | WQVC |
-| **PCM 1.4** Apply appropriate Standard of Care within a given situation | U/A · 1–5% | 3,073 / 2,400 | — | 1 / 3 | 11 / 14 | 9% (target 20%) | 0 · 0 · 0 | 82% | 11/11 | LQHC |
+| **PCM 1.1** Assess resources within the practice | A/E · 8–12% | 4,467 / 4,500 | pcm-firm | 3 / 4 | 13 / 46 | 23% (target 40%) | 0 · 4 · 2 | 23% | 13/13 | WQHVS |
+| **PCM 1.2** Apply the regulations and requirements governing the work environment | U/A · 4–8% | 1,767 / 3,300 | pcm-ethics | 1 / 2 | 10 / 28 | 10% (target 20%) | 0 · 0 · 0 | 80% | 10/10 | WQHCS |
+| **PCM 1.3** Apply ethical standards to comply with accepted principles within a given situation | U/A · 2–6% | 2,676 / 2,700 | pcm-risk | 1 / 3 | 13 / 19 | 46% (target 20%) | 0 · 0 · 0 | 69% | 13/13 | WQVCS |
+| **PCM 1.4** Apply appropriate Standard of Care within a given situation | U/A · 1–5% | 3,073 / 2,400 | — | 1 / 3 | 11 / 14 | 9% (target 20%) | 0 · 0 · 0 | 82% | 11/11 | LQHCS |
 | **PCM 2.1** Evaluate the financial well-being of the practice | A/E · 11–15% | 3,327 / 5,400 | pcm-finance | 3 / 3 | 27 / 60 | 7% (target 40%) | 0 · 6 · 5 | 63% | 27/27 | WQHV |
-| **PCM 2.2** Identify practice policies and methodologies for risk, legal exposures, and resolutions | U/A · 10–14% | 2,730 / 5,100 | — | 1 / 3 | 22 / 56 | 23% (target 20%) | 0 · 1 · 0 | 91% | 22/22 | WLQC |
+| **PCM 2.2** Identify practice policies and methodologies for risk, legal exposures, and resolutions | U/A · 10–14% | 2,730 / 5,100 | — | 1 / 3 | 22 / 56 | 23% (target 20%) | 0 · 1 · 0 | 91% | 22/22 | WLQCS |
 | **PCM 2.3** Select and apply practice strategies for a given business situation and policy | U/A · 5–9% | 3,027 / 3,600 | — | 2 / 2 | 14 / 32 | 29% (target 20%) | 0 · 1 · 0 | 21% | 14/14 | WLQVC |
-| **PCM 3.1** Analyze and determine response for client services requests | A/E · 3–7% | 2,704 / 3,000 | pcm-fees | 1 / 1 | 17 / 23 | 29% (target 40%) | 2 · 3 · 1 | 29% | 17/17 | WQHV |
-| **PCM 3.2** Analyze applicability of contract types and delivery methods | A/E · 10–14% | 2,760 / 5,100 | pcm-delivery | 0 / 1 | 22 / 56 | 9% (target 40%) | 9 · 1 · 0 | 77% | 22/22 | WQHVGC |
-| **PCM 3.3** Understand potential project risks and how a practice can mitigate those risks | A/E · 6–10% | 2,398 / 3,900 | — | 0 / 0 | 17 / 37 | 47% (target 40%) | 4 · 3 · 2 | 29% | 17/17 | WLQVG |
-| **PCM 4.1** Identify and compare practice and business structures relevant to an architectural practice | A/E · 8–12% | 1,735 / 4,500 | — | 1 / 3 | 11 / 46 | 9% (target 40%) | 0 · 0 · 0 | 100% | 11/11 | WLQHC |
-| **PCM 4.2** Identify and compare processes, policies, and resources used in the design, coordination, and documentation of different project types | A/E · 8–12% | 3,301 / 4,500 | — | 1 / 2 | 13 / 46 | 8% (target 40%) | 0 · 0 · 0 | 23% | 13/13 | WLQHVC |
+| **PCM 3.1** Analyze and determine response for client services requests | A/E · 3–7% | 2,704 / 3,000 | pcm-fees | 1 / 1 | 17 / 23 | 29% (target 40%) | 2 · 3 · 1 | 29% | 17/17 | WQHVS |
+| **PCM 3.2** Analyze applicability of contract types and delivery methods | A/E · 10–14% | 2,760 / 5,100 | pcm-delivery | 0 / 1 | 22 / 56 | 9% (target 40%) | 9 · 1 · 0 | 77% | 22/22 | WQHVGCS |
+| **PCM 3.3** Understand potential project risks and how a practice can mitigate those risks | A/E · 6–10% | 2,398 / 3,900 | — | 0 / 0 | 17 / 37 | 47% (target 40%) | 4 · 3 · 2 | 29% | 17/17 | WLQVGS |
+| **PCM 4.1** Identify and compare practice and business structures relevant to an architectural practice | A/E · 8–12% | 1,735 / 4,500 | — | 1 / 3 | 11 / 46 | 9% (target 40%) | 0 · 0 · 0 | 100% | 11/11 | WLQHCS |
+| **PCM 4.2** Identify and compare processes, policies, and resources used in the design, coordination, and documentation of different project types | A/E · 8–12% | 3,301 / 4,500 | — | 1 / 2 | 13 / 46 | 8% (target 40%) | 0 · 0 · 0 | 23% | 13/13 | WLQHVCS |
 
 ### PjM
 

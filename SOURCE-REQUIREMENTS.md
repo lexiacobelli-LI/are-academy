@@ -25,8 +25,8 @@ The machine-readable versions are REFERENCE-REGISTRY.json (sources, access statu
 | AIA A101 Owner–Contractor (stipulated sum) | 2017 | Read: retainage, payment, IDM | CE 3.3, 4.1 |
 | AIA G701, G702, G704 | 2017 / 1992 / 2017 | Read: change order, payment application lines, substantial completion | CE |
 | AIA C401 Architect–Consultant | 2017 | **In use**: 10 PjM items | PjM 3.2 |
-| AIA A133, A141 | 2019 / 2014 | Text extracted, not yet cited | PjM and PcM delivery methods |
-| AIA A195, A295, B143, B195 (untitled.pdf), G703, G709 | various | Listed, not yet opened | IPD, design-build, payment detail |
+| AIA A133, A141 | 2019 / 2014 | Cited by PcM and PjM items. A141–2014 is superseded by A141–2024 (SOURCE-CURRICULUM-MATRIX.md OD-01); six items citing it need re-checking | PjM and PcM delivery methods |
+| AIA A195, A295, B143, B195 (untitled.pdf), G703, G709 | various | Text extracted and outlined 2026-12-15 (source audit SA-1); no item cites them yet. B143–2014 is superseded by B141–2024 | IPD, design-build, payment detail |
 | *Architect's Handbook of Professional Practice* | 15th ed. (2014) | **In use** (full text, 1,187 PDF pages): 4 PjM items so far | PcM and PjM practice, finance and risk lessons; NCARB's per-division chapter maps also on hand |
 | 2010 ADA Standards for Accessible Design | DOJ, 2010 | **In use**: 9 PDD items source-checked (ada.gov) | PDD 4.2, PA accessibility |
 | NCARB ARE 5.0 Guidelines | Oct 2026 | In use: exam structure, item types, breaks | Exam engine |

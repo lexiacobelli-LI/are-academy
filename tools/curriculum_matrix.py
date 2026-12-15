@@ -16,6 +16,15 @@ def targets(r):
             'hi': 0.40 if r['ncarbLevel'] == 'A/E' else 0.20}
 def pct(a, b): return 0 if not b else round(100 * a / b)
 
+# Source-to-curriculum audit: reading-guide passages with nothing traced to them (audited divisions only)
+try:
+    SM = json.load(open(os.path.join(ROOT, 'curriculum', 'source-curriculum.json')))
+    SMISS = {}
+    for a in SM['handbook_articles']:
+        for x in a.get('pcm_guide_passages', []):
+            if x['status'] == 'missing': SMISS[x['objective']] = SMISS.get(x['objective'], 0) + 1
+except FileNotFoundError:
+    SM, SMISS = None, {}
 rows = []
 for r in d['rows']:
     t = targets(r); n = r['items']; lv = r['levels']; hi = r['hiLevel']
@@ -30,6 +39,7 @@ for r in d['rows']:
     if r['diagramsRegistered'] == 0: gaps.append('G')
     if r['workedExamples'] == 0: gaps.append('X')
     if r['caseItems'] == 0: gaps.append('C')
+    if SMISS.get(r['key']): gaps.append('S')
     rows.append(dict(r, t=t, nonint=nonint, gaps=gaps))
 
 # CSV: one row per objective, every measured field
@@ -106,6 +116,7 @@ add('- **F**: some items missing a required field.')
 add('- **G**: no registered technical diagram.')
 add('- **X**: no worked example.')
 add('- **C**: no case-study items.')
+add('- **S**: a Handbook reading-guide passage with nothing in the curriculum traced to it (SOURCE-CURRICULUM-MATRIX.md; PcM audited so far).')
 add('')
 for dv in ['PcM', 'PjM', 'PA', 'PPD', 'PDD', 'CE']:
     add(f'### {dv}')

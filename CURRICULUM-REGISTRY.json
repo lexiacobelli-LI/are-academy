@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T16:00:52.809Z",
+ "generated": "2026-12-15T17:18:31.249Z",
  "divisions": {
   "pcm": {
    "code": "PcM",
@@ -408,7 +408,29 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "9.2",
+      "page": 522
+     },
+     {
+      "article": "10.8",
+      "page": 701
+     },
+     {
+      "article": "10.9",
+      "page": 714
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ce-1.2",
@@ -439,7 +461,25 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.2",
+      "page": 606
+     },
+     {
+      "article": "10.8",
+      "page": 710
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ce-1.3",
@@ -471,7 +511,29 @@
     "internal": 2
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "9.2",
+      "page": 527
+     },
+     {
+      "article": "9.2",
+      "page": 529
+     },
+     {
+      "article": "10.8",
+      "page": 707
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ce-2.1",
@@ -503,7 +565,33 @@
     "internal": 4
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.9",
+      "page": 714
+     },
+     {
+      "article": "10.9",
+      "page": 719
+     },
+     {
+      "article": "16.1",
+      "page": 993
+     },
+     {
+      "article": "17.4",
+      "page": 1086
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ce-2.2",
@@ -535,7 +623,21 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.9",
+      "page": 719
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ce-2.3",
@@ -567,7 +669,21 @@
     "internal": 6
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "9.1",
+      "page": 513
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ce-3.1",
@@ -600,7 +716,21 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.8",
+      "page": 709
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ce-3.2",
@@ -630,7 +760,21 @@
     "internal": 4
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.9",
+      "page": 719
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ce-3.3",
@@ -664,7 +808,21 @@
     "internal": 2
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.9",
+      "page": 719
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ce-3.4",
@@ -696,7 +854,21 @@
     "source": 15
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.9",
+      "page": 719
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ce-4.1",
@@ -728,7 +900,21 @@
     "calc-checked": 2
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.10",
+      "page": 730
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ce-4.2",
@@ -760,7 +946,21 @@
     "source": 3
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.10",
+      "page": 735
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-1.1",
@@ -790,7 +990,16 @@
     "internal": 12
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-1.2",
@@ -822,7 +1031,16 @@
     "internal": 9
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-1.3",
@@ -852,7 +1070,21 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "16.3",
+      "page": 1021
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-2.1",
@@ -883,7 +1115,25 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "13.1",
+      "page": 858
+     },
+     {
+      "article": "13.1",
+      "page": 860
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-2.2",
@@ -913,7 +1163,25 @@
     "internal": 12
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "4.4",
+      "page": 159
+     },
+     {
+      "article": "13.2",
+      "page": 880
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-2.3",
@@ -944,7 +1212,16 @@
     "calc-checked": 2
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-3.1",
@@ -979,7 +1256,16 @@
     "source": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-3.2",
@@ -1010,7 +1296,16 @@
     "internal": 14
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-3.3",
@@ -1042,7 +1337,16 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-4.1",
@@ -1075,7 +1379,21 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "12.2",
+      "page": 825
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-4.2",
@@ -1108,7 +1426,16 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-4.3",
@@ -1139,7 +1466,33 @@
     "internal": 9
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "9.1",
+      "page": 512
+     },
+     {
+      "article": "10.5",
+      "page": 664
+     },
+     {
+      "article": "12.2",
+      "page": 825
+     },
+     {
+      "article": "15.2",
+      "page": 961
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-4.4",
@@ -1169,7 +1522,16 @@
     "internal": 12
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": null,
+    "inGuide2017": false,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-4.5",
@@ -1200,7 +1562,16 @@
     "internal": 10
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": null,
+    "inGuide2017": false,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-4.6",
@@ -1230,7 +1601,16 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": null,
+    "inGuide2017": false,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pa-4.7",
@@ -1261,7 +1641,16 @@
     "calc-checked": 3
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": null,
+    "inGuide2017": false,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pcm-1.1",
@@ -1278,7 +1667,8 @@
    "tools": 4,
    "concepts": [
     "utilization",
-    "staffing-capacity"
+    "staffing-capacity",
+    "practice-resources"
    ],
    "standalone": 11,
    "generatedPractice": 0,
@@ -1293,8 +1683,47 @@
     "source": 1,
     "calc-checked": 2
    },
-   "deficiencies": [],
-   "sufficient": true
+   "deficiencies": [
+    "reading-guide passage with no traced coverage (2)"
+   ],
+   "sufficient": false,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "5.4",
+      "page": 220
+     },
+     {
+      "article": "5.4",
+      "page": 224
+     },
+     {
+      "article": "8.4",
+      "page": 498
+     },
+     {
+      "article": "10.3",
+      "page": 622
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": true,
+    "missingPassages": [
+     {
+      "article": "5.4",
+      "page": 220,
+      "content": "Firm Organizational Structure"
+     },
+     {
+      "article": "5.4",
+      "page": 224,
+      "content": "The Making of a Creative and a Learning Community"
+     }
+    ]
+   }
   },
   {
    "id": "pcm-1.2",
@@ -1310,7 +1739,8 @@
    "workedExamples": 4,
    "tools": 1,
    "concepts": [
-    "employment"
+    "employment",
+    "licensure"
    ],
    "standalone": 10,
    "generatedPractice": 0,
@@ -1321,11 +1751,50 @@
     "analysis": 1
    },
    "verification": {
-    "source": 4,
-    "internal": 6
+    "source": 8,
+    "internal": 2
    },
-   "deficiencies": [],
-   "sufficient": true
+   "deficiencies": [
+    "reading-guide passage with no traced coverage (2)"
+   ],
+   "sufficient": false,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "3.1",
+      "page": 52
+     },
+     {
+      "article": "8.2",
+      "page": 464
+     },
+     {
+      "article": "9.5",
+      "page": 560
+     },
+     {
+      "article": "16.2",
+      "page": 1008
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": true,
+    "missingPassages": [
+     {
+      "article": "3.1",
+      "page": 52,
+      "content": "The Basis for the Regulation of the Practice of Architecture"
+     },
+     {
+      "article": "9.5",
+      "page": 560,
+      "content": "Business-Related Issues Risk Management and Insurance (Pg 560)"
+     }
+    ]
+   }
   },
   {
    "id": "pcm-1.3",
@@ -1352,11 +1821,50 @@
     "analysis": 1
    },
    "verification": {
-    "internal": 11,
-    "source": 2
+    "source": 9,
+    "internal": 4
    },
-   "deficiencies": [],
-   "sufficient": true
+   "deficiencies": [
+    "reading-guide passage with no traced coverage (2)"
+   ],
+   "sufficient": false,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "1.1",
+      "page": 3
+     },
+     {
+      "article": "5.1",
+      "page": 177
+     },
+     {
+      "article": "1.2",
+      "page": 13
+     },
+     {
+      "article": "1.3",
+      "page": 21
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": true,
+    "missingPassages": [
+     {
+      "article": "1.2",
+      "page": 13,
+      "content": "Four Ways to Think About Ethics"
+     },
+     {
+      "article": "1.3",
+      "page": 21,
+      "content": "Professional Ethics"
+     }
+    ]
+   }
   },
   {
    "id": "pcm-1.4",
@@ -1383,11 +1891,45 @@
     "analysis": 4
    },
    "verification": {
-    "source": 6,
-    "internal": 5
+    "source": 9,
+    "internal": 2
    },
-   "deficiencies": [],
-   "sufficient": true
+   "deficiencies": [
+    "reading-guide passage with no traced coverage (1)"
+   ],
+   "sufficient": false,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "5.1",
+      "page": 169
+     },
+     {
+      "article": "16.1",
+      "page": 990
+     },
+     {
+      "article": "16.3",
+      "page": 1026
+     },
+     {
+      "article": "17.1",
+      "page": 1041
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": true,
+    "missingPassages": [
+     {
+      "article": "16.3",
+      "page": 1026,
+      "content": "Building Information Modeling BIM and the Standard of Care (Pg 1027)"
+     }
+    ]
+   }
   },
   {
    "id": "pcm-2.1",
@@ -1403,6 +1945,7 @@
    "workedExamples": 6,
    "tools": 4,
    "concepts": [
+    "billing-rate",
     "break-even",
     "utilization",
     "firm-finance-stmt"
@@ -1417,11 +1960,29 @@
    },
    "verification": {
     "calc-checked": 5,
-    "internal": 12,
-    "source": 10
+    "internal": 10,
+    "source": 12
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "7.2",
+      "page": 409
+     },
+     {
+      "article": "7.3",
+      "page": 422
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": true,
+    "missingPassages": []
+   }
   },
   {
    "id": "pcm-2.2",
@@ -1436,7 +1997,8 @@
    "workedExamples": 4,
    "tools": 0,
    "concepts": [
-    "insurance-liability"
+    "insurance-liability",
+    "dispute-resolution"
    ],
    "standalone": 22,
    "generatedPractice": 0,
@@ -1451,8 +2013,69 @@
     "calc-checked": 2,
     "internal": 2
    },
-   "deficiencies": [],
-   "sufficient": true
+   "deficiencies": [
+    "reading-guide passage with no traced coverage (4)"
+   ],
+   "sufficient": false,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "16.1",
+      "page": 989
+     },
+     {
+      "article": "16.2",
+      "page": 1007
+     },
+     {
+      "article": "16.4",
+      "page": 1033
+     },
+     {
+      "article": "17.1",
+      "page": 1044
+     },
+     {
+      "article": "17.1",
+      "page": 1046
+     },
+     {
+      "article": "17.1",
+      "page": 1051
+     },
+     {
+      "article": "17.1",
+      "page": 1053
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": true,
+    "missingPassages": [
+     {
+      "article": "17.1",
+      "page": 1044,
+      "content": "Types of Agreement"
+     },
+     {
+      "article": "17.1",
+      "page": 1046,
+      "content": "Special Considerations"
+     },
+     {
+      "article": "17.1",
+      "page": 1051,
+      "content": "Legal and Risk Management Considerations"
+     },
+     {
+      "article": "17.1",
+      "page": 1053,
+      "content": "Completing and Modifying the Standard AIA Agreement Forms"
+     }
+    ]
+   }
   },
   {
    "id": "pcm-2.3",
@@ -1467,7 +2090,8 @@
    "workedExamples": 4,
    "tools": 1,
    "concepts": [
-    "practice-strategy"
+    "practice-strategy",
+    "selection-methods"
    ],
    "standalone": 14,
    "generatedPractice": 0,
@@ -1482,7 +2106,33 @@
     "internal": 11
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "5.1",
+      "page": 177
+     },
+     {
+      "article": "15.1",
+      "page": 952
+     },
+     {
+      "article": "15.2",
+      "page": 961
+     },
+     {
+      "article": "15.3",
+      "page": 975
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": true,
+    "missingPassages": []
+   }
   },
   {
    "id": "pcm-3.1",
@@ -1502,7 +2152,8 @@
     "unit-fee",
     "billing-rate",
     "break-even",
-    "client-services"
+    "client-services",
+    "selection-methods"
    ],
    "standalone": 16,
    "generatedPractice": 0,
@@ -1513,12 +2164,42 @@
     "analysis": 2
    },
    "verification": {
-    "internal": 13,
-    "source": 3,
+    "source": 4,
+    "internal": 12,
     "calc-checked": 1
    },
-   "deficiencies": [],
-   "sufficient": true
+   "deficiencies": [
+    "reading-guide passage with no traced coverage (1)"
+   ],
+   "sufficient": false,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "6.1",
+      "page": 332
+     },
+     {
+      "article": "16.1",
+      "page": 995
+     },
+     {
+      "article": "17.1",
+      "page": 1046
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": true,
+    "missingPassages": [
+     {
+      "article": "17.1",
+      "page": 1046,
+      "content": "Special Considerations AIA Document Program Nature and Extent of the Architect’s Undertaking (Pg 1049)"
+     }
+    ]
+   }
   },
   {
    "id": "pcm-3.2",
@@ -1553,12 +2234,63 @@
     "analysis": 1
    },
    "verification": {
-    "internal": 20,
-    "source": 1,
+    "internal": 5,
+    "source": 16,
     "calc-checked": 1
    },
-   "deficiencies": [],
-   "sufficient": true
+   "deficiencies": [
+    "reading-guide passage with no traced coverage (2)"
+   ],
+   "sufficient": false,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "5.1",
+      "page": 169
+     },
+     {
+      "article": "9.1",
+      "page": 513
+     },
+     {
+      "article": "10.5",
+      "page": 661
+     },
+     {
+      "article": "10.9",
+      "page": 719
+     },
+     {
+      "article": "15.1",
+      "page": 958
+     },
+     {
+      "article": "15.1",
+      "page": 960
+     },
+     {
+      "article": "17.1",
+      "page": 1046
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": true,
+    "missingPassages": [
+     {
+      "article": "10.9",
+      "page": 719,
+      "content": "Administration of the Construction Contract Changes in the Work (Pg 726)"
+     },
+     {
+      "article": "17.1",
+      "page": 1046,
+      "content": "Special Considerations AIA Document Program The Delivery Method (Pg 1050)"
+     }
+    ]
+   }
   },
   {
    "id": "pcm-3.3",
@@ -1575,8 +2307,10 @@
    "concepts": [
     "stipulated-sum",
     "hourly-cap",
+    "cm-types",
     "gmp",
-    "insurance-liability"
+    "insurance-liability",
+    "project-risk"
    ],
    "standalone": 15,
    "generatedPractice": 0,
@@ -1587,11 +2321,37 @@
     "analysis": 7
    },
    "verification": {
-    "internal": 14,
-    "source": 3
+    "source": 5,
+    "internal": 12
    },
-   "deficiencies": [],
-   "sufficient": true
+   "deficiencies": [
+    "reading-guide passage with no traced coverage (1)"
+   ],
+   "sufficient": false,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "15.2",
+      "page": 961
+     },
+     {
+      "article": "16.1",
+      "page": 989
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": true,
+    "missingPassages": [
+     {
+      "article": "15.2",
+      "page": 961,
+      "content": "Basis of Fees: Value, Effort, and Risk"
+     }
+    ]
+   }
   },
   {
    "id": "pcm-4.1",
@@ -1617,11 +2377,63 @@
     "analysis": 1
    },
    "verification": {
-    "internal": 4,
-    "source": 7
+    "source": 11
    },
-   "deficiencies": [],
-   "sufficient": true
+   "deficiencies": [
+    "reading-guide passage with no traced coverage (4)"
+   ],
+   "sufficient": false,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "5.2",
+      "page": 187
+     },
+     {
+      "article": "14.1",
+      "page": 903
+     },
+     {
+      "article": "14.3",
+      "page": 935
+     },
+     {
+      "article": "14.4",
+      "page": 937
+     },
+     {
+      "article": "5.4",
+      "page": 220
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": true,
+    "missingPassages": [
+     {
+      "article": "5.4",
+      "page": 220,
+      "content": "Firm Organizational Structure"
+     },
+     {
+      "article": "14.1",
+      "page": 903,
+      "content": "Trends in Architectural Research Evidence-Based Design (Pg 903)"
+     },
+     {
+      "article": "14.3",
+      "page": 935,
+      "content": "Backgrounder: Researchers in Professional Practice: Understanding Challenges to an Evidence-Based Practice Model in Architecture for Health (Pg 935)"
+     },
+     {
+      "article": "14.4",
+      "page": 937,
+      "content": "All"
+     }
+    ]
+   }
   },
   {
    "id": "pcm-4.2",
@@ -1636,7 +2448,8 @@
    "workedExamples": 4,
    "tools": 1,
    "concepts": [
-    "practice-strategy"
+    "practice-strategy",
+    "practice-quality"
    ],
    "standalone": 13,
    "generatedPractice": 0,
@@ -1647,10 +2460,37 @@
     "analysis": 1
    },
    "verification": {
-    "internal": 13
+    "source": 3,
+    "internal": 10
    },
-   "deficiencies": [],
-   "sufficient": true
+   "deficiencies": [
+    "reading-guide passage with no traced coverage (1)"
+   ],
+   "sufficient": false,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "11.1",
+      "page": 745
+     },
+     {
+      "article": "12.1",
+      "page": 811
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": true,
+    "missingPassages": [
+     {
+      "article": "11.1",
+      "page": 745,
+      "content": "Values and Applications Documentation (Pg 749)"
+     }
+    ]
+   }
   },
   {
    "id": "pdd-1.1",
@@ -1682,7 +2522,16 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-1.2",
@@ -1713,7 +2562,16 @@
     "internal": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-1.3",
@@ -1743,7 +2601,16 @@
     "internal": 4
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-1.4",
@@ -1774,7 +2641,16 @@
     "calc-checked": 3
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-1.5",
@@ -1808,7 +2684,16 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-1.6",
@@ -1840,7 +2725,16 @@
     "calc-checked": 2
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-2.1",
@@ -1870,7 +2764,16 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-2.2",
@@ -1901,7 +2804,16 @@
     "source": 2
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-2.3",
@@ -1934,7 +2846,16 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-2.4",
@@ -1963,7 +2884,16 @@
     "internal": 14
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-2.5",
@@ -1993,7 +2923,16 @@
     "source": 5
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-3.1",
@@ -2023,7 +2962,16 @@
     "source": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-3.2",
@@ -2053,7 +3001,21 @@
     "source": 4
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.7",
+      "page": 690
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-3.3",
@@ -2083,7 +3045,21 @@
     "source": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.7",
+      "page": 696
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-4.1",
@@ -2115,7 +3091,16 @@
     "issuer-pub": 5
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-4.2",
@@ -2145,7 +3130,16 @@
     "internal": 2
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pdd-5.1",
@@ -2176,7 +3170,16 @@
     "source": 2
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-1.1",
@@ -2206,7 +3209,29 @@
     "source": 2
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "5.3",
+      "page": 212
+     },
+     {
+      "article": "10.2",
+      "page": 603
+     },
+     {
+      "article": "10.3",
+      "page": 621
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-1.2",
@@ -2236,7 +3261,29 @@
     "calc-checked": 5
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.1",
+      "page": 589
+     },
+     {
+      "article": "10.3",
+      "page": 621
+     },
+     {
+      "article": "15.2",
+      "page": 964
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-2.1",
@@ -2268,7 +3315,29 @@
     "internal": 4
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.3",
+      "page": 621
+     },
+     {
+      "article": "10.3",
+      "page": 627
+     },
+     {
+      "article": "10.3",
+      "page": 632
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-2.2",
@@ -2299,7 +3368,21 @@
     "source": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.3",
+      "page": 632
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-2.3",
@@ -2329,7 +3412,25 @@
     "source": 4
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "5.7",
+      "page": 255
+     },
+     {
+      "article": "10.9",
+      "page": 719
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-3.1",
@@ -2362,7 +3463,25 @@
     "internal": 3
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "17.1",
+      "page": 1040
+     },
+     {
+      "article": "17.5",
+      "page": 1093
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-3.2",
@@ -2393,7 +3512,21 @@
     "internal": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "17.2",
+      "page": 1055
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-3.3",
@@ -2425,7 +3558,21 @@
     "internal": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "17.4",
+      "page": 1085
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-3.4",
@@ -2455,7 +3602,21 @@
     "internal": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "17.2",
+      "page": 1055
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-4.1",
@@ -2486,7 +3647,25 @@
     "internal": 8
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.1",
+      "page": 597
+     },
+     {
+      "article": "10.3",
+      "page": 634
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-4.2",
@@ -2517,7 +3696,37 @@
     "internal": 4
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "5.1",
+      "page": 169
+     },
+     {
+      "article": "10.3",
+      "page": 634
+     },
+     {
+      "article": "10.9",
+      "page": 719
+     },
+     {
+      "article": "15.1",
+      "page": 956
+     },
+     {
+      "article": "15.1",
+      "page": 960
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-4.3",
@@ -2547,7 +3756,25 @@
     "source": 2
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.6",
+      "page": 673
+     },
+     {
+      "article": "10.10",
+      "page": 729
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-4.4",
@@ -2578,7 +3805,29 @@
     "source": 2
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "4.4",
+      "page": 159
+     },
+     {
+      "article": "13.1",
+      "page": 868
+     },
+     {
+      "article": "13.2",
+      "page": 886
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-5.1",
@@ -2608,7 +3857,41 @@
     "source": 3
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "1.1",
+      "page": 3
+     },
+     {
+      "article": "1.3",
+      "page": 25
+     },
+     {
+      "article": "3.1",
+      "page": 52
+     },
+     {
+      "article": "13.1",
+      "page": 858
+     },
+     {
+      "article": "13.2",
+      "page": 890
+     },
+     {
+      "article": "16.3",
+      "page": 1021
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-5.2",
@@ -2637,7 +3920,29 @@
     "internal": 10
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "12.2",
+      "page": 822
+     },
+     {
+      "article": "12.3",
+      "page": 833
+     },
+     {
+      "article": "16.1",
+      "page": 989
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-5.3",
@@ -2666,7 +3971,29 @@
     "internal": 9
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "12.3",
+      "page": 833
+     },
+     {
+      "article": "12.4",
+      "page": 847
+     },
+     {
+      "article": "16.1",
+      "page": 1002
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "pjm-5.4",
@@ -2695,7 +4022,29 @@
     "internal": 8
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "10.5",
+      "page": 657
+     },
+     {
+      "article": "12.2",
+      "page": 822
+     },
+     {
+      "article": "12.3",
+      "page": 833
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-1.1",
@@ -2727,7 +4076,16 @@
     "calc-checked": 3
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-1.2",
@@ -2759,7 +4117,16 @@
     "calc-checked": 3
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-1.3",
@@ -2788,7 +4155,29 @@
     "internal": 10
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [
+     {
+      "article": "9.6",
+      "page": 567
+     },
+     {
+      "article": "9.6",
+      "page": 567
+     },
+     {
+      "article": "9.6",
+      "page": 567
+     }
+    ],
+    "handbookNotApplicable": false,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-2.1",
@@ -2818,7 +4207,16 @@
     "calc-checked": 5
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-2.2",
@@ -2855,7 +4253,16 @@
     "source": 2
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-2.3",
@@ -2892,7 +4299,16 @@
     "calc-checked": 2
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-3.1",
@@ -2921,7 +4337,16 @@
     "internal": 12
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-3.2",
@@ -2952,7 +4377,16 @@
     "calc-checked": 2
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-3.3",
@@ -2981,7 +4415,16 @@
     "internal": 12
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-3.4",
@@ -3013,7 +4456,16 @@
     "internal": 12
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-4.1",
@@ -3043,7 +4495,16 @@
     "calc-checked": 5
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-4.2",
@@ -3074,7 +4535,16 @@
     "calc-checked": 3
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-4.3",
@@ -3107,7 +4577,16 @@
     "source": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-4.4",
@@ -3137,7 +4616,16 @@
     "calc-checked": 1
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-5.1",
@@ -3168,7 +4656,16 @@
     "internal": 6
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": false,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-5.2",
@@ -3198,7 +4695,16 @@
     "calc-checked": 3
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   },
   {
    "id": "ppd-5.3",
@@ -3230,7 +4736,16 @@
     "internal": 6
    },
    "deficiencies": [],
-   "sufficient": true
+   "sufficient": true,
+   "sourceAudit": {
+    "batch": "SA-1",
+    "guidePassages": [],
+    "handbookNotApplicable": true,
+    "guideWordingChanged": true,
+    "inGuide2017": true,
+    "audited": false,
+    "missingPassages": []
+   }
   }
  ]
 }

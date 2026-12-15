@@ -36,6 +36,19 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
       if (byL.analysis < 1) def.push('no analysis-level item'); if (!concepts.length) def.push('no concept mapping (no retention scheduling)');
       rec.deficiencies = def; rec.sufficient = def.length === 0; out.objectives.push(rec); });
     return out; });
+  // Source-to-curriculum audit (SOURCE-CURRICULUM-MATRIX.md): reading-guide passages per objective and whether
+  // anything in the curriculum is traced to them. Only divisions already audited report missing passages.
+  try {
+    const SM = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'curriculum', 'source-curriculum.json'), 'utf8'));
+    const cw = Object.fromEntries(SM.objective_crosswalk.map(c => [c.objective, c]));
+    const miss = {}; SM.handbook_articles.forEach(r => (r.pcm_guide_passages || []).forEach(x => { if (x.status === 'missing') (miss[x.objective] = miss[x.objective] || []).push({ article: r.article, page: x.page, content: x.content }); }));
+    const audited = new Set(['pcm']);
+    reg.objectives.forEach(o => { const c = cw[o.id]; if (!c) return;
+      const refs = c.refs.filter(r => !r.na);
+      o.sourceAudit = { batch: SM.batch, guidePassages: refs.map(r => ({ article: r.article, page: r.page })), handbookNotApplicable: c.refs.length > 0 && !refs.length,
+        guideWordingChanged: c.wording_changed, inGuide2017: c.title_guide_2017 !== null, audited: audited.has(o.division), missingPassages: miss[o.id] || [] };
+      if (audited.has(o.division) && (miss[o.id] || []).length) { o.deficiencies.push('reading-guide passage with no traced coverage (' + miss[o.id].length + ')'); o.sufficient = false; } });
+  } catch (e) { console.error('source audit not merged:', e.message); }
   fs.writeFileSync(path.join(__dirname, '..', 'CURRICULUM-REGISTRY.json'), JSON.stringify(reg, null, 1));
   const by = {}; reg.objectives.forEach(o => { by[o.division] = by[o.division] || { n: 0, ok: 0 }; by[o.division].n++; if (o.sufficient) by[o.division].ok++; });
   console.log(JSON.stringify(by)); await b.close();
