@@ -172,7 +172,7 @@ ARE.LESSONS.push({
 <p class="edition">Code basis: <b>2021 IBC</b> Chapter 5 and §102.1. The exam supplies table values; this lesson teaches the method.</p>
 <h3>Allowable area (one story above grade plane)</h3>
 <p>Start with the tabular area <strong>A<sub>t</sub></strong> from IBC Table 506.2 for the occupancy, construction type and sprinkler condition. Add a <strong>frontage increase</strong> when the building faces a public way or open space at least 20 ft wide:</p>
-<p><strong>I<sub>f</sub> = [F ÷ P − 0.25] × W ÷ 30</strong>, where F is the building perimeter that fronts a qualifying open space, P is the total perimeter and W is the open-space width (taken as no more than 30 ft unless the code permits more).</p>
+<p>In the 2021 IBC, <strong>I<sub>f</sub> comes from Table 506.3.3</strong>: find the percentage of the perimeter on a qualifying public way or open space (at least 25% is needed), and the width of the smallest qualifying space (20 ft minimum). Values run from 0.17 to 0.75. Editions through 2018 used I<sub>f</sub> = [F ÷ P − 0.25] × W ÷ 30, which gives smaller values; check the edition the case names.</p>
 <p>Then <strong>A<sub>a</sub> = A<sub>t</sub> + (NS × I<sub>f</sub>)</strong>, where NS is the tabular area for a nonsprinklered building. For multistory buildings, the code multiplies by the number of stories (to a limit), so read the excerpt given.</p>
 
 <h3>When several codes apply</h3>
@@ -196,13 +196,13 @@ ARE.LESSONS.push({
 <g class="tip" data-tip="Frontage (F)|Perimeter facing a public way or open space at least 20 ft wide. Here 3 of 4 sides qualify."><rect x="430" y="70" width="150" height="110" class="dg-soft"/><line x1="430" y1="70" x2="580" y2="70" class="dg-accentline" stroke-width="4"/><line x1="580" y1="70" x2="580" y2="180" class="dg-accentline" stroke-width="4"/><line x1="430" y1="180" x2="580" y2="180" class="dg-accentline" stroke-width="4"/><text x="505" y="130" text-anchor="middle">Building</text><text x="505" y="210" text-anchor="middle">Thick edges = F</text></g>
 </g></svg>`,
   formulas: [
-    { name: "Frontage increase", f: "If = [F ÷ P − 0.25] × W ÷ 30" },
+    { name: "Frontage increase (2021 IBC)", f: "If from Table 506.3.3 (% of perimeter × smallest open-space width)" },
     { name: "Allowable area, one story", f: "Aa = At + (NS × If)" },
     { name: "Weighted score", f: "Score = Σ(weight × rating)" },
     { name: "Escalation", f: "Cost₂ = Cost₁ × (1 + rate)ⁿ to construction midpoint" }
   ],
-  example: { title: "Worked example: frontage increase", html: `<p>A one-story building has a 400 ft perimeter; 300 ft faces streets 30 ft wide. Assume the table gives NS = 9,500 sf and A<sub>t</sub> (sprinklered) = 38,000 sf.</p>
-<ol><li>I<sub>f</sub> = [300 ÷ 400 − 0.25] × 30 ÷ 30 = 0.50</li><li>NS × I<sub>f</sub> = 9,500 × 0.50 = 4,750 sf</li><li>A<sub>a</sub> = 38,000 + 4,750 = <b>42,750 sf</b></li></ol>` },
+  example: { title: "Worked example: frontage increase", html: `<p>A one-story building has a 400 ft perimeter; 200 ft faces streets with at least 30 ft of open space. Assume the tables give NS = 9,500 sf and A<sub>t</sub> (sprinklered) = 38,000 sf.</p>
+<ol><li>200 ÷ 400 = 50% of the perimeter; Table 506.3.3, 50 to less than 75% and 30 ft or more: I<sub>f</sub> = 0.50</li><li>NS × I<sub>f</sub> = 9,500 × 0.50 = 4,750 sf</li><li>A<sub>a</sub> = 38,000 + 4,750 = <b>42,750 sf</b></li></ol>` },
   mistakes: [
     "Using the sprinklered tabular value in the frontage term. The increase multiplies NS.",
     "Assuming local code adoption decides whether the ADA applies. It is federal law.",
@@ -623,7 +623,7 @@ ARE.LESSONS.push({
 Object.assign(ARE.TAKEAWAYS, {
   "ppd-siting": ["Rule out flood zone, steep slopes, wetlands, easements first.", "Parking beside or behind, not in front.", "Detention releases slowly; retention keeps.", "Daylight reaches about 1.5–2.5 × head height.", "Fire access within 150 ft of exterior walls (IFC)."],
   "ppd-systems": ["Steel beam depth (in) ≈ span (ft) ÷ 2.", "Flat plate ≈ span ÷ 30.", "All-air systems need the most space.", "Wet, dry, preaction, deluge: match to risk.", "STC blocks; NRC absorbs."],
-  "ppd-integration": ["If = [F/P − 0.25] × W/30.", "Aa = At + NS × If.", "Most restrictive governs (IBC §102.1).", "SD $/sf · DD systems · CD takeoff.", "Escalate to the construction midpoint."],
+  "ppd-integration": ["If from Table 506.3.3 (2021 IBC).", "Aa = At + NS × If.", "Most restrictive governs (IBC §102.1).", "SD $/sf · DD systems · CD takeoff.", "Escalate to the construction midpoint."],
   "pdd-sizing": ["w = psf × tributary width.", "M = wL²/8.", "Duct A = cfm ÷ fpm.", "Fixtures: round up, split by sex.", "Light hazard ≤ 225 sf per head."],
   "pdd-docs": ["Existing contours dashed, proposed solid.", "Grab bars 33–36 in.", "Lav rim 34 in max.", "Addenda before award; ASI/CO/CCD after.", "Cloud, tag and log every revision."],
   "pa-site": ["Wind rose bars point to where wind comes from.", "V contours pointing uphill = valley.", "Geotech gives bearing and foundation type.", "Phase I has no sampling.", "Use sun, wind, water and trees on site."],

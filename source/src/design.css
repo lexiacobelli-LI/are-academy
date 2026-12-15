@@ -624,8 +624,9 @@ a abbr[data-abbr],button abbr[data-abbr],.chip abbr[data-abbr],nav abbr[data-abb
 .dv-head{display:grid; grid-template-columns:52px minmax(0,1fr) 64px; gap:var(--s3); font:600 .72rem/1 var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding-bottom:4px}
 .dv-head span:last-child{text-align:right}
 .dv-row{grid-template-columns:52px minmax(0,1fr) 64px}
-.mini{display:flex; flex-direction:column; gap:2px; padding:10px 12px; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--surface); text-decoration:none; color:var(--ink); min-width:0}
-.mini b{font:700 1.2rem/1.1 var(--f-display)} .mini span{font-size:var(--t-xs); color:var(--muted)}
+/* scoped (2F): the bare ".mini" also matched the collapsed sidebar shell ".app.mini" and stacked the rail above the page on tablets */
+.d-mini .mini{display:flex; flex-direction:column; gap:2px; padding:10px 12px; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--surface); text-decoration:none; color:var(--ink); min-width:0}
+.d-mini .mini b{font:700 1.2rem/1.1 var(--f-display)} .d-mini .mini span{font-size:var(--t-xs); color:var(--muted)}
 /* today */
 .today-inputs{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:var(--t-sm); color:var(--muted)}
 .today-inputs b{color:var(--ink)}

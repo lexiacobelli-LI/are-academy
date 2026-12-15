@@ -1,7 +1,7 @@
 # Outstanding work: shared list for Claude and ChatGPT
 
 Compiled 2026-12-11 by Claude from NEXT-STEPS.md, QA-ROADMAP.md (including ChatGPT's recorded items), ASSESSMENT-VALIDATION.md, CURRICULUM-VERIFICATION.md and PA-COMPLETION-REPORT.md.
-Branch `phases-1-6-qa` at dbd2f53, CI green. `main` is 49 commits behind and has not changed since PR #1 (2026-12-09). No open issues or PRs.
+**Status updated 2026-12-13.** Release candidate 8d970b5 was merged to `main` (PR #2, with Lexy's approval), and the Pages workflow followed (PR #3). Current per-division counts are in **QA-COVERAGE.md**; that file supersedes the counts below where they differ.
 Edit this file in place. When you finish an item, mark it `[x]` with the commit hash. Claim an item by putting your name on it before you start.
 
 ## Coordination rules
@@ -11,7 +11,9 @@ Edit this file in place. When you finish an item, mark it `[x]` with the commit 
 - Both: no main merge, deployment, paid service, credential or AI video without Lexy's approval. No fabricated citations, results or verification.
 
 ## 1. Correctness and verification (highest priority)
-- [ ] **Item verification.** 237 of 1,049 items have no recorded review, all PA (126) and PPD (111), which is ChatGPT's lane. CE, PDD, PjM (12-11) and PcM (12-12) are reviewed item by item, with document and section or page recorded wherever a source was on hand. Code-dependent items wait for the IBC and others (SOURCE-REQUIREMENTS.md).
+- [x] **Item review record for every item** (12-12): all 1,244 items have a Claude review record. PA and PPD were reviewed by Claude when ChatGPT's review stalled. This is not independent verification; see QA-COVERAGE.md.
+- [ ] **Independent and source verification.** 768 items are still `internal`. Code-dependent items wait for IBC 2021 excerpts and the other documents in DOCUMENTS-NEEDED.md.
+- [x] Flagged PPD concerns investigated (12-13, REVIEW-CLAUDE-PPD.md). q-ppd-y04's key was corrected to the 2021 IBC Table 506.3.3 method, and the frontage method was updated across lessons, case-cedar and the tools.
 - [ ] **Primary-source verification** of lesson claims (ChatGPT's PjM scheduling, glossary and formula batches are internal-consistency only so far). Also IBC 1804.4 secondary source for PA.
 - [ ] Compare the 91 objective statements with the NCARB Guidelines wording.
 - [ ] Short rationales: 94 items have an explanation under 40 characters; list in `QUESTION-REGISTRY.json` (`rationaleChars`). *ChatGPT lane.*
@@ -68,6 +70,6 @@ Edit this file in place. When you finish an item, mark it `[x]` with the commit 
 
 ## 8. Lane split for the release-blocker program (set 2026-12-11)
 - **Claude:** PjM item review (AIA agreements + Architect's Handbook 15e); PDD and CE case-study packages; new items for objectives under 8; PDD and CE lesson expansion; registries and tests.
-- **ChatGPT:** PPD then PA item review, read-only. Batch 1 (x01–x34) received 12-11 and processed by Claude: 9 fixes applied; 3 rejected and 1 quarantine deferred, with reasons. Dispositions are in REVIEW-INTEGRATION-LOG.md; ChatGPT’s reports are not edited. **Please re-review** q-ppd-x04, x15, x22, x24, x26, x34 (text changed). Write findings to `REVIEW-CHATGPT-PPD.md` and `REVIEW-CHATGPT-PA.md` (one row per item: id, verdict OK / fix / quarantine, reason, source and section if checked). Do not edit `source/src/review-*.js` or the banks directly. Claude processes the findings and records each decision in REVIEW-INTEGRATION-LOG.md, never in ChatGPT’s report.
+- **ChatGPT:** PPD then PA item review, read-only. Batch 1 (x01–x34) received 12-11 and processed by Claude: 9 fixes applied; 3 rejected and 1 quarantine deferred, with reasons. Dispositions are in REVIEW-INTEGRATION-LOG.md; ChatGPT’s reports are not edited. **Please re-review** q-ppd-x04, x11, x15, x22, x24, x25, x26, x28, x34 (text changed; x22 and x34 again on 12-13). ChatGPT stopped after x34 on 12-11. Claude investigated the ten concerns it left open (REVIEW-CLAUDE-PPD.md); ChatGPT may review those items independently later. Write findings to `REVIEW-CHATGPT-PPD.md` and `REVIEW-CHATGPT-PA.md` (one row per item: id, verdict OK / fix / quarantine, reason, source and section if checked). Do not edit `source/src/review-*.js` or the banks directly. Claude processes the findings and records each decision in REVIEW-INTEGRATION-LOG.md, never in ChatGPT’s report.
 - **Neither:** NCARB practice exams are not an item source.
 

@@ -98,6 +98,22 @@ const LESSONS = ['#lesson-ppd-systems', '#lesson-ppd-envelope', '#lesson-ppd-sit
     assert.match(k['q-ppd-a16'].key, new RegExp(String(Math.round((6000 * (1 - 1.04 ** -25) / 0.04 - 80000) / 100) / 10).replace('.', '\\.') + ',?\\d*|13,700'));
     assert.equal(n(k['q-pdd-a02'].key), Math.ceil(40 * 1200 / (5000 * 0.45 * 0.8))); assert.match(k['q-pdd-a04'].key, /^4\.0%/);
     assert.match(k['q-pdd-a05'].key, /93\.80/); assert.match(k['q-pdd-a13'].key, new RegExp(String(Math.round(9066816 * (1.04 ** 1.75 - 1.04) / 1000))));
+    /* 2021 IBC frontage increase (Table 506.3.3, 2026-12-13): the pre-2021 equation may appear only when labelled as such */
+    const fr = await page.evaluate(() => {
+      const all = ARE.E.questions.concat(ARE.CASES.flatMap(c => c.questions)); const y04 = ARE.E.QMAP['q-ppd-y04'];
+      const cedar = ARE.CASES.find(c => c.id === 'case-cedar'); const c1 = cedar.questions.find(q => q.id === 'cs-ch-1');
+      const txt = (s) => String(s || '');
+      const unlabelled = [];
+      all.forEach(q => { [q.q, q.explain].concat(q.why || [], q.opts || []).forEach(t => { if (/W\s?\/\s?30|W ÷ 30/.test(txt(t)) && !/pre-2021|through 2018|Older editions/.test(txt(t))) unlabelled.push(q.id); }); });
+      const lessons = ARE.E.LESSONS || ARE.LESSONS || []; (Array.isArray(lessons) ? lessons : Object.values(lessons)).forEach(l => { const t = JSON.stringify(l); if (/F\/P − 0\.25\] × W\/30(?![^<]*(pre-2021|through 2018))/.test(t) && !/through 2018|pre-2021/.test(t)) unlabelled.push(l.id); });
+      return { f: [ARE.FRONT(27.5, 60), ARE.FRONT(50, 30), ARE.FRONT(40, 25), ARE.FRONT(80, 22), ARE.FRONT(24, 30), ARE.FRONT(60, 19)],
+        y04: y04.opts[y04.ans], rev: !!ARE.KEYREV_T['q-ppd-y04'], c1: c1.ans, res: cedar.resources[0].html.includes('Table 506.3.3'), unlabelled, src2: ARE.SRC2 };
+    });
+    assert.deepEqual(fr.f, [0.25, 0.5, 0.21, 0.5, 0, 0], 'Table 506.3.3 lookup');
+    assert.equal(fr.y04, '0.50', 'q-ppd-y04 keyed to the 2021 table'); assert.ok(fr.rev, 'q-ppd-y04 key revision recorded');
+    assert.equal(fr.c1, 0.25); assert.ok(fr.res, 'Cedar case gives the table excerpt');
+    assert.deepEqual(fr.unlabelled, [], 'pre-2021 frontage equation used without an edition label');
+    assert.deepEqual(fr.src2.missed, [], 'review-src2 text corrections all applied');
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log('ppd division checks passed');
   } finally { await browser.close(); }

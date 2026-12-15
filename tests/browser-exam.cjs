@@ -7,7 +7,7 @@ const BASE = 'http://127.0.0.1:8765/';
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     const errors = []; page.on('pageerror', e => errors.push(e.message));
-    await page.goto(BASE + '#exams');
+    await page.goto(BASE + '#exams-full');
     await page.waitForFunction(() => window.ARE && ARE.E && ARE.E.questions && ARE.E.questions.length > 100);
     await page.waitForTimeout(400);
     // start full PcM form A in the exam screen
@@ -60,7 +60,7 @@ const BASE = 'http://127.0.0.1:8765/';
       return out; });
     assert.deepEqual(cf.bad, [], 'exam-format case rules: ' + JSON.stringify(cf.bad.slice(0, 5)));
     // in a timed form, the viewer shows only the exam case's one or two resources
-    await page.evaluate(() => { location.hash = '#exams'; }); await page.waitForTimeout(300);
+    await page.evaluate(() => { location.hash = '#exams-full'; }); await page.waitForTimeout(300);
     await page.evaluate(() => document.querySelector('[data-act="form"][data-div="ce"][data-form="A"]').click()); await page.waitForTimeout(400);
     const tabs = await page.evaluate(async () => { const S = ARE.H.session(); const k = S.qids.findIndex(id => ARE.E.QMAP[id].case);
       S.i = k; ARE.H.rerender(); await new Promise(r => setTimeout(r, 200)); return { n: document.querySelectorAll('#main .xv-tabs [role="tab"]').length, title: (document.querySelector('#main .xv-head h3') || {}).textContent || '' }; });

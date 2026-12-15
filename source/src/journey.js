@@ -68,7 +68,9 @@ J.diagReport = (s) => {
 if (C9 && C9.summary) { const base = C9.summary; C9.summary = (s) => (s && s.done && s.diag ? J.diagReport(s) : "") + base(s); }
 
 /* ---------- 3. Today's Plan ---------- */
-J.sessMin = () => { const m = +(E.S.planner || {}).mins || 30; return [15, 30, 45, 60].reduce((a, b) => Math.abs(b - m) < Math.abs(a - m) ? b : a, 30); };
+J.sessMin = () => Math.min(180, E.weekly().mins);
+/* session lengths offered on Home and Today: the usual four plus your configured length, so the default always matches the planner */
+J.sessChoices = () => [...new Set([15, 30, 45, 60, J.sessMin()])].sort((a, b) => a - b);
 J.indepInDiv = (div) => ARE.DIV[div].objectives.reduce((n, o) => n + E.objAttempts(o.key).length, 0);
 J.planDiv = (plan) => (plan && plan.focus && plan.focus.div) || ((E.S.planner.divs || [])[0]) || ((P4.recommend() || []).find(r => r.kind === "diagnostic") || {}).div || null;
 const OUT = {
@@ -100,6 +102,11 @@ if (L && L.buildToday) {
       ["deep", "weak", "practice", "learn", "missed"].forEach(k => { const s = plan.steps.find(x => x.k === k); if (s && total() > minutes) { s.min = Math.max(2, s.min - (total() - minutes)); if (s.n) s.n = Math.max(2, Math.min(s.n, Math.round(s.min / MINQ))); } });
       ["deep", "weak"].forEach(k => { if (total() > minutes) { const i = plan.steps.findIndex(x => x.k === k); if (i >= 0) plan.steps.splice(i, 1); } });
     }
+    /* final fit, whatever earlier steps inserted (for example a misconception step added after the base trim):
+       shorten the flexible steps to no less than 2 minutes, then drop the optional ones */
+    { const total = () => plan.steps.reduce((a, s) => a + s.min, 0);
+      ["deep", "weak", "practice", "retain", "recall", "missed", "learn", "rec"].forEach(k => { const s = plan.steps.find(x => x.k === k && !(x.k === "rec" && x.cycle === "diagnose")); if (s && total() > minutes) { s.min = Math.max(2, s.min - (total() - minutes)); if (s.n) s.n = Math.max(2, Math.min(s.n, Math.round(s.min / MINQ))); } });
+      ["deep", "weak", "recall"].forEach(k => { if (total() > minutes) { const i = plan.steps.findIndex(x => x.k === k); if (i >= 0) plan.steps.splice(i, 1); } }); }
     plan.steps.forEach((s, i) => { s.i = i; s.done = false;
       s.out = s.out || (s.k === "rec" ? (s.cycle === "diagnose" ? OUT.diag : OUT.fix) : OUT[s.k] || "");
       if (!s.why) s.why = s.k === "rec" ? "" : s.k === "retain" ? "Spaced review keeps earlier learning available on exam day." : s.k === "recall" ? "Retrieval before reading builds stronger memory." : ""; });
@@ -120,7 +127,7 @@ if (P4.recommend) { const base = P4.recommend;
       if (nextCase && f >= 0.25) list.push({ id: "case-" + nextCase.c.id, kind: "case", pri: 58, title: `Case study: ${nextCase.c.title || nextCase.c.id}`, div: d, mins: nextCase.c.questions.length * MINQ + 10, href: "#case-" + nextCase.c.id,
         why: `Your ${code} exam is in ${ex.days} days. A case study asks several questions against one set of drawings and documents, as the exam's case items do.`, evidence: `${cs.filter(x => x.done).length} of ${cs.length} ${code} case studies started.` });
       const recent = J.formsTaken(d, 7).length, taken = new Set(J.formsTaken(d).map(r => r.form)), form = ["A", "B", "C"].find(x => !taken.has(x)) || "R";
-      if (!recent && (f >= 0.5 || ex.days <= 14)) list.push({ id: "exam-" + d, kind: "exam", pri: 60, title: `Timed ${code} practice exam (Form ${form === "R" ? "randomized" : form})`, div: d, mins: parseInt(ARE.DIV[d].time) || 180, act: { a: "form", div: d, form },
+      if (!recent && (f >= 0.5 || ex.days <= 14)) list.push({ id: "exam-" + d, kind: "exam", pri: 60, title: `Timed ${code} practice exam (Form ${form === "R" ? "randomized" : form})`, div: d, mins: ARE.durMin(ARE.DIV[d].time) || 180, act: { a: "form", div: d, form },
         why: `Your exam is in ${ex.days} days and ${Math.round(f * 100)}% of ${code} objectives are Developing or better. A timed form shows pacing and which objectives hold up without help.`, evidence: `${J.formsTaken(d).length} timed ${code} form${J.formsTaken(d).length === 1 ? "" : "s"} taken; none in the last 7 days.` });
       J.examDeferred = !recent && f < 0.5 && ex.days > 14 ? { div: d, f } : null;
     } else J.examDeferred = null;
@@ -179,7 +186,7 @@ Object.assign(ARE.ACTS, {
     if (!divs.length) return H.toast("Pick at least one division, or use Skip for now.");
     const date = (document.getElementById("jrDate") || {}).value || "", days = Math.min(7, Math.max(1, +(document.getElementById("jrDays") || {}).value || 5)), mins = +(document.getElementById("jrMins") || {}).value || 30;
     P.divs = divs; P.examDates = Object.assign({}, P.examDates || {}); if (date) P.examDates[divs[0]] = date;
-    P.days = days; P.mins = mins; P.hours = +(days * mins / 60).toFixed(1);
+    P.days = days; P.mins = mins; E.normPlanner(P);
     E.S.onboard = { t: Date.now(), skipped: false }; J.UIdivs = null; E.save();
     if (L && L.buildToday) { L.buildToday(mins); E.save(); }
     location.hash = "#today";

@@ -122,7 +122,7 @@ const seed = (page, fn, arg) => page.evaluate(fn, arg);
         let t = t0; E.questions.filter(q => q.div === 'pa' && !q.case && E.examEligible(q)).slice(0, 60).forEach((q, i) => { t += 3600e3; E.S.attempts.push({ q: q.id, ok: i % 4 !== 0, t, ms: 60000, m: 'practice', c: 2 }); });
         E.S.onboard = { t: Date.now() }; E.S.updatedAt = Date.now(); E._memo = null; E.save(); });
       await page.reload(); await ready(page); await page.waitForTimeout(300);
-      assert.match(await page.locator('#main').innerText(), /12 days to PA/, 'dashboard shows the exam countdown');
+      assert.match(await page.locator('#main').innerText(), /Exam\s+12 days\s+to PA\b/, 'dashboard shows the exam countdown (session title block)');
       const rec = await page.evaluate(() => ARE.P4.recommend().map(r => r.kind));
       assert.ok(rec.includes('case') && rec.includes('exam'), 'case study and timed form recommended near the exam: ' + rec);
       await page.evaluate(() => { const r = ARE.P4.recommend().find(r => r.kind === 'exam'); const b = document.createElement('button'); b.dataset.act = r.act.a; b.dataset.div = r.act.div; b.dataset.form = r.act.form; document.body.appendChild(b); b.click(); b.remove(); }); await page.waitForTimeout(400);

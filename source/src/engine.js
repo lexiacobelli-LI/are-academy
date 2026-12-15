@@ -22,11 +22,34 @@ E.blank = () => ({
 });
 E.S = E.blank();
 
+/* One source of truth for weekly study time and the next exam date (reliability audit, 2026-12-14).
+   Weekly time used to live in three fields (hours, days, mins) with different defaults on different screens
+   (8 h, 5 × 30 min, 60 min/day), and onboarding saved per-division exam dates without the single date the
+   multi-week plan and the exam-proximity rules read. Every reader now goes through these two functions. */
+const localYMD = (t) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+function weeklyOf(P) { P = P || {}; let days = +P.days, mins = +P.mins; const h = +P.hours;
+  if (!(days >= 1)) days = h > 0 ? Math.round(h / 1.5) : 5;
+  days = Math.min(7, Math.max(1, Math.round(days)));
+  if (!(mins >= 5)) mins = h > 0 ? Math.round(h * 60 / days / 5) * 5 : 30;
+  mins = Math.min(480, Math.max(15, Math.round(mins)));
+  return { days, mins, total: days * mins, hours: Math.round(days * mins / 6) / 10 }; }
+/* which weekdays are study days (0 = Monday … 6 = Sunday); always exactly P.days of them (2D) */
+const DEF_WD = { 1: [5], 2: [1, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 4, 5, 6] };
+function normPlanner(P) { if (!P) return P; const w = weeklyOf(P); P.days = w.days; P.mins = w.mins; P.hours = w.hours;
+  const wd = Array.isArray(P.wd) ? [...new Set(P.wd.map(Number).filter(x => x >= 0 && x <= 6))].sort() : [];
+  P.wd = wd.length === w.days ? wd : DEF_WD[w.days].slice();
+  const ds = Object.values(P.examDates || {}).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
+  if (ds.length) { const today = localYMD(Date.now()); P.examDate = ds.find(x => x >= today) || ds[ds.length - 1]; }
+  return P; }
+E.weekly = () => weeklyOf(E.S.planner);
+E.normPlanner = (P) => normPlanner(P || E.S.planner);
+E.localYMD = localYMD;
+
 function sanitize(s) {
   const b = E.blank();
   if (!s || typeof s !== "object") return b;
   for (const k of Object.keys(b)) if (s[k] !== undefined && typeof s[k] === typeof b[k]) b[k] = s[k];
-  b.planner = Object.assign(E.blank().planner, s.planner || {});
+  b.planner = normPlanner(Object.assign(E.blank().planner, s.planner || {}));
   b.packs = Object.assign(E.blank().packs, s.packs || {});
   if (!Array.isArray(b.attempts)) b.attempts = [];
   b.game = Object.assign(E.blank().game, s.game || {});
@@ -274,14 +297,20 @@ function computeObj(key, at) {
   const qcount = (E.objQAll[key] || []).length;
   const r = { key, n: at.length, score: null, days: 0, last: 0, outstanding: 0, lessonDone, hasLesson: lessons.length > 0, qcount, level: 0, hardOk: false };
   if (!at.length) { r.level = (lessonDone || viewed) ? 1 : 0; return r; }
+  /* Familiarity weighting (reliability audit, 2026-12-14): a question's first answer is the strongest evidence.
+     A repeat after a wrong answer counts 0.6 (it shows correction, on a now-familiar item); a repeat of a question
+     already answered correctly counts 0.25 (little new information). Before, the latest answer always counted in
+     full, so answering the same two questions again could raise accuracy from 0% to 81%. */
   const latest = {};
   at.forEach(a => { if (!latest[a.q] || a.t >= latest[a.q].t) latest[a.q] = a; });
+  const prevOk = {}, repW = {};
+  at.slice().sort((x, y) => x.t - y.t).forEach(a => { repW[a.t + ":" + a.q] = !(a.q in prevOk) ? 1 : prevOk[a.q] ? 0.25 : 0.6; prevOk[a.q] = a.ok; });
   let wsum = 0, wok = 0; const days = new Set();
   const maxD = Math.max(...(E.objQAll[key] || []).map(id => (E.QMAP[id] && E.QMAP[id].diff) || 1), 1);
   at.forEach(a => {
     const dw = [1, 1, 1.3, 1.6][a.d || 1] || 1;
     const age = (now - a.t) / DAY;
-    const w = dw * Math.pow(0.5, age / 45) * (latest[a.q] === a ? 1 : 0.6);
+    const w = dw * Math.pow(0.5, age / 45) * (repW[a.t + ":" + a.q] || 1);
     wsum += w; if (a.ok) wok += w;
     days.add(E.dayKey(a.t)); r.last = Math.max(r.last, a.t);
     if (a.ok && (a.d || 1) >= Math.min(3, maxD)) r.hardOk = true;
@@ -411,7 +440,7 @@ E.recommend = () => {
     const o = ARE.OBJ[k], d = ARE.DIV[o.div];
     cands.push({ pri: 78 + o.w, kind: "flag", obj: k, title: c.qcount ? `Targeted quiz: ${d.code} ${o.code}` : lesson ? `Review “${E.LMAP[lesson].title}”` : `Read the Handbook for ${d.code} ${o.code}`, why: `You flagged ${d.code} ${o.code} after an NCARB practice exam. Close the gap while the misses are fresh.`, act: c.qcount ? { a: "quiz", obj: k } : lesson ? { a: "lesson", id: lesson } : { a: "hbobj", obj: k } });
   });
-  const daysToExam = P.examDate ? Math.ceil((new Date(P.examDate + "T00:00") - now) / DAY) : null;
+  const nx = (E.examDates() || []).filter(x => x.days >= 0).sort((a, b) => a.days - b.days)[0], daysToExam = nx ? nx.days : null;
   ARE.DIVISIONS.forEach(d => {
     if (planned && !planned.includes(d.id)) return;
     const boost = planned ? 1.25 : 1;
@@ -487,16 +516,58 @@ E.weeklyMinutes = (weeks) => {
   return out;
 };
 
+/* ---------- weekly calendar (Platform Refinement 2D) ----------
+   The current Monday–Sunday week. Every study day is planned at the configured minutes, so the days always sum to
+   the weekly total. The week's work is a snapshot of the multi-week plan's current week, taken when the week starts
+   or the settings change, trimmed to the study time left in the week. Work on a past study day that was not done
+   (minutes studied that day short of its plan) moves to the next study days with room, never beyond a day's minutes;
+   what still does not fit is listed as carrying over to next week. */
+E.studiedOn = (ymd) => { let m = 0; E.S.time.forEach(x => { if (localYMD(x.t) === ymd) m += x.min; }); (E.S.planner.sessions || []).forEach(x => { if (x.date === ymd) m += +x.min || 0; }); return Math.round(m); };
+E.calendar = (now) => {
+  now = now || Date.now();
+  const P = E.S.planner; normPlanner(P); const w = weeklyOf(P), today = localYMD(now);
+  const d0 = new Date(E.startOfDay(now)), back = (d0.getDay() + 6) % 7;
+  const days = [...Array(7)].map((_, i) => { const t = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() - back + i).getTime(), ymd = localYMD(t);
+    return { i, t, ymd, study: P.wd.includes(i), planned: P.wd.includes(i) ? w.mins : 0, studied: E.studiedOn(ymd), when: ymd < today ? "past" : ymd === today ? "today" : "future", items: [] }; });
+  const sig = [w.days, w.mins, P.wd.join(""), (P.divs || []).join(","), JSON.stringify(P.examDates || {}), P.examDate || ""].join("|");
+  let C = P.cal, plan = null;
+  if (!C || C.wk !== days[0].ymd || C.sig !== sig) {
+    plan = E.plan();
+    const cap = days.filter(d => d.study && d.ymd >= today).reduce((a, d) => a + d.planned, 0);
+    const items = []; let left = cap;
+    ((plan && plan.sched[0] && plan.sched[0].tasks) || []).filter(t => t.kind !== "official").forEach((t, j) => {
+      const m = Math.min(left, Math.max(5, Math.round(t.hours * 60 / 5) * 5)); if (m <= 0) return; left -= m;
+      items.push({ k: j, kind: t.kind, div: t.div || (t.obj && ARE.OBJ[t.obj] ? ARE.OBJ[t.obj].div : null), obj: t.obj || null, lesson: t.lesson || null, cont: !!t.cont, min: m }); });
+    const off = plan && plan.sched[0] && plan.sched[0].tasks.find(t => t.kind === "official");
+    C = P.cal = { wk: days[0].ymd, sig, from: today, items, official: off ? { div: off.div, hours: off.hours } : null };
+  }
+  // 1. past study days since the snapshot: their share of the work, done in order up to the minutes studied
+  const queue = C.items.map(x => Object.assign({}, x)), backlog = [];
+  const take = (cap) => { const out = []; while (cap > 0 && queue.length) { const x = queue[0], m = Math.min(cap, x.min); out.push(Object.assign({}, x, { min: m })); cap -= m; if (m === x.min) queue.shift(); else { x.min -= m; x.part = true; } } return out; };
+  days.forEach(d => {
+    if (!d.study || d.when !== "past" || d.ymd < C.from) return;
+    let done = Math.min(d.studied, d.planned);
+    d.items = take(d.planned).map(x => { const dm = Math.min(done, x.min); done -= dm; if (dm < x.min) backlog.push(Object.assign({}, x, { min: x.min - dm, moved: d.ymd, part: x.part || dm > 0 })); return Object.assign(x, { done: dm }); });
+  });
+  // 2. today and the rest of the week: moved work first, then the work planned for these days, within each day's minutes
+  const rest = backlog.concat(queue), fill = (cap) => { const out = []; while (cap > 0 && rest.length) { const x = rest[0], m = Math.min(cap, x.min); out.push(Object.assign({}, x, { min: m })); cap -= m; if (m === x.min) rest.shift(); else { x.min -= m; x.part = true; } } return out; };
+  days.forEach(d => { if (d.study && d.when !== "past") d.items = fill(d.planned); });
+  days.forEach(d => { d.status = !d.study ? (d.studied ? "extra" : "rest") : d.when === "future" ? "planned" : d.studied >= d.planned ? "done" : d.when === "today" ? (d.studied ? "partial" : "today") : d.studied > 0 ? "partial" : "missed"; });
+  const sum = (a) => a.reduce((s, x) => s + x.min, 0);
+  return { days, weekly: w, total: days.reduce((a, d) => a + d.planned, 0), studied: days.reduce((a, d) => a + d.studied, 0), items: sum(C.items), carry: rest, carryMin: sum(rest), moved: backlog.length, official: C.official, from: C.from };
+};
+
 /* ---------- planner ---------- */
 function parseMinE(s) { const m = s.match(/(\d+)\s*h\s*(\d+)?/); return m ? (+m[1]) * 60 + (+(m[2] || 0)) : 180; }
 E.plan = () => {
   const P = E.S.planner;
   const divs = P.divs.length ? P.divs : [];
+  normPlanner(P);
   if (!divs.length || !P.examDate) return null;
   const now = E.startOfDay(Date.now());
   const end = new Date(P.examDate + "T00:00").getTime();
   const weeks = Math.max(1, Math.ceil((end - now) / (7 * DAY)));
-  const hours = Math.max(1, +P.hours || 8);
+  const hours = weeklyOf(P).hours;
   const total = weeks * hours;
   const reserveWeeks = weeks > 2 ? Math.max(1, Math.round(weeks * 0.2)) : 0;
   const studyWeeks = Math.max(1, weeks - reserveWeeks);
@@ -513,30 +584,39 @@ E.plan = () => {
   const psum = items.reduce((s, x) => s + x.pri, 0) || 1;
   items.forEach(x => x.hours = Math.max(0.5, Math.round(studyBudget * x.pri / psum * 2) / 2));
   items.sort((a, b) => (divs.indexOf(a.o.div) - divs.indexOf(b.o.div)) || (b.pri - a.pri));
-  const sched = []; let wk = 0, used = 0;
-  const perWeek = studyBudget / studyWeeks;
+  /* Weeks never exceed the weekly hours (reliability audit, 2026-12-14). Earlier, rounding and the half-hour
+     minimum per objective overfilled the budget and the excess landed in the last study week; it is now
+     reported as unscheduled instead. */
+  const sched = []; let wk = 0;
+  const perWeek = studyBudget / studyWeeks, unscheduled = [];
   for (let i = 0; i < weeks; i++) sched.push({ start: now + i * 7 * DAY, tasks: [], hours: 0 });
   items.forEach(x => {
     const lesson = E.objLessons[x.o.key].find(id => !(E.S.lessons[id] && E.S.lessons[id].done));
     let left = x.hours, first = true;
     while (left > 0.01) {
-      if (used >= perWeek - 0.25 && wk < studyWeeks - 1) { wk++; used = 0; }
-      const room = wk < studyWeeks - 1 ? Math.max(0.5, perWeek - used) : left;
-      const h = Math.min(left, Math.round(room * 2) / 2 || 0.5);
+      while (wk < studyWeeks && sched[wk].hours >= perWeek - 0.01) wk++;
+      if (wk >= studyWeeks) { unscheduled.push({ obj: x.o.key, hours: left }); break; }
+      const h = Math.min(left, Math.floor((perWeek - sched[wk].hours) * 2) / 2 || Math.min(left, perWeek - sched[wk].hours));
       sched[wk].tasks.push({ kind: first && lesson ? "lesson" : "quiz", obj: x.o.key, lesson: first ? lesson : null, hours: h, level: x.c.level, cont: !first });
-      sched[wk].hours += h; used += h; left -= h; first = false;
+      sched[wk].hours += h; left -= h; first = false;
     }
   });
-  // Exam rehearsal: final ~20% of weeks (or the remaining 30% of a short plan's only week)
+  // Exam rehearsal: final ~20% of weeks (or the remaining 30% of a short plan's only week), inside the weekly hours.
+  // A full-length NCARB practice exam is one longer sitting: it is listed, marked extra, and not counted in the week.
   const rehearsal = reserveWeeks ? sched.slice(studyWeeks) : [sched[sched.length - 1]];
   rehearsal.forEach((w, i) => {
-    const budget = reserveWeeks ? hours : hours * 0.3;
+    const budget = reserveWeeks ? hours : Math.max(0, hours - w.hours);
     const examH = Math.min(divs.length * 1.5, budget * 0.7);
-    divs.forEach((dId, j) => { if (!reserveWeeks || (i + j) % Math.max(1, Math.ceil(divs.length / 2)) === 0 || divs.length <= 2) w.tasks.push({ kind: "exam", div: dId, hours: Math.max(1, Math.round(examH / Math.min(divs.length, 2) * 2) / 2) }); });
-    if (i === rehearsal.length - 1 || rehearsal.length === 1) divs.forEach(dId => { if (ARE.NCARB_PE.exams[dId] && !E.S.results.some(r => r.mode === "official" && r.div === dId)) w.tasks.push({ kind: "official", div: dId, hours: Math.round(parseMinE(ARE.DIV[dId].time) / 60 * 2) / 2 }); });
-    w.tasks.push({ kind: "review", hours: Math.max(0.5, Math.round((budget - w.tasks.filter(t => t.kind === "exam").reduce((s, t) => s + t.hours, 0)) * 2) / 2) });
-    w.hours = w.tasks.reduce((s, t) => s + t.hours, 0);
+    const exDivs = divs.filter((dId, j) => !reserveWeeks || (i + j) % Math.max(1, Math.ceil(divs.length / 2)) === 0 || divs.length <= 2);
+    exDivs.forEach(dId => { const h = Math.floor(examH / exDivs.length * 2) / 2; if (h >= 0.5) w.tasks.push({ kind: "exam", div: dId, hours: h }); });
+    if (i === rehearsal.length - 1 || rehearsal.length === 1) divs.forEach(dId => { if (ARE.NCARB_PE.exams[dId] && !E.S.results.some(r => r.mode === "official" && r.div === dId)) w.tasks.push({ kind: "official", extra: true, div: dId, hours: Math.round(parseMinE(ARE.DIV[dId].time) / 60 * 2) / 2 }); });
+    const examSum = w.tasks.filter(t => t.kind === "exam").reduce((s, t) => s + t.hours, 0);
+    const rev = Math.floor((budget - examSum) * 2) / 2;
+    if (rev >= 0.5) w.tasks.push({ kind: "review", hours: rev });
+    w.hours = w.tasks.filter(t => !t.extra).reduce((s, t) => s + t.hours, 0);
   });
-  return { weeks, hours, total, sched, days: Math.ceil((end - now) / DAY) };
+  const scheduled = sched.reduce((a, w) => a + w.hours, 0), extra = sched.reduce((a, w) => a + w.tasks.filter(t => t.extra).reduce((b, t) => b + t.hours, 0), 0);
+  const unschedH = unscheduled.reduce((a, u) => a + u.hours, 0);
+  return { weeks, hours, total, sched, scheduled, extra, unscheduled, unschedH, days: Math.ceil((end - now) / DAY) };
 };
 })();

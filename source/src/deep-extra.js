@@ -130,9 +130,9 @@ deepAdd("ppd-heightarea", [
   { h: "Worked allowable-area check (illustrative values)", html: `
 <p>Suppose Table 506.2 gives a tabular area A<sub>t</sub> of 36,000 sf (SM) and a nonsprinklered value NS of 12,000 sf for a three-story, sprinklered building. The building has 160 ft of its 400 ft perimeter on a public way 30 ft wide. <i>(These numbers are for practice; take real values from the code table for the actual occupancy and construction type.)</i></p>
 <table class="tbl"><thead><tr><th>Step</th><th>Calculation</th><th>Result</th></tr></thead><tbody>
-<tr><td>Frontage factor</td><td>I<sub>f</sub> = [160/400 − 0.25] × 30/30</td><td>0.15</td></tr>
-<tr><td>Area per story</td><td>A<sub>t</sub> + NS × I<sub>f</sub> = 36,000 + 12,000 × 0.15</td><td>37,800 sf</td></tr>
-<tr><td>Total building area</td><td>37,800 × S<sub>a</sub> (3 stories)</td><td>113,400 sf</td></tr>
+<tr><td>Frontage factor</td><td>160 ÷ 400 = 40% of perimeter; Table 506.3.3, 25 to &lt;50% and 30 ft or more</td><td>0.25</td></tr>
+<tr><td>Area per story</td><td>A<sub>t</sub> + NS × I<sub>f</sub> = 36,000 + 12,000 × 0.25</td><td>39,000 sf</td></tr>
+<tr><td>Total building area</td><td>39,000 × S<sub>a</sub> (3 stories)</td><td>117,000 sf</td></tr>
 </tbody></table>
 <p>Also check any per-story limit the adopted code applies. If the design exceeds either limit, raise the construction type, add frontage or divide the building with fire walls.</p>` }
 ]);

@@ -53,12 +53,13 @@ ARE.CASES.push({
 <table class="tbl"><tbody>
 <tr><th>Tabular area, NS (Group B, V-B, nonsprinklered) — case value</th><td>9,000 sf</td></tr>
 <tr><th>Tabular area, S1 (Group B, V-B, sprinklered one story) — case value</th><td>36,000 sf</td></tr>
-<tr><th>Frontage increase</th><td>I<sub>f</sub> = [F/P − 0.25] × W/30</td></tr>
+<tr><th>Frontage increase</th><td>I<sub>f</sub> from Table 506.3.3 (excerpt below). Use the tabulated value; do not interpolate.</td></tr>
 <tr><th>Allowable area (one story)</th><td>A<sub>a</sub> = A<sub>t</sub> + (NS × I<sub>f</sub>)</td></tr>
 <tr><th>Building</th><td>Footprint 220 ft × 180 ft = 39,600 sf; perimeter 800 ft</td></tr>
-<tr><th>Open frontage</th><td>South (220 ft) and west (180 ft) face streets; width W = 30 ft for calculation</td></tr>
+<tr><th>Open frontage</th><td>South side (220 ft) faces a public street; 60 ft from the building face to the opposite property line. West side (180 ft): 12 ft side yard to the property line. North and east sides: 10 ft to adjoining lots.</td></tr>
 <tr><th>Plumbing ratios (case excerpt, Group B)</th><td>WC: 1 per 25 for first 50, 1 per 50 for remainder; lav: 1 per 40 for first 80, 1 per 80 for remainder</td></tr>
-</tbody></table>` },
+</tbody></table>
+<p><b>Table 506.3.3 Frontage increase factor (case excerpt)</b></p><table class="tbl"><thead><tr><th>Percentage of building perimeter</th><th>Open space 20 to &lt;25 ft</th><th>25 to &lt;30 ft</th><th>30 ft or greater</th></tr></thead><tbody><tr><td>0 to &lt;25</td><td>0</td><td>0</td><td>0</td></tr><tr><td>25 to &lt;50</td><td>0.17</td><td>0.21</td><td>0.25</td></tr><tr><td>50 to &lt;75</td><td>0.33</td><td>0.42</td><td>0.50</td></tr><tr><td>75 to 100</td><td>0.50</td><td>0.63</td><td>0.75</td></tr></tbody></table>` },
     { name: "Program & estimate notes", html: `
 <ul>
 <li>Program: 40 exam rooms, 2 procedure rooms, pharmacy, lab, waiting for 80, staff areas. Design occupant load for fixture purposes: 200 (100 per sex).</li>
@@ -70,7 +71,7 @@ ARE.CASES.push({
   ],
   questions: [
     { id: "cs-ch-1", type: "calc", diff: 3, obj: "ppd-2.2", q: "What is the frontage increase factor I_f? (Two decimals.)", ans: 0.25, tol: 0.001, unit: "",
-      explain: "F = 220 + 180 = 400 ft. F/P = 400 ÷ 800 = 0.50. I_f = (0.50 − 0.25) × 30/30 = 0.25." },
+      explain: "Only the south side faces open space at least 20 ft wide; the 12 ft and 10 ft yards do not qualify. 220 ÷ 800 = 27.5% of the perimeter, in the 25 to less than 50% row, with open space of 30 ft or more: I_f = 0.25. The pre-2021 equation, [F/P − 0.25] × W/30, would give only 0.03; do not use it with a 2021 code." },
     { id: "cs-ch-2", type: "calc", diff: 3, obj: "ppd-2.2", q: "What is the allowable area A_a?", ans: 38250, tol: 1, unit: "sf",
       explain: "A_a = 36,000 + (9,000 × 0.25) = 38,250 sf." },
     { id: "cs-ch-3", type: "mc", diff: 3, obj: "ppd-2.3", q: "The proposed footprint is 39,600 sf. What is the most appropriate design response?",

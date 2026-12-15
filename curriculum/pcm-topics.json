@@ -1,0 +1,1000 @@
+{
+ "about": "PcM topic matrix, first version 2026-12-14 (Claude). Topics drafted from each NCARB objective statement (ARE 5.0 Guidelines, Oct 2026) and the sections of the Architect's Handbook of Professional Practice, 15th ed. (AHPP), that the app's NCARB crosswalk maps to it (ARE.HB_OBJ); section numbers and pages are from the Handbook's own table of contents held in ARE.HB_SEC. 'taught' is Claude's reading of the full PcM lesson text (body, deep sections, worked examples, mistakes) on 2026-12-14: T = explained with enough depth to answer an unfamiliar question; P = partly explained or only as a passing mention; A = absent. 'kw' is a keyword screen used to count assessment items that touch the topic; a hit is not proof the item tests the topic. 'src' is the authoritative source the topic needs; 'have' says whether it is on hand. Needs review by a licensed architect before it is used to declare coverage. Updated 2026-12-14 (PcM-2): grades raised for the topics taught by the three new textbook sections (tx-pcm-14-dispute, tx-pcm-42-quality, tx-pcm-11-people), after rereading them against each topic. Topics they only touch stay P.",
+ "dims": {
+  "F": "foundational knowledge",
+  "X": "advanced technical knowledge",
+  "T": "terminology",
+  "P": "principles",
+  "C": "codes and regulations",
+  "R": "professional responsibility",
+  "K": "calculations",
+  "D": "drawing interpretation",
+  "I": "system integration",
+  "J": "decision-making",
+  "M": "misconceptions",
+  "E": "exam application"
+ },
+ "topics": [
+  [
+   "pcm-1.1",
+   "Staffing capacity and resource planning against backlog",
+   "F J K",
+   "T",
+   "staffing|capacity|backlog|hire|workload",
+   "AHPP 15th §7.2 (p. 413); §10.3 (p. 621, 627–628)",
+   "on hand"
+  ],
+  [
+   "pcm-1.1",
+   "Staff roles and organizational structures (departmental, studio, matrix)",
+   "F T",
+   "T",
+   "studio|matrix|departmental|organizational",
+   "AHPP 15th §5.4 (p. 216)",
+   "on hand"
+  ],
+  [
+   "pcm-1.1",
+   "Recruiting, retention, compensation and benefits programs",
+   "F R",
+   "T",
+   "recruit|retention|retain|benefit|compensation package",
+   "AHPP 15th §8.2 (p. 462–472); §8.3 (p. 475–481)",
+   "on hand"
+  ],
+  [
+   "pcm-1.1",
+   "Professional development, mentoring, AXP supervision and continuing education",
+   "F R",
+   "T",
+   "mentor|AXP|continuing education|training|supervisor",
+   "AHPP 15th §8.4 (p. 488–500); NCARB AXP Guidelines, eff. Nov. 18, 2025 (p. 17–20); AIA CE requirements (aia.org)",
+   "on hand; NCARB and AIA free online"
+  ],
+  [
+   "pcm-1.1",
+   "Performance appraisal and staff evaluation",
+   "F",
+   "T",
+   "apprais|performance review|evaluation",
+   "AHPP 15th §8.4 (p. 498)",
+   "on hand"
+  ],
+  [
+   "pcm-1.1",
+   "Technology resources: software, BIM and CAD licensing, IT security, data backup",
+   "F X",
+   "T",
+   "software|BIM|CAD|technology|IT |cyber|backup",
+   "AHPP 15th §11.5 (p. 785–796); §5.12 (p. 325); §5.10 (p. 300–301)",
+   "on hand"
+  ],
+  [
+   "pcm-1.1",
+   "Capital spending: equipment, space, lease versus buy, payback",
+   "F K J",
+   "T",
+   "capital|lease|payback|purchase|invest",
+   "AHPP 15th §11.5 (p. 788–790); §5.10 (p. 298)",
+   "on hand"
+  ],
+  [
+   "pcm-1.1",
+   "Office facilities as a practice resource",
+   "F",
+   "T",
+   "office space|facility|rent",
+   "AHPP 15th §5.10 (p. 297–301)",
+   "on hand"
+  ],
+  [
+   "pcm-1.1",
+   "In-house staff versus consultants and outsourcing",
+   "J",
+   "T",
+   "outsourc|in-house|consultant",
+   "AHPP 15th §5.7 (p. 253–255); §10.2 (p. 605); §2.2 (p. 38)",
+   "on hand"
+  ],
+  [
+   "pcm-1.1",
+   "Annual budget and resource allocation",
+   "F K",
+   "T",
+   "budget|annual plan",
+   "AHPP 15th §7.4 (p. 428)",
+   "on hand"
+  ],
+  [
+   "pcm-1.2",
+   "Federal employment law (FLSA, Title VII, ADA Title I, ADEA, FMLA, OSH Act)",
+   "F C",
+   "T",
+   "FLSA|Title VII|ADA|ADEA|FMLA|OSHA|Fair Labor|discrimination",
+   "US DOL, EEOC and OSHA publications; AHPP 15th §8.1 (p. 444)",
+   "on hand"
+  ],
+  [
+   "pcm-1.2",
+   "Exempt and non-exempt classification; overtime",
+   "F C K",
+   "T",
+   "exempt|overtime",
+   "US DOL FLSA fact sheets",
+   "free online; not yet read for this program"
+  ],
+  [
+   "pcm-1.2",
+   "Employee versus independent contractor",
+   "F C M",
+   "T",
+   "independent contractor|misclassif",
+   "US DOL and IRS guidance on worker classification",
+   "free online; not yet read for this program"
+  ],
+  [
+   "pcm-1.2",
+   "State law and the more-protective-standard rule",
+   "P C",
+   "T",
+   "state law|more protective",
+   "U.S. DOL minimum wage FAQ and FLSA Advisor (read 2026-12-14); AHPP 15th §8.1 (p. 460)",
+   "free online; read for this program"
+  ],
+  [
+   "pcm-1.2",
+   "Firm registration, certificate of authorization, title use, ownership rules",
+   "C R",
+   "T",
+   "certificate of authorization|firm registration|registration|title",
+   "AHPP 15th §3.1 (p. 52); NCARB Model Law",
+   "on hand"
+  ],
+  [
+   "pcm-1.2",
+   "Required business insurance: workers' compensation, unemployment, disability",
+   "F C",
+   "T",
+   "workers' comp|workers comp|unemployment|disability insurance",
+   "AHPP 15th §16.2 (p. 1018); §8.1 (p. 459–460); IRS Pub. 15 (2026)",
+   "on hand; IRS free online"
+  ],
+  [
+   "pcm-1.2",
+   "Workplace and site-visit safety for the firm's staff",
+   "C R",
+   "T",
+   "safety|PPE|protective equipment",
+   "OSHA publications; AIA A201–2017 Art. 10",
+   "A201 on hand; OSHA free online"
+  ],
+  [
+   "pcm-1.2",
+   "Harassment and discrimination prevention, employee handbook, recordkeeping",
+   "C R",
+   "T",
+   "harass|employee handbook|recordkeeping|records",
+   "AHPP 15th §8.1 (p. 451–461); EEOC harassment pages (read 2026-12-14)",
+   "on hand; EEOC free online"
+  ],
+  [
+   "pcm-1.2",
+   "Payroll taxes and withholding obligations",
+   "C K",
+   "T",
+   "payroll tax|withholding|FICA",
+   "IRS Publication 15 (2026), §§ 9, 11, 14 (read 2026-12-14); AHPP 15th §8.1 (p. 459)",
+   "free online; read for this program"
+  ],
+  [
+   "pcm-1.3",
+   "Layers of rules: state law, NCARB Model Rules, AIA Code",
+   "F T",
+   "T",
+   "Model Rules|Code of Ethics|board",
+   "AHPP 15th §1.1 (p. 2); NCARB Model Rules of Conduct; AIA Code of Ethics",
+   "on hand"
+  ],
+  [
+   "pcm-1.3",
+   "NCARB Model Rules rule by rule (competence, conflicts, full disclosure, compliance with laws, conduct, seals)",
+   "F C R",
+   "T",
+   "competence|full disclosure|Model Rules",
+   "NCARB Model Rules of Conduct (July 2023), Rules 1–6 (read 2026-12-14)",
+   "free online; read for this program"
+  ],
+  [
+   "pcm-1.3",
+   "AIA Code canons I–VI and how rules differ from ethical standards",
+   "F T",
+   "T",
+   "canon|ethical standard|rule",
+   "AIA Code of Ethics and Professional Conduct (2026), Preamble and Canons (read 2026-12-14)",
+   "free online; read for this program"
+  ],
+  [
+   "pcm-1.3",
+   "Conflicts of interest and written disclosure",
+   "R J",
+   "T",
+   "conflict of interest|disclos",
+   "NCARB Model Rules; AIA Code",
+   "free online; not yet read for this program"
+  ],
+  [
+   "pcm-1.3",
+   "Gifts and compensation from suppliers or contractors",
+   "R M",
+   "T",
+   "gift|compensation from|supplier|kickback",
+   "AIA Code of Ethics; NCARB Model Rules",
+   "free online; not yet read for this program"
+  ],
+  [
+   "pcm-1.3",
+   "Public safety duty; refusing and reporting to the building official",
+   "R J",
+   "T",
+   "building official|life safety|report",
+   "NCARB Model Rules of Conduct",
+   "free online; not yet read for this program"
+  ],
+  [
+   "pcm-1.3",
+   "Honest representation of qualifications, credit for work and marketing claims",
+   "R",
+   "T",
+   "credit|misrepresent|qualification",
+   "AIA Code of Ethics",
+   "free online; not yet read for this program"
+  ],
+  [
+   "pcm-1.3",
+   "Obligations to colleagues, employees and the environment",
+   "R",
+   "T",
+   "colleague|employee|environment|sustainab",
+   "AIA Code (2026) Rules 5.101, 5.301, 6.501, E.S. 5.1, 6.1–6.5; NCARB Model Rule 4.6",
+   "free online; read for this program"
+  ],
+  [
+   "pcm-1.3",
+   "Reporting misconduct by other architects",
+   "R J",
+   "T",
+   "report.*architect|misconduct|violation by",
+   "NCARB Model Rules 3.5, 3.9; AIA Code (2026) Rule 4.101",
+   "free online; read for this program"
+  ],
+  [
+   "pcm-1.3",
+   "Dealing with public officials and political contributions",
+   "R",
+   "T",
+   "political|public official|contribution",
+   "NCARB Model Rules 2.6, 4.5; AIA Code (2026) Rules 2.102, 2.103 and commentary",
+   "free online; read for this program"
+  ],
+  [
+   "pcm-1.4",
+   "Definition of the standard of care (B101–2017 §2.2)",
+   "F T",
+   "T",
+   "standard of care|skill and care|reasonable",
+   "AIA B101–2017 §2.2; AHPP 15th §17.1 (p. 1041–1043)",
+   "on hand"
+  ],
+  [
+   "pcm-1.4",
+   "Contract language that raises the standard (warrant, guarantee, highest standard)",
+   "R M J",
+   "T",
+   "warrant|guarantee|highest standard|certify",
+   "AHPP 15th §16.1 (p. 990–992)",
+   "on hand"
+  ],
+  [
+   "pcm-1.4",
+   "Elements of negligence: duty, breach, causation, damages",
+   "F P",
+   "T",
+   "negligen|causation|breach|damages",
+   "AHPP 15th §5.1 (p. 168)",
+   "on hand"
+  ],
+  [
+   "pcm-1.4",
+   "How the standard is proved in a dispute (expert testimony, similar circumstances)",
+   "F P",
+   "T",
+   "expert|testimony|similar circumstances|locality",
+   "AHPP 15th §5.1 or §17.1 (section to be located)",
+   "on hand"
+  ],
+  [
+   "pcm-1.4",
+   "Betterment, owner's responsibilities and comparative fault",
+   "P M",
+   "T",
+   "betterment|comparative|contributory",
+   "AIA B101–2017 §3.1.2, §3.1.4, Art. 5; AHPP 15th glossary (p. 1121, 1123, 1128); §5.1 (p. 173–175)",
+   "on hand"
+  ],
+  [
+   "pcm-1.4",
+   "Practicing within competence; using consultants",
+   "R J",
+   "T",
+   "competence|unfamiliar|consultant",
+   "NCARB Model Rules; AIA Code",
+   "free online; not yet read for this program"
+  ],
+  [
+   "pcm-1.4",
+   "Documentation practices that show care was taken",
+   "R",
+   "T",
+   "document|minutes|confirm",
+   "AHPP 15th §5.1 (p. 173, 177–180)",
+   "on hand"
+  ],
+  [
+   "pcm-1.4",
+   "Standard of care and code compliance (codes as a minimum, AHJ interpretation)",
+   "C M",
+   "T",
+   "code|authority having jurisdiction|AHJ",
+   "AIA B101–2017 §2.2, §3.1.5, §3.2.1, §3.4.2, §4.2.1; AHPP 15th (p. 140, 169, 857); NCARB Model Rule 1.2",
+   "on hand"
+  ],
+  [
+   "pcm-2.1",
+   "Revenue layers: gross revenue, net operating revenue, pass-through costs",
+   "F T K",
+   "T",
+   "net operating revenue|NOR|gross revenue|reimbursable",
+   "AHPP 15th §7.2 (p. 409)",
+   "on hand"
+  ],
+  [
+   "pcm-2.1",
+   "Utilization, overhead rate, break-even, net multiplier, profit",
+   "F K",
+   "T",
+   "utilization|overhead rate|break-even|multiplier",
+   "AHPP 15th §7.2 (p. 409)",
+   "on hand"
+  ],
+  [
+   "pcm-2.1",
+   "Income statement, balance sheet, cash and accrual bases",
+   "F T",
+   "T",
+   "income statement|balance sheet|accrual|cash basis",
+   "AHPP 15th §7.3 (p. 418)",
+   "on hand"
+  ],
+  [
+   "pcm-2.1",
+   "Liquidity: receivables aging, DSO, current ratio, cash flow",
+   "F K J",
+   "T",
+   "receivable|DSO|current ratio|cash flow|aging",
+   "AHPP 15th §7.2–7.3",
+   "on hand"
+  ],
+  [
+   "pcm-2.1",
+   "Work in progress and backlog",
+   "F K",
+   "T",
+   "work in progress|WIP|backlog",
+   "AHPP 15th §7.2 (p. 409)",
+   "on hand"
+  ],
+  [
+   "pcm-2.1",
+   "Annual budgeting and profit planning",
+   "F K",
+   "T",
+   "budget|profit plan|target profit",
+   "AHPP 15th §7.4 (p. 428)",
+   "on hand"
+  ],
+  [
+   "pcm-2.1",
+   "Margin versus markup",
+   "K M",
+   "T",
+   "margin|markup",
+   "Independent calculation",
+   "recompute"
+  ],
+  [
+   "pcm-2.1",
+   "Financing: lines of credit, capital, debt, profit distribution",
+   "F J",
+   "T",
+   "line of credit|loan|debt|distribution|financing",
+   "AHPP 15th §7.1 (p. 402–406); §7.2 (p. 410–418)",
+   "on hand"
+  ],
+  [
+   "pcm-2.1",
+   "Project budget-versus-actual tracking feeding firm results",
+   "K I",
+   "T",
+   "budget versus actual|earned|percent complete|over budget",
+   "AHPP 15th §10.3 (p. 623, 636–638)",
+   "on hand"
+  ],
+  [
+   "pcm-2.1",
+   "Benchmarks and their limits",
+   "M J",
+   "T",
+   "benchmark|survey",
+   "AHPP 15th §7.2 (p. 409)",
+   "on hand"
+  ],
+  [
+   "pcm-2.2",
+   "Professional liability insurance (claims-made, retro date, tail, limits, deductible, defense)",
+   "F T K",
+   "T",
+   "claims-made|retroactive|tail|deductible|professional liability",
+   "AHPP 15th §16.2 (p. 1007–1010)",
+   "on hand"
+  ],
+  [
+   "pcm-2.2",
+   "Other firm insurance (GL, auto, workers' compensation, umbrella, valuable papers)",
+   "F T",
+   "T",
+   "general liability|umbrella|valuable papers|auto",
+   "AHPP 15th §16.2 (p. 1007)",
+   "on hand"
+  ],
+  [
+   "pcm-2.2",
+   "Indemnification forms",
+   "F R M",
+   "T",
+   "indemn|hold harmless",
+   "AHPP 15th §16.2 (p. 1008)",
+   "on hand"
+  ],
+  [
+   "pcm-2.2",
+   "Limitation of liability and waiver of consequential damages",
+   "F R",
+   "T",
+   "limitation of liability|consequential",
+   "AHPP 15th §16.1 (p. 994); AIA B101–2017 §8.1.3",
+   "on hand"
+  ],
+  [
+   "pcm-2.2",
+   "Statutes of limitation and repose",
+   "F C T",
+   "T",
+   "statute of limitation|statute of repose|repose",
+   "AHPP 15th §5.1 (p. 168); AIA B101–2017 §8.1.1",
+   "on hand"
+  ],
+  [
+   "pcm-2.2",
+   "Dispute resolution process: negotiation, mediation, arbitration, litigation",
+   "F T J",
+   "T",
+   "mediation|arbitration|litigation|dispute",
+   "AHPP 15th §16.4 (p. 1030–1039); AIA B101–2017 Art. 8, §13.1",
+   "on hand"
+  ],
+  [
+   "pcm-2.2",
+   "Contract law basics: offer, acceptance, consideration, privity, breach, third-party beneficiaries",
+   "F P T",
+   "T",
+   "privity|consideration|breach of contract|third-party beneficiar",
+   "AHPP 15th §17.1 (p. 1041–1043); §5.1 (p. 171–175); AIA B101–2017 §10.5",
+   "on hand"
+  ],
+  [
+   "pcm-2.2",
+   "Tort and contract liability; vicarious liability",
+   "F P",
+   "T",
+   "tort|vicarious",
+   "AHPP 15th §5.1 (p. 169–176)",
+   "on hand"
+  ],
+  [
+   "pcm-2.2",
+   "Copyright and instruments of service",
+   "F R",
+   "T",
+   "copyright|instruments of service|license",
+   "AIA B101–2017 Art. 7; AHPP 15th §5.1 (p. 180); 17 U.S.C. §102(a)(8)",
+   "on hand"
+  ],
+  [
+   "pcm-2.2",
+   "Claims handling: notice, documentation, not admitting liability",
+   "R J",
+   "T",
+   "notice|insurer|claim",
+   "AHPP 15th §16.1–16.2",
+   "on hand"
+  ],
+  [
+   "pcm-2.2",
+   "Risk management strategies: avoid, transfer, assume, control",
+   "P J",
+   "T",
+   "avoid|transfer|assume|control",
+   "AHPP 15th §16.1 (Table 16.1)",
+   "on hand"
+  ],
+  [
+   "pcm-2.3",
+   "Strategic planning and SWOT analysis",
+   "F J",
+   "T",
+   "strategic plan|SWOT",
+   "AHPP 15th §5.3 (p. 203)",
+   "on hand"
+  ],
+  [
+   "pcm-2.3",
+   "Business plan and marketing plan",
+   "F",
+   "T",
+   "business plan|marketing plan",
+   "AHPP 15th §6.2 (p. 342)",
+   "on hand"
+  ],
+  [
+   "pcm-2.3",
+   "Market selection, specialization and diversification",
+   "J",
+   "T",
+   "market|specializ|diversif",
+   "AHPP 15th §6.2 (p. 342–348); §7.1 (p. 403–406); §16.1 (p. 997)",
+   "on hand"
+  ],
+  [
+   "pcm-2.3",
+   "Go/no-go decisions",
+   "J",
+   "T",
+   "go/no-go|pursue|go-no-go",
+   "AHPP 15th §6.1 (p. 332); §6.5 (p. 381)",
+   "on hand"
+  ],
+  [
+   "pcm-2.3",
+   "Negotiating fees, scope and contract terms",
+   "J R",
+   "T",
+   "negotiat",
+   "AHPP 15th §15.3 (p. 975–986)",
+   "on hand"
+  ],
+  [
+   "pcm-2.3",
+   "Growth: mergers, acquisitions, joint ventures, teaming",
+   "F J",
+   "T",
+   "merger|acquisition|joint venture|teaming",
+   "AHPP 15th §5.6 (p. 238–248); §17.2 (p. 1060–1063)",
+   "on hand"
+  ],
+  [
+   "pcm-2.3",
+   "Ownership transition and succession",
+   "F J",
+   "T",
+   "succession|ESOP|transition",
+   "AHPP 15th §5.6 (p. 237)",
+   "on hand"
+  ],
+  [
+   "pcm-2.3",
+   "Responding to a downturn: reserves, staffing, diversification",
+   "J",
+   "T",
+   "downturn|recession|reserve|layoff",
+   "AHPP 15th §7.1 (p. 402–408)",
+   "on hand"
+  ],
+  [
+   "pcm-2.3",
+   "Firm policies: policy manual, quality, HR",
+   "F",
+   "T",
+   "policy|policies|manual",
+   "AHPP 15th §16.1 (p. 995–997); §8.1 (p. 455); §5.10 (p. 291–303)",
+   "on hand"
+  ],
+  [
+   "pcm-3.1",
+   "RFQ, RFP, qualifications-based selection, Brooks Act",
+   "F T C",
+   "T",
+   "RFQ|RFP|qualifications-based|QBS|Brooks",
+   "AHPP 15th §6.5 (p. 381); Brooks Act, 40 U.S.C. §§1101–1104",
+   "on hand"
+  ],
+  [
+   "pcm-3.1",
+   "Evaluating a request: fit, capacity, client, risk",
+   "J",
+   "T",
+   "go/no-go|capacity|fit",
+   "AHPP 15th §6.1 (p. 332); §6.5 (p. 381)",
+   "on hand"
+  ],
+  [
+   "pcm-3.1",
+   "Building a fee: bottom-up work plan and top-down checks",
+   "K J",
+   "T",
+   "fee|work plan|hours|top-down",
+   "AHPP 15th §15.2 (p. 961); §10.3 (p. 621)",
+   "on hand"
+  ],
+  [
+   "pcm-3.1",
+   "Defining scope: basic, supplemental and additional services (B101 Art. 3–4)",
+   "F T",
+   "T",
+   "supplemental|additional service|basic service|scope",
+   "AIA B101–2017 Art. 3–4; AHPP 15th §15.1 (p. 952)",
+   "on hand"
+  ],
+  [
+   "pcm-3.1",
+   "Proposal and interview content",
+   "F",
+   "T",
+   "proposal|interview|presentation|shortlist",
+   "AHPP 15th §6.5 (p. 381–394)",
+   "on hand"
+  ],
+  [
+   "pcm-3.1",
+   "Responding to requests for changed or extra services during a project",
+   "J R",
+   "T",
+   "additional service|change in services|authoriz",
+   "AIA B101–2017 §4.1, §4.2; AHPP 15th §15.1 (p. 958–960)",
+   "on hand"
+  ],
+  [
+   "pcm-3.1",
+   "Client due diligence: funding, authority, decision-making",
+   "J R",
+   "T",
+   "funding|financial capacity|authority|due diligence",
+   "AHPP 15th §16.1 (p. 997–998); §6.5 (p. 382); AIA B101–2017 §5.3",
+   "on hand"
+  ],
+  [
+   "pcm-3.1",
+   "Requests for free or speculative work; design competitions",
+   "R J",
+   "T",
+   "free|speculative|competition|pro bono",
+   "AIA Code (2026) Preamble antitrust statement; AIA 'Code of Ethics and ethical practice' (read 2026-12-14)",
+   "free online; read for this program"
+  ],
+  [
+   "pcm-3.2",
+   "Compensation methods and who carries the risk",
+   "F J",
+   "T",
+   "stipulated sum|percentage|hourly|unit cost|not-to-exceed",
+   "AIA B101–2017 Art. 11; AHPP 15th §15.2 (p. 961)",
+   "on hand"
+  ],
+  [
+   "pcm-3.2",
+   "DPE and direct-salary multipliers",
+   "K T",
+   "T",
+   "DPE|direct personnel|multiplier",
+   "AHPP 15th §15.2 (p. 961)",
+   "on hand"
+  ],
+  [
+   "pcm-3.2",
+   "Delivery methods: DBB, CM adviser, CM at risk, design-build, IPD",
+   "F J",
+   "T",
+   "design-bid-build|CM at risk|construction manager|design-build|IPD|integrated",
+   "AHPP 15th §9.1–9.5 (p. 508–562); AIA A133, A141, B133, B143, C191",
+   "AHPP, A133, A141 on hand; B133, B143, C191 not on hand"
+  ],
+  [
+   "pcm-3.2",
+   "Owner–contractor pricing: stipulated sum, cost plus fee, GMP, unit prices",
+   "F T",
+   "T",
+   "GMP|guaranteed maximum|cost of the work|unit price|stipulated",
+   "AIA A101, A102, A133; AHPP 15th §17.4 (p. 1083)",
+   "A101, A133, AHPP on hand; A102 not on hand"
+  ],
+  [
+   "pcm-3.2",
+   "AIA document families (A, B, C, D, E, G series) and which fits which relationship",
+   "F T",
+   "T",
+   "A101|A201|B101|C401|G70|A133|B133|A141|B143",
+   "AHPP 15th §17.5 (p. 1093–1100)",
+   "on hand"
+  ],
+  [
+   "pcm-3.2",
+   "Multiple prime contracts, bridging, public–private partnerships",
+   "F J",
+   "T",
+   "multiple prime|multi-prime|bridging|P3|public-private",
+   "AHPP 15th §10.8 (p. 702–707); §9.4 (p. 547); §9.7 (p. 579); §17.5 (p. 1097)",
+   "on hand"
+  ],
+  [
+   "pcm-3.2",
+   "Public procurement constraints on delivery",
+   "C J",
+   "T",
+   "public|procurement|competitive bid",
+   "AHPP 15th §9.1 (p. 508)",
+   "on hand"
+  ],
+  [
+   "pcm-3.2",
+   "Fast-track scheduling",
+   "F M",
+   "T",
+   "fast-track|fast track",
+   "AHPP 15th §9.1 (p. 508)",
+   "on hand"
+  ],
+  [
+   "pcm-3.2",
+   "Other standard forms: ConsensusDocs, EJCDC, DBIA",
+   "F",
+   "T",
+   "ConsensusDocs|EJCDC|DBIA",
+   "Publishers' pages read 2026-12-14: consensusdocs.org/about, ejcdc.org/faqs, dbia.org/contracts; AHPP 15th §16.4 (p. 1035–1036)",
+   "free online"
+  ],
+  [
+   "pcm-3.2",
+   "Selecting a method from the owner's priorities",
+   "J E",
+   "T",
+   "priorit|select|choose",
+   "AHPP 15th §9.1 (p. 508)",
+   "on hand"
+  ],
+  [
+   "pcm-3.3",
+   "Risk by delivery and compensation method",
+   "J",
+   "T",
+   "risk",
+   "AHPP 15th §9.1; §16.1 (p. 989)",
+   "on hand"
+  ],
+  [
+   "pcm-3.3",
+   "Identifying project risk factors (client, site, program, budget, schedule, codes, unfamiliar type)",
+   "J F",
+   "T",
+   "unknown|existing conditions|unfamiliar|schedule|budget",
+   "AHPP 15th §16.1 (p. 989–1002)",
+   "on hand"
+  ],
+  [
+   "pcm-3.3",
+   "Scope definition, assumptions and exclusions as risk control",
+   "R J",
+   "T",
+   "exclusion|assumption|scope",
+   "AIA B101–2017 Art. 4; AHPP 15th §15.1 (p. 952)",
+   "on hand"
+  ],
+  [
+   "pcm-3.3",
+   "Project-specific insurance",
+   "F",
+   "T",
+   "project-specific|project policy",
+   "AHPP 15th §16.2 (p. 1007)",
+   "on hand"
+  ],
+  [
+   "pcm-3.3",
+   "Project risk register and contingency planning",
+   "F K J",
+   "T",
+   "risk register|contingency",
+   "AHPP 15th §16.1 (p. 989–991); register format is Claude's application",
+   "on hand"
+  ],
+  [
+   "pcm-3.3",
+   "Owner budget risk: estimates, contingencies, design to budget",
+   "K J",
+   "T",
+   "estimate|contingency|budget",
+   "AIA B101–2017 §5.2, Art. 6",
+   "on hand"
+  ],
+  [
+   "pcm-3.3",
+   "Project documentation and communication to control risk",
+   "R",
+   "T",
+   "minutes|document|written",
+   "AHPP 15th §16.1 (p. 1002–1005)",
+   "on hand"
+  ],
+  [
+   "pcm-3.3",
+   "Consultant risk: coordination and flow-down provisions",
+   "R I",
+   "T",
+   "flow-down|flowdown|consultant",
+   "AHPP 15th §16.1 (p. 993–997); §17.2 (p. 1058); C401 not on hand",
+   "AHPP on hand; C401 not on hand (described in AHPP)"
+  ],
+  [
+   "pcm-4.1",
+   "Legal entities and owner liability",
+   "F T",
+   "T",
+   "LLC|LLP|corporation|sole propriet|partnership",
+   "AHPP 15th §5.2 (p. 199, Table 5.1)",
+   "on hand"
+  ],
+  [
+   "pcm-4.1",
+   "Tax treatment of entities",
+   "F K",
+   "T",
+   "pass-through|S corporation|C corporation|tax",
+   "AHPP 15th §5.2 (p. 200–202, Table 5.1)",
+   "on hand"
+  ],
+  [
+   "pcm-4.1",
+   "Ownership and licensure restrictions on firms",
+   "C",
+   "T",
+   "ownership|licensed owner|responsible charge",
+   "AHPP 15th §3.1 (p. 52); NCARB Model Law",
+   "on hand"
+  ],
+  [
+   "pcm-4.1",
+   "Organizational structures (departmental, studio, matrix)",
+   "F J",
+   "T",
+   "studio|matrix|departmental",
+   "AHPP 15th §5.4 (p. 216)",
+   "on hand"
+  ],
+  [
+   "pcm-4.1",
+   "Firm types: sole practitioner, small and large firms, A/E, design-build, in-house practice",
+   "F",
+   "T",
+   "sole practitioner|multidisciplinary|A/E firm|in-house",
+   "AHPP 15th §5.2 (p. 187–189); §2.2 (p. 40); §10.2 (p. 604–605)",
+   "on hand"
+  ],
+  [
+   "pcm-4.1",
+   "Joint ventures, associations and associate-architect arrangements",
+   "F J",
+   "T",
+   "joint venture|associate architect|association|consortium",
+   "AHPP 15th §17.2 (p. 1060–1063); §5.7 (p. 253); §10.2 (p. 604–605)",
+   "AHPP on hand; C101 not on hand (described in AHPP)"
+  ],
+  [
+   "pcm-4.1",
+   "Ownership transition models",
+   "F J",
+   "T",
+   "ESOP|internal sale|merger",
+   "AHPP 15th §5.6 (p. 237)",
+   "on hand"
+  ],
+  [
+   "pcm-4.1",
+   "Choosing a structure for a given situation",
+   "J E",
+   "T",
+   "which entity|best structure|most appropriate",
+   "AHPP 15th §5.2 (p. 199–202)",
+   "on hand"
+  ],
+  [
+   "pcm-4.2",
+   "How the process changes by project type",
+   "F J",
+   "T",
+   "renovation|health care|historic|public|institutional",
+   "AHPP 15th §10.5 (p. 654); §12.1 (p. 810)",
+   "on hand"
+  ],
+  [
+   "pcm-4.2",
+   "Office standards: CAD and BIM standards, US National CAD Standard, templates",
+   "F T",
+   "T",
+   "CAD standard|National CAD|template|office standard",
+   "AHPP 15th §5.12 (p. 322–326); §5.10 (p. 297)",
+   "AHPP on hand; NIBS standard not on hand (described in AHPP)"
+  ],
+  [
+   "pcm-4.2",
+   "Quality management: QA/QC procedures, checklists, peer review",
+   "F R",
+   "T",
+   "quality control|QA|QC|peer review|checklist",
+   "AHPP 15th §12.1 (p. 810); §12.3 (p. 833)",
+   "on hand"
+  ],
+  [
+   "pcm-4.2",
+   "BIM execution planning, levels of development, collaboration platforms",
+   "F X",
+   "T",
+   "BIM|LOD|level of development|execution plan",
+   "AHPP 15th §10.4 (p. 641–644); §10.2 (p. 607–608); AIA B101–2017 §1.3",
+   "on hand"
+  ],
+  [
+   "pcm-4.2",
+   "Knowledge management: master specifications, lessons learned, standard details",
+   "F",
+   "T",
+   "master spec|lessons learned|standard detail",
+   "AHPP 15th §5.11 (p. 308)",
+   "on hand"
+  ],
+  [
+   "pcm-4.2",
+   "Consultant selection and coordination by project type",
+   "I J",
+   "T",
+   "consultant",
+   "AHPP 15th §10.2 (p. 605–608); §17.2 (p. 1060); §10.3 (p. 626)",
+   "on hand"
+  ],
+  [
+   "pcm-4.2",
+   "Phase deliverables and project delivery policies",
+   "F",
+   "T",
+   "schematic design|design development|construction documents|deliverable",
+   "AIA B101–2017 Art. 3; AHPP 15th §10.5 (p. 661–663)",
+   "on hand"
+  ],
+  [
+   "pcm-4.2",
+   "Document control and records retention",
+   "F R",
+   "T",
+   "records retention|document control|archive",
+   "AHPP 15th §5.10 (p. 296–303); §8.1 (p. 461); AIA B101–2017 §8.1.1",
+   "on hand"
+  ]
+ ]
+}

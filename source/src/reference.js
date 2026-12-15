@@ -145,7 +145,7 @@ ARE.SOURCES = [
 ["Preaction sprinkler system", "Fire protection", "Dry pipes that fill with water only after a detection signal; used where accidental discharge is costly.", "ppd-systems"],
 ["STC", "Acoustics", "Sound transmission class: how well a partition blocks airborne sound.", "ppd-systems"],
 ["NRC", "Acoustics", "Noise reduction coefficient: how much sound a surface absorbs.", "ppd-systems"],
-["Frontage increase", "Codes", "Allowable area increase for perimeter facing a public way or open space: If = [F/P − 0.25] W/30.", "ppd-integration"],
+["Frontage increase", "Codes", "Allowable area increase for perimeter facing a public way or open space at least 20 ft wide. 2021 IBC: from Table 506.3.3 (percentage of perimeter and smallest open-space width); editions through 2018 used If = [F/P − 0.25] W/30.", "ppd-integration"],
 ["Weighted decision matrix", "Design process", "Criteria weighted by importance, options scored, products summed to compare alternatives.", "ppd-integration"],
 ["Escalation", "Cost", "Increase in construction cost over time, carried to the construction midpoint.", "ppd-integration"],
 ["Tributary area", "Structural", "Floor area whose load a member carries: half the distance to adjacent members on each side.", "pdd-sizing"],

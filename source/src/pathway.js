@@ -117,33 +117,45 @@ PW.check = (div) => {
   let stage;
   if (!at.length) stage = { k: "none", t: "Not started", d: "No answers in this division yet. Start with the short diagnostic, then the first lesson." };
   else if (covered < 0.4 || firsts.length < C.unseenN) stage = { k: "build", t: "Building knowledge", d: "Too early to judge exam readiness. Work through lessons and practise new questions in every section." };
-  else if (met >= F.length - 1 && F.find(f => f.id === "timed").state === "met" && F.find(f => f.id === "coverage").state === "met") stage = { k: "check", t: "Ready for a final check", d: "The evidence is consistent. Confirm with the NCARB practice exam or another unseen form under exam conditions before you book or sit the exam." };
-  else stage = { k: "develop", t: "Developing toward readiness", d: `${met} of ${F.length} factors are met. The list below says what to do next, most important first.` };
+  else if (met >= F.length - 1 && F.find(f => f.id === "timed").state === "met" && F.find(f => f.id === "coverage").state === "met" && (!R.milestones || R.milestones(div).every(m => m.met))) stage = { k: "check", t: "Ready for a final check", d: "The evidence is consistent. Confirm with the NCARB practice exam or another unseen form under exam conditions before you book or sit the exam." };
+  else stage = { k: "develop", t: "Developing toward readiness", d: R.milestones ? `${R.milestones(div).filter(m => m.met).length} of 5 milestones reached. Each one below says what to do next.` : `${met} of ${F.length} factors are met. The list below says what to do next, most important first.` };
   return { div, stage, factors: F, met, thin, states, covered, firsts: firsts.length, forms };
 };
 
 /* ---------- weekly mix ---------- */
-PW.week = () => { const P = E.S.planner || {}, days = +P.days || 5, m = +P.mins || 30, total = days * m;
+/* Split the weekly minutes so the rows add up exactly to the total (reliability audit, 2026-12-14).
+   Rounding each share to 5 minutes on its own made 150 min show as 155. Largest-remainder apportionment in
+   5-minute units, at least 5 minutes per activity when the week allows it, with any odd minutes on the first row. */
+PW.split = (total, shares) => { const unit = 5, units = Math.floor(total / unit), raw = shares.map(s => s * units);
+  const got = raw.map(Math.floor); let left = units - got.reduce((a, b) => a + b, 0);
+  raw.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).forEach(([, i]) => { if (left > 0) { got[i]++; left--; } });
+  if (units >= shares.length) got.forEach((g, i) => { if (g === 0) { const j = got.indexOf(Math.max(...got)); got[j]--; got[i] = 1; } });
+  const mins = got.map(g => g * unit); mins[0] += total - units * unit; return mins; };
+PW.week = () => { const w = E.weekly(), days = w.days, m = w.mins, total = w.total;
   const O = PW.order(), focus = PW.focus(), ex = (E.examDates() || []).find(x => x.div === focus && x.days >= 0);
   const near = ex && ex.days <= 21 ? "near" : ex && ex.days <= 60 ? "mid" : "far";
   const share = { far: [0.5, 0.25, 0.15, 0.1], mid: [0.35, 0.3, 0.15, 0.2], near: [0.25, 0.25, 0.15, 0.35] }[near];
   const earlier = O.list.slice(0, O.list.indexOf(focus)).filter(d => ARE.DIV[d].objectives.some(o => demonstrated(o.key)));
-  const code = ARE.DIV[focus].code, r = (x) => Math.max(5, Math.round(total * x / 5) * 5);
+  const code = ARE.DIV[focus].code, split = PW.split(total, share);
   return { total, days, m, near, ex, focus, rows: [
-    ["Learn and practise new material", r(share[0]), `New lessons and first-attempt questions in ${code}, in section order, heaviest exam weighting first.`],
-    ["Close weaknesses", r(share[1]), "Objectives at Developing or Needs remediation: re-study the section, then answer different questions on it."],
-    ["Cumulative spaced review", r(share[2]), `Questions and concepts due for review${earlier.length ? `, including earlier divisions (${earlier.map(d => ARE.DIV[d].code).join(", ")}) so they are kept, not re-learned` : ""}.`],
-    [near === "far" ? "Case studies" : "Timed forms and case studies", r(share[3]), near === "far" ? "One case study a week builds exhibit-reading skill early." : `Your ${code} exam is in ${ex.days} days: pacing and unseen performance now matter most.`]] }; };
+    ["Learn and practise new material", split[0], `New lessons and first-attempt questions in ${code}, in section order, heaviest exam weighting first.`],
+    ["Close weaknesses", split[1], "Objectives at Developing or Needs remediation: re-study the section, then answer different questions on it."],
+    ["Cumulative spaced review", split[2], `Questions and concepts due for review${earlier.length ? `, including earlier divisions (${earlier.map(d => ARE.DIV[d].code).join(", ")}) so they are kept, not re-learned` : ""}.`],
+    [near === "far" ? "Case studies" : "Timed forms and case studies", split[3], near === "far" ? "One case study a week builds exhibit-reading skill early." : `Your ${code} exam is in ${ex.days} days: pacing and unseen performance now matter most.`]].filter(r => r[1] > 0) }; };
 PW.focus = () => { const ex = (E.examDates() || []).filter(x => x.days >= 0).sort((a, b) => a.days - b.days)[0]; if (ex) return ex.div;
   const O = PW.order(); return O.list.find(d => PW.check(d).stage.k !== "check") || O.list[0]; };
 
 /* ---------- views ---------- */
 const pill = (k) => ({ met: ["st-applied", "Met"], open: ["st-weak", "Not yet"], thin: ["st-thin", "Not enough evidence"] })[k];
 PW.checkPanel = (div) => { const c = PW.check(div), d = ARE.DIV[div];
-  const rows = c.factors.slice().sort((a, b) => (a.state === "met") - (b.state === "met"));
-  return `<section class="panel stack" id="pwcheck" aria-labelledby="pwcheckH"><h2 id="pwcheckH">Exam readiness check: ${esc(d.code)}</h2>
+  /* the milestones (2E) cover objective coverage, timed forms, case studies and retention; the table keeps the rest */
+  const MSC = R.milestonesView ? ["coverage", "timed", "cases", "retention"] : [];
+  const rows = c.factors.filter(f => !MSC.includes(f.id)).sort((a, b) => (a.state === "met") - (b.state === "met"));
+  return `<section class="panel stack" id="pwcheck" aria-labelledby="pwcheckH"><h2 id="pwcheckH">Exam readiness: ${esc(d.code)}</h2>
 <p style="margin:0"><span class="st-pill ${c.stage.k === "check" ? "st-applied" : c.stage.k === "develop" ? "st-recall" : "st-thin"}">${esc(c.stage.t)}</span> ${esc(c.stage.d)}</p>
-<div class="scroll"><table class="tbl"><thead><tr><th>Factor</th><th>Status</th><th>Evidence</th><th>What to do</th></tr></thead><tbody>${rows.map(f => { const [cls, t] = pill(f.state);
+${R.milestonesView ? R.milestonesView(div) : ""}
+<h3>Other signals</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>Signal</th><th>Status</th><th>Evidence</th><th>What to do</th></tr></thead><tbody>${rows.map(f => { const [cls, t] = pill(f.state);
   return `<tr><td><b>${esc(f.name)}</b></td><td><span class="st-pill ${cls}">${t}</span></td><td>${esc(f.detail)}</td><td>${f.state === "met" ? "—" : esc(f.action)}</td></tr>`; }).join("")}</tbody></table></div>
 <h3>Objectives by learning state</h3><div class="row" style="gap:6px">${PW.STATES.map(([k, t]) => `<span class="chip">${esc(t)}: <b>${c.states[k].length}</b></span>`).join("")}</div>
 ${c.states.remediate.length ? `<p style="margin:0"><b>Needs remediation:</b> ${c.states.remediate.map(k => `<button class="btn small" data-act="jrfix" data-obj="${k}">${H.objLabel(k)}</button>`).join(" ")}</p>` : ""}
@@ -164,12 +176,27 @@ ${carry.length ? `<p style="margin:2px 0 0;font-size:var(--t-sm)"><b>Already dem
 <div class="scroll"><table class="tbl"><thead><tr><th>Activity</th><th>Minutes</th><th>Why</th></tr></thead><tbody>${W.rows.map(([a, m, why]) => `<tr><td><b>${esc(a)}</b></td><td class="mono">${m}</td><td>${esc(why)}</td></tr>`).join("")}</tbody></table></div>
 <div class="row"><a class="btn primary" href="#today">Open today's plan</a><a class="btn ghost" href="#planner">Change days, minutes or exam dates</a></div></section>`; };
 
-PW.compactPanel = () => { const O = PW.order(), focus = PW.focus(), W = PW.week(), carry = PW.carry(focus), cls = (k) => k === "check" ? "st-applied" : k === "develop" ? "st-recall" : "st-thin";
-  return `<section class="panel stack d-path" id="pwpath" aria-labelledby="pwpathH"><div class="row between"><h2 id="pwpathH">Your study path</h2><span class="row" style="gap:6px"><a class="btn ghost small" href="#guide">Getting started</a><a class="btn ghost small" href="#planner">Reorder or change time</a></span></div>
-<ol class="row" style="list-style:none;margin:0;padding:0;gap:6px">${O.list.map((d, i) => { const c = PW.check(d); return `<li><a class="chip${d === focus ? " on" : ""}" href="#readiness-${d}" title="${esc(c.stage.t)}">${i + 1}. ${esc(ARE.DIV[d].code)} · <span class="st-pill ${cls(c.stage.k)}">${esc(c.stage.t)}</span></a></li>`; }).join("")}</ol>
-<p style="margin:0"><b>Focus: ${esc(ARE.DIV[focus].code)}.</b> ${esc(PW.WHY[focus])}${O.custom ? "" : " (Recommended order; open the planner to make it yours.)"}</p>
-${carry.length ? `<p class="muted" style="margin:0;font-size:var(--t-sm)">Already demonstrated in another division: ${carry.map(g => esc(g.name)).join("; ")}. The recommendations confirm these with practice instead of re-teaching them.</p>` : ""}
-<details><summary>This week: ${W.total} minutes, and why</summary><ul style="margin:6px 0 0">${W.rows.map(([a, m, why]) => `<li><b>${esc(a)}</b> · ${m} min. ${esc(why)}</li>`).join("")}</ul></details></section>`; };
+/* "Where you stand" on Home (2026-12-14): one table replaces the study-path chips and the old "Six divisions" and
+   "Your ARE preparation" panels. Rows follow your study order; each shows its stage, objectives by level,
+   evidence coverage and exam date. */
+/* the six progress measures (kept on Home since Phase 1 of the original program), as one compact strip */
+PW.measures = () => { const P1 = ARE.P1, all = Object.keys(ARE.OBJ).map(k => E.comp(k));
+  const lDone = E.lessons.filter(l => E.S.lessons[l.id] && E.S.lessons[l.id].done).length;
+  const comp = ARE.DIVISIONS.reduce((s, d) => { let w = 0, v = 0; d.objectives.forEach(o => { w += o.w; if (E.comp(o.key).level >= 3) v += o.w; }); return s + (w ? v / w : 0); }, 0) / ARE.DIVISIONS.length;
+  const ov = E.overall(), a = P1 ? P1.accuracy(30) : { n: 0 }, rt = P1 ? P1.retention() : { tracked: 0 }, ex = P1 ? P1.exams() : { n: 0 };
+  const m = (v, t, href) => `<a class="ws-m" href="${href}"><b>${v}</b><span>${t}</span></a>`;
+  return `<div class="ws-measures" aria-label="Your measures">${m(`${lDone}/${E.lessons.length}`, "Lessons completed", "#divisions")}${m(Math.round(comp * 100) + "%", "Competency shown", "#tracker")}${m(Math.round((ov.readiness || 0) * 100) + "%", "Evidence coverage", "#readiness")}${m(a.n ? Math.round(a.ok / a.n * 100) + "%" : "—", "Accuracy, last 30 days", "#analytics")}${m(rt.tracked ? rt.due : "—", "Retention reviews due", "#today")}${m(ex.n, "Practice exams taken", "#exams")}</div>`; };
+PW.compactPanel = () => { const O = PW.order(), focus = PW.focus(), carry = PW.carry(focus), cls = (k) => k === "check" ? "st-applied" : k === "develop" ? "st-recall" : "st-thin";
+  const exd = E.examDates ? E.examDates() : [], LV = ["var(--l0)", "var(--l1)", "var(--l2)", "var(--l3)", "var(--l4)"];
+  return `<section class="panel d-path" id="pwpath" aria-labelledby="pwpathH"><div class="sec-h"><h2 id="pwpathH">Where you stand</h2><span class="row" style="gap:4px"><a class="btn ghost small" href="#planner">Reorder or change time</a><a class="btn ghost small" href="#tracker">By objective</a></span></div>
+<div class="ws-head" aria-hidden="true"><span></span><span>Division</span><span>Stage</span><span>Objectives by level</span><span>Coverage</span><span>Exam</span></div>
+<ol class="ws-list">${O.list.map((d, i) => { const c = PW.check(d), D = ARE.DIV[d], ds = E.divStats(d), tot = ds.dist.reduce((a, b) => a + b, 0) || 1, ex = exd.find(x => x.div === d);
+  return `<li class="${d === focus ? "focus" : ""}"><a href="#readiness-${d}"><span class="ws-n">${i + 1}</span><span class="ws-d" title="${esc(D.name)}"><b>${esc(D.code)}</b><span>${esc(D.name)}</span></span>
+<span class="ws-st"><span class="st-pill ${cls(c.stage.k)}">${esc(c.stage.t)}</span>${d === focus ? `<span class="ws-focus">Focus</span>` : ""}</span>
+<span class="ws-bar" role="img" aria-label="Objectives by level: ${[4, 3, 2, 1, 0].map(k => ds.dist[k] + " " + E.LV[k]).join(", ")}">${[4, 3, 2, 1, 0].map(k => ds.dist[k] ? `<i style="flex:${ds.dist[k]};background:${LV[k]}"></i>` : "").join("")}</span>
+<span class="ws-cov" aria-label="Evidence coverage ${Math.round((ds.readiness || 0) * 100)}%"><b>${Math.round((ds.readiness || 0) * 100)}%</b></span><span class="ws-ex"${ex ? ` title="${esc(ex.date)}"` : ""}>${ex ? (ex.days >= 0 ? ex.days + " days" : "Past") : `<small>No date</small>`}</span></a></li>`; }).join("")}</ol>
+${PW.measures ? PW.measures() : ""}
+${carry.length ? `<p class="muted ws-note">Already demonstrated in another division: ${carry.map(g => esc(g.name)).join("; ")}. The recommendations confirm these with practice instead of re-teaching them.</p>` : ""}</section>`; };
 
 Object.assign(ARE.ACTS, {
   pwapply: () => { E.S.planner.divs = PW.order().list.slice(); E.save(); H.rerender(); H.toast && H.toast("Order saved to your planner"); },
@@ -204,7 +231,7 @@ ARE.AFTER = (h) => { if (prevAfter) prevAfter(h);
   const main = document.getElementById("main"); if (!main) return;
   const put = (html, after) => { const box = document.createElement("div"); box.innerHTML = html; const el = box.firstElementChild; if (after) after.after(el); else main.prepend(el); };
   if (h === "dashboard" && !document.getElementById("pwpath") && !(ARE.JOURNEY && ARE.JOURNEY.needsSetup && ARE.JOURNEY.needsSetup())) {
-    const recs = main.querySelector(".dash > .d-recs") || main.querySelector(".dash > .d-next");
+    const recs = main.querySelector(".dash > .d-sheet") || main.querySelector(".dash > .d-next");
     if (recs) put(PW.compactPanel(), recs); else put(PW.compactPanel(), null); }
   if (h === "planner" && !document.getElementById("pwpath")) { const hd = main.querySelector("h1"); put(PW.pathPanel(), hd ? hd.parentElement : null); }
   const m = /^readiness-([a-z]+)$/.exec(h || ""); if (m && ARE.DIV[m[1]] && !document.getElementById("pwcheck")) { const hd = main.querySelector("h1"); put(PW.checkPanel(m[1]), hd ? hd.parentElement : null); }

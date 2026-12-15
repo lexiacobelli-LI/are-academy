@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T02:31:28.894Z",
+ "generated": "2026-12-14T16:00:52.809Z",
  "divisions": {
   "pcm": {
    "code": "PcM",
@@ -132,7 +132,7 @@
    "scored": 68,
    "pretest": 7,
    "time": "3 h 00 min",
-   "cases": "Up to 7 case studies",
+   "cases": "Up to 7 case studies, up to 16 items",
    "sections": [
     {
      "n": 1,
@@ -192,7 +192,7 @@
    "scored": 91,
    "pretest": 9,
    "time": "4 h 05 min",
-   "cases": "Up to 9 case studies",
+   "cases": "Up to 9 case studies, up to 20 items",
    "sections": [
     {
      "n": 1,
@@ -260,7 +260,7 @@
    "scored": 91,
    "pretest": 9,
    "time": "4 h 05 min",
-   "cases": "Up to 9 case studies",
+   "cases": "Up to 9 case studies, up to 20 items",
    "sections": [
     {
      "n": 1,
@@ -328,7 +328,7 @@
    "scored": 68,
    "pretest": 7,
    "time": "3 h 00 min",
-   "cases": "Up to 7 case studies",
+   "cases": "Up to 7 case studies, up to 16 items",
    "sections": [
     {
      "n": 1,
@@ -1730,16 +1730,16 @@
    "concepts": [
     "structural-sizing"
    ],
-   "standalone": 13,
+   "standalone": 15,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
     "application": 9,
-    "analysis": 4
+    "analysis": 6
    },
    "verification": {
-    "calc-checked": 9,
+    "calc-checked": 11,
     "internal": 4
    },
    "deficiencies": [],
@@ -1795,16 +1795,16 @@
     "roofing-waterproofing",
     "fire-rated-detailing"
    ],
-   "standalone": 11,
+   "standalone": 13,
    "generatedPractice": 0,
    "caseQuestions": 4,
    "cognitive": {
     "knowledge": 0,
     "application": 10,
-    "analysis": 5
+    "analysis": 7
    },
    "verification": {
-    "internal": 14,
+    "internal": 16,
     "calc-checked": 1
    },
    "deficiencies": [],
@@ -1827,16 +1827,16 @@
     "mep-sizing",
     "systems-coordination"
    ],
-   "standalone": 10,
+   "standalone": 12,
    "generatedPractice": 0,
    "caseQuestions": 3,
    "cognitive": {
     "knowledge": 1,
-    "application": 9,
+    "application": 11,
     "analysis": 3
    },
    "verification": {
-    "internal": 11,
+    "internal": 13,
     "calc-checked": 2
    },
    "deficiencies": [],
@@ -1887,18 +1887,18 @@
    "concepts": [
     "drawing-set"
    ],
-   "standalone": 14,
+   "standalone": 16,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 1,
-    "application": 7,
+    "application": 9,
     "analysis": 7
    },
    "verification": {
-    "internal": 8,
+    "internal": 9,
     "calc-checked": 6,
-    "source": 1
+    "source": 2
    },
    "deficiencies": [],
    "sufficient": true
@@ -1980,16 +1980,16 @@
    "concepts": [
     "change-documentation"
    ],
-   "standalone": 12,
+   "standalone": 13,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
-    "application": 10,
+    "application": 11,
     "analysis": 3
    },
    "verification": {
-    "internal": 8,
+    "internal": 9,
     "source": 5
    },
    "deficiencies": [],
@@ -2019,7 +2019,8 @@
     "analysis": 2
    },
    "verification": {
-    "internal": 13
+    "internal": 12,
+    "source": 1
    },
    "deficiencies": [],
    "sufficient": true
@@ -2048,7 +2049,8 @@
     "analysis": 3
    },
    "verification": {
-    "internal": 11
+    "internal": 7,
+    "source": 4
    },
    "deficiencies": [],
    "sufficient": true
@@ -2109,7 +2111,8 @@
     "analysis": 4
    },
    "verification": {
-    "internal": 16
+    "internal": 11,
+    "issuer-pub": 5
    },
    "deficiencies": [],
    "sufficient": true
@@ -2159,16 +2162,16 @@
    "concepts": [
     "cost-alignment"
    ],
-   "standalone": 11,
+   "standalone": 12,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
     "application": 9,
-    "analysis": 3
+    "analysis": 4
    },
    "verification": {
-    "calc-checked": 4,
+    "calc-checked": 5,
     "internal": 6,
     "source": 2
    },
@@ -2735,7 +2738,7 @@
     "ppd-envelope",
     "ppd-integration"
    ],
-   "lessonWords": 2405,
+   "lessonWords": 2430,
    "diagrams": 2,
    "workedExamples": 8,
    "tools": 2,
@@ -2827,7 +2830,7 @@
     "ppd-heightarea",
     "ppd-access"
    ],
-   "lessonWords": 2425,
+   "lessonWords": 2585,
    "diagrams": 1,
    "workedExamples": 3,
    "tools": 0,
@@ -2846,8 +2849,8 @@
     "analysis": 7
    },
    "verification": {
-    "issuer-pub": 9,
-    "calc-checked": 8,
+    "issuer-pub": 11,
+    "calc-checked": 6,
     "internal": 9,
     "source": 2
    },
@@ -2865,7 +2868,7 @@
     "ppd-heightarea",
     "ppd-access"
    ],
-   "lessonWords": 3576,
+   "lessonWords": 3761,
    "diagrams": 2,
    "workedExamples": 7,
    "tools": 0,
@@ -2936,16 +2939,16 @@
    "concepts": [
     "structural-selection"
    ],
-   "standalone": 10,
+   "standalone": 11,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
-    "application": 8,
+    "application": 9,
     "analysis": 3
    },
    "verification": {
-    "internal": 9,
+    "internal": 10,
     "calc-checked": 2
    },
    "deficiencies": [],
@@ -2989,7 +2992,7 @@
     "ppd-envelope",
     "ppd-heightarea"
    ],
-   "lessonWords": 1952,
+   "lessonWords": 2112,
    "diagrams": 1,
    "workedExamples": 4,
    "tools": 2,
@@ -3027,17 +3030,17 @@
    "concepts": [
     "site-planning"
    ],
-   "standalone": 16,
+   "standalone": 18,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
-    "application": 10,
-    "analysis": 6
+    "application": 11,
+    "analysis": 7
    },
    "verification": {
-    "internal": 12,
-    "calc-checked": 4
+    "internal": 13,
+    "calc-checked": 5
    },
    "deficiencies": [],
    "sufficient": true
@@ -3058,16 +3061,16 @@
     "structural-selection",
     "mep-selection"
    ],
-   "standalone": 13,
+   "standalone": 16,
    "generatedPractice": 0,
    "caseQuestions": 1,
    "cognitive": {
     "knowledge": 0,
-    "application": 8,
-    "analysis": 6
+    "application": 10,
+    "analysis": 7
    },
    "verification": {
-    "internal": 11,
+    "internal": 14,
     "calc-checked": 3
    },
    "deficiencies": [],
@@ -3082,7 +3085,7 @@
     "ppd-integration",
     "ppd-access"
    ],
-   "lessonWords": 1682,
+   "lessonWords": 1707,
    "diagrams": 1,
    "workedExamples": 4,
    "tools": 0,
@@ -3090,17 +3093,17 @@
     "accessibility-design",
     "program-integration"
    ],
-   "standalone": 16,
+   "standalone": 18,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 1,
-    "application": 8,
+    "application": 10,
     "analysis": 7
    },
    "verification": {
     "calc-checked": 4,
-    "internal": 11,
+    "internal": 13,
     "source": 1
    },
    "deficiencies": [],
@@ -3121,16 +3124,16 @@
    "concepts": [
     "passive-strategies"
    ],
-   "standalone": 16,
+   "standalone": 18,
    "generatedPractice": 0,
    "caseQuestions": 0,
    "cognitive": {
     "knowledge": 0,
-    "application": 9,
-    "analysis": 7
+    "application": 10,
+    "analysis": 8
    },
    "verification": {
-    "internal": 15,
+    "internal": 17,
     "calc-checked": 1
    },
    "deficiencies": [],
@@ -3144,7 +3147,7 @@
    "lessons": [
     "ppd-integration"
    ],
-   "lessonWords": 1151,
+   "lessonWords": 1176,
    "diagrams": 1,
    "workedExamples": 4,
    "tools": 0,
@@ -3175,7 +3178,7 @@
    "lessons": [
     "ppd-integration"
    ],
-   "lessonWords": 1151,
+   "lessonWords": 1176,
    "diagrams": 1,
    "workedExamples": 4,
    "tools": 0,
@@ -3206,7 +3209,7 @@
     "ppd-envelope",
     "ppd-integration"
    ],
-   "lessonWords": 2405,
+   "lessonWords": 2430,
    "diagrams": 2,
    "workedExamples": 8,
    "tools": 2,

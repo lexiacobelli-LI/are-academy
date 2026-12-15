@@ -172,7 +172,7 @@ const PDFJS = path.dirname(require.resolve('pdfjs-dist/package.json')) + '/build
     await page.evaluate(() => { ARE.AI.cfg.gemini.key = 'SECRET-KEY-123'; ARE.AI.saveCfg(); });
     assert.equal(await page.evaluate(() => JSON.stringify(localStorage).includes('SECRET-KEY-123')), false, 'API key not written to localStorage');
     // ---------- exam restriction ----------
-    await page.evaluate(() => { location.hash = '#exams'; }); await page.waitForTimeout(300);
+    await page.evaluate(() => { location.hash = '#exams-full'; }); await page.waitForTimeout(300);
     await page.evaluate(() => document.querySelector('[data-act="form"][data-div="pcm"][data-form="A"]').click()); await page.waitForTimeout(400);
     const nCalls = await page.evaluate(() => window.__calls.length);
     await page.evaluate(() => { ARE.TUTOR.ask('give me the answer'); ARE.ACTS.r6ask({ dataset: { d: 'x', i: '0' } }); });

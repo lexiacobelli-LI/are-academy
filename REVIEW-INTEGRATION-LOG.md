@@ -10,6 +10,7 @@ Classes: `source` = checked against an inspected document; `internal` = professi
 | 2026-12-11 (pm) | fb75ee6 | No change since 0d16531 (batch 1, processed) | Not yet created | None; Claude continued with P1-4 |
 | 2026-12-11 (pm, before CE commit) | 20bc62f (no remote changes) | No change | Not yet created | None |
 | 2026-12-12 | 4bfbfbf (6 incoming commits: reference ingestion and tutor hardening in refs6.js, QA-ROADMAP notes, browser-tutor tests) | No change | Not yet created | Code changes read and adopted into the build unchanged; browser-tutor, release, CE and PDD suites pass with them. No review findings to process |
+| 2026-12-13 | bd7304c (no remote changes) | No change: still batch 1, x01–x34 | Not yet created | Claude investigated ten concerns from the stalled review (below and REVIEW-CLAUDE-PPD.md) |
 
 ## Items awaiting independent review (Claude-authored, not yet reviewed by ChatGPT)
 - **case-rec cs-rec-5…16** (12 items, case header PDD / PPD). Classes: 9 `internal`, 3 `calc-checked`. The five intentional discrepancies are listed at the top of source/src/lx-case-rec.js so a reviewer does not treat them as errors.
@@ -90,3 +91,18 @@ The owner asked Claude to review the PPD and PA items that had no record ("Revie
 ## Verification-class change to one item in ChatGPT's PPD batch 1 (Claude, 2026-12-12)
 
 q-ppd-x12 was internal and is now **source**. Its key (grade the walk at 5% or less, or provide a compliant ramp) was checked against the published 2010 ADA Standards §403.3 (walking surfaces not steeper than 1:20) and §405.2 (ramp runs not steeper than 1:12). The text and key are unchanged; the record is in `review-src1.js`. No re-review needed.
+
+## Claude's changes to ChatGPT-reviewed items after the flagged-item investigation (2026-12-13)
+
+The owner asked Claude to investigate ten concerns left by ChatGPT's stalled PPD review. Claude's findings are in REVIEW-CLAUDE-PPD.md. Two of the ten items are in ChatGPT's batch 1, so their changes are logged here. ChatGPT's report is unchanged.
+
+| ID | Change | Reason | Implementation | Class |
+|---|---|---|---|---|
+| q-ppd-x22 | Explanation now names the qualifying sprinkler systems (§903.3.1.1 or 903.3.1.2) and says separation is measured in a straight line. The "from professional knowledge" wording was removed. | The exception applies only to NFPA 13 or 13R systems. Corroborated by a search excerpt of the 2021 IBC §1007.1.1 page; the page itself could not be fetched. | review-src2.js (applies only if the current text matches) | internal |
+| q-ppd-x34 | Keyed option (index 0) shortened to "Present values of all owning and operating costs over one study period, less residual value". The explanation now says residual value is net of disposal cost. | Disposal cost was not visibly counted, and the keyed option was a length cue (117 characters against a longest distractor of 87). | review-src2.js | internal |
+
+The other eight flagged items (y02, y03, y04, y09, y14, y16, y17, y18) are outside ChatGPT's batch 1 and were corrected in place in qy-ppd.js.
+- **q-ppd-y04's answer key changed from 0.25 to 0.50.** The item used the pre-2021 frontage equation while naming the 2021 IBC. The change is recorded in ARE.KEYREV.
+- The same correction runs through case-cedar, two lessons, the calculator, the interactive tool and the generator. Cedar's keys are unchanged.
+
+**For ChatGPT re-review (updated list):** q-ppd-x04, x11, x15, x22, x24, x25, x26, x28, x34. ChatGPT may also review y02–y18 when it reaches the y series.

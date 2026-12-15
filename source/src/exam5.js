@@ -61,29 +61,63 @@ ${Object.keys(byConcept).length ? table("By concept", byConcept, { byAcc: true }
 <div class="row">${overPace || un ? `<button class="btn primary" data-act="pacedset" data-div="${esc(s.div || "")}">15-item timed set at NCARB pace</button>` : ""}${fl.length ? `<button class="btn" data-act="p5flagged" data-ids="${fl.map(r => r.id).join(",")}">Review the ${fl.length} flagged item${fl.length === 1 ? "" : "s"}</button>` : ""}</div></section>`;
 };
 
-/* ---------- 2. practice-set builder: level, source, feedback ---------- */
-const BO = () => { E.S.ui = E.S.ui || {}; return E.S.ui.p5b = Object.assign({ div: (E.S.planner.divs || [])[0] || ARE.DIVISIONS[0].id, n: 25, lv: "any", src: "all", fb: "now" }, E.S.ui.p5b || {}); };
+/* ---------- 2. custom practice: one builder (Platform Refinement 2A) ----------
+   Merges the former "Build a quiz" (division incl. all, objective, any count 3–100, adaptive or random,
+   timed, drills in practice) and "Custom practice set" (level, unseen/missed/flagged, feedback timing).
+   Adds sections and estimated difficulty. Timed sets never include drills or generated items. */
+const focusDiv = () => (ARE.PATH && ARE.PATH.focus && ARE.PATH.focus()) || (E.S.planner.divs || [])[0] || ARE.DIVISIONS[0].id;
+const BO = () => {
+  E.S.ui = E.S.ui || {};
+  const o = E.S.ui.p5b = Object.assign({ div: focusDiv(), scope: "", sel: "adaptive", lv: "any", diff: "any", n: 10, fb: "now", drills: true }, E.S.ui.p5b || {});
+  if (ARE.DF) o.div = ARE.DF.get();   // the builder's division is the page's division filter (2B)
+  if ("src" in o) { if (o.src && o.src !== "all") o.sel = o.src; delete o.src; }   // saves from the older custom set
+  if (o.div !== "all" && !ARE.DIV[o.div]) o.div = focusDiv();
+  if (o.div === "all" || (o.scope && !(/^sec:\d+$/.test(o.scope) ? ARE.DIV[o.div].sections.some(x => "sec:" + x.n === o.scope) : ARE.DIV[o.div].objectives.some(x => x.key === o.scope)))) o.scope = "";
+  o.n = Math.max(3, Math.min(100, +o.n || 10));
+  return o;
+};
+const isDrillQ = (q) => q.type === "order" || q.type === "match";
 P5.pool = (o) => {
-  const flags = E.S.flags || {}, seen = new Set(E.S.attempts.map(a => a.q)), missed = new Set(E.missedIds ? E.missedIds() : []);
-  return E.questions.filter(q => q.div === o.div && !q.case && !q.ai && !String(q.id).startsWith("ai-") && q.type !== "order" && q.type !== "match")
+  const timed = o.fb === "end", flags = E.S.flags || {}, seen = new Set(E.S.attempts.map(a => a.q)), missed = new Set(E.missedIds ? E.missedIds() : []);
+  return E.questions.filter(q => !q.case && (o.div === "all" || q.div === o.div))
+    .filter(q => !o.scope || (o.scope.startsWith("sec:") ? secOf(q.obj) === +o.scope.slice(4) : q.obj === o.scope))
+    .filter(q => !isDrillQ(q) || (!timed && o.drills))
+    .filter(q => !timed || !E.generated(q))
     .filter(q => o.lv === "any" || (R && (o.lv === "3" ? ["analyze", "judge"].includes(R.level(q)) : R.level(q) === (o.lv === "1" ? "recall" : "apply"))))
-    .filter(q => o.src === "all" || (o.src === "unseen" && !seen.has(q.id)) || (o.src === "missed" && missed.has(q.id)) || (o.src === "flagged" && flags[q.id]))
+    .filter(q => o.diff === "any" || (q.diff || 2) === +o.diff)
+    .filter(q => (o.sel !== "unseen" || !seen.has(q.id)) && (o.sel !== "missed" || missed.has(q.id)) && (o.sel !== "flagged" || flags[q.id]))
     .map(q => q.id);
 };
 P5.builder = () => {
-  const o = BO(), n = P5.pool(o).length;
-  const sel = (k, opts) => `<select data-p5="${k}" aria-label="${k}">${opts.map(([v, l]) => `<option value="${v}" ${String(o[k]) === String(v) ? "selected" : ""}>${l}</option>`).join("")}</select>`;
-  return `<section class="panel stack p5-build" id="px-custom"><h2>Custom practice set</h2><p class="muted" style="max-width:75ch">Pick the questions and how you get feedback. Case-study items stay in the full forms and in Case Studies.</p>
-<div class="p5-form"><label>Division ${sel("div", ARE.DIVISIONS.map(d => [d.id, d.code]))}</label><label>Questions ${sel("n", [[10, "10"], [25, "25"], [50, "50"]])}</label>
-<label>Cognitive level ${sel("lv", [["any", "Any"], ["1", "Level 1 · recall"], ["2", "Level 2 · application"], ["3", "Level 3 · analysis and judgment"]])}</label>
-<label>Source ${sel("src", [["all", "All questions"], ["unseen", "Not yet answered"], ["missed", "Previously missed"], ["flagged", "Flagged"]])}</label>
-<label>Feedback ${sel("fb", [["now", "After each question"], ["end", "At the end (exam screen, timed)"]])}</label></div>
-<div class="row"><button class="btn primary" data-act="p5start" ${n ? "" : "disabled"}>Start ${Math.min(n, +o.n)} question${Math.min(n, +o.n) === 1 ? "" : "s"}</button><span class="muted" id="p5n">${n} match${n === 1 ? "es" : ""} in the bank${n && n < +o.n ? `, fewer than ${o.n}` : ""}.</span></div></section>`;
+  const o = BO(), n = P5.pool(o).length, k = Math.min(n, o.n), timed = o.fb === "end", d = ARE.DIV[o.div];
+  const sel = (key, label, opts, dis) => `<label>${label}<select data-p5="${key}" ${dis ? "disabled" : ""}>${opts.map(x => Array.isArray(x[1]) ? `<optgroup label="${esc(x[0])}">${x[1].map(([v, l]) => `<option value="${v}" ${String(o[key]) === String(v) ? "selected" : ""}>${esc(l)}</option>`).join("")}</optgroup>` : `<option value="${x[0]}" ${String(o[key]) === String(x[0]) ? "selected" : ""}>${esc(x[1])}</option>`).join("")}</select></label>`;
+  const scopes = d ? [["", "Whole division"]].concat(d.sections.map(x => [`Section ${x.n}: ${x.name}`, [["sec:" + x.n, `All of section ${x.n}`]].concat(d.objectives.filter(ob => ob.sec === x.n).map(ob => [ob.key, `${ob.code} ${ob.title.slice(0, 56)}`]))])) : [["", "Any (all divisions)"]];
+  return `<section class="panel stack p5-build" id="px-custom"><h2>Custom practice</h2><p class="muted" style="max-width:75ch;margin:0">Choose what to practise and how. Case-study items stay in the full-length forms and in Case Studies.</p>
+<div class="p5-form">
+${sel("div", "Division", [["all", "All divisions (mixed)"]].concat(ARE.DIVISIONS.map(x => [x.id, `${x.code} ${x.name}`])))}
+${sel("scope", "Section or objective", scopes, !d)}
+${sel("sel", "Questions to use", [["adaptive", "Adaptive: missed and due first"], ["random", "Any, in random order"], ["unseen", "Not yet answered"], ["missed", "Previously missed"], ["flagged", "Flagged"]])}
+${sel("lv", "Cognitive level", [["any", "Any"], ["1", "Level 1 · recall"], ["2", "Level 2 · application"], ["3", "Level 3 · analysis and judgment"]])}
+${sel("diff", "Estimated difficulty", [["any", "Any"], ["1", "Easier"], ["2", "Moderate"], ["3", "Harder"]])}
+<label>Number of questions<input type="number" data-p5="n" min="3" max="100" value="${o.n}" inputmode="numeric"></label>
+${sel("fb", "Feedback", [["now", "After each question"], ["end", "At the end: timed, exam screen"]])}
+</div>
+<label class="p5-chk"><input type="checkbox" data-p5="drills" ${o.drills && !timed ? "checked" : ""} ${timed ? "disabled" : ""}> Include matching and sequencing drills${timed ? " (not in timed sets)" : ""}</label>
+<div class="row"><button class="btn primary" data-act="p5start" ${n ? "" : "disabled"}>Start ${k} question${k === 1 ? "" : "s"}</button><span class="muted" id="p5n" aria-live="polite">${n} question${n === 1 ? "" : "s"} in the bank match${n === 1 ? "es" : ""}${n && n < o.n ? `, fewer than ${o.n}` : ""}.</span></div>
+<p class="muted" style="font-size:var(--t-sm);margin:0">${timed ? "Timed works like the exam: multiple choice, check-all-that-apply and hotspot items only, calculations shown as multiple choice, no feedback until you submit, and time per item matched to each division's real pace." : "Practice shows the explanation after each answer."}</p></section>`;
+};
+P5.objCoverage = () => {
+  const seen = new Set(E.S.attempts.map(a => a.q));
+  const items = (d) => E.questions.filter(q => !q.case && q.div === d.id && !E.generated(q)).concat(ARE.CASES.flatMap(c => c.questions).filter(q => String(q.obj).startsWith(d.id + "-")));
+  return `<section class="panel stack p5-cov" id="px-objcov"><h2>Items and what you've seen, by objective</h2><p class="muted" style="max-width:78ch;margin:0">Original items in the bank for each objective, stand-alone and case-study, and how many you have answered at least once.</p>
+${ARE.DIVISIONS.filter(d0 => !ARE.DF || ARE.DF.ok(d0.id)).map(d0 => { const d = ARE.DIV[d0.id], all = items(d), sn = all.filter(q => seen.has(q.id)).length;
+  return `<details><summary><b>${esc(d.code)}</b> <span class="muted">${sn} of ${all.length} seen</span></summary><div class="scroll"><table class="tbl"><thead><tr><th>Objective</th><th>Items</th><th>Seen</th><th>Share seen</th></tr></thead><tbody>
+${d.objectives.map(ob => { const qs = all.filter(q => q.obj === ob.key), s = qs.filter(q => seen.has(q.id)).length; return `<tr><td>${esc(ob.code)} ${esc(ob.title)}</td><td class="mono">${qs.length}</td><td class="mono">${s}</td><td class="mono">${pc(s, qs.length)}</td></tr>`; }).join("")}</tbody></table></div></details>`; }).join("")}</section>`;
 };
 
 /* ---------- 3. blueprint coverage: bank size vs. NCARB section weights ---------- */
 P5.coverage = () => {
-  const rows = ARE.DIVISIONS.map(d0 => {
+  const rows = ARE.DIVISIONS.filter(d0 => !ARE.DF || ARE.DF.ok(d0.id)).map(d0 => {
     const d = ARE.DIV[d0.id], msum = d.sections.reduce((a, x) => a + (x.mid || (x.w[0] + x.w[1]) / 2), 0);
     const caseQ = ARE.CASES.filter(c => c.divs.includes(d.id)).flatMap(c => c.questions.map(q => Object.assign({ case: c.id }, q))).filter(q => String(q.obj).startsWith(d.id + "-"));
     const qs = E.questions.filter(q => q.div === d.id && !q.case && !q.ai && !String(q.id).startsWith("ai-") && q.type !== "order" && q.type !== "match").concat(caseQ.filter(q => q.type !== "order" && q.type !== "match"));
@@ -121,15 +155,20 @@ if (P4 && P4.recommend) {
 }
 
 /* ---------- actions ---------- */
-document.addEventListener("change", (e) => { const t = e.target.closest && e.target.closest("[data-p5]"); if (!t) return; const o = BO(); o[t.dataset.p5] = t.dataset.p5 === "n" ? +t.value : t.value; E.save();
-  const box = document.getElementById("px-custom"); if (box) box.outerHTML = P5.builder(); });
+document.addEventListener("change", (e) => { const t = e.target.closest && e.target.closest("[data-p5]"); if (!t) return; const o = BO(), k = t.dataset.p5;
+  o[k] = k === "n" ? +t.value : k === "drills" ? t.checked : t.value;
+  if (k === "div") { o.scope = ""; if (ARE.DF) { ARE.DF.set(t.value); H.rerender(); const el = document.querySelector('#px-custom [data-p5="div"]'); if (el) el.focus(); return; } }
+  E.save();
+  const box = document.getElementById("px-custom"); if (box) { box.outerHTML = P5.builder(); const el = document.querySelector(`#px-custom [data-p5="${k}"]`); if (el) el.focus(); } });
 Object.assign(ARE.ACTS, {
   p5start: () => {
-    const o = BO(), ids = E.shuffle(P5.pool(o)).slice(0, +o.n); if (!ids.length) return H.toast("No questions match those choices.");
-    const d = ARE.DIV[o.div], lvName = { any: "", 1: " · Level 1", 2: " · Level 2", 3: " · Level 3" }[o.lv];
-    const title = `${d.code} custom set${lvName}${o.src !== "all" ? " · " + { unseen: "new", missed: "missed", flagged: "flagged" }[o.src] : ""}`;
-    if (o.fb === "end") H.startSession({ qids: ids, mode: "exam", div: o.div, title, limit: Math.round(P5.pace(o.div) * ids.length), breakMin: 0 });
-    else H.startSession({ qids: ids, mode: "practice", div: o.div, title });
+    const o = BO(), pool = P5.pool(o); if (!pool.length) return H.toast("No questions match those choices.");
+    const ids = o.sel === "adaptive" ? E.pick({ ids: pool, n: o.n, adaptive: true }) : E.shuffle(pool).slice(0, o.n);
+    const d = ARE.DIV[o.div], timed = o.fb === "end";
+    const scope = !o.scope ? "" : o.scope.startsWith("sec:") ? " · section " + o.scope.slice(4) : " · " + H.objLabel(o.scope);
+    const title = `${d ? d.code : "Mixed"} ${timed ? "timed set" : "practice set"}${scope}${{ any: "", 1: " · Level 1", 2: " · Level 2", 3: " · Level 3" }[o.lv]}${o.sel !== "adaptive" && o.sel !== "random" ? " · " + { unseen: "new", missed: "missed", flagged: "flagged" }[o.sel] : ""}`;
+    if (timed) H.startSession({ qids: ids, mode: "exam", div: d ? o.div : null, title, limit: Math.round(ids.reduce((s, id) => s + P5.pace(E.QMAP[id].div), 0)), breakMin: 0 });
+    else H.startSession({ qids: ids, mode: "practice", div: d ? o.div : null, title });
   },
   pacedset: (t) => {
     const div = t.dataset.div || (E.S.planner.divs || [])[0] || ARE.DIVISIONS[0].id;

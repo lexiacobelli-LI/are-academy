@@ -32,10 +32,20 @@ jobs:
           node tests/browser-exam.cjs
           node tests/browser-concepts.cjs
           node tests/browser-tutor.cjs
+          node tests/browser-tutor-scenarios.cjs
           node tests/browser-ingest.cjs
           node tests/browser-curriculum.cjs
           node tests/browser-journey.cjs
           node tests/browser-pathway.cjs
+          node tests/browser-month.cjs
+          node tests/browser-reliability.cjs
+          node tests/browser-home.cjs
+          node tests/browser-practice-hub.cjs
+          node tests/browser-divfilter.cjs
+          node tests/browser-calendar.cjs
+          node tests/browser-milestones.cjs
+          node tests/browser-textbook.cjs
+          SHOTS=screenshots-2f node tests/browser-a11y.cjs
           node tests/browser-data.cjs
           node tests/browser-pjm.cjs
           node tests/browser-pa.cjs
@@ -54,3 +64,9 @@ jobs:
         with:
           name: qa-preview
           path: source/pwa/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-2f
+          path: screenshots-2f/
+          if-no-files-found: ignore
