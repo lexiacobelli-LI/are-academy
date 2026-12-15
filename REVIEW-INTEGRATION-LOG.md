@@ -106,3 +106,7 @@ The other eight flagged items (y02, y03, y04, y09, y14, y16, y17, y18) are outsi
 - The same correction runs through case-cedar, two lessons, the calculator, the interactive tool and the generator. Cedar's keys are unchanged.
 
 **For ChatGPT re-review (updated list):** q-ppd-x04, x11, x15, x22, x24, x25, x26, x28, x34. ChatGPT may also review y02–y18 when it reaches the y series.
+
+## PcM-7a (Claude, 2026-12-15): no ChatGPT-reviewed items changed
+
+ChatGPT's reviews so far cover PPD only. PcM-7a changed PcM items only: wrong-option explanations, rationales, concept maps, history entries and verification records (src/qa-pcm7.js). No answer keys changed. Every PcM item is still awaiting independent review, and none is recorded as independently reviewed.

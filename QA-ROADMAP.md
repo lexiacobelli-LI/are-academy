@@ -748,6 +748,16 @@ Branch `phases-1-6-qa`, starting from 6f9e968. The owner's new program brief end
 - **New documents.** CURRICULUM-ACCEPTANCE.md (the brief's §10 gates made checkable), CURRICULUM-ROADMAP.md (PcM first, in 10 batches), and the textbook section of SOURCE-REQUIREMENTS.md.
 - **Tests.** 32/32 browser and 5/5 unit tests passed locally with the corrected weights.
 
+## 2026-12-15: PcM assessment fields and source checks, batch PcM-7a (Claude)
+
+- **Field rule tightened** in tools/curriculum_matrix.cjs. Each incorrect option now needs its own explanation of at least 40 characters (the old rule accepted 12 characters on every option). Concept mapping now counts explicit maps. The rule applies bank-wide and is stated in CURRICULUM-MATRIX.md.
+- **PcM items:** 190 of 190 carry every §4 field (was 53). 203 wrong-option explanations, 14 rationales, 41 concept maps, 6 new concepts, 7 history entries from existing review records. One wrong-option note was incorrect and is corrected (q-pcm-v01). No answer key changed. Details in CURRICULUM-ROADMAP.md.
+- **Source checks:** 41 internal items checked against the Handbook, A133/A141, the NCARB Model Rules (re-read 2026-12-15) and EEOC pages. PcM: source 99, calc-checked 11, internal 80.
+- **Defect found by the new test:** q-pcm-p13 (3.3) was mapped to a concept that listed only 3.2; that concept now lists 3.3 as well.
+- **Earlier records kept:** a source check keeps the replaced review record as `verify.prev`. browser-pcm checks that q-pcm-p01's pilot record survives, and it accepts A141 sections and dated NCARB rule citations.
+- **Tests.** 34/34 browser and 5/5 unit tests passed locally.
+- **Independent review:** none yet on PcM items (ChatGPT or licensed architect).
+
 ## 2026-12-14: PcM textbook, batch PcM-6 (Claude)
 
 - **Five new textbook sections** for PcM 1.3 (NCARB Model Rules rule by rule; the AIA Code), 1.4 (codes, owner duties, shared fault, documentation) and 3.1 (winning work; changed and additional services). Every PcM topic is now graded T. 67 source-checked claims, 7 labelled "Not source-checked".

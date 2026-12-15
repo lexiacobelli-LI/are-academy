@@ -21,8 +21,11 @@ const TOPICS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirn
     E.questions.forEach(q => { if (seen.has(q.id) || E.generated(q)) return; seen.add(q.id); items.push({ q, kase: null }); });
     ARE.CASES.forEach(c => c.questions.forEach(q => { if (seen.has(q.id)) return; seen.add(q.id); items.push({ q, kase: c }); }));
     const levelOf = (q, kase) => (kase && ARE.QLEVEL[q.id]) || R.level(q);
-    const hasWhyAll = q => Array.isArray(q.opts) ? Array.isArray(q.why) && q.why.length === q.opts.length && q.why.every(w => strip(w).length >= 12) : (q.type === 'calc' ? Array.isArray(q.steps) && q.steps.length > 0 || strip(q.explain).length >= 40 : strip(q.explain).length >= 40);
-    const fields = q => ({ answer: q.ans !== undefined || Array.isArray(q.pairs) || Array.isArray(q.items), rationale: strip(q.explain).length >= 40, distractors: hasWhyAll(q), objective: !!(q.obj && ARE.OBJ[q.obj]), concepts: Array.isArray(q._cx) && q._cx.length > 0, level: true, ref: strip(q.ref).length > 0, review: !!(q.verify && q.verify.s), history: Array.isArray(q.hist) && q.hist.length > 0 });
+    // PcM-7a (2026-12-15): every incorrect option needs its own explanation (at least 40 characters);
+    // the keyed option's rationale is the item explanation, measured separately as 'rationale'.
+    const keyed = q => [].concat(q.ans).filter(i => Number.isInteger(i));
+    const hasWhyAll = q => Array.isArray(q.opts) ? Array.isArray(q.why) && q.why.length === q.opts.length && q.opts.every((o, i) => keyed(q).includes(i) || strip(q.why[i]).length >= 40) : (q.type === 'calc' ? Array.isArray(q.steps) && q.steps.length > 0 || strip(q.explain).length >= 40 : strip(q.explain).length >= 40);
+    const fields = q => ({ answer: q.ans !== undefined || Array.isArray(q.pairs) || Array.isArray(q.items), rationale: strip(q.explain).length >= 40, distractors: hasWhyAll(q), objective: !!(q.obj && ARE.OBJ[q.obj]), concepts: ARE.P4.conceptsOf(q).length > 0, level: true, ref: strip(q.ref).length > 0, review: !!(q.verify && q.verify.s), history: Array.isArray(q.hist) && q.hist.length > 0 });
     const lessonWords = l => (QL[l.id] ? QL[l.id].words : words(l.body)), deepWords = l => ((ARE.DEEP[l.id] || {}).sections || []).reduce((s, x) => s + words(x.html), 0);
     const rows = []; console.log('items', items.length);
     ARE.DIVISIONS.forEach(d0 => { const d = ARE.DIV[d0.id];
@@ -43,7 +46,7 @@ const TOPICS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirn
         const F = its.map(({ q }) => fields(q)), allF = F.filter(f => Object.values(f).every(Boolean)).length;
         const drawing = sa.filter(({ q }) => q.svg || q.vg || q.type === 'hot' || /<svg[\s>]/.test(q.q || '')).length;
         const calc = its.filter(({ q }) => q.type === 'calc' || (q.steps && q.steps.length) || q.tol !== undefined).length;
-        const cx = new Set(); its.forEach(({ q }) => (q._cx || []).forEach(c => cx.add(c)));
+        const cx = new Set(); its.forEach(({ q }) => ARE.P4.conceptsOf(q).forEach(c => cx.add(c)));
         rows.push({
           div: d.code, key: o.key, code: o.code, sec: o.sec, secName: o.secName, title: o.title, ncarbLevel: o.lvl, weight: o.pct ? o.pct.join('–') + '%' : 'not published', w: o.w || 0,
           lessons: L.map(l => l.id), primaryLessons: Lp.map(l => l.id), lessonWordsApportioned: apWords,

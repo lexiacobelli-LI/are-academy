@@ -57,9 +57,9 @@ const txt = (page, k) => page.evaluate(k => document.querySelector(`[data-pcx="$
       const ids = [...new Set(all.map(q => q.id))], get = id => E.QMAP[id];
       const src = ids.map(get).filter(q => q.verify && q.verify.s === 'source');
       return { n: ids.length, unrecorded: ids.filter(id => !(get(id).verify && get(id).verify.s)), src: src.length,
-        srcCited: src.every(q => q.verify.src && q.verify.loc && (/^(A201|B101|A133) §/.test(q.verify.loc) || /p\. \d/.test(q.verify.loc))),
+        srcCited: src.every(q => q.verify.src && q.verify.loc && (/^(A201|B101|A133|A141) §/.test(q.verify.loc) || /p\. \d/.test(q.verify.loc) || /^Rule \d+\.\d+; web page .*read 20\d\d-\d\d-\d\d$/.test(q.verify.loc))),
         v25: get('q-pcm-v25').opts.filter(o => /^Workers’ compensation coverage for the intern$/.test(o)).length,
-        pilotKept: get('q-pcm-p01').verify.by === 'Claude (AI), Phase 3 pilot review',
+        pilotKept: (get('q-pcm-p01').verify.prev || get('q-pcm-p01').verify).by === 'Claude (AI), Phase 3 pilot review',
         short: ids.map(get).flatMap(q => (q.opts || []).map(o => String(o))).filter(o => /^[A-Z][a-z]+$/.test(o) && !/^(None|Backlog|Neither|Both|Never|Strength|Weakness|Opportunity|Threat)$/.test(o)) }; });
     assert.deepEqual(rv.unrecorded, [], 'every PcM item has a review record');
     assert.ok(rv.src >= 55 && rv.srcCited, 'source records name a section or page: ' + rv.src);

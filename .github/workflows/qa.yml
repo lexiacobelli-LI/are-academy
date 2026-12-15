@@ -45,6 +45,7 @@ jobs:
           node tests/browser-calendar.cjs
           node tests/browser-milestones.cjs
           node tests/browser-textbook.cjs
+          node tests/browser-items-pcm.cjs
           SHOTS=screenshots-2f node tests/browser-a11y.cjs
           node tests/browser-data.cjs
           node tests/browser-pjm.cjs

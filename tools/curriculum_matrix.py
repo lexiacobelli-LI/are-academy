@@ -75,10 +75,12 @@ add(f"| Item verification class | source {v.get('source',0)}, issuer publication
 add(f"| Items reviewed independently by ChatGPT | {T['reviewedByChatGPT']} (PPD only; PA report not yet received) |")
 fg = T['itemFields']['gaps']
 add(f"| Items with every field the brief requires (§4) | {T['itemFields']['complete']} of {T['items']:,} ({pct(T['itemFields']['complete'], T['items'])}%) |")
-add(f"| …missing an explanation for every wrong option | {fg['distractors']} |")
+add(f"| …missing an explanation (40+ characters) for each wrong option | {fg['distractors']} |")
 add(f"| …missing concept mapping | {fg['concepts']} |")
 add(f"| …rationale under 40 characters | {fg['rationale']} |")
 add(f"| …no source reference / no revision history | {fg['ref']} / {fg['history']} |")
+add('')
+add('Field rule since PcM-7a (2026-12-15): each incorrect option needs its own explanation of at least 40 characters (the keyed option is explained by the rationale); concept mapping counts explicit maps as well as rule-based ones. The stricter wrong-option rule raised the bank-wide gap count; the other divisions\' items have not yet been brought up to it.')
 add('')
 add('Per division:')
 add('')

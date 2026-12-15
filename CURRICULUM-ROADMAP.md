@@ -5,7 +5,7 @@ Maintained by Claude. First version 2026-12-14, for the *Comprehensive Standalon
 ## Where things stand (measured 2026-12-14, CURRICULUM-MATRIX.md)
 
 - **Instruction:** about 52,000 words across 38 lessons, against a provisional textbook target of about 317,000.
-- **Questions:** 1,264 original items. 32% carry every field the brief requires. 38% are checked against a source, an issuer publication or a recomputation; the rest are internal review only.
+- **Questions:** 1,264 original items. 32% carry every field the brief requires under the stricter 2026-12-15 rule (PcM: 190 of 190). 41% are checked against a source, an issuer publication or a recomputation; the rest are internal review only. (Updated 2026-12-15.)
 - **Objectives:** none meets the completion gates (CURRICULUM-ACCEPTANCE.md).
 - **PcM topics:** of 109 required topics, 54 are taught, 24 partly taught and 31 absent. Nine questions test material the PcM lessons do not teach.
 - **Corrected today:** NCARB's cognitive level and weight range are now recorded for all 91 objectives; they had been missing for 74.
@@ -29,7 +29,7 @@ PcM goes first for three reasons: it can be written to a primary-source standard
 | **PcM-4** (done 2026-12-14) | Chapters 1.1, 4.1 and 4.2 (10% each). | Same |
 | **PcM-5** (done 2026-12-14) | Chapters 3.3, 2.3 and 1.2. | Same |
 | **PcM-6** (done 2026-12-14) | Chapters 3.1, 1.3 and 1.4. Needs the NCARB Model Rules and the AIA Code read in full (free). | Same |
-| **PcM-7. Assessment** | Complete every brief §4 field on PcM items; add analysis and judgment items where A/E objectives fall short; source-check internal-only items against the Handbook; grow each section toward forms that don't repeat questions. | Item fields 100%; higher-order targets met; verification target met; coverage view shows enough items for three forms in every PcM section |
+| **PcM-7. Assessment** (7a done 2026-12-15: fields and source checks; 7b higher-order items and 7c forms next) | Complete every brief §4 field on PcM items; add analysis and judgment items where A/E objectives fall short; source-check internal-only items against the Handbook; grow each section toward forms that don't repeat questions. | Item fields 100%; higher-order targets met; verification target met; coverage view shows enough items for three forms in every PcM section |
 | **PcM-8. Diagrams and pathways** | Register and review PcM diagrams (contract relationships, risk transfer, fee build-up, firm structures, the claims-made timeline, the financial flow). Add a browser test for each objective's path: missed item, then lesson section, then alternative item, then a retention check. | Gates 5 and 8 met on Claude's side |
 | **PcM-9. Reviews** | Independent question review (ChatGPT lane, REVIEW-CHATGPT-PCM.md, run by Lexy); professional review by a licensed architect, for example an AXP supervisor; and at least two real PcM journeys, which can include Lexy's own study. | Gates 3, 9 and 10 signed |
 | **PcM-10. Completion report** | Gate 11. Then decide with Lexy whether the PcM framework is right before replicating it. | Lexy approves the framework |
@@ -63,6 +63,24 @@ Each division starts with its own topic matrix and teach-before-test audit, the 
 - **Approvals.** Approve the PcM framework (PcM-10) before it is replicated, and approve any merge or deployment.
 
 ## Progress log
+
+**2026-12-15, PcM-7a done. Every PcM item now carries every §4 field (190 of 190, up from 53).**
+- **Stricter field rule.** The matrix used to accept any note of 12 characters on every option, so "Correct." on the key passed while "Increases errors." passed for a wrong option. Now each incorrect option needs its own explanation of at least 40 characters, and the keyed option is explained by the rationale. Concept mapping now counts explicit maps (the old check read only rule-based ones).
+- **Wrong-option explanations.** 203 written for 111 items, each saying why that option is wrong. They are matched to options by text. One existing note was wrong and is corrected: in q-pcm-v01, $800,000 is the direct labor figure, not the result of leaving out indirect expense. No answer key changed.
+- **Rationales.** 14 explanations under 40 characters expanded into full rationales.
+- **Concepts.** 41 items had no concept; each now has an explicit, judged map. Six concepts were added where the taxonomy had none: quality management (4.2), dispute resolution (2.2), project risk (3.3), selection methods (2.3, 3.1), licensure (1.2) and firm resources (1.1). Billing rates now also list 2.1, and CM types also list 3.3. The new test found q-pcm-p13 (3.3) mapped to CM types, which listed only 3.2. All 180 stand-alone PcM items map to a concept.
+- **History.** 7 items had a dated review record but no history entry; the record is now their first entry.
+- **Source checks.** 41 items reviewed "internal" were checked against a passage that states the key:
+  - 30 in the Handbook (§5.1, 5.2, 5.7, 7.2, 8.1, 9.1, 9.3, 10.4, 10.7, 12.1, 15.2, 17.3);
+  - 3 in AIA A133 §6.1.1 and §9.1 and A141 §1.1.8 and §1.4.10;
+  - 8 against the NCARB Model Rules of Conduct (July 2023), re-read on 2026-12-15 (Rules 2.2, 2.3, 3.1, 3.5, 5.1);
+  - x04's thresholds against EEOC pages read the same day.
+  PcM verification: source 99, calculation recomputed 11, internal 80 (was 58 / 11 / 121). The 80 still internal are judgement items (go/no-go, strategy, staffing) and calculations on the fictional Fieldstone case. No passage states their keys outright, so they stay internal.
+- **Bank-wide effect of the rule.** All-field items went 410 → 399 of 1,264: PcM gained 137, and the other divisions lost 148 to the 40-character wrong-option bar. Missing wrong-option explanations: 801 (was 634 under the old bar). Missing concepts: 158 (was 326). Stage 2 will bring the other divisions up to the same rule.
+- **Not done here.** No PcM item has been reviewed by ChatGPT or a licensed architect; field completeness is not independent review. Some wrong options are weak (e.g. "Only staff photos" in q-pcm-v29); an explanation does not make them plausible, so they are listed for rewriting in 7b. Higher-order item shares are unchanged (39 against about 67 targeted).
+- **Test.** New browser-items-pcm: every PcM item has every field; each concept lists the item's objective; every change found its item and option; and a student who picks a wrong option sees why it is wrong.
+- **Tests.** 34/34 browser and 5/5 unit tests passed locally on this content.
+- **Earlier records kept.** A source check replaces an item's review record but keeps the earlier one as `verify.prev`. browser-pcm now checks that q-pcm-p01's pilot record survives there. It also accepts two citation forms used here: A141 sections, and NCARB rules cited with the date the page was read.
 
 **2026-12-14, PcM-6 done. Every PcM topic is now graded T (109 of 109).**
 - **Five new sections** (813–906 words each):
