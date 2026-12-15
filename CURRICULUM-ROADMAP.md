@@ -28,7 +28,7 @@ PcM goes first for three reasons: it can be written to a primary-source standard
 | **PcM-3. Heaviest objectives** (done 2026-12-14) | Chapters 2.1 (13%), 2.2 (12%) and 3.2 (12%). Fill every P and A topic; record claim registers against the Handbook and B101. | Those topics all graded T; claims 100% `source` or `calc-checked` |
 | **PcM-4** (done 2026-12-14) | Chapters 1.1, 4.1 and 4.2 (10% each). | Same |
 | **PcM-5** (done 2026-12-14) | Chapters 3.3, 2.3 and 1.2. | Same |
-| **PcM-6** | Chapters 3.1, 1.3 and 1.4. Needs the NCARB Model Rules and the AIA Code read in full (free). | Same |
+| **PcM-6** (done 2026-12-14) | Chapters 3.1, 1.3 and 1.4. Needs the NCARB Model Rules and the AIA Code read in full (free). | Same |
 | **PcM-7. Assessment** | Complete every brief §4 field on PcM items; add analysis and judgment items where A/E objectives fall short; source-check internal-only items against the Handbook; grow each section toward forms that don't repeat questions. | Item fields 100%; higher-order targets met; verification target met; coverage view shows enough items for three forms in every PcM section |
 | **PcM-8. Diagrams and pathways** | Register and review PcM diagrams (contract relationships, risk transfer, fee build-up, firm structures, the claims-made timeline, the financial flow). Add a browser test for each objective's path: missed item, then lesson section, then alternative item, then a retention check. | Gates 5 and 8 met on Claude's side |
 | **PcM-9. Reviews** | Independent question review (ChatGPT lane, REVIEW-CHATGPT-PCM.md, run by Lexy); professional review by a licensed architect, for example an AXP supervisor; and at least two real PcM journeys, which can include Lexy's own study. | Gates 3, 9 and 10 signed |
@@ -63,6 +63,20 @@ Each division starts with its own topic matrix and teach-before-test audit, the 
 - **Approvals.** Approve the PcM framework (PcM-10) before it is replicated, and approve any merge or deployment.
 
 ## Progress log
+
+**2026-12-14, PcM-6 done. Every PcM topic is now graded T (109 of 109).**
+- **Five new sections** (813–906 words each):
+  - 1.3, the board's rules: NCARB Model Rules of Conduct (July 2023), rule by rule, with NCARB's Professional Conduct Committee and the exam conduct policy;
+  - 1.3, the AIA Code (2026): tiers, the six canons, the rules the exam returns to, the antitrust statement on fees, free work and competitions, and the two reporting duties;
+  - 1.4, codes, owner duties, shared fault and the record that shows care (B101 §2.2, §3.1–3.4, §4.2.1, Art. 5; Handbook §5.1 and glossary);
+  - 3.1, winning the right work: go/no-go, client due diligence, proposals, interviews, free and speculative work (§6.5, §16.1);
+  - 3.1, changed and additional services: Supplemental Services, the three B101 §4.2 procedures, and the habits that make them work (§15.1).
+- **Claims.** 67 source-checked: NCARB and AIA documents read in full online with the date, B101 sections, Handbook pages. 7 labelled "Not source-checked": the AIA sanctions list and the tortious-interference caution are carried from the existing lesson and not re-checked; the rest are application or recomputed arithmetic.
+- **Topics.** PcM: 109 taught, 0 partly taught, 0 absent. Grade T means each topic is taught in the textbook with sources. It does not mean the objective meets its gates (CURRICULUM-ACCEPTANCE.md).
+- **Words.** 1.3: 1,015 → 2,676 (target 2,700); 1.4: 2,167 → 3,073 (target 2,400, met); 3.1: 1,060 → 2,704 (target 3,000).
+- **Items.** 57 items now link from feedback to the section that teaches them. Three candidate links were rejected after reading the items: q-pcm-x15, v13 and z08 belong to the 3.3 risk section, and nothing new teaches q-pcm-w20.
+- **Still open for PcM gates (PcM-7 onward):** 20 topics have no item in their objective that mentions them; higher-order item shares are below target in most objectives; many items lack full §4 fields; word targets are unmet for 2.1, 2.2, 3.2, 4.1, 4.2 and 1.2.
+- **Tests.** 33/33 browser and 5/5 unit tests passed locally on this content.
 
 **2026-12-14, PcM-5 done.**
 - **Six new sections** (820–1,030 words each):

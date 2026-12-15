@@ -748,6 +748,12 @@ Branch `phases-1-6-qa`, starting from 6f9e968. The owner's new program brief end
 - **New documents.** CURRICULUM-ACCEPTANCE.md (the brief's §10 gates made checkable), CURRICULUM-ROADMAP.md (PcM first, in 10 batches), and the textbook section of SOURCE-REQUIREMENTS.md.
 - **Tests.** 32/32 browser and 5/5 unit tests passed locally with the corrected weights.
 
+## 2026-12-14: PcM textbook, batch PcM-6 (Claude)
+
+- **Five new textbook sections** for PcM 1.3 (NCARB Model Rules rule by rule; the AIA Code), 1.4 (codes, owner duties, shared fault, documentation) and 3.1 (winning work; changed and additional services). Every PcM topic is now graded T. 67 source-checked claims, 7 labelled "Not source-checked".
+- **Item feedback.** 57 PcM items now link to the section that teaches them.
+- **Tests.** `browser-textbook` checks 25 sections and 38 teach-before-test items. With no gaps left, its gap-list check now confirms that chapters 1.3, 1.4 and 3.1 list exactly the gaps the topic table shows (none). Accessibility runs on chapters 1.3, 1.4 and 3.1 too. QA_33/33 browser and 5/5 unit tests passed locally on this content.
+
 ## 2026-12-14: PcM textbook, batch PcM-5 (Claude)
 
 - **Six new textbook sections** for PcM 3.3 (finding project risk; controlling risk through the owner's budget, the paper trail and consultants), 2.3 (markets and cycles; growth through mergers and acquisitions; negotiating and firm policy) and 1.2 (the firm as an employer). 86 source-checked claims, 9 labelled "Not source-checked".

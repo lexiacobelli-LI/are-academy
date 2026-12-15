@@ -22,7 +22,10 @@ const NEEDS = { 'q-pcm-27': [/scal/i, /project type/i], 'q-pcm-28': [/execution 
   'q-pcm-v18': [/double taxation/i, /C corporation/i], 'q-pcm-b103': [/pass/i, /personal assets/i], 'q-pcm-v20': [/document control/i, /folder structure/i], 'q-pcm-v23': [/technology/i, /equipment/i],
   // PcM-5: items whose topics the new 1.2, 2.3 and 3.3 sections teach
   'q-pcm-w14': [/client/i, /fast-track/i], 'q-pcm-u08': [/history of claims|litigation/i, /client/i], 'q-pcm-21': [/diversif/i, /building type/i],
-  'q-pcm-w11': [/SWOT/i, /weaknesses/i], 'q-pcm-y14': [/internal/i, /successors/i], 'q-pcm-w19': [/OSHA/i, /injury records/i] };
+  'q-pcm-w11': [/SWOT/i, /weaknesses/i], 'q-pcm-y14': [/internal/i, /successors/i], 'q-pcm-w19': [/OSHA/i, /injury records/i],
+  // PcM-6: items whose topics the new 1.3 and 3.1 sections teach
+  'q-pcm-y02': [/building official/i, /refuse/i], 'q-pcm-y04': [/supplier/i, /\(2\.2\)/], 'q-pcm-y01': [/AIA members/i, /Rules of Conduct/i],
+  'q-pcm-23': [/go\/no-go/i, /funded/i], 'q-pcm-y16': [/design competitions/i, /business/i], 'q-pcm-a05': [/written authorization/i, /4\.2\.1/], 'q-pcm-a06': [/public presentations/i, /4\.2\.1/] };
 (async () => {
   // dark-only rules must also apply when dark mode comes from the device setting (identity.css keeps two lists)
   { const css = fs.readFileSync(path.join(__dirname, '..', 'source', 'src', 'identity.css'), 'utf8');
@@ -48,7 +51,7 @@ const NEEDS = { 'q-pcm-27': [/scal/i, /project type/i], 'q-pcm-28': [/execution 
     // 2. new sections: nine, each with source-checked claims carrying a page number (Handbook) or a section number (AIA B101–2017);
     //    publisher claims are their own class and name the page and date read
     const nw = await page.evaluate(() => Object.entries(ARE.TEXT.pcm.NEW).map(([id, n]) => ({ id, obj: n.obj, src: n.claims.filter(c => c.cls === 'source').length, bad: n.claims.filter(c => (c.cls === 'source' && !(/^p\. \d/.test(c.loc) || /^§ \d/.test(c.loc) && /^AIA [AB]\d{3}/.test(c.src) || /^web page .*read 20\d\d-\d\d-\d\d$/.test(c.loc))) || (c.cls === 'issuer' && !/read 20\d\d-\d\d-\d\d/.test(c.loc)) || !['source', 'issuer', 'internal'].includes(c.cls)).length, inCh: ARE.TEXT.pcm.CH[n.obj].some(p => p[0] === 'N' && p[1] === id), words: (n.html + n.example.html).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length })));
-    assert.equal(nw.length, 20); nw.forEach(n => { assert.ok(n.src >= 10 && n.bad === 0, n.id + ' claims with pages'); assert.ok(n.inCh, n.id + ' is in its chapter'); assert.ok(n.words > 800, n.id + ' is substantial (' + n.words + ' words)'); });
+    assert.equal(nw.length, 25); nw.forEach(n => { assert.ok(n.src >= 10 && n.bad === 0, n.id + ' claims with pages'); assert.ok(n.inCh, n.id + ' is in its chapter'); assert.ok(n.words > 800, n.id + ' is substantial (' + n.words + ' words)'); });
     await go('#text-pcm-4.2'); assert.match(await page.locator('#main .tx-claims summary').first().innerText(), /\d+ of \d+ statements checked against a source/);
     await go('#text-pcm-3.2'); assert.ok(await page.evaluate(() => [...document.querySelectorAll('#main .tx-cls.issuer')].some(e => e.textContent === "Publisher's own page")), 'publisher claims are labelled as such');
 
@@ -83,17 +86,17 @@ const NEEDS = { 'q-pcm-27': [/scal/i, /project type/i], 'q-pcm-28': [/execution 
     assert.deepEqual(appTopics, TOPICS.map(t => [t[0], t[1], t[3], t[5]]), 'tx-pcm-topics.js is generated from pcm-topics.json');
     const gapsShown = await page.evaluate(() => document.querySelectorAll('#main .tx-gaps li').length);
     assert.equal(gapsShown, TOPICS.filter(t => t[0] === 'pcm-2.1' && t[3] !== 'T').length, 'chapter lists its untaught topics');
-    await go('#text-pcm-3.1'); assert.equal(await page.evaluate(() => document.querySelectorAll('#main .tx-gaps li').length), TOPICS.filter(t => t[0] === 'pcm-3.1' && t[3] !== 'T').length, 'a chapter with gaps lists them');
-    assert.ok(TOPICS.some(t => t[0] === 'pcm-3.1' && t[3] !== 'T'), 'gap check uses a chapter that still has gaps');
+    // after PcM-6 every PcM topic is taught; each chapter's gap list must match the topic table (empty when all T)
+    for (const c of ['pcm-1.3', 'pcm-1.4', 'pcm-3.1']) { await go('#text-' + c); assert.equal(await page.evaluate(() => document.querySelectorAll('#main .tx-gaps li').length), TOPICS.filter(t => t[0] === c && t[3] !== 'T').length, c + ' gap list matches the topic table'); }
 
     // 7. accessibility and phone
     await page.addScriptTag({ path: axePath });
     for (const scheme of ['light', 'dark']) for (const w of [1280, 360]) { await page.emulateMedia({ colorScheme: scheme }); await page.setViewportSize({ width: w, height: 800 });
-      for (const h of ['#text', '#text-pcm', '#text-pcm-4.2', '#text-pcm-2.1', '#text-pcm-2.2', '#text-pcm-3.2', '#text-pcm-1.1', '#text-pcm-4.1', '#text-pcm-1.2', '#text-pcm-2.3', '#text-pcm-3.3']) { await go(h); await page.evaluate(() => document.querySelectorAll('#main details').forEach(d => { d.open = true; }));
+      for (const h of ['#text', '#text-pcm', '#text-pcm-4.2', '#text-pcm-2.1', '#text-pcm-2.2', '#text-pcm-3.2', '#text-pcm-1.1', '#text-pcm-4.1', '#text-pcm-1.2', '#text-pcm-2.3', '#text-pcm-3.3', '#text-pcm-1.3', '#text-pcm-1.4', '#text-pcm-3.1']) { await go(h); await page.evaluate(() => document.querySelectorAll('#main details').forEach(d => { d.open = true; }));
         const bad = await page.evaluate(async () => (await axe.run(document.getElementById('main'), { resultTypes: ['violations'] })).violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => v.id + ':' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(',')));
         assert.deepEqual(bad, [], `${h} ${w}px ${scheme}: no serious or critical violations`);
         if (w === 360) assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), h + ' fits a phone'); } }
     assert.deepEqual(errors, [], 'no browser errors');
-    console.log(`textbook checks passed: 12 PcM chapters, 20 new sections with page- or section-cited claims, ${Object.keys(NEEDS).length} items taught before tested, feedback link, progress and notes kept, widgets, topic sync, accessibility`);
+    console.log(`textbook checks passed: 12 PcM chapters, 25 new sections with page- or section-cited claims, ${Object.keys(NEEDS).length} items taught before tested, feedback link, progress and notes kept, widgets, topic sync, accessibility`);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

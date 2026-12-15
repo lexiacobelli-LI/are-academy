@@ -59,12 +59,12 @@ Gap codes, each measured against CURRICULUM-ACCEPTANCE.md:
 |---|---|---|---|---|---|---|---|---|---|---|
 | **PCM 1.1** Assess resources within the practice | A/E · 8–12% | 4,467 / 4,500 | pcm-firm | 3 / 4 | 13 / 46 | 23% (target 40%) | 0 · 4 · 2 | 23% | 6/13 | WQHVF |
 | **PCM 1.2** Apply the regulations and requirements governing the work environment | U/A · 4–8% | 1,767 / 3,300 | pcm-ethics | 1 / 2 | 10 / 28 | 10% (target 20%) | 0 · 0 · 0 | 40% | 5/10 | WQHVFC |
-| **PCM 1.3** Apply ethical standards to comply with accepted principles within a given situation | U/A · 2–6% | 1,015 / 2,700 | pcm-risk | 1 / 3 | 13 / 19 | 46% (target 20%) | 0 · 0 · 0 | 15% | 3/13 | WQVFC |
-| **PCM 1.4** Apply appropriate Standard of Care within a given situation | U/A · 1–5% | 2,167 / 2,400 | — | 1 / 3 | 11 / 14 | 9% (target 20%) | 0 · 0 · 0 | 55% | 5/11 | WLQHVFC |
+| **PCM 1.3** Apply ethical standards to comply with accepted principles within a given situation | U/A · 2–6% | 2,676 / 2,700 | pcm-risk | 1 / 3 | 13 / 19 | 46% (target 20%) | 0 · 0 · 0 | 15% | 3/13 | WQVFC |
+| **PCM 1.4** Apply appropriate Standard of Care within a given situation | U/A · 1–5% | 3,073 / 2,400 | — | 1 / 3 | 11 / 14 | 9% (target 20%) | 0 · 0 · 0 | 55% | 5/11 | LQHVFC |
 | **PCM 2.1** Evaluate the financial well-being of the practice | A/E · 11–15% | 3,327 / 5,400 | pcm-finance | 3 / 3 | 27 / 60 | 7% (target 40%) | 0 · 6 · 5 | 56% | 7/27 | WQHVF |
 | **PCM 2.2** Identify practice policies and methodologies for risk, legal exposures, and resolutions | U/A · 10–14% | 2,730 / 5,100 | — | 1 / 3 | 22 / 56 | 23% (target 20%) | 0 · 1 · 0 | 91% | 8/22 | WLQFC |
 | **PCM 2.3** Select and apply practice strategies for a given business situation and policy | U/A · 5–9% | 3,027 / 3,600 | — | 2 / 2 | 14 / 32 | 29% (target 20%) | 0 · 1 · 0 | 21% | 3/14 | WLQVFC |
-| **PCM 3.1** Analyze and determine response for client services requests | A/E · 3–7% | 1,060 / 3,000 | pcm-fees | 1 / 1 | 17 / 23 | 29% (target 40%) | 2 · 3 · 1 | 24% | 5/17 | WQHVF |
+| **PCM 3.1** Analyze and determine response for client services requests | A/E · 3–7% | 2,704 / 3,000 | pcm-fees | 1 / 1 | 17 / 23 | 29% (target 40%) | 2 · 3 · 1 | 24% | 5/17 | WQHVF |
 | **PCM 3.2** Analyze applicability of contract types and delivery methods | A/E · 10–14% | 2,760 / 5,100 | pcm-delivery | 0 / 1 | 22 / 56 | 9% (target 40%) | 9 · 1 · 0 | 9% | 0/22 | WQHVFGC |
 | **PCM 3.3** Understand potential project risks and how a practice can mitigate those risks | A/E · 6–10% | 2,398 / 3,900 | — | 0 / 0 | 17 / 37 | 47% (target 40%) | 4 · 3 · 2 | 18% | 2/17 | WLQVFG |
 | **PCM 4.1** Identify and compare practice and business structures relevant to an architectural practice | A/E · 8–12% | 1,735 / 4,500 | — | 1 / 3 | 11 / 46 | 9% (target 40%) | 0 · 0 · 0 | 64% | 6/11 | WLQHVFC |
@@ -186,7 +186,7 @@ Each topic is graded on how well the PcM lessons teach it, from Claude's reading
 The "Dimensions" column uses these codes: F foundational, X advanced technical, T terminology, P principles, C codes and regulations, R professional responsibility, K calculations, D drawing interpretation, I system integration, J decision-making, M misconceptions, E exam application.
 This list needs review by a licensed architect before it is used to declare coverage.
 
-**109 topics: 97 taught, 7 partly taught, 5 absent.** 20 topics have no item in their objective that even mentions them.
+**109 topics: 109 taught, 0 partly taught, 0 absent.** 20 topics have no item in their objective that even mentions them.
 
 **PCM 1.1 Assess resources within the practice** (A/E, 8–12%)
 
@@ -222,15 +222,15 @@ This list needs review by a licensed architect before it is used to declare cove
 | Topic | Dimensions | Taught | Items mentioning it (objective / division) | Source needed | On hand |
 |---|---|---|---|---|---|
 | Layers of rules: state law, NCARB Model Rules, AIA Code | F T | T | 5 / 11 | AHPP 15th §1.1 (p. 2); NCARB Model Rules of Conduct; AIA Code of Ethics | on hand |
-| NCARB Model Rules rule by rule (competence, conflicts, full disclosure, compliance with laws, conduct, seals) | F C R | P | 0 / 0 | NCARB Model Rules of Conduct (current edition) | free online; not yet read for this program |
-| AIA Code canons I–VI and how rules differ from ethical standards | F T | P | 7 / 17 | AIA Code of Ethics and Professional Conduct (current edition); AHPP 15th §1.1 (p. 3–4) | on hand |
+| NCARB Model Rules rule by rule (competence, conflicts, full disclosure, compliance with laws, conduct, seals) | F C R | T | 0 / 0 | NCARB Model Rules of Conduct (July 2023), Rules 1–6 (read 2026-12-14) | free online; read for this program |
+| AIA Code canons I–VI and how rules differ from ethical standards | F T | T | 7 / 17 | AIA Code of Ethics and Professional Conduct (2026), Preamble and Canons (read 2026-12-14) | free online; read for this program |
 | Conflicts of interest and written disclosure | R J | T | 4 / 5 | NCARB Model Rules; AIA Code | free online; not yet read for this program |
 | Gifts and compensation from suppliers or contractors | R M | T | 1 / 2 | AIA Code of Ethics; NCARB Model Rules | free online; not yet read for this program |
 | Public safety duty; refusing and reporting to the building official | R J | T | 6 / 18 | NCARB Model Rules of Conduct | free online; not yet read for this program |
 | Honest representation of qualifications, credit for work and marketing claims | R | T | 2 / 8 | AIA Code of Ethics | free online; not yet read for this program |
-| Obligations to colleagues, employees and the environment | R | P | 2 / 19 | AIA Code of Ethics (canons V and VI) | free online; not yet read for this program |
-| Reporting misconduct by other architects | R J | A | 3 / 5 | NCARB Model Rules; AIA Code | free online; not yet read for this program |
-| Dealing with public officials and political contributions | R | A | 0 / 0 | NCARB Model Rules of Conduct | free online; not yet read for this program |
+| Obligations to colleagues, employees and the environment | R | T | 2 / 19 | AIA Code (2026) Rules 5.101, 5.301, 6.501, E.S. 5.1, 6.1–6.5; NCARB Model Rule 4.6 | free online; read for this program |
+| Reporting misconduct by other architects | R J | T | 3 / 5 | NCARB Model Rules 3.5, 3.9; AIA Code (2026) Rule 4.101 | free online; read for this program |
+| Dealing with public officials and political contributions | R | T | 0 / 0 | NCARB Model Rules 2.6, 4.5; AIA Code (2026) Rules 2.102, 2.103 and commentary | free online; read for this program |
 
 **PCM 1.4 Apply appropriate Standard of Care within a given situation** (U/A, 1–5%)
 
@@ -240,10 +240,10 @@ This list needs review by a licensed architect before it is used to declare cove
 | Contract language that raises the standard (warrant, guarantee, highest standard) | R M J | T | 5 / 21 | AHPP 15th §16.1 (p. 990–992) | on hand |
 | Elements of negligence: duty, breach, causation, damages | F P | T | 5 / 22 | AHPP 15th §5.1 (p. 168) | on hand |
 | How the standard is proved in a dispute (expert testimony, similar circumstances) | F P | T | 5 / 8 | AHPP 15th §5.1 or §17.1 (section to be located) | on hand |
-| Betterment, owner's responsibilities and comparative fault | P M | P | 0 / 0 | AHPP 15th §5.1 (section to be located) | on hand |
+| Betterment, owner's responsibilities and comparative fault | P M | T | 0 / 0 | AIA B101–2017 §3.1.2, §3.1.4, Art. 5; AHPP 15th glossary (p. 1121, 1123, 1128); §5.1 (p. 173–175) | on hand |
 | Practicing within competence; using consultants | R J | T | 1 / 25 | NCARB Model Rules; AIA Code | free online; not yet read for this program |
-| Documentation practices that show care was taken | R | P | 3 / 34 | AHPP 15th §5.1 (p. 177–178) | on hand |
-| Standard of care and code compliance (codes as a minimum, AHJ interpretation) | C M | P | 5 / 17 | AIA B101–2017 (section to be located) | on hand |
+| Documentation practices that show care was taken | R | T | 3 / 34 | AHPP 15th §5.1 (p. 173, 177–180) | on hand |
+| Standard of care and code compliance (codes as a minimum, AHJ interpretation) | C M | T | 5 / 17 | AIA B101–2017 §2.2, §3.1.5, §3.2.1, §3.4.2, §4.2.1; AHPP 15th (p. 140, 169, 857); NCARB Model Rule 1.2 | on hand |
 
 **PCM 2.1 Evaluate the financial well-being of the practice** (A/E, 11–15%)
 
@@ -298,10 +298,10 @@ This list needs review by a licensed architect before it is used to declare cove
 | Evaluating a request: fit, capacity, client, risk | J | T | 7 / 45 | AHPP 15th §6.1 (p. 332); §6.5 (p. 381) | on hand |
 | Building a fee: bottom-up work plan and top-down checks | K J | T | 15 / 61 | AHPP 15th §15.2 (p. 961); §10.3 (p. 621) | on hand |
 | Defining scope: basic, supplemental and additional services (B101 Art. 3–4) | F T | T | 9 / 28 | AIA B101–2017 Art. 3–4; AHPP 15th §15.1 (p. 952) | on hand |
-| Proposal and interview content | F | A | 5 / 13 | AHPP 15th §6.5 (p. 381) | on hand |
-| Responding to requests for changed or extra services during a project | J R | P | 5 / 11 | AIA B101–2017 §4.2; AHPP 15th §15.1 (p. 958–960) | on hand |
-| Client due diligence: funding, authority, decision-making | J R | A | 0 / 5 | AIA B101–2017 Art. 5 | on hand |
-| Requests for free or speculative work; design competitions | R J | A | 1 / 8 | AIA Code of Ethics; AHPP 15th §6.1 (p. 332) | on hand |
+| Proposal and interview content | F | T | 5 / 13 | AHPP 15th §6.5 (p. 381–394) | on hand |
+| Responding to requests for changed or extra services during a project | J R | T | 5 / 11 | AIA B101–2017 §4.1, §4.2; AHPP 15th §15.1 (p. 958–960) | on hand |
+| Client due diligence: funding, authority, decision-making | J R | T | 0 / 5 | AHPP 15th §16.1 (p. 997–998); §6.5 (p. 382); AIA B101–2017 §5.3 | on hand |
+| Requests for free or speculative work; design competitions | R J | T | 1 / 8 | AIA Code (2026) Preamble antitrust statement; AIA 'Code of Ethics and ethical practice' (read 2026-12-14) | free online; read for this program |
 
 **PCM 3.2 Analyze applicability of contract types and delivery methods** (A/E, 10–14%)
 

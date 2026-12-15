@@ -199,19 +199,19 @@
    "pcm-1.3",
    "NCARB Model Rules rule by rule (competence, conflicts, full disclosure, compliance with laws, conduct, seals)",
    "F C R",
-   "P",
+   "T",
    "competence|full disclosure|Model Rules",
-   "NCARB Model Rules of Conduct (current edition)",
-   "free online; not yet read for this program"
+   "NCARB Model Rules of Conduct (July 2023), Rules 1–6 (read 2026-12-14)",
+   "free online; read for this program"
   ],
   [
    "pcm-1.3",
    "AIA Code canons I–VI and how rules differ from ethical standards",
    "F T",
-   "P",
+   "T",
    "canon|ethical standard|rule",
-   "AIA Code of Ethics and Professional Conduct (current edition); AHPP 15th §1.1 (p. 3–4)",
-   "on hand"
+   "AIA Code of Ethics and Professional Conduct (2026), Preamble and Canons (read 2026-12-14)",
+   "free online; read for this program"
   ],
   [
    "pcm-1.3",
@@ -253,28 +253,28 @@
    "pcm-1.3",
    "Obligations to colleagues, employees and the environment",
    "R",
-   "P",
+   "T",
    "colleague|employee|environment|sustainab",
-   "AIA Code of Ethics (canons V and VI)",
-   "free online; not yet read for this program"
+   "AIA Code (2026) Rules 5.101, 5.301, 6.501, E.S. 5.1, 6.1–6.5; NCARB Model Rule 4.6",
+   "free online; read for this program"
   ],
   [
    "pcm-1.3",
    "Reporting misconduct by other architects",
    "R J",
-   "A",
+   "T",
    "report.*architect|misconduct|violation by",
-   "NCARB Model Rules; AIA Code",
-   "free online; not yet read for this program"
+   "NCARB Model Rules 3.5, 3.9; AIA Code (2026) Rule 4.101",
+   "free online; read for this program"
   ],
   [
    "pcm-1.3",
    "Dealing with public officials and political contributions",
    "R",
-   "A",
+   "T",
    "political|public official|contribution",
-   "NCARB Model Rules of Conduct",
-   "free online; not yet read for this program"
+   "NCARB Model Rules 2.6, 4.5; AIA Code (2026) Rules 2.102, 2.103 and commentary",
+   "free online; read for this program"
   ],
   [
    "pcm-1.4",
@@ -316,9 +316,9 @@
    "pcm-1.4",
    "Betterment, owner's responsibilities and comparative fault",
    "P M",
-   "P",
+   "T",
    "betterment|comparative|contributory",
-   "AHPP 15th §5.1 (section to be located)",
+   "AIA B101–2017 §3.1.2, §3.1.4, Art. 5; AHPP 15th glossary (p. 1121, 1123, 1128); §5.1 (p. 173–175)",
    "on hand"
   ],
   [
@@ -334,18 +334,18 @@
    "pcm-1.4",
    "Documentation practices that show care was taken",
    "R",
-   "P",
+   "T",
    "document|minutes|confirm",
-   "AHPP 15th §5.1 (p. 177–178)",
+   "AHPP 15th §5.1 (p. 173, 177–180)",
    "on hand"
   ],
   [
    "pcm-1.4",
    "Standard of care and code compliance (codes as a minimum, AHJ interpretation)",
    "C M",
-   "P",
+   "T",
    "code|authority having jurisdiction|AHJ",
-   "AIA B101–2017 (section to be located)",
+   "AIA B101–2017 §2.2, §3.1.5, §3.2.1, §3.4.2, §4.2.1; AHPP 15th (p. 140, 169, 857); NCARB Model Rule 1.2",
    "on hand"
   ],
   [
@@ -658,37 +658,37 @@
    "pcm-3.1",
    "Proposal and interview content",
    "F",
-   "A",
+   "T",
    "proposal|interview|presentation|shortlist",
-   "AHPP 15th §6.5 (p. 381)",
+   "AHPP 15th §6.5 (p. 381–394)",
    "on hand"
   ],
   [
    "pcm-3.1",
    "Responding to requests for changed or extra services during a project",
    "J R",
-   "P",
+   "T",
    "additional service|change in services|authoriz",
-   "AIA B101–2017 §4.2; AHPP 15th §15.1 (p. 958–960)",
+   "AIA B101–2017 §4.1, §4.2; AHPP 15th §15.1 (p. 958–960)",
    "on hand"
   ],
   [
    "pcm-3.1",
    "Client due diligence: funding, authority, decision-making",
    "J R",
-   "A",
+   "T",
    "funding|financial capacity|authority|due diligence",
-   "AIA B101–2017 Art. 5",
+   "AHPP 15th §16.1 (p. 997–998); §6.5 (p. 382); AIA B101–2017 §5.3",
    "on hand"
   ],
   [
    "pcm-3.1",
    "Requests for free or speculative work; design competitions",
    "R J",
-   "A",
+   "T",
    "free|speculative|competition|pro bono",
-   "AIA Code of Ethics; AHPP 15th §6.1 (p. 332)",
-   "on hand"
+   "AIA Code (2026) Preamble antitrust statement; AIA 'Code of Ethics and ethical practice' (read 2026-12-14)",
+   "free online; read for this program"
   ],
   [
    "pcm-3.2",

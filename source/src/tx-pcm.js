@@ -1,5 +1,5 @@
 /* ============================================================
-   PcM textbook (standalone curriculum program, batches PcM-1 to PcM-5, 2026-12-14)
+   PcM textbook (standalone curriculum program, batches PcM-1 to PcM-6, 2026-12-14)
    One chapter per NCARB objective. Existing lesson sections are included by reference (lesson id + heading),
    so lesson progress, notes and bookmarks are untouched. New sections are original writing; every material
    claim is listed with the source and page it was checked against. Claim classes:
@@ -7,7 +7,8 @@
      issuer    the publisher's own description of its own documents (web page and date given); not independent
      internal  Claude's judgment, not checked against a source; never used for code, contract or law claims
    Sources: AHPP = The Architect's Handbook of Professional Practice, 15th ed. (AIA/Wiley, 2014), cited by page; AIA B101–2017 and A133–2019, cited by section;
-   NCARB AXP Guidelines (effective Nov. 18, 2025), cited by page; regulators' web pages (NCARB, DOL, EEOC, IRS Publication 15 for 2026), cited with the date read.
+   NCARB AXP Guidelines (effective Nov. 18, 2025), cited by page; regulators' and issuers' web pages (NCARB AXP Guidelines and Model Rules of Conduct July 2023, AIA Code of Ethics 2026,
+   DOL, EEOC, IRS Publication 15 for 2026), cited with the date read.
    ============================================================ */
 (function () {
 const AH = "AHPP 15th ed.";
@@ -1577,6 +1578,370 @@ const NEW = {
     S("Employment records retention ranges from 90 days to 30 years; keep records after a charge is filed until disposition.", "p. 461", "8.1"),
     I("That a few states require short-term disability insurance is general knowledge, not checked against a source in this batch.", "general knowledge"),
     I("Worked example salary is invented; arithmetic recomputed from the 2026 figures ($11,439; $2,755; $270; $42; $14,194; $14,236).", "calculation recomputed; inputs fictional")]
+},
+
+"tx-pcm-13-ncarb": { obj: "pcm-1.3", h: "The board's rules: NCARB Model Rules of Conduct, rule by rule", html: `
+<p>Licensing boards discipline architects under their own rules of conduct, and many boards adopt NCARB's <i>Model Rules of Conduct</i> in whole or in part. The current edition dates from July 2023. Because these rules carry the force of law where adopted, they are the floor every licensed architect must meet. They are organized under six rules.</p>
+<h4>Rule 1: Competence</h4>
+<ul>
+<li>Protecting the public's health, safety and welfare comes first. Work with the care and skill that architects in the same locality ordinarily apply (1.1).</li>
+<li>Take account of applicable federal, state and local building laws. An architect may get expert advice on what they mean, but may not knowingly design in violation of them (1.2).</li>
+<li>Undertake only work that you and your consultants are qualified to do (1.3).</li>
+<li>A board may restrict an architect whose competence is seriously impaired (1.4).</li>
+</ul>
+<h4>Rule 2: Conflict of interest</h4>
+<ul>
+<li>Do not accept compensation from more than one party on a project unless all parties are informed and agree in writing (2.1).</li>
+<li>Do not accept payment from suppliers for specifying or endorsing their products; ordinary hospitality and product education are not payments (2.2).</li>
+<li>Do not provide services while a conflict exists, such as a financial interest in the project, unless everyone is informed and agrees in writing (2.3).</li>
+<li>When interpreting the contract documents or judging the contractor's performance, act impartially (2.4).</li>
+<li>An AXP supervisor must avoid relationships that compromise objectivity in certifying a candidate's experience (2.5).</li>
+<li>An architect in public office may not accept gifts or payments meant to influence judgment (2.6).</li>
+</ul>
+<h4>Rule 3: Full disclosure</h4>
+<ul>
+<li>No false or misleading statements (3.1).</li>
+<li>When speaking publicly on an architectural issue, disclose whether you are paid for the statement or have an economic interest (3.2).</li>
+<li>Do not misstate your qualifications, experience, or role on past work (3.3, 3.4).</li>
+<li><b>The safety override (3.5).</b> If a client or employer overrules the architect's advice with a decision that violates building laws and will materially affect public safety, the architect must refuse to consent, report it to the building official, and, if similar violations are likely, stop providing services on that project unless the problem is otherwise resolved.</li>
+<li>Be truthful with the board and in licensure references; respond promptly when asked about a candidate you know (3.6–3.8).</li>
+<li><b>Reporting (3.9).</b> An architect who knows that another architect has violated the jurisdiction's laws or rules must report it to the board.</li>
+</ul>
+<h4>Rule 4: Compliance with laws</h4>
+<ul>
+<li>Do not violate laws that materially relate to practice, commit fraud, or knowingly help a client break the law (4.1–4.3).</li>
+<li>Follow the licensing laws of every jurisdiction where you practice. Discipline in one state can lead to discipline in another (4.4).</li>
+<li><b>Public officials (4.5).</b> Do not offer or give payments or gifts intended to influence an official's judgment on a project in which you have an interest.</li>
+<li><b>Workers' rights (4.6).</b> An employer found by a court or agency to have violated laws protecting workers, such as those on harassment, discrimination or fair pay, is subject to discipline.</li>
+</ul>
+<h4>Rule 5: Signing and sealing</h4>
+<p>Seal only documents prepared under your responsible control (5.1). Two exceptions:</p>
+<ul>
+<li>An architect of record may seal non-required technical information from manufacturers, contractors or consultants that it has incorporated, reviewed and reasonably trusts (5.2).</li>
+<li>An architect of record may seal prototype documents from another licensed architect after confirming they meet the jurisdiction's requirements and incorporating them into its own submission (5.3).</li>
+</ul>
+<h4>Rule 6: Further obligations</h4>
+<p>An AXP supervisor must reasonably help candidates document their experience properly and on time (6.1).</p>
+<p><b>NCARB's own role.</b> Boards discipline licensees under their adopted rules. Separately, NCARB's Professional Conduct Committee reviews the conduct of NCARB Certificate holders and can impose sanctions affecting the Certificate, following written rules of procedure. Candidates are covered too: NCARB's exam conduct policy requires a candidate who sees ARE content being shared to report it.</p>
+<p><b>What is not there.</b> The Model Rules do not contain a separate rule on political contributions. Gifts to officials are covered by 2.6 and 4.5; harassment and discrimination by 4.6. Check the adopting board's version, because states add and change rules.</p>`,
+  example: { title: "Worked example: an owner overrules the architect on egress", html: `
+<p>During construction documents, a developer tells the architect to delete a second exit stair from an upper floor to gain leasable area. The architect explains that the occupant load requires two exits under the adopted code. The developer insists and says it will "handle the building department."</p>
+<p><b>1. Which rule applies?</b> Rule 3.5: a decision that violates building laws and will materially affect public safety, made against the architect's advice.</p>
+<p><b>2. What must the architect do?</b> Refuse to consent to the change. Report the decision to the building official. If similar decisions are likely, stop providing services on the project unless the matter is otherwise resolved.</p>
+<p><b>3. Other rules engaged.</b> Rule 1.2 forbids knowingly designing in violation of building laws. Rule 5.1 means the architect cannot seal documents showing the violation.</p>
+<p><b>4. Record.</b> Put the advice and the owner's instruction in writing (Chapter 1.4) before reporting.</p>
+<p><b>Common errors.</b> Treating it as a contract dispute to negotiate; documenting the instruction and carrying on; reporting to NCARB instead of the building official.</p>` },
+  mistakes: [
+    "Thinking a client's written instruction relieves the architect of the duty to refuse and report a dangerous code violation.",
+    "Reporting another architect's violation to the AIA when the board rule requires reporting to the board.",
+    "Accepting a supplier's payment for specifying its product because the product is suitable.",
+    "Sealing a consultant's documents that were not prepared under the architect's responsible control, outside the 5.2 and 5.3 exceptions.",
+    "Assuming the Model Rules apply word for word in every state. Each board adopts its own version."],
+  exam: "Items describe a conflict, a dangerous instruction, a gift, a sealing request or another architect's misconduct and ask what the architect must do. Find the rule (competence, conflict, disclosure, compliance, sealing), then apply its required action: disclose and obtain written consent, refuse and report, or decline.",
+  claims: [
+    D("Model Rules of Conduct revised July 2023; Rule 1 Competence (1.1–1.4) paraphrased.", "NCARB Model Rules of Conduct (July 2023)", "web page ncarb.org Rules_of_Conduct.pdf, read 2026-12-14"),
+    D("Rules 2.1 and 2.3: no compensation from more than one party, and no services while a conflict exists, unless all parties are informed and agree in writing.", "NCARB Model Rules of Conduct (July 2023)", "web page ncarb.org Rules_of_Conduct.pdf, read 2026-12-14"),
+    D("Rule 2.2: no payments from suppliers for specifying or endorsing products; ordinary hospitality and product education excepted.", "NCARB Model Rules of Conduct (July 2023)", "web page ncarb.org Rules_of_Conduct.pdf, read 2026-12-14"),
+    D("Rules 2.4–2.6: impartiality when interpreting documents or judging performance; AXP supervisor objectivity; architects in public office may not accept influencing gifts.", "NCARB Model Rules of Conduct (July 2023)", "web page ncarb.org Rules_of_Conduct.pdf, read 2026-12-14"),
+    D("Rules 3.1–3.4: no false or misleading statements; disclose paid or interested public statements; no misstated qualifications or role.", "NCARB Model Rules of Conduct (July 2023)", "web page ncarb.org Rules_of_Conduct.pdf, read 2026-12-14"),
+    D("Rule 3.5: when overruled on a decision that violates building laws and materially affects public safety, refuse consent, report to the building official, and stop services if similar decisions are likely.", "NCARB Model Rules of Conduct (July 2023)", "web page ncarb.org Rules_of_Conduct.pdf, read 2026-12-14"),
+    D("Rules 3.6–3.8: truthfulness with the Board and in licensure references; prompt responses about candidates.", "NCARB Model Rules of Conduct (July 2023)", "web page ncarb.org Rules_of_Conduct.pdf, read 2026-12-14"),
+    D("Rule 3.9: an architect who knows another architect has violated the jurisdiction's laws or rules must report it to the Board.", "NCARB Model Rules of Conduct (July 2023)", "web page ncarb.org Rules_of_Conduct.pdf, read 2026-12-14"),
+    D("Rules 4.1–4.4: comply with laws related to practice; no fraud; do not assist illegal client conduct; comply with licensing laws in every jurisdiction.", "NCARB Model Rules of Conduct (July 2023)", "web page ncarb.org Rules_of_Conduct.pdf, read 2026-12-14"),
+    D("Rules 4.5 and 4.6: no gifts intended to influence officials; employers found to have violated workers' rights laws are subject to discipline.", "NCARB Model Rules of Conduct (July 2023)", "web page ncarb.org Rules_of_Conduct.pdf, read 2026-12-14"),
+    D("Rule 5 Signing and Sealing (5.1–5.3) and Rule 6.1 AXP supervisor obligations paraphrased; no separate political contributions rule.", "NCARB Model Rules of Conduct (July 2023)", "web page ncarb.org Rules_of_Conduct.pdf, read 2026-12-14"),
+    D("The Model Rules are a guideline that licensing boards adapt; last updated July 2023.", "NCARB, Official Documents and Ethics pages", "web page ncarb.org, read 2026-12-14"),
+    D("The Professional Conduct Committee reviews the conduct of Record Holders, including NCARB Certificate holders, and issues sanctions under its Rules of Procedure (approved April 25, 2024).", "NCARB, Professional Conduct Committee: Rules of Procedure", "web page ncarb.org RulesofProcedure.pdf, read 2026-12-14"),
+    D("A candidate who unwillingly receives or witnesses the sharing of exam content must report it to NCARB.", "NCARB, Policy for the ARE: Exam Candidate Conduct (amended June 2026)", "web page ncarb.org, read 2026-12-14"),
+    I("The worked example applies Rules 1.2, 3.5 and 5.1 to an invented situation.", "application; inputs fictional")]
+},
+
+"tx-pcm-13-aia": { obj: "pcm-1.3", h: "The AIA Code: canons, standards and rules", html: `
+<p>The AIA Code of Ethics and Professional Conduct binds AIA members only, but it is the profession's benchmark and the exam draws on it. The current edition is 2026. Read it as three tiers plus commentary, and know which tier is enforceable.</p>
+<h4>How the Code is built</h4>
+<table class="tbl"><thead><tr><th>Tier</th><th>What it is</th><th>Enforceable?</th></tr></thead><tbody>
+<tr><td>Canons</td><td>Broad principles of conduct</td><td>No</td></tr>
+<tr><td>Ethical Standards (E.S.)</td><td>More specific goals members should aspire to</td><td>No</td></tr>
+<tr><td>Rules of Conduct</td><td>Mandatory; violation is grounds for discipline by the AIA</td><td>Yes</td></tr>
+<tr><td>Commentary</td><td>Explains a rule's intent; not part of the Code</td><td>No</td></tr>
+</tbody></table>
+<p>Only the AIA's National Ethics Council interprets the Code with binding effect; individual members, officers and chapters have no authority to give binding interpretations. A member who violates a rule can be admonished, censured, suspended or terminated. A suspended member is not in good standing, and a member terminated for an ethics violation can be readmitted only with the approval of the AIA Board of Directors. A licensing board's rules, by contrast, bind every licensed architect and are enforced by the state, which can fine, suspend or revoke a license.</p>
+<h4>The six canons</h4>
+<ol>
+<li><b>General obligations.</b> Maintain and advance knowledge of architecture and use unbiased professional judgment.</li>
+<li><b>Obligations to the public.</b> Uphold the law and serve the public interest.</li>
+<li><b>Obligations to the client.</b> Serve clients competently and professionally, with unbiased judgment.</li>
+<li><b>Obligations to the profession.</b> Uphold the integrity and dignity of the profession.</li>
+<li><b>Obligations to colleagues.</b> Respect colleagues' rights and recognize their aspirations and contributions.</li>
+<li><b>Obligations to the environment.</b> Promote sustainable design and development.</li>
+</ol>
+<h4>Rules the exam returns to</h4>
+<ul>
+<li><b>Competence.</b> Show a consistent pattern of reasonable care and competence (1.101). Undertake only work you are qualified for, directly or through consultants (3.102).</li>
+<li><b>Harassment and discrimination.</b> Members shall not harass or discriminate on protected bases in professional activities (1.401), or act with wanton disregard for others' rights (1.402).</li>
+<li><b>Public officials.</b> Do not offer gifts or payments to influence a public official on a project (2.102); a member serving in a public capacity may not accept them (2.103). The commentary excludes campaign contributions made in compliance with campaign-finance laws.</li>
+<li><b>Conflicts of interest.</b> Do not render services where your own interests or outside responsibilities could affect your judgment, unless everyone relying on that judgment consents after full disclosure (3.201).</li>
+<li><b>Honesty with clients.</b> Do not intentionally or recklessly mislead clients about the results your services can achieve (3.301).</li>
+<li><b>Reporting.</b> A member who has substantial information that another member's honesty, trustworthiness or fitness is seriously in question must file a complaint with the National Ethics Council (4.101).</li>
+<li><b>Credit.</b> State accurately your responsibility for work you claim (4.201) and recognize colleagues' contributions (5.301).</li>
+<li><b>Colleagues and employees.</b> Provide a working environment of mutual respect and equity (5.101). Fair compensation and professional development appear as Ethical Standard 5.1, an aspiration rather than a rule.</li>
+<li><b>Environment.</b> Discuss the environmental effects of project decisions with clients (6.501); Ethical Standards 6.1–6.5 set further goals.</li>
+</ul>
+<h4>What the Code does not forbid</h4>
+<p>Because of antitrust law, the Code may not restrict fees. The preamble states that competitive bids, discounts and free services are not, in themselves, unethical. There are no ethical restrictions specific to design competitions, and the old prohibition on supplanting another architect is gone. That does not make every such act wise. Free work can still be a poor business decision, and inducing an owner to break a live contract can be a legal wrong (Chapter 3.1).</p>
+<h4>Reporting: two different duties</h4>
+<p>A licensed AIA member may owe two reports about the same misconduct:</p>
+<ul>
+<li>to the <b>state board</b>, under its rules (NCARB Model Rule 3.9);</li>
+<li>to the <b>National Ethics Council</b>, under AIA Rule 4.101, when the misconduct seriously calls the member's honesty or fitness into question.</li>
+</ul>
+<p>A building-safety violation forced by an owner goes to the <b>building official</b> (Model Rule 3.5).</p>`,
+  example: { title: "Worked example: which rule, which tier, which report?", html: `
+<p>Four situations involving AIA members:</p>
+<ol>
+<li>A principal gives a $200 gift card to a city plan reviewer reviewing the firm's project. <b>Rule 2.102</b> (enforceable) and NCARB Model Rule 4.5. A lawful contribution to a mayoral campaign would be outside 2.102, per its commentary.</li>
+<li>A firm's website shows a museum as "our design" although the firm was the local architect of record. <b>Rule 4.201</b> (state your role accurately) and Model Rule 3.4.</li>
+<li>A firm does not pay staff overtime it owes. Fair pay as such is <b>Ethical Standard 5.1</b> (aspirational), but if a court finds the firm broke wage law, <b>Model Rule 4.6</b> exposes it to board discipline.</li>
+<li>An architect learns that a colleague at another firm sealed drawings she did not supervise. The colleague violates <b>Model Rule 5.1</b>. The architect must report to the <b>board</b> (Model Rule 3.9) and, as an AIA member with substantial information, file with the <b>National Ethics Council</b> (Rule 4.101).</li>
+</ol>
+<p><b>Common errors.</b> Treating Ethical Standards as enforceable rules; thinking free services or competitions are prohibited; assuming an AIA complaint replaces the report to the board.</p>` },
+  mistakes: [
+    "Treating Ethical Standards as mandatory. Only Rules of Conduct are enforceable.",
+    "Assuming the AIA Code binds non-members. It binds AIA members; licensing law binds everyone licensed.",
+    "Believing free services, competitive bidding or design competitions are unethical under the Code.",
+    "Treating lawful campaign contributions as prohibited gifts to officials.",
+    "Filing with the AIA and forgetting the separate duty to report to the board."],
+  exam: "Items describe a member's conduct and ask whether it violates the Code, which canon applies, or where to report. Identify the tier (canon, standard or rule), check the antitrust statement for fees and free work, and remember that board rules and AIA rules can both apply.",
+  claims: [
+    D("The Code is arranged in three tiers: Canons (broad principles), Ethical Standards (goals members should aspire to) and Rules of Conduct (mandatory; violation is grounds for discipline); commentary is not part of the Code.", "AIA Code of Ethics and Professional Conduct (2026), Preamble", "web page aia.org/code-ethics-professional-conduct, read 2026-12-14"),
+    D("Canons I–VI: general obligations, the public, the client, the profession, colleagues, the environment (paraphrased).", "AIA Code of Ethics and Professional Conduct (2026)", "web page aia.org/code-ethics-professional-conduct, read 2026-12-14"),
+    D("Rules 1.101 and 3.102: reasonable care and competence; undertake only work the member is qualified for, directly or through consultants.", "AIA Code of Ethics and Professional Conduct (2026)", "web page aia.org/code-ethics-professional-conduct, read 2026-12-14"),
+    D("Rules 1.401 and 1.402: no harassment or discrimination on protected bases; no wanton disregard of others' rights.", "AIA Code of Ethics and Professional Conduct (2026)", "web page aia.org/code-ethics-professional-conduct, read 2026-12-14"),
+    D("Rules 2.102 and 2.103: no gifts to influence public officials, and members in public capacity may not accept them; commentary excludes lawful campaign contributions.", "AIA Code of Ethics and Professional Conduct (2026)", "web page aia.org/code-ethics-professional-conduct, read 2026-12-14"),
+    D("Rules 3.201 and 3.301: conflicts require full disclosure and consent; members may not intentionally or recklessly mislead clients about results.", "AIA Code of Ethics and Professional Conduct (2026)", "web page aia.org/code-ethics-professional-conduct, read 2026-12-14"),
+    D("Rule 4.101: a member with substantial information that another member's honesty, trustworthiness or fitness is seriously in question must file a complaint with the National Ethics Council.", "AIA Code of Ethics and Professional Conduct (2026)", "web page aia.org/code-ethics-professional-conduct, read 2026-12-14"),
+    D("Rules 4.201 and 5.301: state responsibility for claimed work accurately; recognize colleagues' contributions.", "AIA Code of Ethics and Professional Conduct (2026)", "web page aia.org/code-ethics-professional-conduct, read 2026-12-14"),
+    D("Rule 5.101 and E.S. 5.1: mutual respect and an equitable working environment; fair compensation and professional development as aspirations.", "AIA Code of Ethics and Professional Conduct (2026)", "web page aia.org/code-ethics-professional-conduct, read 2026-12-14"),
+    D("Rule 6.501 and E.S. 6.1–6.5: discuss environmental effects of project decisions with clients; further sustainability goals.", "AIA Code of Ethics and Professional Conduct (2026)", "web page aia.org/code-ethics-professional-conduct, read 2026-12-14"),
+    D("Competitive bids or price quotations, discounts and free services are not in themselves unethical (Statement in Compliance with Antitrust Law).", "AIA Code of Ethics and Professional Conduct (2026), Preamble", "web page aia.org/code-ethics-professional-conduct, read 2026-12-14"),
+    D("No ethical restriction on free services or design competitions; the Code does not prohibit supplanting another architect; provisions removed mostly because of antitrust law.", "AIA, The AIA Code of Ethics and ethical practice", "web page aia.org/resource-center, read 2026-12-14"),
+    D("The National Ethics Council has sole authority to interpret the Code, and members, officers and components have no authority to make binding interpretations; the Code applies to all classes of membership; a suspended member is not in good standing; a member terminated for a Code violation may be readmitted only with Board of Directors approval.", "AIA Bylaws (revised June 2024), §2.08, §2.091, §8.01", "web page aia.org, read 2026-12-14"),
+    D("Model Rules 3.5 (report to the building official), 3.9 (report violations to the Board), 4.5, 4.6 and 5.1.", "NCARB Model Rules of Conduct (July 2023)", "web page ncarb.org Rules_of_Conduct.pdf, read 2026-12-14"),
+    I("The list of AIA sanctions (admonition, censure, suspension, termination) and the tortious-interference caution are from Claude's knowledge and the existing lesson, not re-checked against a source in this batch.", "not source-checked in this batch"),
+    I("Worked example situations are invented; classifications apply the rules cited above.", "application; inputs fictional")]
+},
+
+"tx-pcm-14-care": { obj: "pcm-1.4", h: "Codes, owner duties, shared fault and the record that shows care", html: `
+<p>The section above shows how a claim tests the standard of care. This one covers four things that decide many claims before they reach an expert: how codes relate to the standard of care, what the owner must do, how fault is shared when several parties contributed, and what the architect's records will show years later.</p>
+<h4>Codes and the standard of care</h4>
+<p>B101–2017 states the standard plainly: the skill and care ordinarily provided by architects practicing in the same or similar locality under similar circumstances (§2.2). The Handbook adds that this means compliance with applicable laws, codes and regulations. Within that:</p>
+<ul>
+<li><b>Codes are minimums.</b> Building codes represent minimum standards for safety and health. Designing above code is usually the owner's risk-management choice; designing below it is a failure of the standard of care.</li>
+<li><b>The architect's code duties in B101.</b> Review the laws, codes and regulations applicable to its services (§3.2.1). Contact the authorities that must approve the documents, and respond to their design requirements (§3.1.5). Incorporate those requirements into the construction documents (§3.4.2). Assist the owner with filings for approvals (§3.1.6).</li>
+<li><b>Interpretations and changes.</b> Codes are applied by authorities having jurisdiction (AHJs). If a code is enacted or revised during the project, the resulting redesign is an Additional Service (§4.2.1.2). So is redesign caused by an official interpretation that contradicts an earlier interpretation the AHJ gave before permit, or contradicts documents that were prepared to the standard of care (§4.2.1.3). Ask for interpretations early and in writing.</li>
+<li><b>The board's view.</b> NCARB's Model Rules make the same point as a conduct rule: an architect may seek expert advice on what codes require, but may not knowingly design in violation of them (1.2).</li>
+</ul>
+<h4>The owner's responsibilities</h4>
+<p>The architect's performance depends on the owner's. Under B101–2017 the owner must:</p>
+<ul>
+<li>provide a written program and other requirements on time (§5.1);</li>
+<li>set the budget with contingencies (§5.2);</li>
+<li>name an authorized representative and make decisions and approvals promptly (§5.3);</li>
+<li>furnish surveys and geotechnical services (§5.4, §5.5);</li>
+<li>coordinate its own consultants (§5.8);</li>
+<li>provide required tests and inspections (§5.9) and legal, insurance and accounting services (§5.10);</li>
+<li>notify the architect promptly of any defect or error it finds (§5.11);</li>
+<li>include the architect in communications with the contractor (§5.12).</li>
+</ul>
+<p>The architect may rely on the accuracy of information the owner and its consultants furnish, but must give written notice of any error it notices (§3.1.2). It is not responsible for an owner's directive, substitution or acceptance of nonconforming work made without its written approval (§3.1.4). Late owner decisions entitle the architect to Additional Services (§4.2.1.4).</p>
+<h4>When more than one party is at fault</h4>
+<p>Construction failures usually have several causes. The law shares the loss in different ways depending on the state:</p>
+<ul>
+<li><b>Comparative negligence.</b> Liability is shared in proportion to each party's percentage of fault. Not every state allows it.</li>
+<li><b>Contributory negligence.</b> In some states, a claimant whose own lack of care contributed to the injury is barred from recovering at all.</li>
+<li><b>Joint and several liability.</b> Defendants can be held liable together and individually, so one can be made to pay more than its share if another cannot.</li>
+<li><b>Betterment</b> (Chapter 1.4 above). Even when the architect is at fault, the owner may not recover for improvements it would have paid for anyway.</li>
+</ul>
+<h4>The record that shows care</h4>
+<p>Cases come to trial years later, when memories have faded. Contemporaneous documentation is generally admitted as evidence and can decide the outcome either way. The aim is to be able to reconstruct what happened, when and why. The Handbook recommends:</p>
+<ul>
+<li><b>Field notes.</b> A diary or site observation reports in ink, in bound notebooks, with pages numbered or dated without gaps, or an office protocol for gathering electronic field notes in one place.</li>
+<li><b>The rest of the record.</b> Photographs, correspondence, status letters, "issue" letters flagging significant changes, and payment logs.</li>
+<li><b>Changes in writing.</b> Document every change to scope, time or fee and send it to the owner, even when the owner will not sign an amendment.</li>
+<li><b>Facts, not conclusions.</b> Record what is known and the possible causes to investigate. Do not write admissions of fault: "the roof leaks because I omitted the flashing" will be used at trial even if it proves untrue.</li>
+<li><b>Proportion.</b> Do not try to record everything. Keep the owner informed of significant events, and use the record to manage expectations.</li>
+</ul>`,
+  example: { title: "Worked example: sharing a $500,000 loss", html: `
+<p>A parking deck's drainage fails, causing $500,000 of damage. A court finds the contractor 50% at fault for poor installation, the architect 30% for an unclear detail, and the owner 20% for cutting the maintenance program the architect recommended in writing.</p>
+<p><b>1. Comparative negligence.</b> The owner's recovery is reduced by its own 20%: $500,000 × 0.8 = $400,000. Of that, the contractor's share is $500,000 × 0.5 = $250,000 and the architect's $500,000 × 0.3 = $150,000.</p>
+<p><b>2. Joint and several liability.</b> If the contractor is insolvent and the state applies joint and several liability, the architect may be made to pay more than its $150,000, up to the owner's full $400,000 recovery, and then seek contribution from the contractor.</p>
+<p><b>3. Contributory negligence.</b> In a state that applies it strictly, the owner's own 20% fault could bar its recovery entirely.</p>
+<p><b>4. What reduced the architect's share.</b> Its written maintenance recommendation, dated and copied to the owner, established the owner's part of the fault.</p>
+<p><b>Common errors.</b> Assuming each party always pays only its percentage; forgetting that state law decides the rule; relying on a conversation nobody wrote down.</p>` },
+  mistakes: [
+    "Treating code compliance as optional because the owner wants to save money. Codes are the minimum.",
+    "Assuming redesign after an AHJ changes its interpretation is always at the architect's cost.",
+    "Forgetting the owner's B101 duties: program, budget, surveys, geotechnical services and prompt decisions.",
+    "Assuming each party pays only its own percentage. Joint and several liability can shift the loss.",
+    "Writing conclusions or admissions of fault in field reports."],
+  exam: "Items describe a code question, an owner's late decision or missing information, a loss with several causes, or a documentation practice, and ask who is responsible or what the architect should have done. Apply B101's code and owner duties, recognize the fault-sharing rule, and favor contemporaneous, factual written records.",
+  claims: [
+    B("Standard of care: professional skill and care ordinarily provided by architects practicing in the same or similar locality under the same or similar circumstances.", "§ 2.2"),
+    S("The standard of care is generally what a reasonably prudent architect would do in the same general locale, in compliance with all applicable laws, codes and regulations.", "p. 169", "5.1"),
+    S("Building codes represent minimum standards; those who design in excess of code usually do so because of an owner's risk management practices.", "p. 140", "4.2"),
+    S("Each jurisdiction may establish minimum standards for safety and health.", "p. 857", "13.1"),
+    B("The architect reviews laws, codes and regulations applicable to its services; contacts approving authorities and responds to their requirements; incorporates their requirements into the construction documents; assists with filings.", "§ 3.2.1, § 3.1.5, § 3.4.2, § 3.1.6"),
+    B("Additional Services include work necessitated by enactment or revision of codes, and by official interpretations contrary to prior AHJ interpretations or to documents prepared to the standard of care; and by late owner decisions.", "§ 4.2.1"),
+    D("An architect may obtain expert advice on the meaning of building laws but may not knowingly design in violation of them (Rule 1.2).", "NCARB Model Rules of Conduct (July 2023)", "web page ncarb.org Rules_of_Conduct.pdf, read 2026-12-14"),
+    B("Owner's responsibilities: program, budget, representative and timely decisions, surveys, geotechnical services, coordinating its consultants, tests and inspections, legal and accounting services, notice of defects, including the architect in communications with the contractor.", "§ 5.1–5.12"),
+    B("The architect may rely on owner-furnished information and must give written notice of errors it becomes aware of; it is not responsible for owner directives, substitutions or acceptance of nonconforming work without its written approval.", "§ 3.1.2, § 3.1.4"),
+    S("Comparative negligence: proportional sharing of liability based on each party's percentage of negligence; not all states allow it (glossary).", "p. 1121"),
+    S("Contributory negligence: the claimant's lack of ordinary care contributed to the injury; in some states it bars recovery (glossary).", "p. 1123"),
+    S("Joint and several liability: defendants can be held both collectively and individually liable (glossary).", "p. 1128"),
+    S("Document changes to scope, time frame or fee in writing and send them to the owner, even without a signed change.", "p. 173", "5.1"),
+    S("Contemporaneous documentation is generally allowed as evidence and can greatly influence the outcome; courts look to documentation because cases occur years later.", "p. 178", "5.1"),
+    S("Record facts and possible causes rather than conclusions or admissions of fault; the roof-flashing example.", "p. 179", "5.1"),
+    S("Suggested documentation: diary or site observation reports in ink in bound notebooks, sequential pages, contemporaneous records, electronic field-note protocol, photographs, correspondence, status letters, issue letters, payment logs; manage expectations without excessive detail.", "p. 179–180", "5.1"),
+    I("Worked example figures are invented; arithmetic recomputed ($400,000; $250,000; $150,000). Outcomes depend on state law.", "calculation recomputed; inputs fictional")]
+},
+
+"tx-pcm-31-winning": { obj: "pcm-3.1", h: "Winning the right work: go/no-go, proposals, interviews and the client", html: `
+<p>The lessons above cover how fees are built. This section covers the steps before a fee is ever proposed: deciding which work to pursue, checking the client, writing a proposal that answers the client's question, and preparing for the interview.</p>
+<h4>Go/no-go</h4>
+<p>Firms that answer too many requests spread their effort thin and win less. A written go/no-go policy, with a score to give it teeth, filters out long shots. The Handbook's sample questions:</p>
+<ul>
+<li>Is the project within our mission, target market and geographic range?</li>
+<li>Is it the right size?</li>
+<li>Is the budget realistic, and is it funded?</li>
+<li>What is the potential for profit?</li>
+<li>What is the client's reputation and payment record?</li>
+<li>Who is the competition, and why did we receive the request?</li>
+<li>Can we show relevant experience and respond well in the time available?</li>
+</ul>
+<p>Three or more noes to the first six questions usually means no-go, though there can be overriding reasons, such as a client with a lot of profitable future work. Tracking every go/no-go sheet shows over time where marketing effort wins work and where it is wasted.</p>
+<h4>Checking the client</h4>
+<p>The client is a leading source of claims (Chapter 3.3), so due diligence starts before the proposal:</p>
+<ul>
+<li>Has this client built this kind of project before?</li>
+<li>Is the project funded, and can the client afford it?</li>
+<li>Does it negotiate fairly and pay on time?</li>
+<li>How many architects has it used, and does it have a history of litigation?</li>
+<li>Who will decide? B101 requires the owner to name a representative authorized to act for it and to make decisions promptly. Learn early whether that is one person or a committee.</li>
+</ul>
+<p>Other architects and the firm's insurance agent are good sources.</p>
+<h4>The proposal</h4>
+<ul>
+<li><b>Read the whole request</b> and hold a strategy session with everyone involved. Decide the team, including subconsultants and any required participation goals; list questions for the client's contact; attend the pre-proposal meeting.</li>
+<li><b>Use a checklist</b> with owners and due dates for each deliverable: cover letter, executive summary, scope, project approach, schedule, résumés, experience, references, fee proposal, packaging and delivery.</li>
+<li><b>Treat the request as research.</b> It is the best source of information about what the client cares about. Write a statement of purpose and include only what serves it; clients want what they need to decide, and less is more.</li>
+<li><b>Keep a qualifications library</b> of standard write-ups, résumés, project descriptions and approaches, so that each proposal is tailored rather than rebuilt.</li>
+</ul>
+<h4>The interview</h4>
+<ul>
+<li><b>Prepare fast.</b> Short-list interviews often come with less than a week's notice. Review the proposal, find out who is on the selection committee and who the competitors are, and update the team.</li>
+<li><b>Bring the real team.</b> The clients' number-one complaint is that the people at the interview are not the people who will do the work. The interview is the last chance to change the proposed staff.</li>
+<li><b>Lead clearly.</b> The person in charge of the project leads the interview: opens, closes and directs questions.</li>
+<li><b>Solve their problem.</b> Show examples of similar problems solved, not a review of past work. Rehearse with everyone, including consultants, and brainstorm difficult questions.</li>
+<li><b>Follow up.</b> Send a thank-you letter. Win or lose, ask for a debrief, ideally made by someone who did not attend.</li>
+</ul>
+<h4>Free work, competitions and other architects' clients</h4>
+<p>The AIA Code does not forbid free services, competitive bidding or design competitions, and it no longer forbids approaching another architect's client. The decision is a business and risk decision, not an ethical one. Free design work gives away the firm's main product and sets expectations for the fee. Speculative schemes produced without a program, budget or site information also carry risk. If the firm takes part, limit the scope, agree who owns the ideas, and decide in advance how it will be paid if the project goes ahead. Before taking over a project from another architect, confirm that the earlier agreement has ended.</p>`,
+  example: { title: "Worked example: what a go/no-go policy saves", html: `
+<p>Last year a firm answered 12 requests for proposals, spending about 60 hours on each, and won 2.</p>
+<p><b>1. Effort per win.</b> 12 × 60 = 720 hours; 720 ÷ 2 = 360 hours per win.</p>
+<p><b>2. Apply the screen.</b> Six of the 12 would have scored three or more noes: two outside the target market, two with unfunded budgets, one outside the firm's region, and one where the firm had no relevant experience. Neither win came from those six.</p>
+<p><b>3. With the policy.</b> 6 × 60 = 360 hours for the same 2 wins, or 180 hours per win, freeing 360 hours to improve the remaining proposals or to market to repeat clients.</p>
+<p><b>4. A new request.</b> A first-time developer, unfunded, asks for free concept sketches to show investors. It fails the funding and client tests. If the firm still wants the relationship, it could offer a paid feasibility study with a limited scope.</p>
+<p><b>Common errors.</b> Treating every request as an opportunity; counting proposals instead of wins per hour; bringing senior presenters who will not work on the project.</p>` },
+  mistakes: [
+    "Answering every request instead of applying a go/no-go screen.",
+    "Skipping client due diligence because the project is attractive.",
+    "Writing long, generic proposals instead of answering the client's stated concerns.",
+    "Presenting a team at the interview that will not do the work.",
+    "Believing free work or design competitions are unethical. They are business and risk decisions."],
+  exam: "Items describe a request for proposals, a client, an interview or a request for free work, and ask whether to pursue it or how to respond. Apply go/no-go criteria, check funding and authority, tailor the proposal and team, and treat free work as a business decision.",
+  claims: [
+    S("Firms respond to too many proposals; a written go/no-go policy with a scoring system; sample questions; three or more noes to the first six is likely no-go; overriding reasons; tracking sheets show where marketing wins work.", "p. 382", "6.5"),
+    S("Read the entire RFP; know the competition; strategy session with all key individuals.", "p. 382–383", "6.5"),
+    S("Select subconsultants and check requirements such as MWBE goals; questions to the point of contact; attend walk-throughs; proposal checklist (Table 6.7).", "p. 384", "6.5"),
+    S("The RFP is the best source of information about the client; less is more; a statement of purpose guides content.", "p. 386–387", "6.5"),
+    S("Organized boilerplate library of qualifications saves time.", "p. 388–389", "6.5"),
+    S("Short-list preparation: review the proposal, learn the selection committee, competition and room; clients' number-one complaint is that interviewers are not the project team; the interview is the last chance to change staffing; the person in charge leads.", "p. 389–390", "6.5"),
+    S("Use a problem-solving approach, not a past-performance review; rehearse with the whole team; brainstorm questions.", "p. 393", "6.5"),
+    S("Thank-you letter; debrief call made by someone who did not attend, covering competence, communication, team and future projects.", "p. 394", "6.5"),
+    S("Know the client: experience, ability to afford the project, fair negotiation, architects used, payment record, litigation history; information from other architects and the insurance agent.", "p. 997–998", "16.1"),
+    B("The owner identifies a representative authorized to act on its behalf and renders decisions in a timely manner.", "§ 5.3"),
+    D("Competitive bids, discounts and free services are not in themselves unethical.", "AIA Code of Ethics and Professional Conduct (2026), Preamble", "web page aia.org/code-ethics-professional-conduct, read 2026-12-14"),
+    D("No ethical restriction on free services or design competitions; the Code does not prohibit supplanting another architect.", "AIA, The AIA Code of Ethics and ethical practice", "web page aia.org/resource-center, read 2026-12-14"),
+    I("The business risks of free and speculative work and the advice to confirm an earlier agreement has ended are Claude's application; not checked against a source in this batch.", "application"),
+    I("Worked example figures are invented; arithmetic recomputed (720; 360; 180 hours per win).", "calculation recomputed; inputs fictional")]
+},
+
+"tx-pcm-31-changes": { obj: "pcm-3.1", h: "When the client asks for more: changed and additional services", html: `
+<p>Almost every project changes after the agreement is signed. Whether a change becomes paid work or a quiet loss depends on three things: a scope clear enough to show what was included, a habit of raising changes before doing the work, and the contract's procedure for authorizing it.</p>
+<h4>Start with the scope</h4>
+<p>If the agreement is well written, it is clear what is and is not included, and a request for additional compensation is plainly legitimate. Write scopes knowing that the people who signed may not be around when a dispute arises, and never rely on verbal agreements. Many things shape the level of service and belong in the scope, including:</p>
+<ul>
+<li>the program, budget and schedule;</li>
+<li>which consultants are included, and which services are provided by others;</li>
+<li>regulatory approvals;</li>
+<li>the client's experience;</li>
+<li>whether BIM is required;</li>
+<li>the delivery method.</li>
+</ul>
+<p>Under the AIA agreements, additional services are any services not listed as basic services. Some are known at signing; others arise during the project.</p>
+<p><b>Supplemental Services: decide them at signing.</b> B101–2017 lists services that are not basic but may be needed, and asks the parties to mark each one as the architect's, the owner's, or not provided. The list includes programming, existing-facilities surveys, multiple preliminary designs, interior design, value analysis, detailed cost estimating, on-site representation, record drawings, coordination of the owner's consultants, commissioning, fast-track design, multiple bid packages and FF&amp;E design. If neither party is marked, the service is not being provided. Completing the table carefully at signing removes many later arguments about whether something was included.</p>
+<h4>The B101–2017 procedure</h4>
+<p>Additional Services can be added without invalidating the agreement. Except where needed because of the architect's own fault, they entitle the architect to compensation and a schedule adjustment (§4.2). B101 sorts them into three groups:</p>
+<ol>
+<li><b>Notify and wait (§4.2.1).</b> The architect notifies the owner promptly, explains why, and does not proceed until the owner authorizes in writing. This group includes services caused by:
+<ul>
+<li>changes to the owner's information, instructions or approvals;</li>
+<li>material changes in size, quality, complexity, schedule, budget or delivery method;</li>
+<li>new or revised codes, and contrary official interpretations;</li>
+<li>late owner decisions;</li>
+<li>preparing digital models for the owner's consultants;</li>
+<li>alternate bid requests;</li>
+<li>public presentations and hearings.</li>
+</ul></li>
+<li><b>Proceed and notify (§4.2.2).</b> To avoid delaying construction, the architect performs certain construction-phase services, such as out-of-sequence submittal reviews and responses to contractor requests for information that the contractor could have answered from a careful study of the documents and other available information, and notifies the owner. If the owner decides they are not needed, it says so in writing, and pays for what was done before that notice.</li>
+<li><b>Counted limits (§4.2.3).</b> The agreement sets numbers of submittal reviews, site visits and completion inspections. Services beyond those limits are Additional Services, and the architect notifies the owner when a limit is reached.</li>
+</ol>
+<h4>The habit that makes it work</h4>
+<ul>
+<li><b>Know the contract.</b> Project managers and staff should know the scope well enough to recognize a change when they hear one.</li>
+<li><b>Raise it before the work.</b> Even a quick e-mail informs the owner and documents the request. Doing the work first and asking for payment later is never well received.</li>
+<li><b>Make the case.</b> Cite the contractual basis for treating the work as additional, submit a reasonable proposal promptly, and wait for approval. Contractors submit change orders without hesitation; architects should be equally businesslike.</li>
+<li><b>Keep the record.</b> Document every change to scope, time or fee and send it to the owner, even if the owner will not sign an amendment (Chapter 1.4).</li>
+<li><b>Price the risk.</b> Demanding clients, fast-track schedules and riskier delivery methods consume more hours. Assess them before the fee is set, so fewer "extras" turn out to be underpriced basic services.</li>
+</ul>`,
+  example: { title: "Worked example: a program change and extra site visits", html: `
+<p>Under B101 with a stipulated sum, the owner approved design development. Two weeks later it asks to add a 40-seat training room in place of storage. During construction, the agreement allowed 24 site visits; the contractor's slow progress means about 30 will be needed. The firm's rate is $140 an hour and a site visit costs about $900.</p>
+<p><b>1. The training room.</b> A change to previous approvals (§4.2.1.1). The architect notifies the owner, explains that it affects the approved design development, estimates 120 hours, and waits for written authorization: 120 × $140 = $16,800, plus a schedule adjustment.</p>
+<p><b>2. The site visits.</b> A counted limit (§4.2.3). When visit 24 is reached, the architect notifies the owner. The six further visits are Additional Services: 6 × $900 = $5,400.</p>
+<p><b>3. Total.</b> $16,800 + $5,400 = $22,200 in Additional Services.</p>
+<p><b>4. What to avoid.</b> Drawing the training room "to keep the client happy" and billing later. Under §4.2.1 the architect must not proceed without written authorization, and the owner may refuse to pay for unauthorized work.</p>
+<p><b>Common errors.</b> Starting changed work before written authorization; forgetting to notify when a counted limit is reached; charging for work needed to fix the architect's own errors.</p>` },
+  mistakes: [
+    "Doing changed work first and asking for payment afterwards.",
+    "Treating every extra request the same way. B101 separates notify-and-wait, proceed-and-notify, and counted limits.",
+    "Billing as Additional Services work made necessary by the architect's own fault.",
+    "Failing to notify the owner when site-visit or submittal-review limits are reached.",
+    "Writing a vague scope that makes every change arguable."],
+  exam: "Items describe a client request or a project change and ask whether it is an Additional Service and what the architect must do before proceeding. Check the scope, identify which B101 §4.2 group applies, notify the owner, and obtain written authorization where required.",
+  claims: [
+    B("Supplemental Services are not included in Basic Services; each is designated as the architect's or owner's responsibility; if neither is designated, the service is not provided (list includes programming, surveys, interior design, value analysis, detailed estimating, record drawings, coordination of owner's consultants, commissioning, fast-track design, multiple bid packages, FF&E).", "§ 4.1.1"),
+    B("Additional Services may be provided after execution without invalidating the agreement; except for services required by the architect's fault, they entitle the architect to compensation and a schedule adjustment.", "§ 4.2"),
+    B("Notify the owner promptly, explain, and do not proceed until written authorization, for services from changes to Initial Information or approvals, material changes in the project, new or revised codes, contrary official interpretations, late owner decisions, digital models for others, alternate bids, and public presentations.", "§ 4.2.1"),
+    B("To avoid delay in construction, provide certain services (out-of-sequence submittal reviews, responses to contractor requests, and others) and notify the owner; the owner pays for services before its notice that they are not required.", "§ 4.2.2"),
+    B("Construction phase services beyond stated numbers of submittal reviews, site visits and completion inspections are Additional Services; notify the owner when limits are reached.", "§ 4.2.3"),
+    S("A sufficiently written agreement makes clear what is included; raise unanticipated services before beginning the work and negotiate in good faith; most agreements require prior client approval for additional services; do not rely on verbal agreements.", "p. 958", "15.1"),
+    S("Factors affecting the scope of services (program, budget, schedule, consultants, services by others, regulatory approvals, client experience, BIM, procurement method).", "p. 958–959", "15.1"),
+    S("Risk factors for scope and fee: client type, delivery method, fast-track schedules, construction cost responsibility.", "p. 959", "15.1"),
+    S("Additional services are any services not listed as basic services; some are known at signing and some arise during the project.", "p. 959", "15.1"),
+    S("Inform the owner, even by quick e-mail, before doing additional work; doing work first and asking for payment is never well received; cite the contractual basis, submit a reasonable proposal and wait for approval, as contractors do with change orders.", "p. 960", "15.1"),
+    S("Document changes to scope, time frame or fee in writing and send them to the owner.", "p. 173", "5.1"),
+    I("Worked example figures are invented; arithmetic recomputed ($16,800; $5,400; $22,200).", "calculation recomputed; inputs fictional")]
 }
 };
 
@@ -1585,12 +1950,12 @@ const NEW = {
 const CH = {
   "pcm-1.1": [["N", "tx-pcm-11-staffing"], ["N", "tx-pcm-11-people"], ["N", "tx-pcm-11-resources"], ["D", "pcm-finance", "Budgets and the annual plan"], ["L", "pcm-firm", "From strategy to numbers"]],
   "pcm-1.2": [["L", "pcm-firm", "Employment law the exam expects (US federal, simplified)"], ["N", "tx-pcm-12-employer"], ["L", "pcm-firm", "The firm as a regulated workplace"], ["D", "pcm-ethics", "Licensure and the board's role"], ["L", "pcm-ethics", "Sealing and responsible control"]],
-  "pcm-1.3": [["L", "pcm-ethics", "Three layers of rules"], ["L", "pcm-ethics", "The AIA Code's obligations"], ["D", "pcm-ethics", "Situations the exam likes"], ["L", "pcm-risk", "Ethics and conduct"], ["E", "pcm-ethics"]],
-  "pcm-1.4": [["L", "pcm-risk", "The standard of care"], ["L", "pcm-ethics", "Standard of care in ethical terms"], ["N", "tx-pcm-14-dispute"], ["E", "pcm-risk"]],
+  "pcm-1.3": [["L", "pcm-ethics", "Three layers of rules"], ["N", "tx-pcm-13-ncarb"], ["L", "pcm-ethics", "The AIA Code's obligations"], ["N", "tx-pcm-13-aia"], ["D", "pcm-ethics", "Situations the exam likes"], ["L", "pcm-risk", "Ethics and conduct"], ["E", "pcm-ethics"]],
+  "pcm-1.4": [["L", "pcm-risk", "The standard of care"], ["L", "pcm-ethics", "Standard of care in ethical terms"], ["N", "tx-pcm-14-dispute"], ["N", "tx-pcm-14-care"], ["E", "pcm-risk"]],
   "pcm-2.1": [["L", "pcm-finance", "Where the money goes"], ["L", "pcm-finance", "The four metrics you must know"], ["L", "pcm-finance", "Why the multiplier has to beat break-even"], ["D", "pcm-finance", "Worked numbers: reading a firm's year"], ["L", "pcm-finance", "Reading the statements"], ["L", "pcm-finance", "Profitable but short of cash"], ["D", "pcm-finance", "Work in progress and backlog"], ["L", "pcm-finance", "The ratios move together"], ["L", "pcm-finance", "Margin is not markup"], ["L", "pcm-finance", "When the ratios mislead"], ["L", "pcm-finance", "Choosing the right fix"], ["N", "tx-pcm-21-financing"], ["N", "tx-pcm-21-projects"], ["E", "pcm-finance"]],
   "pcm-2.2": [["L", "pcm-risk", "Managing practice risk: four strategies and the standard of care"], ["L", "pcm-risk", "Insurance a firm carries"], ["L", "pcm-risk", "How professional liability insurance responds"], ["D", "pcm-risk", "How a professional liability policy works"], ["D", "pcm-risk", "Risk allocation clauses in the agreement"], ["L", "pcm-risk", "Time limits on claims"], ["D", "pcm-risk", "Time limits and termination in B101–2017"], ["D", "pcm-risk", "Copyright and instruments of service"], ["N", "tx-pcm-22-law"], ["L", "pcm-risk", "Dispute resolution under AIA documents"], ["N", "tx-pcm-22-disputes"]],
   "pcm-2.3": [["L", "pcm-firm", "Strategic and business planning"], ["N", "tx-pcm-23-markets"], ["N", "tx-pcm-23-growth"], ["L", "pcm-firm", "From strategy to numbers"], ["N", "tx-pcm-23-negotiating"]],
-  "pcm-3.1": [["L", "pcm-firm", "Winning work"], ["L", "pcm-fees", "Bottom-up: from the work plan"], ["L", "pcm-fees", "What a billing rate has to pay for"], ["D", "pcm-fees", "Worked fee build-up"], ["L", "pcm-fees", "Top-down checks, and why they can mislead"], ["D", "pcm-fees", "Writing the scope so the fee holds"], ["E", "pcm-firm"], ["E", "pcm-fees"]],
+  "pcm-3.1": [["L", "pcm-firm", "Winning work"], ["N", "tx-pcm-31-winning"], ["L", "pcm-fees", "Bottom-up: from the work plan"], ["L", "pcm-fees", "What a billing rate has to pay for"], ["D", "pcm-fees", "Worked fee build-up"], ["L", "pcm-fees", "Top-down checks, and why they can mislead"], ["D", "pcm-fees", "Writing the scope so the fee holds"], ["N", "tx-pcm-31-changes"], ["E", "pcm-firm"], ["E", "pcm-fees"]],
   "pcm-3.2": [["L", "pcm-delivery", "Two decisions, not one"], ["L", "pcm-delivery", "How the architect is paid"], ["L", "pcm-fees", "Compensation methods (B101 Article 11)"], ["L", "pcm-delivery", "From salary to a billing rate"], ["L", "pcm-fees", "When a compensation method does not fit"], ["L", "pcm-delivery", "How the project is delivered"], ["L", "pcm-delivery", "How the builder is paid"], ["L", "pcm-delivery", "Choosing: reading the owner's priorities"], ["L", "pcm-delivery", "Limits, exceptions and Canadian practice"], ["N", "tx-pcm-32-variants"], ["N", "tx-pcm-32-documents"], ["E", "pcm-delivery"]],
   "pcm-3.3": [["L", "pcm-delivery", "Who carries which risk"], ["N", "tx-pcm-33-identify"], ["D", "pcm-risk", "Managing risk day to day"], ["N", "tx-pcm-33-controls"]],
   "pcm-4.1": [["L", "pcm-risk", "Business entities"], ["N", "tx-pcm-41-firms"], ["D", "pcm-firm", "How firms organize their staff"], ["D", "pcm-firm", "Ownership transition and succession"]],
@@ -1608,7 +1973,12 @@ const ITEM_SEC = { "q-pcm-27": "tx-pcm-42-quality", "q-pcm-28": "tx-pcm-42-quali
   "q-pcm-v20": "tx-pcm-42-standards",
   "q-pcm-w14": "tx-pcm-33-identify", "q-pcm-u08": "tx-pcm-33-identify", "q-pcm-25": "tx-pcm-33-identify", "cs-fs-5": "tx-pcm-33-identify",
   "q-pcm-21": "tx-pcm-23-markets", "q-pcm-y13": "tx-pcm-23-markets", "q-pcm-w11": "tx-pcm-23-markets", "q-pcm-y14": "tx-pcm-23-growth",
-  "q-pcm-w19": "tx-pcm-12-employer" };
+  "q-pcm-w19": "tx-pcm-12-employer",
+  "q-pcm-10": "tx-pcm-13-ncarb", "q-pcm-y02": "tx-pcm-13-ncarb", "q-pcm-y04": "tx-pcm-13-ncarb", "q-pcm-a02": "tx-pcm-13-ncarb", "q-pcm-n01": "tx-pcm-13-ncarb", "q-pcm-v27": "tx-pcm-13-ncarb", "q-pcm-u12": "tx-pcm-13-ncarb",
+  "q-pcm-y01": "tx-pcm-13-aia", "q-pcm-y05": "tx-pcm-13-aia",
+  "q-pcm-z08": "tx-pcm-33-identify", "q-pcm-x15": "tx-pcm-33-identify",
+  "q-pcm-23": "tx-pcm-31-winning", "q-pcm-x16": "tx-pcm-31-winning", "q-pcm-y16": "tx-pcm-31-winning",
+  "q-pcm-a05": "tx-pcm-31-changes", "q-pcm-a06": "tx-pcm-31-changes", "q-pcm-v13": "tx-pcm-33-identify" };
 
 ARE.TEXT = ARE.TEXT || {};
 ARE.TEXT.pcm = { div: "pcm", title: "Practice Management", status: "In development. Chapters bring together the PcM lessons; new sections are added as they are written and checked against sources.", NEW, CH, ITEM_SEC };

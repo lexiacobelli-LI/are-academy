@@ -237,8 +237,8 @@
     "pcm-risk"
    ],
    "lessonWordsApportioned": 1015,
-   "textbookNewWords": 0,
-   "textbookNewClaims": 0,
+   "textbookNewWords": 1661,
+   "textbookNewClaims": 28,
    "deepSections": 7,
    "workedExamples": 2,
    "scenarios": 2,
@@ -304,8 +304,8 @@
    ],
    "primaryLessons": [],
    "lessonWordsApportioned": 1015,
-   "textbookNewWords": 1152,
-   "textbookNewClaims": 15,
+   "textbookNewWords": 2058,
+   "textbookNewClaims": 31,
    "deepSections": 7,
    "workedExamples": 2,
    "scenarios": 2,
@@ -576,8 +576,8 @@
     "pcm-fees"
    ],
    "lessonWordsApportioned": 1060,
-   "textbookNewWords": 0,
-   "textbookNewClaims": 0,
+   "textbookNewWords": 1644,
+   "textbookNewClaims": 23,
    "deepSections": 2,
    "workedExamples": 2,
    "scenarios": 2,
@@ -6444,21 +6444,21 @@
    "obj": "pcm-1.3",
    "topic": "NCARB Model Rules rule by rule (competence, conflicts, full disclosure, compliance with laws, conduct, seals)",
    "dims": "F C R",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 0,
    "itemsInDivision": 0,
-   "src": "NCARB Model Rules of Conduct (current edition)",
-   "have": "free online; not yet read for this program"
+   "src": "NCARB Model Rules of Conduct (July 2023), Rules 1–6 (read 2026-12-14)",
+   "have": "free online; read for this program"
   },
   {
    "obj": "pcm-1.3",
    "topic": "AIA Code canons I–VI and how rules differ from ethical standards",
    "dims": "F T",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 7,
    "itemsInDivision": 17,
-   "src": "AIA Code of Ethics and Professional Conduct (current edition); AHPP 15th §1.1 (p. 3–4)",
-   "have": "on hand"
+   "src": "AIA Code of Ethics and Professional Conduct (2026), Preamble and Canons (read 2026-12-14)",
+   "have": "free online; read for this program"
   },
   {
    "obj": "pcm-1.3",
@@ -6504,31 +6504,31 @@
    "obj": "pcm-1.3",
    "topic": "Obligations to colleagues, employees and the environment",
    "dims": "R",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 2,
    "itemsInDivision": 19,
-   "src": "AIA Code of Ethics (canons V and VI)",
-   "have": "free online; not yet read for this program"
+   "src": "AIA Code (2026) Rules 5.101, 5.301, 6.501, E.S. 5.1, 6.1–6.5; NCARB Model Rule 4.6",
+   "have": "free online; read for this program"
   },
   {
    "obj": "pcm-1.3",
    "topic": "Reporting misconduct by other architects",
    "dims": "R J",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 3,
    "itemsInDivision": 5,
-   "src": "NCARB Model Rules; AIA Code",
-   "have": "free online; not yet read for this program"
+   "src": "NCARB Model Rules 3.5, 3.9; AIA Code (2026) Rule 4.101",
+   "have": "free online; read for this program"
   },
   {
    "obj": "pcm-1.3",
    "topic": "Dealing with public officials and political contributions",
    "dims": "R",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 0,
    "itemsInDivision": 0,
-   "src": "NCARB Model Rules of Conduct",
-   "have": "free online; not yet read for this program"
+   "src": "NCARB Model Rules 2.6, 4.5; AIA Code (2026) Rules 2.102, 2.103 and commentary",
+   "have": "free online; read for this program"
   },
   {
    "obj": "pcm-1.4",
@@ -6574,10 +6574,10 @@
    "obj": "pcm-1.4",
    "topic": "Betterment, owner's responsibilities and comparative fault",
    "dims": "P M",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 0,
    "itemsInDivision": 0,
-   "src": "AHPP 15th §5.1 (section to be located)",
+   "src": "AIA B101–2017 §3.1.2, §3.1.4, Art. 5; AHPP 15th glossary (p. 1121, 1123, 1128); §5.1 (p. 173–175)",
    "have": "on hand"
   },
   {
@@ -6594,20 +6594,20 @@
    "obj": "pcm-1.4",
    "topic": "Documentation practices that show care was taken",
    "dims": "R",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 3,
    "itemsInDivision": 34,
-   "src": "AHPP 15th §5.1 (p. 177–178)",
+   "src": "AHPP 15th §5.1 (p. 173, 177–180)",
    "have": "on hand"
   },
   {
    "obj": "pcm-1.4",
    "topic": "Standard of care and code compliance (codes as a minimum, AHJ interpretation)",
    "dims": "C M",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 5,
    "itemsInDivision": 17,
-   "src": "AIA B101–2017 (section to be located)",
+   "src": "AIA B101–2017 §2.2, §3.1.5, §3.2.1, §3.4.2, §4.2.1; AHPP 15th (p. 140, 169, 857); NCARB Model Rule 1.2",
    "have": "on hand"
   },
   {
@@ -6954,41 +6954,41 @@
    "obj": "pcm-3.1",
    "topic": "Proposal and interview content",
    "dims": "F",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 5,
    "itemsInDivision": 13,
-   "src": "AHPP 15th §6.5 (p. 381)",
+   "src": "AHPP 15th §6.5 (p. 381–394)",
    "have": "on hand"
   },
   {
    "obj": "pcm-3.1",
    "topic": "Responding to requests for changed or extra services during a project",
    "dims": "J R",
-   "taught": "P",
+   "taught": "T",
    "itemsInObjective": 5,
    "itemsInDivision": 11,
-   "src": "AIA B101–2017 §4.2; AHPP 15th §15.1 (p. 958–960)",
+   "src": "AIA B101–2017 §4.1, §4.2; AHPP 15th §15.1 (p. 958–960)",
    "have": "on hand"
   },
   {
    "obj": "pcm-3.1",
    "topic": "Client due diligence: funding, authority, decision-making",
    "dims": "J R",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 0,
    "itemsInDivision": 5,
-   "src": "AIA B101–2017 Art. 5",
+   "src": "AHPP 15th §16.1 (p. 997–998); §6.5 (p. 382); AIA B101–2017 §5.3",
    "have": "on hand"
   },
   {
    "obj": "pcm-3.1",
    "topic": "Requests for free or speculative work; design competitions",
    "dims": "R J",
-   "taught": "A",
+   "taught": "T",
    "itemsInObjective": 1,
    "itemsInDivision": 8,
-   "src": "AIA Code of Ethics; AHPP 15th §6.1 (p. 332)",
-   "have": "on hand"
+   "src": "AIA Code (2026) Preamble antitrust statement; AIA 'Code of Ethics and ethical practice' (read 2026-12-14)",
+   "have": "free online; read for this program"
   },
   {
    "obj": "pcm-3.2",
